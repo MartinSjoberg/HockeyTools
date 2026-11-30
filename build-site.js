@@ -104,20 +104,26 @@ function discoverPages() {
 }
 
 function localizeLanguageBlocks(html, language, source) {
-  let matchedBlocks = 0;
-  let selectedBlocks = 0;
+  const counts = {
+    profile: { matched: 0, selected: 0 },
+    page: { matched: 0, selected: 0 }
+  };
   const localizedHtml = html.replace(
-    /<(section|article)\b([^>]*\bdata-(?:profile|page)-locale="([a-z]{2})"[^>]*)>[\s\S]*?<\/\1>/gi,
-    (block, _tagName, _attributes, blockLanguage) => {
-      matchedBlocks += 1;
+    /<(section|article)\b([^>]*\bdata-(profile|page)-locale="([a-z]{2})"[^>]*)>[\s\S]*?<\/\1>/gi,
+    (block, _tagName, _attributes, blockType, blockLanguage) => {
+      const localizedBlocks = counts[blockType];
+      localizedBlocks.matched += 1;
       if (blockLanguage !== language) return "";
-      selectedBlocks += 1;
+      localizedBlocks.selected += 1;
       return block.replace(/\s+hidden(?=[\s>])/i, "");
     }
   );
 
-  if (matchedBlocks > 0 && selectedBlocks !== 1) {
-    throw new Error(`${path.relative(root, source)} must contain one localized block for ${language}; found ${selectedBlocks}.`);
+  if (counts.profile.matched > 0 && counts.profile.selected === 0) {
+    throw new Error(`${path.relative(root, source)} must contain at least one localized profile section for ${language}.`);
+  }
+  if (counts.page.matched > 0 && counts.page.selected !== 1) {
+    throw new Error(`${path.relative(root, source)} must contain one localized page article for ${language}; found ${counts.page.selected}.`);
   }
   return localizedHtml;
 }
