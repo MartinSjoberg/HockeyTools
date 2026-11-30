@@ -172,7 +172,7 @@
 
   const translations = {
     en: { language: "Language", flex: "Stick Flex", length: "Stick Length", skates: "Skate Sharpening", profiling: "Skate Profiling", about: "About the site", recommended: "Your recommendation" },
-    sv: { language: "Språk", flex: "Klubbflex", length: "Klubblängd", skates: "Skridskoslipning", profiling: "Skridsko profilering", about: "Om sajten", recommended: "Din rekommendation" },
+    sv: { language: "Språk", flex: "Klubbflex", length: "Klubblängd", skates: "Skridskoslipning", profiling: "Skridskoprofilering", about: "Om sajten", recommended: "Din rekommendation" },
     fr: { language: "Langue", flex: "Flex de crosse", length: "Longueur de crosse", skates: "Affûtage des patins", profiling: "Profilage des patins", about: "À propos du site", recommended: "Votre recommandation" },
     de: { language: "Sprache", flex: "Schläger-Flex", length: "Schlägerlänge", skates: "Schlittschliff", profiling: "Schlittschuhprofilierung", about: "Über die Website", recommended: "Ihre Empfehlung" },
     no: { language: "Språk", flex: "Kølleflex", length: "Køllelengde", skates: "Skøytesliping", profiling: "Skøyteprofilering", about: "Om nettstedet", recommended: "Din anbefaling" },
@@ -192,7 +192,7 @@
   const common = {
     sv: {
       "Hockey Tools": "Hockeyverktyg", "Language": "Språk", "Main navigation": "Huvudnavigation",
-      "Stick Flex": "Klubbflex", "Stick Length": "Klubblängd", "Skate Sharpening": "Skridskoslipning", "Skate Profiling": "Skridsko profilering",
+      "Stick Flex": "Klubbflex", "Stick Length": "Klubblängd", "Skate Sharpening": "Skridskoslipning", "Skate Profiling": "Skridskoprofilering",
       "English": "Engelska", "Svenska": "Svenska", "Français": "Franska", "Deutsch": "Tyska",
       "Independent educational tools for hockey players worldwide.": "Oberoende utbildningsverktyg för hockeyspelare över hela världen.",
       "Player weight": "Spelarens vikt", "Player height": "Spelarens längd", "Height": "Längd",
@@ -549,7 +549,7 @@
 
     profiling: {
       "Pro shop sharpening": ["Proffshopens slipning", "Affûtage en pro shop", "Pro-Shop-Schliff"],
-      "Skate Profiling": ["Skridsko profilering", "Profilage des patins", "Schlittschuhprofilierung"],
+      "Skate Profiling": ["Skridskoprofilering", "Profilage des patins", "Schlittschuhprofilierung"],
       "The profile is the curve between the two cutting edges. It changes bite, glide, turn feel and how stable the skates feel on different ice conditions.": ["Profilen är kurvan mellan de två skärande kanterna. Den påverkar grepp, glid, känsla i svängar och hur stabila skridskorna känns på olika isförhållanden.", "Le profil est la courbe entre les deux arêtes de coupe. Il change l’accroche, la glisse, la sensation en virage et la stabilité des patins selon les conditions de glace.", "Das Profil ist die Kurve zwischen den beiden Schneidkanten. Es beeinflusst Biss, Gleiten, Kurvengefühl und wie stabil die Schlittschuhe auf verschiedenen Eisbedingungen wirken."],
       "Choose the profile that matches your game.": ["Välj den profil som passar ditt spel.", "Choisissez le profil qui correspond à votre jeu.", "Wähle das Profil, das zu deinem Spiel passt."],
       "A deeper hollow gives more grip and a stronger bite in the ice. A shallower profile gives more glide and a faster feel. Most pro shops start from your weight, skill level, ice surface and whether you want more control or more speed.": ["En djupare profil ger mer grepp och ett starkare bett i isen. En grundare profil ger mer glid och en snabbare känsla. De flesta proffshoppar utgår från vikt, nivå, isförhållanden och om du vill ha mer kontroll eller mer fart.", "Un profil plus profond offre plus d’accroche et un meilleur mordant dans la glace. Un profil plus léger donne plus de glisse et une sensation plus rapide. La plupart des pro shops partent de votre poids, votre niveau, la surface de glace et du fait que vous vouliez plus de contrôle ou plus de vitesse.", "Ein tieferes Profil sorgt für mehr Grip und mehr Biss im Eis. Ein flacheres Profil liefert mehr Gleiten und ein schnelleres Gefühl. Die meisten Profi-Shops starten mit deinem Gewicht, deinem Niveau, der Eislage und der Frage, ob du mehr Kontrolle oder mehr Tempo willst."],
@@ -786,7 +786,7 @@
       },
       profiling: {
         "Pro shop sharpening": "Proshopin teroitus",
-        "Skate Profiling": "Skridsko profilering",
+        "Skate Profiling": "Skridskoprofilering",
         "The profile is the curve between the two cutting edges. It changes bite, glide, turn feel and how stable the skates feel on different ice conditions.": "Profilen är kurvan mellan de två skärande kanterna. Den påverkar grepp, glid, känsla i svängar och hur stabila skridskorna känns på olika isförhållanden.",
         "Choose the profile that matches your game.": "Välj den profil som passar ditt spel.",
         "A deeper hollow gives more grip and a stronger bite in the ice. A shallower profile gives more glide and a faster feel. Most pro shops start from your weight, skill level, ice surface and whether you want more control or more speed.": "En djupare profil ger mer grepp och starkare bett i isen. En grundare profil ger mer glid och snabbare känsla. De flesta proffshoppar utgår från vikt, nivå, isförhållanden och om du vill ha mer kontroll eller mer fart.",
@@ -1495,7 +1495,39 @@
     });
     document.querySelectorAll(".site-footer").forEach((footer) => {
       const footerLinks = footer.querySelector("div:last-child");
-      if (!footerLinks || footerLinks.querySelector("[data-instagram-link]")) return;
+      if (!footerLinks) return;
+      footerLinks.querySelectorAll("a").forEach((link) => link.classList.add("social-link"));
+      const ensurePageLink = (kind, href, label, icon) => {
+        let link = footerLinks.querySelector(`[data-${kind}-link]`);
+        if (!link) {
+          link = document.createElement("a");
+          link.className = "social-link";
+          link.setAttribute(`data-${kind}-link`, "true");
+          link.innerHTML = `${icon}<span></span>`;
+          footerLinks.appendChild(link);
+        }
+        link.href = href;
+        link.setAttribute("aria-label", label);
+        link.querySelector("span").textContent = label;
+      };
+      const profilingHref = document.body.dataset.page === "profiling"
+        ? "./"
+        : document.querySelector('nav a[href*="skate-profiling"]')?.getAttribute("href") || "/skate-profiling/";
+      const aboutHref = document.body.dataset.page === "about"
+        ? "./"
+        : document.querySelector('nav a[href*="about-site"]')?.getAttribute("href") || "/about-site/";
+      ensurePageLink(
+        "profiling",
+        profilingHref,
+        t.profiling,
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17c0-6 2-10 6-10s6 4 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      );
+      ensurePageLink(
+        "about",
+        aboutHref,
+        t.about,
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      );
       const instagramLabel = {
         en: "Follow Hockey Tools on Instagram",
         sv: "Följ Hockey Tools på Instagram",
@@ -1505,15 +1537,18 @@
         de: "Hockey Tools auf Instagram folgen",
         fr: "Suivre Hockey Tools sur Instagram"
       }[code];
-      const link = document.createElement("a");
-      link.className = "social-link";
-      link.dataset.instagramLink = "true";
-      link.href = "https://www.instagram.com/msjoberg1/";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", instagramLabel);
-      link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg><span>Instagram</span>';
-      footerLinks.appendChild(link);
+      let instagramLink = footerLinks.querySelector("[data-instagram-link]");
+      if (!instagramLink) {
+        instagramLink = document.createElement("a");
+        instagramLink.className = "social-link";
+        instagramLink.dataset.instagramLink = "true";
+        instagramLink.href = "https://www.instagram.com/msjoberg1/";
+        instagramLink.target = "_blank";
+        instagramLink.rel = "noopener noreferrer";
+        instagramLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg><span>Instagram</span>';
+        footerLinks.appendChild(instagramLink);
+      }
+      instagramLink.setAttribute("aria-label", instagramLabel);
     });
     const label = document.querySelector(".language-picker span");
     if (label) label.textContent = t.language;
@@ -1532,7 +1567,7 @@
         flex: ["Hockey Stick Flex Calculator", "Kalkylator för klubflex", "Calculateur de flex de crosse", "Schläger-Flex-Rechner", "Kalkulator for hockeykølleflex", "Beregner til hockeystavens flex", "Jääkiekkomailan flexlaskuri"],
         length: ["Hockey Stick Length Calculator", "Kalkylator för klubblängd", "Calculateur de longueur de crosse", "Schlägerlängen-Rechner", "Kalkulator for hockeykøllelengde", "Beregner til hockeystavens længde", "Jääkiekkomailan pituuslaskuri"],
         sharpening: ["Hockey Skate Sharpening Guide", "Guide för skridskoslipning", "Guide d’affûtage des patins", "Leitfaden zum Schlittschliff", "Guide til skøytesliping", "Guide til skøjteslibning", "Luistinten teroitusopas"],
-        profiling: ["Skate Profiling", "Skridsko profilering", "Profilage des patins", "Schlittschuhprofilierung", "Skøyteprofilering", "Skøjteprofilering", "Luistimen profilointi"]
+        profiling: ["Skate Profiling", "Skridskoprofilering", "Profilage des patins", "Schlittschuhprofilierung", "Skøyteprofilering", "Skøjteprofilering", "Luistimen profilointi"]
       };
       if (headings[document.body.dataset.page]) heading.textContent = headings[document.body.dataset.page][{ en: 0, sv: 1, fr: 2, de: 3, no: 4, da: 5, fi: 6 }[code]];
     }
