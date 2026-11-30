@@ -2,7 +2,7 @@
 
 ## Supported languages
 
-The source content is English. Supported target languages are:
+The source content is generally English. The “About the site” page uses Swedish as its original language. Supported languages are:
 
 - Swedish (`sv`)
 - Norwegian (`no`)
@@ -11,17 +11,19 @@ The source content is English. Supported target languages are:
 - German (`de`)
 - French (`fr`)
 
-Every visible source page must include all seven language options, with English as the default.
+Every visible source page must include all seven language options. English is the default for standard pages; “About the site” opens in Swedish.
 
 ## Content workflow
 
-1. Update English source content first.
+1. Update the source-language content first: English for standard pages and Swedish for `about-site/index.html`.
 2. Add the complete translated text in the source page or translation table.
 3. Do not add word-for-word fallbacks or generic placeholder words.
 4. Keep hockey terminology coherent and verify manufacturer or profile names against official sources.
 5. Keep beginner, advanced and professional guidance in one article where relevant.
 6. Update FAQ questions and answers in every supported language at the same time.
 7. Update title, description, Open Graph locale and hreflang metadata through `assets/localized-seo.json`; `build-site.js` generates the localized output.
+
+The About page declares `lang="sv"` and `data-source-language="sv"`. Keep one complete `<article data-page-locale="…">` block for each supported language, with matching section order and internal links. The build selects exactly one block per output language.
 
 ## Internal linking
 

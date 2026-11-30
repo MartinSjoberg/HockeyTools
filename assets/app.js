@@ -171,13 +171,13 @@
   };
 
   const translations = {
-    en: { language: "Language", flex: "Stick Flex", length: "Stick Length", skates: "Skate Sharpening", profiling: "Skate Profiling", recommended: "Your recommendation" },
-    sv: { language: "Språk", flex: "Klubbflex", length: "Klubblängd", skates: "Skridskoslipning", profiling: "Skridsko profilering", recommended: "Din rekommendation" },
-    fr: { language: "Langue", flex: "Flex de crosse", length: "Longueur de crosse", skates: "Affûtage des patins", profiling: "Profilage des patins", recommended: "Votre recommandation" },
-    de: { language: "Sprache", flex: "Schläger-Flex", length: "Schlägerlänge", skates: "Schlittschliff", profiling: "Schlittschuhprofilierung", recommended: "Ihre Empfehlung" },
-    no: { language: "Språk", flex: "Kølleflex", length: "Køllelengde", skates: "Skøytesliping", profiling: "Skøyteprofilering", recommended: "Din anbefaling" },
-    da: { language: "Sprog", flex: "Stavflex", length: "Stavlængde", skates: "Skøjteslibning", profiling: "Skøjteprofilering", recommended: "Din anbefaling" },
-    fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", recommended: "Suosituksesi" }
+    en: { language: "Language", flex: "Stick Flex", length: "Stick Length", skates: "Skate Sharpening", profiling: "Skate Profiling", about: "About the site", recommended: "Your recommendation" },
+    sv: { language: "Språk", flex: "Klubbflex", length: "Klubblängd", skates: "Skridskoslipning", profiling: "Skridsko profilering", about: "Om sajten", recommended: "Din rekommendation" },
+    fr: { language: "Langue", flex: "Flex de crosse", length: "Longueur de crosse", skates: "Affûtage des patins", profiling: "Profilage des patins", about: "À propos du site", recommended: "Votre recommandation" },
+    de: { language: "Sprache", flex: "Schläger-Flex", length: "Schlägerlänge", skates: "Schlittschliff", profiling: "Schlittschuhprofilierung", about: "Über die Website", recommended: "Ihre Empfehlung" },
+    no: { language: "Språk", flex: "Kølleflex", length: "Køllelengde", skates: "Skøytesliping", profiling: "Skøyteprofilering", about: "Om nettstedet", recommended: "Din anbefaling" },
+    da: { language: "Sprog", flex: "Stavflex", length: "Stavlængde", skates: "Skøjteslibning", profiling: "Skøjteprofilering", about: "Om siden", recommended: "Din anbefaling" },
+    fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
   };
   const sharpeningBandLabels = {
     en: "Suggested test band (±1/8 in; not a confidence interval):",
@@ -386,7 +386,7 @@
       ,"200+ lb": ["91+ kg", "91+ kg", "91+ kg"]
       ,"Does cutting a stick change flex?": ["Förändras flexen om jag kapar klubban?", "Couper la crosse modifie-t-il le flex ?", "Verändert das Kürzen des Schlägers den Flex?"]
       ,"How do I use a senior hockey stick flex chart?": ["Hur använder jag ett flexdiagram för seniorklubbor?", "Comment utiliser un tableau de flex senior ?", "Wie verwende ich eine Flex-Tabelle für Seniorenschläger?"]
-      ,"Start near half your body weight in pounds, then adjust for age, height, skill and style. Test a small range rather than treating one number as exact.": ["Börja nära halva din kroppsvikt i pund och justera sedan efter ålder, längd, nivå och spelstil. Testa ett mindre intervall i stället för att se ett tal som exakt.", "Commencez près de la moitié de votre poids en livres, puis ajustez selon l’âge, la taille, le niveau et le style. Testez une petite plage plutôt que de considérer un seul chiffre comme exact.", "Beginne ungefähr mit der Hälfte deines Körpergewichts in Pfund und passe den Flex an Alter, Größe, Niveau und Spielstil an. Teste einen kleinen Bereich statt eine Zahl als exakt zu betrachten."]
+      ,"Start near half your body weight in pounds, then adjust for age, height, skill and style. Test a small range rather than treating one number as exact.": ["Använd vikt och klubblängd som grova referenser och justera sedan efter ålder, längd, styrka, nivå och spelstil. Testa ett mindre intervall i stället för att se ett tal som exakt.", "Utilisez le poids et la longueur finale comme références approximatives, puis ajustez selon l’âge, la taille, la force, le niveau et le style. Testez une petite plage plutôt que de considérer un seul chiffre comme exact.", "Nutze Gewicht und endgültige Schlägerlänge als grobe Orientierung und passe Alter, Größe, Kraft, Niveau und Spielstil an. Teste einen kleinen Bereich statt eine Zahl als exakt zu betrachten."]
       ,"The best flex is the one you can load comfortably while maintaining accuracy and puck control. Softer is not always better, and stiffer is not automatically more powerful.": ["Den bästa flexen är den du kan belasta bekvämt med bibehållen precision och puckkontroll. Mjukare är inte alltid bättre, och styvare är inte automatiskt kraftfullare.", "Le meilleur flex est celui que vous pouvez charger confortablement tout en gardant précision et contrôle du palet. Plus souple n’est pas toujours mieux, et plus rigide n’est pas automatiquement plus puissant.", "Der beste Flex ist der, den du bequem laden kannst und dabei Genauigkeit und Puckkontrolle behältst. Weicher ist nicht immer besser, und steifer ist nicht automatisch kraftvoller."]
       ,"Youth players generally need a softer flex they can bend without forcing the shot. Weight, height and confidence should guide the final choice.": ["Ungdomsspelare behöver vanligtvis en mjukare flex som de kan böja utan att forcera skottet. Vikt, längd och trygghet bör styra det slutliga valet.", "Les jeunes joueurs ont généralement besoin d’un flex plus souple qu’ils peuvent plier sans forcer le tir. Le poids, la taille et l’assurance doivent guider le choix final.", "Jugendspieler brauchen meist einen weicheren Flex, den sie ohne erzwungenen Schuss biegen können. Gewicht, Größe und Sicherheit sollten die endgültige Wahl bestimmen."]
       ,"Yes. Cutting the shaft shorter makes it feel stiffer, so choose and test the final stick length before making a large cut.": ["Ja. När skaftet kapas kortare känns det styvare, så välj och testa den slutliga klubblängden innan du kapar mycket.", "Oui. Raccourcir le manche le rend plus rigide ; choisissez et testez donc la longueur finale avant une coupe importante.", "Ja. Ein kürzer geschnittener Schaft fühlt sich steifer an. Wähle und teste daher die endgültige Länge vor einem großen Schnitt."]
@@ -899,6 +899,30 @@
     const key = text.trim();
     let translated = null;
     const addedCopy = {
+      "Use weight and final stick length as rough references, then adjust for age, height, strength, skill and playing style. Test a small range rather than treating one number as exact.": {
+        sv: "Använd vikt och slutlig klubblängd som grova referenser och justera sedan efter ålder, längd, styrka, nivå och spelstil. Testa ett mindre intervall i stället för att se ett tal som exakt.",
+        no: "Bruk vekt og endelig køllelengde som grove referanser, og juster deretter for alder, høyde, styrke, nivå og spillestil. Test et mindre område i stedet for å behandle ett tall som nøyaktig.",
+        da: "Brug vægt og endelig stavlængde som grove referencer, og justér derefter for alder, højde, styrke, niveau og spillestil. Test et mindre interval i stedet for at betragte ét tal som præcist.",
+        fi: "Käytä painoa ja lopullista mailan pituutta karkeina lähtökohtina ja säädä sen jälkeen iän, pituuden, voiman, taidon ja pelityylin mukaan. Testaa pieni vaihteluväli sen sijaan, että pitäisit yhtä lukua tarkkana.",
+        fr: "Utilisez le poids et la longueur finale de la crosse comme références approximatives, puis ajustez selon l’âge, la taille, la force, le niveau et le style de jeu. Testez une petite plage plutôt que de considérer un seul chiffre comme exact.",
+        de: "Nutze Gewicht und endgültige Schlägerlänge als grobe Orientierung und passe dann Alter, Größe, Kraft, Niveau und Spielstil an. Teste einen kleinen Bereich statt eine Zahl als exakt zu betrachten."
+      },
+      "Is body weight a good starting point for choosing flex?": {
+        sv: "Är kroppsvikten en bra utgångspunkt för att välja flex?",
+        no: "Er kroppsvekt et godt utgangspunkt for å velge flex?",
+        da: "Er kropsvægt et godt udgangspunkt for at vælge flex?",
+        fi: "Onko paino hyvä lähtökohta flexin valinnassa?",
+        fr: "Le poids corporel est-il un bon point de départ pour choisir le flex ?",
+        de: "Ist das Körpergewicht ein guter Ausgangspunkt für die Flex-Wahl?"
+      },
+      "Body weight can provide a rough starting reference, but it is not a complete rule. Youth players, quick-release shooters and players with a shorter stick often need softer flex than weight alone suggests.": {
+        sv: "Kroppsvikt kan ge en grov utgångspunkt, men är inte en komplett regel. Ungdomsspelare, spelare med snabba skott och spelare med kortare klubba behöver ofta mjukare flex än vikten ensam antyder.",
+        no: "Kroppsvekt kan gi et grovt utgangspunkt, men er ikke en komplett regel. Ungdomsspillere, spillere med raske skudd og spillere med kortere kølle trenger ofte mykere flex enn vekten alene tilsier.",
+        da: "Kropsvægt kan give et groft udgangspunkt, men er ikke en komplet regel. Ungdomsspillere, spillere med hurtige skud og spillere med en kortere stav har ofte brug for en blødere flex, end vægten alene tyder på.",
+        fi: "Paino voi antaa karkean lähtökohdan, mutta se ei ole täydellinen sääntö. Nuoret pelaajat, pelaajat, joilla on nopea laukaisu, ja lyhyemmän mailan käyttäjät tarvitsevat usein pehmeämmän flexin kuin pelkkä paino antaisi ymmärtää.",
+        fr: "Le poids peut fournir une référence approximative, mais ce n’est pas une règle complète. Les jeunes joueurs, les tireurs à déclenchement rapide et les joueurs utilisant une crosse plus courte ont souvent besoin d’un flex plus souple que ne l’indique le poids seul.",
+        de: "Das Körpergewicht kann eine grobe Orientierung geben, ist aber keine vollständige Regel. Jugendliche Spieler, Spieler mit schnellem Release und Spieler mit kürzerem Schläger brauchen oft einen weicheren Flex als das Gewicht allein vermuten lässt."
+      },
       "How to interpret the recommendation": {
         sv: "Så tolkar du rekommendationen", fr: "Comment interpréter la recommandation", de: "So interpretierst du die Empfehlung", no: "Slik tolker du anbefalingen", da: "Sådan fortolker du anbefalingen", fi: "Näin tulkitset suositusta"
       },
@@ -1054,12 +1078,12 @@
         sv: "Använd ", fr: "Consultez le ", de: "Nutze den ", no: "Bruk ", da: "Brug ", fi: "Käytä "
       },
       "Names such as Quad, Detroit and Superior are commercial labels, not universal measurements. Ask what specific geometry will be applied to your blade; a profile affects the blade’s curve from toe to heel, while the hollow is a separate groove across the blade.": {
-        sv: "Namn som Quad, Detroit och Superior är kommersiella beteckningar, inte universella mått. Fråga vilken geometri som kommer att användas på din skena. Profilen påverkar skenans kurva från tå till häl, medan skålradien är ett separat spår tvärs över skenan.",
-        fr: "Des noms comme Quad, Detroit et Superior sont des appellations commerciales, pas des mesures universelles. Demandez quelle géométrie précise sera appliquée à votre lame ; le profil décrit sa courbe de la pointe au talon, tandis que le creux forme une rainure distincte en travers de la lame.",
-        de: "Namen wie Quad, Detroit und Superior sind kommerzielle Bezeichnungen, keine einheitlichen Maße. Frage nach der genauen Geometrie für deine Kufe: Das Profil beschreibt die Kurve von der Spitze bis zur Ferse, der Hohlschliff ist eine separate Rille quer zur Kufe.",
-        no: "Navn som Quad, Detroit og Superior er kommersielle betegnelser, ikke universelle mål. Spør hvilken geometri som skal brukes på skøytejernet ditt. Profilen påvirker skøytejernets kurve fra tå til hæl, mens slipeprofilen er et eget spor på tvers av skøytejernet.",
-        da: "Navne som Quad, Detroit og Superior er kommercielle betegnelser, ikke universelle mål. Spørg, hvilken geometri der bruges på din klinge. Profilen påvirker klingens kurve fra tå til hæl, mens sliberadiusen er en separat rille på tværs af klingen.",
-        fi: "Quadin, Detroitin ja Superiorin kaltaiset nimet ovat kaupallisia nimityksiä, eivät yleispäteviä mittoja. Kysy, millainen geometria terääsi tehdään. Profiili vaikuttaa terän kaareen kärjestä kantaan, kun taas teroitusura on erillinen ura terän poikki."
+        sv: "Namn som Quad, Detroit och Superior är kommersiella beteckningar för vissa mallar eller system. Namnet visar inte själva geometrin. Fråga vilka radier eller vilket snitt som ska användas på din skena. Profilen formas från tå till häl, medan skålradien är ett separat spår tvärs över skenan.",
+        fr: "Des noms comme Quad, Detroit et Superior désignent commercialement certains gabarits ou systèmes. Ils n’indiquent pas à eux seuls la géométrie exacte. Demandez quels rayons ou quel usinage seront appliqués à votre lame : le profil façonne la lame de la pointe au talon, tandis que le creux est une rainure distincte en travers.",
+        de: "Namen wie Quad, Detroit und Superior sind kommerzielle Bezeichnungen für bestimmte Schablonen oder Systeme. Sie sagen nicht selbst, wie die genaue Geometrie aussieht. Frage nach den Radien oder dem Schnitt für deine Kufe: Das Profil formt die Kufe von der Spitze bis zur Ferse, der Hohlschliff ist eine separate Rille quer dazu.",
+        no: "Navn som Quad, Detroit og Superior er kommersielle betegnelser for bestemte maler eller systemer. Navnet viser ikke den nøyaktige geometrien. Spør hvilke radier eller hvilket snitt som skal brukes på skøytejernet ditt. Profilen former skøytejernet fra tå til hæl, mens slipeprofilen er et eget spor på tvers.",
+        da: "Navne som Quad, Detroit og Superior er kommercielle betegnelser for bestemte skabeloner eller systemer. Navnet viser ikke den nøjagtige geometri. Spørg, hvilke radier eller hvilket snit der skal bruges på din klinge. Profilen former klingens kurve fra tå til hæl, mens sliberadiusen er en separat rille på tværs.",
+        fi: "Quadin, Detroitin ja Superiorin kaltaiset nimet ovat kaupallisia nimityksiä tietylle mallille tai järjestelmälle. Nimi ei yksin kerro tarkkaa geometriaa. Kysy, mitä säteitä tai hiontaa terääsi tehdään. Profiili muotoilee terän kärjestä kantaan, kun taas teroitusura on erillinen ura terän poikki."
       },
       "Tell the sharpener what you feel on the ice and ask them to check your current profile before recommending a change.": {
         sv: "Berätta för skridskosliparen hur skridskorna känns på isen och be hen kontrollera din nuvarande profil innan en ändring föreslås.",
@@ -1088,13 +1112,13 @@
       "to adjust bite or glide separately.": {
         sv: "för att justera grepp eller glid separat.", fr: "pour régler séparément l’accroche ou la glisse.", de: "um Grip oder Gleiten getrennt anzupassen.", no: "for å justere grep eller glid separat.", da: "for at justere greb eller glid separat.", fi: "säätääksesi pitoa tai luistoa erikseen."
       },
-      "A more rounded profile can feel quicker to turn, while a flatter profile can provide more blade contact and a steadier feel. The result depends on the skater and the blade; profile names are not universal measurements.": {
-        sv: "En rundare profil kan kännas snabbare i svängar, medan en flackare profil kan ge större kontaktyta mot isen och en stabilare känsla. Resultatet beror på spelaren och skenan; profilnamn är inga universella mått.",
-        fr: "Un profil plus arrondi peut sembler plus vif en virage, tandis qu’un profil plus plat peut offrir davantage de contact et de stabilité. Le résultat dépend du patineur et de la lame ; les noms de profils ne sont pas des mesures universelles.",
-        de: "Ein stärker gerundetes Profil kann sich in Kurven wendiger anfühlen, ein flacheres kann mehr Kufenaufstand und ein stabileres Gefühl bieten. Das Ergebnis hängt von Person und Kufe ab; Profilnamen sind keine einheitlichen Maße.",
-        no: "En rundere profil kan føles raskere i svinger, mens en flatere profil kan gi større kontaktflate mot isen og en stødigere følelse. Resultatet avhenger av skøyteløperen og skøytejernet; profilnavn er ikke universelle mål.",
-        da: "En mere afrundet profil kan føles hurtigere i sving, mens en fladere profil kan give mere klingekontakt og en mere stabil fornemmelse. Resultatet afhænger af løberen og klingen; profilnavne er ikke universelle mål.",
-        fi: "Pyöreämpi profiili voi tuntua ketterämmältä käännöksissä, kun taas tasaisempi profiili voi tarjota enemmän teräkontaktia ja vakaamman tuntuman. Tulos riippuu luistelijasta ja terästä; profiilinimet eivät ole yleispäteviä mittoja."
+      "A more rounded profile can feel quicker to turn, while a flatter profile can provide more blade contact and a steadier feel. The experience varies by skater, blade and setup. A profile name identifies a design or template, not a universal geometry.": {
+        sv: "En rundare profil kan kännas snabbare i svängar, medan en flackare profil kan ge större kontaktyta mot isen och en stabilare känsla. Upplevelsen varierar med spelare, skena och utrustning. Ett profilnamn betecknar en konstruktion eller mall, inte en universell geometri.",
+        fr: "Un profil plus arrondi peut sembler plus vif en virage, tandis qu’un profil plus plat peut offrir davantage de contact et de stabilité. Les sensations varient selon le patineur, la lame et le montage. Un nom de profil désigne une conception ou un gabarit, pas une géométrie universelle.",
+        de: "Ein stärker gerundetes Profil kann sich in Kurven wendiger anfühlen, ein flacheres mehr Kufenaufstand und ein stabileres Gefühl bieten. Das Empfinden hängt von Läufer, Kufe und kompletter Ausrüstung ab. Ein Profilname bezeichnet eine Konstruktion oder Schablone, keine universelle Geometrie.",
+        no: "En rundere profil kan føles raskere i svinger, mens en flatere profil kan gi større kontaktflate mot isen og en stødigere følelse. Opplevelsen varierer med løper, skøytejern og oppsett. Et profilnavn beskriver en konstruksjon eller mal, ikke en universell geometri.",
+        da: "En mere afrundet profil kan føles hurtigere i sving, mens en fladere profil kan give mere klingekontakt og en mere stabil fornemmelse. Fornemmelsen varierer med løberen, klingen og udstyret. Et profilnavn betegner en konstruktion eller skabelon, ikke en universel geometri.",
+        fi: "Pyöreämpi profiili voi tuntua ketterämmältä käännöksissä, kun taas tasaisempi profiili voi tarjota enemmän teräkontaktia ja vakaamman tuntuman. Kokemus vaihtelee luistelijan, terän ja kokonaissäädön mukaan. Profiilinimi tarkoittaa suunnittelua tai mallia, ei yleispätevää geometriaa."
       },
       "Hollow sharpening is a separate choice: it shapes a groove across the blade and mainly changes bite and glide. Use the hollow guide for that adjustment.": {
         sv: "Skålradien är ett separat val: den formar ett spår tvärs över skenan och påverkar främst grepp och glid. Använd guiden om skålradie för den justeringen.",
@@ -1108,12 +1132,12 @@
         sv: "guiden om skålradie", fr: "guide du creux", de: "Ratgeber zum Hohlschliff", no: "guiden om slipeprofil", da: "guiden om sliberadius", fi: "teroitusuraopasta"
       },
       "These commercial profile names are examples, not standardized measurements. The illustrations are conceptual and not to scale; ask the shop what geometry will be applied to your specific blade.": {
-        sv: "Profilnamnen är kommersiella exempel, inte standardiserade mått. Illustrationerna är schematiska och inte skalenliga; fråga verkstaden vilken geometri som kommer att användas på just din skena.",
-        fr: "Ces noms de profils commerciaux sont des exemples, pas des mesures normalisées. Les illustrations sont schématiques et non à l’échelle ; demandez à l’atelier quelle géométrie sera appliquée à votre lame.",
-        de: "Diese kommerziellen Profilnamen sind Beispiele, keine standardisierten Maße. Die Abbildungen sind schematisch und nicht maßstabsgetreu; frage den Fachbetrieb, welche Geometrie auf deiner Kufe umgesetzt wird.",
-        no: "Disse kommersielle profilnavnene er eksempler, ikke standardiserte mål. Illustrasjonene er skjematiske og ikke i målestokk; spør verkstedet hvilken geometri som brukes på akkurat skøytejernet ditt.",
-        da: "Disse kommercielle profilnavne er eksempler, ikke standardiserede mål. Illustrationerne er skematiske og ikke målestokstro; spørg værkstedet, hvilken geometri der bruges på netop din klinge.",
-        fi: "Nämä kaupalliset profiilinimet ovat esimerkkejä, eivät standardoituja mittoja. Kuvat ovat kaaviomaisia eivätkä mittakaavassa; kysy huollosta, millainen geometria juuri omaan terääsi tehdään."
+        sv: "Dessa kommersiella profilnamn är exempel på beteckningar, inte standardiserade mått. Illustrationerna är schematiska och inte skalenliga; fråga verkstaden vilken exakt geometri, vilka radier eller vilket snitt som kommer att användas på just din skena.",
+        fr: "Ces noms commerciaux de profils sont des exemples de dénominations, pas des mesures normalisées. Les illustrations sont schématiques et non à l’échelle ; demandez à l’atelier quelle géométrie exacte, quels rayons ou quel usinage seront appliqués à votre lame.",
+        de: "Diese kommerziellen Profilnamen sind Beispiele für Bezeichnungen, keine standardisierten Maße. Die Abbildungen sind schematisch und nicht maßstabsgetreu; frage den Fachbetrieb nach der exakten Geometrie, den Radien oder dem Schnitt für deine Kufe.",
+        no: "Disse kommersielle profilnavnene er eksempler på betegnelser, ikke standardiserte mål. Illustrasjonene er skjematiske og ikke i målestokk; spør verkstedet om nøyaktig geometri, hvilke radier eller hvilket snitt som brukes på ditt skøytejern.",
+        da: "Disse kommercielle profilnavne er eksempler på betegnelser, ikke standardiserede mål. Illustrationerne er skematiske og ikke målestokstro; spørg værkstedet om den præcise geometri, hvilke radier eller hvilket snit der bruges på din klinge.",
+        fi: "Nämä kaupalliset profiilinimet ovat nimitysten esimerkkejä, eivät standardoituja mittoja. Kuvat ovat kaaviomaisia eivätkä mittakaavassa; kysy huollosta tarkka geometria, säteet tai hionta, joka tehdään juuri omaan terääsi."
       },
       "Information and sources last reviewed 15 October 2026. No independent review by a hockey equipment fitter or skate sharpener has been completed.": {
         sv: "Information och källor senast granskade 15 oktober 2026. Ingen oberoende granskning av en hockeyutprovare eller skridskoslipare har genomförts.",
@@ -1163,17 +1187,24 @@
 
   const localizedRouteMatch = location.pathname.match(/^\/(sv|no|da|fi|de|fr)(?:\/|$)/);
   const localizedRoute = Boolean(localizedRouteMatch) || document.documentElement.dataset.localizedRouting === "true";
-  const language = localizedRouteMatch ? localizedRouteMatch[1] : localizedRoute ? "en" : localStorage.getItem("hockeytools-language") || "en";
+  const language = localizedRouteMatch
+    ? localizedRouteMatch[1]
+    : localizedRoute
+      ? "en"
+      : localStorage.getItem("hockeytools-language") || document.documentElement.dataset.sourceLanguage || "en";
   const applyLanguage = (code) => {
     code = translations[code] ? code : "en";
     clearFormattedMeasurements(document.body);
     document.querySelectorAll("[data-swedish-content]").forEach((element) => {
       element.hidden = code !== "sv";
     });
+    document.querySelectorAll("[data-page-locale]").forEach((element) => {
+      element.hidden = element.dataset.pageLocale !== code;
+    });
     const t = translations[code];
     document.querySelectorAll("body *").forEach((element) => {
       element.childNodes.forEach((node) => {
-        if (node.nodeType === 3 && node.textContent.trim() && !/^(SCRIPT|STYLE)$/i.test(element.tagName) && !element.closest("select[data-language]") && !element.closest(".brand")) {
+        if (node.nodeType === 3 && node.textContent.trim() && !/^(SCRIPT|STYLE)$/i.test(element.tagName) && !element.closest("select[data-language]") && !element.closest(".brand") && !element.closest("[data-page-locale]")) {
           if (!node.__htOriginal) node.__htOriginal = node.textContent;
           node.textContent = translateText(node.__htOriginal, code);
         }
@@ -1319,7 +1350,7 @@
         });
       });
     }
-    document.documentElement.lang = code === "sv" ? "sv" : code;
+    document.documentElement.lang = code === "no" ? "nb" : code;
     document.querySelectorAll("[data-language]").forEach((select) => { select.value = code; });
     const pageTitles = {
       flex: {
@@ -1357,6 +1388,15 @@
         no: "Skøyteprofilering | Vanlige hockeyprofileringer",
         da: "Skøjteprofilering | Almindelige hockeyprofiler",
         fi: "Luistimen profilointi | Yleiset jääkiekkoluistimen profiilit"
+      },
+      about: {
+        en: "About the Site | Hockey Tools",
+        sv: "Om sajten | Hockey Tools",
+        fr: "À propos du site | Hockey Tools",
+        de: "Über die Website | Hockey Tools",
+        no: "Om nettstedet | Hockey Tools",
+        da: "Om siden | Hockey Tools",
+        fi: "Tietoa sivustosta | Hockey Tools"
       }
     };
     const pageDescriptions = {
@@ -1395,6 +1435,15 @@
         no: "Lær om de vanligste skøyteprofilene som proffbutikker bruker, fra dypere grep til raskere glidprofiler.",
         da: "Lær om de mest almindelige skøjteprofiler, som proshoppen bruger, fra dybt greb til hurtigere glidprofiler.",
         fi: "Opi yleisimmät proshopin käyttämät luistimen profiilit, syvästä pidosta nopeampaan luistoon."
+      },
+      about: {
+        en: "Meet Gabriel and Martin behind Hockey Tools and learn about our fact-based approach to hockey sticks, hockey skates, skate profiling, sharpening and player development.",
+        sv: "Lär känna Gabriel och Martin bakom Hockey Tools och upptäck hur vi arbetar faktabaserat med hockeyklubbor, flex, hockeyskridskor, skridskoprofilering och slipning.",
+        fr: "Découvrez Gabriel et Martin derrière Hockey Tools et notre approche factuelle des crosses, des patins, du profilage, de l’affûtage et du développement des joueurs.",
+        de: "Lerne Gabriel und Martin hinter Hockey Tools kennen und erfahre mehr über unseren faktenbasierten Ansatz zu Hockeyschlägern, Schlittschuhen, Profilierung, Schliff und Spielerentwicklung.",
+        no: "Bli kjent med Gabriel og Martin bak Hockey Tools, og les om vår faktabaserte tilnærming til hockeykøller, skøyter, profilering, sliping og spillerutvikling.",
+        da: "Mød Gabriel og Martin bag Hockey Tools, og læs om vores faktabaserede tilgang til hockeystave, skøjter, profilering, slibning og spillerudvikling.",
+        fi: "Tutustu Hockey Toolsin Gabrielin ja Martinin taustaan sekä tietopohjaiseen lähestymistapaan jääkiekkomailoihin, luistimiin, profilointiin, teroitukseen ja pelaajan kehittymiseen."
       }
     };
     const currentPage = document.body.dataset.page;
@@ -1407,6 +1456,7 @@
       if (href.includes("length")) link.textContent = t.length;
       if (href.includes("sharpening")) link.textContent = t.skates;
       if (href.includes("profiling")) link.textContent = t.profiling;
+      if (href.includes("about-site")) link.textContent = t.about;
     });
     const label = document.querySelector(".language-picker span");
     if (label) label.textContent = t.language;

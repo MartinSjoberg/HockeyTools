@@ -26,8 +26,10 @@ for (const file of sourcePages) {
   const html = fs.readFileSync(file, "utf8");
   const page = relativePage(file);
 
-  if (!/<html\b[^>]*\blang="en"/i.test(html)) {
-    errors.push(`${page}: missing English <html lang="en"> source language`);
+  const sourceLanguage = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1];
+  const declaredSourceLanguage = html.match(/<html\b[^>]*\bdata-source-language="([a-z]{2})"/i)?.[1] || "en";
+  if (sourceLanguage !== declaredSourceLanguage) {
+    errors.push(`${page}: html lang must match its declared source language "${declaredSourceLanguage}"`);
   }
   if (!/name="description"/i.test(html) || !/<title>[^<]+<\/title>/i.test(html)) {
     errors.push(`${page}: missing title or meta description`);

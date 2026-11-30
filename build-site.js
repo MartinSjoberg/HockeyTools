@@ -17,6 +17,15 @@ const ignoredDirectories = new Set([
 const staticFiles = ["404.html", "robots.txt", "sitemap.xml"];
 const binaryFiles = ["favicon.ico"];
 const assets = ["assets/app.js", "assets/styles.css"];
+const aboutNavigationLabels = Object.freeze({
+  en: "About the site",
+  sv: "Om sajten",
+  no: "Om nettstedet",
+  da: "Om siden",
+  fi: "Tietoa sivustosta",
+  de: "Über die Website",
+  fr: "À propos du site"
+});
 
 function getSiteOrigin() {
   const rawOrigin = (process.env.SITE_ORIGIN || "").trim();
@@ -94,21 +103,21 @@ function discoverPages() {
   return pages;
 }
 
-function localizeProfileSections(html, language, source) {
-  let matchedSections = 0;
-  let selectedSections = 0;
+function localizeLanguageBlocks(html, language, source) {
+  let matchedBlocks = 0;
+  let selectedBlocks = 0;
   const localizedHtml = html.replace(
-    /<section\b([^>]*\bdata-profile-locale="([a-z]{2})"[^>]*)>[\s\S]*?<\/section>/gi,
-    (section, _attributes, sectionLanguage) => {
-      matchedSections += 1;
-      if (sectionLanguage !== language) return "";
-      selectedSections += 1;
-      return section.replace(/\s+hidden(?=[\s>])/i, "");
+    /<(section|article)\b([^>]*\bdata-(?:profile|page)-locale="([a-z]{2})"[^>]*)>[\s\S]*?<\/\1>/gi,
+    (block, _tagName, _attributes, blockLanguage) => {
+      matchedBlocks += 1;
+      if (blockLanguage !== language) return "";
+      selectedBlocks += 1;
+      return block.replace(/\s+hidden(?=[\s>])/i, "");
     }
   );
 
-  if (matchedSections > 0 && selectedSections !== 1) {
-    throw new Error(`${path.relative(root, source)} must contain one article section for ${language}; found ${selectedSections}.`);
+  if (matchedBlocks > 0 && selectedBlocks !== 1) {
+    throw new Error(`${path.relative(root, source)} must contain one localized block for ${language}; found ${selectedBlocks}.`);
   }
   return localizedHtml;
 }
@@ -127,7 +136,13 @@ function buildLocalizedPage(page, language, origin, seo) {
   const safeDescription = escapeHtml(description);
   let html = fs.readFileSync(page.source, "utf8");
 
-  html = localizeProfileSections(html, language, page.source);
+  html = localizeLanguageBlocks(html, language, page.source);
+  html = replaceRequired(
+    html,
+    /(<a\b[^>]*\bdata-about-nav\b[^>]*>)[\s\S]*?(<\/a>)/i,
+    `$1${escapeHtml(aboutNavigationLabels[language])}$2`,
+    `About navigation in ${page.key}`
+  );
   html = replaceRequired(
     html,
     /<html\b[^>]*\blang="[^"]*"[^>]*>/i,
