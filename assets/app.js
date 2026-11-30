@@ -545,11 +545,6 @@
         ,"Use guards, a towel and a skate care kit to help keep freshly sharpened edges clean and dry.": ["Använd skydd, en handduk och ett skridskovårdskit för att hålla nyslipade kanter rena och torra.", "Utilisez des protège-lames, une serviette et un kit d’entretien pour garder les carres fraîchement affûtées propres et sèches.", "Verwende Schoner, ein Handtuch und ein Pflege-Set, damit frisch geschliffene Kanten sauber und trocken bleiben."]
         ,"Browse skate accessories →": ["Se skridskotillbehör →", "Voir les accessoires de patins →", "Schlittschuhzubehör ansehen →"]
         ,"For many players, the stick reaches around the chin while wearing skates. Forwards may choose slightly shorter for control, while defense players often prefer extra reach.": ["För många spelare når klubban ungefär till hakan med skridskor på. Forwards kan välja något kortare för bättre kontroll, medan backar ofta föredrar extra räckvidd.", "Pour beaucoup de joueurs, la crosse arrive près du menton avec les patins. Les attaquants peuvent choisir légèrement plus court pour le contrôle, tandis que les défenseurs préfèrent souvent plus de portée.", "Für viele Spieler reicht der Schläger mit Schlittschuhen etwa bis zum Kinn. Stürmer wählen für mehr Kontrolle oft eine kürzere Länge, während Verteidiger zusätzliche Reichweite bevorzugen."]
-        ,"5/8 inch is a friendly starting point for many players. Move to 1/2 for more grip or 3/4 for more glide after testing how your edges feel.": ["5/8 tum (16 mm) är en bra startpunkt för många spelare. Gå till 1/2 tum (13 mm) för mer grepp eller 3/4 tum (19 mm) för mer glid efter att du testat hur kanterna känns.", "5/8 pouce (16 mm) est un bon point de départ pour beaucoup de joueurs. Passez à 1/2 pouce (13 mm) pour plus d’accroche ou à 3/4 pouce (19 mm) pour plus de glisse après avoir testé vos sensations.", "5/8 Zoll (16 mm) ist für viele Spieler ein guter Ausgangspunkt. Wechsle zu 1/2 Zoll (13 mm) für mehr Grip oder 3/4 Zoll (19 mm) für mehr Gleiten, nachdem du das Kantengefühl getestet hast."]
-        ,"There is no universal best hollow. The right choice depends on weight, skill, ice conditions and whether you prefer bite or glide.": ["Det finns ingen bästa skålradie för alla. Rätt val beror på vikt, nivå, isförhållanden och om du föredrar bett eller glid.", "Il n’existe pas de rayon idéal pour tous. Le bon choix dépend du poids, du niveau, de la glace et de votre préférence entre accroche et glisse.", "Es gibt keinen besten Hohlschliff für alle. Die richtige Wahl hängt von Gewicht, Niveau, Eisbedingungen und deiner Vorliebe für Biss oder Gleiten ab."]
-        ,"1/2 is deeper and usually gives more edge grip. 5/8 is shallower and usually balances grip with smoother glide.": ["1/2 är djupare och ger vanligtvis bättre kantgrepp. 5/8 är grundare och balanserar oftast grepp med mjukare glid.", "1/2 est plus profond et offre généralement plus d’accroche. 5/8 est moins profond et équilibre généralement accroche et glisse.", "1/2 ist tiefer und bietet meist mehr Kantengriff. 5/8 ist flacher und verbindet Grip meist mit ruhigerem Gleiten."]
-        ,"Both favor glide and less drag. 7/8 is the more glide-first option, while 3/4 keeps a little more bite.": ["Båda prioriterar glid och mindre motstånd. 7/8 är det mer glidorienterade valet, medan 3/4 behåller lite mer bett.", "Les deux privilégient la glisse et réduisent la résistance. 7/8 est le choix le plus orienté glisse, tandis que 3/4 garde davantage d’accroche.", "Beide fördern Gleiten und weniger Widerstand. 7/8 ist die stärker gleitorientierte Option, während 3/4 etwas mehr Biss behält."]
-        ,"Many players sharpen every 10–20 hours on the ice, or sooner after damaged edges or dirty ice.": ["Många spelare slipar var 10–20:e istimme, eller tidigare efter skadade kanter eller smutsig is.", "Beaucoup de joueurs font affûter leurs patins toutes les 10 à 20 heures de glace, ou plus tôt après des carres endommagées ou de la glace sale.", "Viele Spieler lassen ihre Schlittschuhe alle 10–20 Eisstunden schleifen, bei beschädigten Kanten oder schmutzigem Eis früher."]
       },
 
     profiling: {
@@ -989,6 +984,46 @@
         no: "Dette er et startforslag for slipeprofilen som slipes på tvers av skøytejernet, ikke for skøyteprofilen langs skøytejernet. En mindre slipeprofilradius gir et dypere spor og vanligvis mer grep; en større radius gir et grunnere spor og vanligvis mer glid.",
         da: "Dette er et startforslag til sliberadiusen, der slibes på tværs af klingen, ikke til skøjtens profil langs klingen. En mindre sliberadius giver en dybere rille og typisk mere greb; en større radius giver en fladere rille og typisk mere glid.",
         fi: "Tämä on lähtöehdotus terän poikki hiottavalle teroitusuralle, ei terän pituussuuntaiselle profiilille. Pienempi uran säde tekee urasta syvemmän ja lisää yleensä pitoa; suurempi säde tekee urasta matalamman ja lisää yleensä luistoa."
+      },
+      "5/8 inch is a friendly starting point for many players. Move to 1/2 inch for more grip or 3/4 inch for more glide after testing how your edges feel.": {
+        sv: "5/8\" är en bra utgångspunkt för många spelare. Prova 1/2\" för mer grepp eller 3/4\" för mer glid, och känn efter hur skridskorna beter sig på isen.",
+        fr: "Le 5/8\" est un bon point de départ pour beaucoup de joueurs. Essayez le 1/2\" pour plus d’accroche ou le 3/4\" pour plus de glisse, après avoir évalué la tenue des carres sur la glace.",
+        de: "5/8\" ist für viele Spieler ein guter Ausgangspunkt. Probiere 1/2\" für mehr Grip oder 3/4\" für mehr Gleiten, nachdem du das Kantengefühl getestet hast.",
+        no: "5/8\" er et godt utgangspunkt for mange spillere. Prøv 1/2\" for mer grep eller 3/4\" for mer glid, og kjenn etter hvordan grepet føles på isen.",
+        da: "5/8\" er et godt udgangspunkt for mange spillere. Prøv 1/2\" for mere greb eller 3/4\" for mere glid, og mærk efter, hvordan kantgrebet føles på isen.",
+        fi: "5/8\" on monelle pelaajalle hyvä lähtökohta. Kokeile 1/2\"-uraa, jos haluat lisää pitoa, tai 3/4\"-uraa, jos haluat enemmän luistoa. Tunnustele ensin, miltä pito tuntuu jäällä."
+      },
+      "There is no universal best hollow. The right choice depends on weight, skill, ice conditions and whether you prefer bite or glide.": {
+        sv: "Det finns ingen skålradie som passar bäst för alla. Rätt val beror på vikt, nivå, isförhållanden och om du föredrar mer grepp eller glid.",
+        fr: "Il n’existe pas de creux idéal pour tout le monde. Le bon choix dépend du poids, du niveau, de l’état de la glace et de votre préférence entre accroche et glisse.",
+        de: "Den einen besten Hohlschliff für alle gibt es nicht. Die richtige Wahl hängt von Gewicht, Können, Eisbedingungen und der Vorliebe für Grip oder Gleiten ab.",
+        no: "Det finnes ingen slipeprofil som passer best for alle. Riktig valg avhenger av vekt, ferdighetsnivå, isforhold og om du foretrekker grep eller glid.",
+        da: "Der findes ikke én sliberadius, der er bedst for alle. Det rigtige valg afhænger af vægt, niveau, isforhold og om du foretrækker greb eller glid.",
+        fi: "Yhtä kaikille parasta teroitusuraa ei ole. Sopiva valinta riippuu painosta, taitotasosta, jääolosuhteista sekä siitä, painotatko pitoa vai luistoa."
+      },
+      "1/2 inch is deeper and usually gives more edge grip. 5/8 inch is shallower and usually balances grip with smoother glide.": {
+        sv: "1/2\" är djupare och ger vanligtvis bättre kantgrepp. 5/8\" är grundare och ger oftast en jämnare balans mellan grepp och glid.",
+        fr: "Le 1/2\" est plus profond et offre généralement davantage d’accroche. Le 5/8\" est moins profond et équilibre souvent mieux l’accroche et la glisse.",
+        de: "1/2\" ist tiefer und bietet meist mehr Kantengriff. 5/8\" ist flacher und verbindet Grip häufig mit einem ruhigeren Gleiten.",
+        no: "1/2\" er dypere og gir vanligvis bedre kantgrep. 5/8\" er grunnere og gir som regel en jevnere balanse mellom grep og glid.",
+        da: "1/2\" er dybere og giver normalt bedre kantgreb. 5/8\" er fladere og giver som regel en bedre balance mellem greb og glid.",
+        fi: "1/2\"-ura on syvempi ja tarjoaa yleensä enemmän pitoa. 5/8\"-ura on matalampi ja tasapainottaa tavallisesti pitoa ja tasaista luistoa paremmin."
+      },
+      "Both favor glide and less drag. 7/8 inch is the more glide-first option, while 3/4 inch keeps a little more bite.": {
+        sv: "Båda ger bra glid och mindre motstånd. 7/8\" är det mer glidorienterade alternativet, medan 3/4\" behåller lite mer grepp.",
+        fr: "Les deux favorisent la glisse et réduisent la résistance. Le 7/8\" privilégie davantage la glisse, tandis que le 3/4\" conserve un peu plus d’accroche.",
+        de: "Beide begünstigen das Gleiten und verringern den Widerstand. 7/8\" ist stärker auf Gleiten ausgelegt, während 3/4\" etwas mehr Grip bietet.",
+        no: "Begge gir godt glid og mindre motstand. 7/8\" prioriterer glid enda mer, mens 3/4\" beholder litt mer grep.",
+        da: "Begge giver godt glid og mindre modstand. 7/8\" prioriterer glid endnu mere, mens 3/4\" bevarer lidt mere greb.",
+        fi: "Molemmat painottavat luistoa ja vähentävät vastusta. 7/8\"-ura painottaa luistoa enemmän, kun taas 3/4\"-ura säilyttää hieman enemmän pitoa."
+      },
+      "Many players sharpen every 10–20 hours on the ice, or sooner after damaged edges or dirty ice.": {
+        sv: "Många spelare slipar skridskorna efter ungefär 10–20 timmars istid, eller tidigare om kanterna skadas eller isen är smutsig.",
+        fr: "Beaucoup de joueurs font affûter leurs patins toutes les 10 à 20 heures passées sur la glace, ou plus tôt si les carres sont endommagées ou si la glace est sale.",
+        de: "Viele Spieler lassen ihre Schlittschuhe alle 10–20 Stunden auf dem Eis schleifen – bei beschädigten Kanten oder schmutzigem Eis auch früher.",
+        no: "Mange spillere sliper skøytene etter 10–20 timer på isen, eller tidligere hvis kantene er skadet eller isen er skitten.",
+        da: "Mange spillere får slebet skøjterne efter 10–20 timer på isen eller tidligere, hvis kanterne er beskadigede, eller isen er snavset.",
+        fi: "Monet pelaajat teroittavat luistimensa noin 10–20 jäällä vietetyn tunnin välein tai aiemmin, jos terät vaurioituvat tai jää on likaista."
       },
       "Tell your sharpener the hollow you use now and what you notice: slipping on turns, heavy glide, or comfortable balance.": {
         sv: "Berätta för sliparen vilken skålradie du använder nu och vad du märker: att skridskorna släpper i svängar, att glidet känns tungt eller att balansen känns bra.",
