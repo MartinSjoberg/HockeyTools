@@ -1458,6 +1458,28 @@
       if (href.includes("profiling")) link.textContent = t.profiling;
       if (href.includes("about-site")) link.textContent = t.about;
     });
+    document.querySelectorAll(".site-footer").forEach((footer) => {
+      const footerLinks = footer.querySelector("div:last-child");
+      if (!footerLinks || footerLinks.querySelector("[data-instagram-link]")) return;
+      const instagramLabel = {
+        en: "Follow Hockey Tools on Instagram",
+        sv: "Följ Hockey Tools på Instagram",
+        no: "Følg Hockey Tools på Instagram",
+        da: "Følg Hockey Tools på Instagram",
+        fi: "Seuraa Hockey Toolsia Instagramissa",
+        de: "Hockey Tools auf Instagram folgen",
+        fr: "Suivre Hockey Tools sur Instagram"
+      }[code];
+      const link = document.createElement("a");
+      link.className = "social-link";
+      link.dataset.instagramLink = "true";
+      link.href = "https://www.instagram.com/msjoberg1/";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", instagramLabel);
+      link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg><span>Instagram</span>';
+      footerLinks.appendChild(link);
+    });
     const label = document.querySelector(".language-picker span");
     if (label) label.textContent = t.language;
     const resultLabel = document.querySelector(".result-label");
