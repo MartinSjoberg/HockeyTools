@@ -3,8 +3,7 @@
   "version": "1.0.0",
   "main": "validate-translations.js",
   "scripts": {
-    "prebuild": "npm run validate:translations",
-    "build": "node build-site.js",
+    "build": "node build-site.js && node validate-multilingual.js",
     "validate:translations": "node validate-multilingual.js",
     "test": "npm run validate:translations"
   },

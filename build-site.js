@@ -22,8 +22,8 @@ const ignoredDirectories = new Set([
 ]);
 const staticFiles = ["404.html", "robots.txt", "sitemap.xml"];
 const binaryFiles = ["favicon.ico"];
-const assets = ["assets/app.js", "assets/styles.css"];
 const socialImage = "assets/hockey-tools-social.png";
+const assets = ["assets/app.js", "assets/styles.css", socialImage];
 const aboutNavigationLabels = Object.freeze({
   en: "About the site",
   sv: "Om sajten",
@@ -563,15 +563,17 @@ function buildLocalizedPage(page, language, origin, seo) {
 function copyStaticFiles(origin, pages) {
   for (const asset of assets) {
     const destination = path.join(outputDirectory, asset);
+    const source = path.join(root, asset);
+    if (!fs.existsSync(source)) {
+      throw new Error(`Static asset is missing: ${asset}`);
+    }
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.copyFileSync(path.join(root, asset), destination);
+    fs.copyFileSync(source, destination);
   }
 
   for (const file of binaryFiles) {
     fs.copyFileSync(path.join(root, file), path.join(outputDirectory, file));
   }
-  fs.copyFileSync(path.join(root, socialImage), path.join(outputDirectory, socialImage));
-
   for (const file of staticFiles) {
     if (file === "sitemap.xml") {
       fs.writeFileSync(path.join(outputDirectory, file), buildSitemap(pages, origin), "utf8");
