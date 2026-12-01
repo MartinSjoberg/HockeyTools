@@ -3,6 +3,12 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const {
+  formatHockeyMeasurementsAsText,
+  staticOptionLabels,
+  translateText,
+  translations
+} = require("./assets/app.js");
 
 const root = __dirname;
 const outputDirectory = path.join(root, "site-output");
@@ -17,6 +23,7 @@ const ignoredDirectories = new Set([
 const staticFiles = ["404.html", "robots.txt", "sitemap.xml"];
 const binaryFiles = ["favicon.ico"];
 const assets = ["assets/app.js", "assets/styles.css"];
+const socialImage = "assets/hockey-tools-social.png";
 const aboutNavigationLabels = Object.freeze({
   en: "About the site",
   sv: "Om sajten",
@@ -25,6 +32,15 @@ const aboutNavigationLabels = Object.freeze({
   fi: "Tietoa sivustosta",
   de: "Über die Website",
   fr: "À propos du site"
+});
+const breadcrumbLabels = Object.freeze({
+  en: { aria: "Breadcrumb", home: "Home" },
+  sv: { aria: "Brödsmulor", home: "Hem" },
+  no: { aria: "Brødsmulesti", home: "Hjem" },
+  da: { aria: "Brødkrummesti", home: "Hjem" },
+  fi: { aria: "Murupolku", home: "Etusivu" },
+  de: { aria: "Brotkrumennavigation", home: "Startseite" },
+  fr: { aria: "Fil d’Ariane", home: "Accueil" }
 });
 
 function getSiteOrigin() {
@@ -61,6 +77,41 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+function escapeXml(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+function buildSitemap(pages, origin) {
+  const entries = [];
+  for (const page of pages) {
+    for (const language of languages) {
+      const alternates = languages.map((alternateLanguage) => {
+        const hreflang = alternateLanguage === "no" ? "nb" : alternateLanguage;
+        const alternateUrl = getPageUrl(origin, alternateLanguage, page.slug);
+        return `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(alternateUrl)}"/>`;
+      });
+      alternates.push(
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(getPageUrl(origin, "en", page.slug))}"/>`
+      );
+      entries.push(
+        `  <url><loc>${escapeXml(getPageUrl(origin, language, page.slug))}</loc>${alternates.join("")}</url>`
+      );
+    }
+  }
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...entries,
+    "</urlset>",
+    ""
+  ].join("\n");
 }
 
 function replaceRequired(content, pattern, replacement, description) {
@@ -128,6 +179,208 @@ function localizeLanguageBlocks(html, language, source) {
   return localizedHtml;
 }
 
+function decodeHtmlEntities(value) {
+  const namedEntities = {
+    amp: "&",
+    apos: "'",
+    gt: ">",
+    lt: "<",
+    nbsp: "\u00a0",
+    quot: '"'
+  };
+  return value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
+    if (entity[0] !== "#") return namedEntities[entity.toLowerCase()] ?? match;
+    const isHex = entity[1].toLowerCase() === "x";
+    const codePoint = Number.parseInt(entity.slice(isHex ? 2 : 1), isHex ? 16 : 10);
+    return Number.isInteger(codePoint) && codePoint <= 0x10ffff
+      ? String.fromCodePoint(codePoint)
+      : match;
+  });
+}
+
+function localizeTextNode(value, language, pageCategory) {
+  const decoded = decodeHtmlEntities(value);
+  const translated = translateText(decoded, language, pageCategory);
+  return escapeHtml(formatHockeyMeasurementsAsText(translated, language, pageCategory));
+}
+
+function localizeStaticMarkup(html, language, pageCategory) {
+  const preservedBlocks = [];
+  const preserve = (match) => {
+    const token = `\uE100${preservedBlocks.length}\uE101`;
+    preservedBlocks.push([token, match]);
+    return token;
+  };
+  const maskedHtml = html.replace(
+    /<(section|article)\b[^>]*\bdata-(?:profile|page)-locale="[^"]+"[^>]*>[\s\S]*?<\/\1>|<a\b[^>]*\bclass="[^"]*\bbrand\b[^"]*"[^>]*>[\s\S]*?<\/a>|<select\b[^>]*\bdata-language\b[^>]*>[\s\S]*?<\/select>/gi,
+    preserve
+  );
+  const tagPattern = /<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|<[^>]+>/gi;
+  let localizedHtml = "";
+  let cursor = 0;
+  for (const match of maskedHtml.matchAll(tagPattern)) {
+    localizedHtml += localizeTextNode(maskedHtml.slice(cursor, match.index), language, pageCategory);
+    const tag = match[0];
+    const isBrand = /\bclass=["'][^"']*\bbrand\b[^"']*["']/i.test(tag);
+    localizedHtml += isBrand
+      ? tag
+      : tag.replace(/(\b(?:aria-label|title|placeholder)=)(["'])(.*?)\2/gi, (_attribute, prefix, quote, value) =>
+        `${prefix}${quote}${escapeHtml(translateText(decodeHtmlEntities(value), language, pageCategory))}${quote}`
+      );
+    cursor = match.index + tag.length;
+  }
+  localizedHtml += localizeTextNode(maskedHtml.slice(cursor), language, pageCategory);
+  for (const [token, block] of preservedBlocks) localizedHtml = localizedHtml.replace(token, block);
+  return localizedHtml;
+}
+
+function setLocalizedOptions(html, language) {
+  const optionSets = [
+    ["flex-skill", staticOptionLabels.skill[language]],
+    ["length-skates", staticOptionLabels.length.skates[language]],
+    ["length-age", staticOptionLabels.length.age[language]],
+    ["length-position", staticOptionLabels.length.position[language]],
+    ["skate-level", staticOptionLabels.sharpening.level[language]],
+    ["skate-ice", staticOptionLabels.sharpening.ice[language]],
+    ["skate-preference", staticOptionLabels.sharpening.preference[language]]
+  ];
+  for (const [id, labels] of optionSets) {
+    const selectPattern = new RegExp(`(<select\\b[^>]*\\bid=["']${id}["'][^>]*>)([\\s\\S]*?)(<\\/select>)`, "i");
+    html = html.replace(selectPattern, (_match, openingTag, content, closingTag) => {
+      let optionIndex = 0;
+      const localizedOptions = content.replace(/(<option\b[^>]*>)[\s\S]*?(<\/option>)/gi, (option, start, end) => {
+        const label = labels[optionIndex++];
+        return label === undefined ? option : `${start}${escapeHtml(label)}${end}`;
+      });
+      return `${openingTag}${localizedOptions}${closingTag}`;
+    });
+  }
+  return html;
+}
+
+function selectCurrentLanguage(html, language) {
+  return html.replace(
+    /(<select\b[^>]*\bdata-language\b[^>]*>)([\s\S]*?)(<\/select>)/i,
+    (_match, openingTag, options, closingTag) => {
+      const selectedOptions = options.replace(/<option\b([^>]*)>/gi, (_option, attributes) => {
+        const cleanAttributes = attributes.replace(/\s+selected(?:=(["'])selected\1)?/i, "");
+        const selected = new RegExp(`\\bvalue=["']${language}["']`, "i").test(cleanAttributes)
+          ? " selected"
+          : "";
+        return `<option${cleanAttributes}${selected}>`;
+      });
+      return `${openingTag}${selectedOptions}${closingTag}`;
+    }
+  );
+}
+
+function addFooterLinks(html, language) {
+  const labels = translations[language];
+  const languagePath = language === "en" ? "" : `/${language}`;
+  const icon = {
+    profiling: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17c0-6 2-10 6-10s6 4 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    about: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg>'
+  };
+  const instagramLabels = {
+    en: "Follow Hockey Tools on Instagram",
+    sv: "Följ Hockey Tools på Instagram",
+    no: "Følg Hockey Tools på Instagram",
+    da: "Følg Hockey Tools på Instagram",
+    fi: "Seuraa Hockey Toolsia Instagramissa",
+    de: "Hockey Tools auf Instagram folgen",
+    fr: "Suivre Hockey Tools sur Instagram"
+  };
+  const additions = [
+    `<a class="social-link" data-profiling-link="true" href="${languagePath}/skate-profiling/" aria-label="${escapeHtml(labels.profiling)}">${icon.profiling}<span>${escapeHtml(labels.profiling)}</span></a>`,
+    `<a class="social-link" data-about-link="true" href="${languagePath}/about-site/" aria-label="${escapeHtml(labels.about)}">${icon.about}<span>${escapeHtml(labels.about)}</span></a>`,
+    `<a class="social-link" data-instagram-link="true" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(instagramLabels[language])}">${icon.instagram}<span>Instagram</span></a>`
+  ].join("");
+
+  return html.replace(/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i, (footer) =>
+    footer.replace(/<\/div>\s*<\/footer>$/i, `${additions}</div></footer>`)
+  );
+}
+
+function getVisibleFaqs(html) {
+  const cleanText = (value) => decodeHtmlEntities(value.replace(/<[^>]*>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+  return [...html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/gi)]
+    .map(([, content]) => {
+      const question = content.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i)?.[1];
+      if (!question) return null;
+      const answer = content.replace(/<summary\b[^>]*>[\s\S]*?<\/summary>/i, "");
+      const cleanQuestion = cleanText(question);
+      const cleanAnswer = cleanText(answer);
+      return cleanQuestion && cleanAnswer ? { question: cleanQuestion, answer: cleanAnswer } : null;
+    })
+    .filter(Boolean);
+}
+
+function addEditorialNote(html, page, language) {
+  const stickPages = new Set([
+    "flex-calculator",
+    "stick-length-calculator",
+    "best-stick-flex-by-weight",
+    "bauer-stick-flex-chart",
+    "ccm-stick-flex-chart",
+    "hockey-stick-cutting-guide",
+    "how-long-should-my-hockey-stick-be",
+    "youth-hockey-stick-sizing-guide"
+  ]);
+  const skatePages = new Set([
+    "skate-sharpening-guide",
+    "best-skate-hollow-for-beginners",
+    "5-8-vs-1-2-skate-sharpening"
+  ]);
+  const review = (text) => escapeHtml(translateText(text, language, page.category));
+  const legacyReview = `<p>${review("Information and sources last reviewed 15 October 2026. No independent review by a hockey equipment fitter or skate sharpener has been completed.")}</p>`;
+  const legacySourceSections = [
+    ...html.matchAll(/<section\b(?=[^>]*class="[^"]*\beditorial-note\b[^"]*")[^>]*>[\s\S]*?<\/section>/gi)
+  ];
+  let updatedExistingSources = false;
+
+  for (const [section] of legacySourceSections) {
+    if (!section.includes(legacyReview)) continue;
+
+    const sourceScope = stickPages.has(page.key)
+      ? "This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values."
+      : page.key === "skate-profiling"
+        ? "These are primary ProSharp sources for the company's published templates and intended uses, not independent performance tests or proof of NHL-wide adoption."
+        : "This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.";
+    const updatedReview = [
+      `<p>${review("Information and sources last reviewed 15 October 2026.")}</p>`,
+      `<p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p>`,
+      `<p>${review(sourceScope)}</p>`
+    ].join("");
+    const updatedSection = section
+      .replace(legacyReview, updatedReview)
+      .replace(/class="([^"]*\beditorial-note\b[^"]*)"/i, 'class="$1 source-check-note"');
+
+    html = html.replace(section, updatedSection);
+    updatedExistingSources = true;
+    break;
+  }
+
+  if (updatedExistingSources) return html;
+
+  let note = "";
+
+  if (stickPages.has(page.key)) {
+    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values.")}</p><ul><li><a href="https://www.usahockey.com/news_article/show/971864" rel="noopener noreferrer" target="_blank">${review("USA Hockey: Tips for buying equipment as an adult")}</a></li></ul></section>`;
+  } else if (skatePages.has(page.key)) {
+    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.")}</p><ul><li><a href="https://www.betterhockey.com/blogs/hockey-training/hockey-skate-sharpening-guide" rel="noopener noreferrer" target="_blank">Better Hockey: Hockey Skate Sharpening and Profiling Explained</a></li></ul></section>`;
+  } else if (page.key === "skate-profiling") {
+    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("These are primary ProSharp sources for the company's published templates and intended uses, not independent performance tests or proof of NHL-wide adoption.")}</p></section>`;
+  } else if (page.category === "about") {
+    note = `<section class="section editorial-note editorial-responsibility"><h2>${review("Editorial responsibility")}</h2><p>${review("Martin Sjöberg researches and edits Hockey Tools. Gabriel contributes a young-player perspective. Neither is presented as an independent equipment expert, and no independent professional review is claimed where a reviewer is not named.")}</p></section>`;
+  }
+
+  if (!note) return html;
+  return replaceRequired(html, /<\/main>/i, `${note}\n</main>`, `editorial note in ${page.key}`);
+}
+
 function buildLocalizedPage(page, language, origin, seo) {
   const languageData = seo.languages?.[language];
   const metaKey = page.category === "home" ? "home" : page.category;
@@ -138,16 +391,33 @@ function buildLocalizedPage(page, language, origin, seo) {
   if (!description) throw new Error(`Missing localized description for ${metaKey} (${language}).`);
 
   const url = getPageUrl(origin, language, page.slug);
-  const safeTitle = escapeHtml(title);
-  const safeDescription = escapeHtml(description);
+  const localizedTitle = formatHockeyMeasurementsAsText(title, language, page.category);
+  const localizedDescription = formatHockeyMeasurementsAsText(description, language, page.category);
+  const safeTitle = escapeHtml(localizedTitle);
+  const safeDescription = escapeHtml(localizedDescription);
   let html = fs.readFileSync(page.source, "utf8");
 
   html = localizeLanguageBlocks(html, language, page.source);
+  html = localizeStaticMarkup(html, language, page.category);
+  html = setLocalizedOptions(html, language);
+  html = selectCurrentLanguage(html, language);
+  html = addFooterLinks(html, language);
+  html = addEditorialNote(html, page, language);
   html = replaceRequired(
     html,
     /(<a\b[^>]*\bdata-about-nav\b[^>]*>)[\s\S]*?(<\/a>)/i,
     `$1${escapeHtml(aboutNavigationLabels[language])}$2`,
     `About navigation in ${page.key}`
+  );
+  const breadcrumbTitle = title.split("|")[0].trim();
+  const breadcrumb = page.slug
+    ? `<nav class="breadcrumbs" aria-label="${escapeHtml(breadcrumbLabels[language].aria)}"><ol><li><a href="${getPageUrl(origin, language, "")}">${escapeHtml(breadcrumbLabels[language].home)}</a></li><li aria-current="page">${escapeHtml(breadcrumbTitle)}</li></ol></nav>`
+    : "";
+  html = replaceRequired(
+    html,
+    /<\/header>/i,
+    (match) => `${match}\n${breadcrumb}`,
+    `Breadcrumb navigation in ${page.key}`
   );
   html = replaceRequired(
     html,
@@ -187,8 +457,13 @@ function buildLocalizedPage(page, language, origin, seo) {
     `  <meta property="og:title" content="${safeTitle}">`,
     `  <meta property="og:description" content="${safeDescription}">`,
     `  <meta property="og:url" content="${url}">`,
+    `  <meta property="og:image" content="${origin}/${socialImage}">`,
+    '  <meta property="og:image:width" content="1200">',
+    '  <meta property="og:image:height" content="630">',
+    `  <meta property="og:image:alt" content="${escapeHtml(languageData.socialImageAlt)}">`,
     `  <meta property="og:locale" content="${languageData.ogLocale}">`,
-    '  <meta name="twitter:card" content="summary">',
+    '  <meta name="twitter:card" content="summary_large_image">',
+    `  <meta name="twitter:image" content="${origin}/${socialImage}">`,
     `  <meta name="twitter:title" content="${safeTitle}">`,
     `  <meta name="twitter:description" content="${safeDescription}">`
   ];
@@ -200,13 +475,74 @@ function buildLocalizedPage(page, language, origin, seo) {
     `head in ${page.key}`
   );
 
+  const organizationId = `${origin}/#organization`;
+  const websiteId = `${origin}/#website`;
+  const schemaGraph = [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "Hockey Tools",
+      url: `${origin}/`
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: "Hockey Tools",
+      url: `${origin}/`,
+      inLanguage: languages.map((code) => code === "no" ? "nb" : code),
+      publisher: { "@id": organizationId }
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      name: title,
+      description,
+      inLanguage: languageData.htmlLang,
+      url,
+      isPartOf: { "@id": websiteId },
+      publisher: { "@id": organizationId }
+    }
+  ];
+  if (page.slug) {
+    schemaGraph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: breadcrumbLabels[language].home,
+          item: getPageUrl(origin, language, "")
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: breadcrumbTitle,
+          item: url
+        }
+      ]
+    });
+  }
+  const pageFaqs = getVisibleFaqs(html);
+  if (pageFaqs.length) {
+    schemaGraph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      inLanguage: languageData.htmlLang,
+      mainEntity: pageFaqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer
+        }
+      }))
+    });
+  }
   const schema = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
-    description,
-    inLanguage: languageData.htmlLang,
-    url
+    "@graph": schemaGraph
   }).replaceAll("<", "\\u003c");
 
   html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi, "");
@@ -224,7 +560,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   fs.writeFileSync(path.join(localizedRoot, "index.html"), html, "utf8");
 }
 
-function copyStaticFiles(origin) {
+function copyStaticFiles(origin, pages) {
   for (const asset of assets) {
     const destination = path.join(outputDirectory, asset);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
@@ -234,8 +570,13 @@ function copyStaticFiles(origin) {
   for (const file of binaryFiles) {
     fs.copyFileSync(path.join(root, file), path.join(outputDirectory, file));
   }
+  fs.copyFileSync(path.join(root, socialImage), path.join(outputDirectory, socialImage));
 
   for (const file of staticFiles) {
+    if (file === "sitemap.xml") {
+      fs.writeFileSync(path.join(outputDirectory, file), buildSitemap(pages, origin), "utf8");
+      continue;
+    }
     let content = fs.readFileSync(path.join(root, file), "utf8");
     content = content
       .replaceAll("{{SITE_ORIGIN}}", origin)
@@ -262,7 +603,7 @@ function build() {
 
   fs.rmSync(outputDirectory, { recursive: true, force: true });
   fs.mkdirSync(outputDirectory, { recursive: true });
-  copyStaticFiles(origin);
+  copyStaticFiles(origin, pages);
 
   for (const language of languages) {
     if (!seo.languages?.[language]) throw new Error(`Missing SEO configuration for ${language}.`);

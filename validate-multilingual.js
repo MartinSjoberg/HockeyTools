@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { translateText } = require("./assets/app.js");
 
 const root = __dirname;
 const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr"];
@@ -72,8 +73,15 @@ if (!fs.existsSync(seoFile)) {
       if (!seo.languages[language].htmlLang || !seo.languages[language].ogLocale) {
         errors.push(`assets/localized-seo.json: incomplete locale metadata for "${language}"`);
       }
+      if (!seo.languages[language].socialImageAlt) {
+        errors.push(`assets/localized-seo.json: missing social image alt text for "${language}"`);
+      }
       if (!seo.languages[language].titles || Object.keys(seo.languages[language].titles).length === 0) {
         errors.push(`assets/localized-seo.json: missing titles for "${language}"`);
+      }
+      const homeFaq = seo.languages[language].home?.faq;
+      if (!Array.isArray(homeFaq) || homeFaq.length !== 3 || homeFaq.some((item) => !item.question || !item.answer)) {
+        errors.push(`assets/localized-seo.json: home FAQ must contain three complete entries for "${language}"`);
       }
     }
   }
@@ -89,10 +97,51 @@ if (fs.existsSync(buildRoot)) {
     if (!/<meta name="description" content="[^"]+">/i.test(html)) errors.push(`site-output/${page}: missing meta description`);
     if (!/<link rel="canonical" href="https:\/\/[^"]+\/[^"]*">/i.test(html)) errors.push(`site-output/${page}: missing HTTPS canonical`);
     if (!/<meta property="og:locale" content="[a-z]{2}_[A-Z]{2}">/i.test(html)) errors.push(`site-output/${page}: missing og:locale`);
+    if (!/<meta property="og:image" content="https:\/\/[^"]+\/assets\/hockey-tools-social\.png">/i.test(html)) errors.push(`site-output/${page}: missing absolute Open Graph image`);
+    if (!/<meta name="twitter:card" content="summary_large_image">/i.test(html)) errors.push(`site-output/${page}: missing large-image Twitter card`);
+    if (!/data-profiling-link="true"/i.test(html) || !/data-about-link="true"/i.test(html) || !/data-instagram-link="true"/i.test(html)) {
+      errors.push(`site-output/${page}: missing statically rendered footer links`);
+    }
+    const sourceNoteCount = [...html.matchAll(/<section\b(?=[^>]*class="[^"]*\bsource-check-note\b)/gi)].length;
+    if (sourceNoteCount > 1) errors.push(`site-output/${page}: has duplicate source review notes`);
+    if (!/class="breadcrumbs"/i.test(html) && page !== "index.html" && !/^[a-z]{2}\/index\.html$/.test(page)) {
+      errors.push(`site-output/${page}: missing visible breadcrumb navigation`);
+    }
 
     const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
     if (hreflangs.length !== supportedLanguages.length + 1) {
       errors.push(`site-output/${page}: expected ${supportedLanguages.length + 1} hreflang entries, found ${hreflangs.length}`);
+    }
+
+    const schemaScripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    if (schemaScripts.length !== 1) {
+      errors.push(`site-output/${page}: expected one JSON-LD script, found ${schemaScripts.length}`);
+      return;
+    }
+
+    try {
+      const schema = JSON.parse(schemaScripts[0][1]);
+      const graph = Array.isArray(schema["@graph"]) ? schema["@graph"] : [];
+      const types = graph.flatMap((item) => Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]]);
+      const faqSchema = graph.find((item) => item["@type"] === "FAQPage");
+      const visibleFaqCount = [...html.matchAll(/<details\b[^>]*>[\s\S]*?<\/details>/gi)].length;
+      for (const requiredType of ["Organization", "WebSite", "WebPage"]) {
+        if (!types.includes(requiredType)) {
+          errors.push(`site-output/${page}: JSON-LD is missing ${requiredType}`);
+        }
+      }
+      if (visibleFaqCount && !faqSchema) {
+        errors.push(`site-output/${page}: visible FAQ content is missing FAQPage schema`);
+      } else if (!visibleFaqCount && faqSchema) {
+        errors.push(`site-output/${page}: FAQPage schema has no visible FAQ content`);
+      } else if (faqSchema && (!Array.isArray(faqSchema.mainEntity) || faqSchema.mainEntity.length !== visibleFaqCount)) {
+        errors.push(`site-output/${page}: FAQPage schema does not match the visible FAQ count`);
+      }
+      if (page !== "index.html" && !/^[a-z]{2}\/index\.html$/.test(page) && !types.includes("BreadcrumbList")) {
+        errors.push(`site-output/${page}: JSON-LD is missing BreadcrumbList`);
+      }
+    } catch (error) {
+      errors.push(`site-output/${page}: invalid JSON-LD (${error.message})`);
     }
   };
 
@@ -105,6 +154,56 @@ if (fs.existsSync(buildRoot)) {
   };
 
   inspectBuiltDirectory(buildRoot);
+
+  for (const language of supportedLanguages.filter((code) => code !== "en")) {
+    const homePage = path.join(buildRoot, language, "index.html");
+    if (!fs.existsSync(homePage)) continue;
+    const html = fs.readFileSync(homePage, "utf8");
+    const localizedHeading = translateText("Make informed choices about hockey equipment.", language, "home");
+    if (!html.includes(`<h1>${localizedHeading}</h1>`)) {
+      errors.push(`site-output/${language}/index.html: home heading is not statically localized`);
+    }
+  }
+
+  if (!fs.existsSync(path.join(buildRoot, "assets", "hockey-tools-social.png"))) {
+    errors.push("site-output/assets/hockey-tools-social.png: missing Open Graph image asset");
+  }
+
+  const sitemapFile = path.join(buildRoot, "sitemap.xml");
+  if (!fs.existsSync(sitemapFile)) {
+    errors.push("site-output/sitemap.xml: missing generated sitemap");
+  } else {
+    const sitemap = fs.readFileSync(sitemapFile, "utf8");
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+    const expectedUrlCount = sourcePages.length * supportedLanguages.length;
+    if (urls.length !== expectedUrlCount) {
+      errors.push(`site-output/sitemap.xml: expected ${expectedUrlCount} localized URLs, found ${urls.length}`);
+    }
+    if (sitemapEntries.length !== expectedUrlCount) {
+      errors.push(`site-output/sitemap.xml: expected ${expectedUrlCount} URL entries, found ${sitemapEntries.length}`);
+    }
+    sitemapEntries.forEach((entry, index) => {
+      const alternates = [...entry.matchAll(/<xhtml:link\b/g)];
+      if (alternates.length !== supportedLanguages.length + 1) {
+        errors.push(`site-output/sitemap.xml: URL entry ${index + 1} has ${alternates.length} language alternates`);
+      }
+    });
+    for (const file of sourcePages) {
+      const slug = path.relative(root, path.dirname(file)).replace(/\\/g, "/");
+      const pagePath = slug && slug !== "." ? `/${slug}` : "";
+      for (const language of supportedLanguages) {
+        const languagePath = language === "en" ? "" : `/${language}`;
+        const expectedPath = `${languagePath}${pagePath}/`;
+        if (!urls.some((url) => url.endsWith(expectedPath))) {
+          errors.push(`site-output/sitemap.xml: missing ${language} URL for ${slug || "home"}`);
+        }
+      }
+    }
+    if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
+      errors.push("site-output/sitemap.xml: missing xhtml namespace for language alternates");
+    }
+  }
 }
 
 if (errors.length) {
