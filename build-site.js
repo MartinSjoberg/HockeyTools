@@ -44,10 +44,7 @@ const breadcrumbLabels = Object.freeze({
 });
 
 function getSiteOrigin() {
-  const rawOrigin = (process.env.SITE_ORIGIN || "").trim();
-  if (!rawOrigin) {
-    throw new Error("SITE_ORIGIN is required, for example https://hockeytools.com.");
-  }
+  const rawOrigin = (process.env.SITE_ORIGIN || "https://hockeytools.org").trim();
 
   let url;
   try {
@@ -582,7 +579,7 @@ function copyStaticFiles(origin, pages) {
     let content = fs.readFileSync(path.join(root, file), "utf8");
     content = content
       .replaceAll("{{SITE_ORIGIN}}", origin)
-      .replaceAll("https://hockeytools.com", origin);
+      .replaceAll("https://hockeytools.org", origin);
     fs.writeFileSync(path.join(outputDirectory, file), content, "utf8");
   }
 
