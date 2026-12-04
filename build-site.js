@@ -12,6 +12,7 @@ const {
 
 const root = __dirname;
 const outputDirectory = path.join(root, "site-output");
+const canonicalOrigin = "https://hockeytools.org";
 const languages = ["en", "sv", "no", "da", "fi", "de", "fr"];
 const ignoredDirectories = new Set([
   ".git",
@@ -44,7 +45,7 @@ const breadcrumbLabels = Object.freeze({
 });
 
 function getSiteOrigin() {
-  const rawOrigin = (process.env.SITE_ORIGIN || "https://hockeytools.org").trim();
+  const rawOrigin = (process.env.SITE_ORIGIN || canonicalOrigin).trim();
 
   let url;
   try {
@@ -62,6 +63,11 @@ function getSiteOrigin() {
     url.hash
   ) {
     throw new Error("SITE_ORIGIN must be an HTTPS origin without a path, query, or fragment.");
+  }
+
+  if (url.hostname === "workers.dev" || url.hostname.endsWith(".workers.dev")) {
+    console.warn(`SITE_ORIGIN points to a workers.dev host; using canonical origin ${canonicalOrigin}.`);
+    return canonicalOrigin;
   }
 
   return url.origin;

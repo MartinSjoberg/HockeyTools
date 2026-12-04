@@ -174,6 +174,9 @@ if (fs.existsSync(buildRoot)) {
     errors.push("site-output/sitemap.xml: missing generated sitemap");
   } else {
     const sitemap = fs.readFileSync(sitemapFile, "utf8");
+    if (sitemap.includes(".workers.dev")) {
+      errors.push("site-output/sitemap.xml: must not use a workers.dev hostname");
+    }
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
     const expectedUrlCount = sourcePages.length * supportedLanguages.length;
