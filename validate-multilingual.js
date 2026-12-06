@@ -109,7 +109,8 @@ if (fs.existsSync(buildRoot)) {
     const retailerPlaceholder = html.match(/<p class="retailer-placeholder">([^<]+)<\/p>/);
     if (retailerPlaceholder) {
       const language = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1] || "en";
-      const expectedCopy = translateText("Hockey shops: your store link could appear here.", language);
+      const pageCategory = html.match(/<body\b[^>]*\bdata-page="([^"]+)"/i)?.[1] || "home";
+      const expectedCopy = translateText("Hockey shops: your store link could appear here.", language, pageCategory);
       if (retailerPlaceholder[1] !== expectedCopy) {
         errors.push(`site-output/${page}: retailer placeholder is not localized for "${language}"`);
       }
