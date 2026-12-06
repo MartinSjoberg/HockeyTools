@@ -27,6 +27,10 @@ for (const file of sourcePages) {
   const html = fs.readFileSync(file, "utf8");
   const page = relativePage(file);
 
+  if (/hockeymonkey\.com|rel=["'][^"']*\bsponsored\b/i.test(html)) {
+    errors.push(`${page}: contains an affiliate link instead of the retailer placeholder`);
+  }
+
   const sourceLanguage = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1];
   const declaredSourceLanguage = html.match(/<html\b[^>]*\bdata-source-language="([a-z]{2})"/i)?.[1] || "en";
   if (sourceLanguage !== declaredSourceLanguage) {
@@ -99,6 +103,17 @@ if (fs.existsSync(buildRoot)) {
     if (!/<meta property="og:locale" content="[a-z]{2}_[A-Z]{2}">/i.test(html)) errors.push(`site-output/${page}: missing og:locale`);
     if (!/<meta property="og:image" content="https:\/\/[^"]+\/assets\/hockey-tools-social\.png">/i.test(html)) errors.push(`site-output/${page}: missing absolute Open Graph image`);
     if (!/<meta name="twitter:card" content="summary_large_image">/i.test(html)) errors.push(`site-output/${page}: missing large-image Twitter card`);
+    if (/hockeymonkey\.com|rel=["'][^"']*\bsponsored\b/i.test(html)) {
+      errors.push(`site-output/${page}: contains an affiliate link instead of the retailer placeholder`);
+    }
+    const retailerPlaceholder = html.match(/<p class="retailer-placeholder">([^<]+)<\/p>/);
+    if (retailerPlaceholder) {
+      const language = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1] || "en";
+      const expectedCopy = translateText("Hockey shops: your store link could appear here.", language);
+      if (retailerPlaceholder[1] !== expectedCopy) {
+        errors.push(`site-output/${page}: retailer placeholder is not localized for "${language}"`);
+      }
+    }
     if (!/data-profiling-link="true"/i.test(html) || !/data-about-link="true"/i.test(html) || !/data-instagram-link="true"/i.test(html)) {
       errors.push(`site-output/${page}: missing statically rendered footer links`);
     }

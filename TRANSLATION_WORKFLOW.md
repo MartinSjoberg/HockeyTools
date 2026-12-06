@@ -22,6 +22,7 @@ Every visible source page must include all seven language options. English is th
 5. Keep beginner, advanced and professional guidance in one article where relevant.
 6. Update FAQ questions and answers in every supported language at the same time.
 7. Update title, description, Open Graph locale and hreflang metadata through `assets/localized-seo.json`; `build-site.js` generates the localized output.
+8. Keep the retailer placeholder translated in `assets/app.js`; do not restore affiliate links without updating this workflow.
 
 The About page declares `lang="sv"` and `data-source-language="sv"`. Keep one complete `<article data-page-locale="…">` block for each supported language, with matching section order and internal links. The build selects exactly one block per output language.
 
@@ -81,3 +82,4 @@ Before publication, manually verify:
 - Internal links stay in the selected language.
 - Brand names, profile names and product names are current and correctly capitalized.
 - Pro shop and manufacturer claims are clearly separated from site heuristics.
+- Retailer placeholder copy is localized in all built language versions.

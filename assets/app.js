@@ -1047,6 +1047,14 @@
     const activePageKey = pageKey(pageOverride);
     let translated = null;
     const addedCopy = {
+      "Hockey shops: your store link could appear here.": {
+        sv: "Hockeybutiker: här kan en länk till er butik visas.",
+        no: "Hockeybutikker: her kan en lenke til butikken deres vises.",
+        da: "Hockeybutikker: her kan et link til jeres butik vises.",
+        fi: "Jääkiekkomyymälät: tässä voi näkyä linkki myymäläänne.",
+        fr: "Boutiques de hockey : un lien vers votre boutique pourrait apparaître ici.",
+        de: "Hockeyshops: Hier könnte ein Link zu Ihrem Geschäft erscheinen."
+      },
       "Use weight and final stick length as rough references, then adjust for age, height, strength, skill and playing style. Test a small range rather than treating one number as exact.": {
         sv: "Använd vikt och slutlig klubblängd som grova referenser och justera sedan efter ålder, längd, styrka, nivå och spelstil. Testa ett mindre intervall i stället för att se ett tal som exakt.",
         no: "Bruk vekt og endelig køllelengde som grove referanser, og juster deretter for alder, høyde, styrke, nivå og spillestil. Test et mindre område i stedet for å behandle ett tall som nøyaktig.",
