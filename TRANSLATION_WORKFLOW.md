@@ -70,7 +70,7 @@ The Wrangler configuration targets Workers Static Assets, not Cloudflare Pages:
 
 The build is platform-independent Node.js and does not require PowerShell. Install dependencies with `npm ci` in CI before running the build.
 
-The GitHub Actions workflow builds and validates every push and pull request. It deploys to Cloudflare on pushes to the repository's default branch, with `SITE_ORIGIN` explicitly set to `https://hockeytools.org`. The builder also replaces any accidental `workers.dev` origin with the canonical domain and prints a warning. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets for deployment to work. The deployed `site-output/sitemap.xml` is generated during the build; the source-root `sitemap.xml` is not used for deployment.
+The GitHub Actions workflow builds and validates every push and pull request. It deploys to Cloudflare on pushes to the repository's default branch, with `SITE_ORIGIN` explicitly set to `https://hockeytools.org`. The builder also replaces any accidental `workers.dev` origin with the canonical domain and prints a warning. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets for deployment to work. The build writes the same generated sitemap to `site-output/sitemap.xml` and the repository-root `sitemap.xml`. After a successful default-branch deployment, the workflow commits the root sitemap if it changed; the repository must allow GitHub Actions to push to that branch.
 
 Before publication, manually verify:
 

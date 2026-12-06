@@ -579,7 +579,9 @@ function copyStaticFiles(origin, pages) {
   }
   for (const file of staticFiles) {
     if (file === "sitemap.xml") {
-      fs.writeFileSync(path.join(outputDirectory, file), buildSitemap(pages, origin), "utf8");
+      const sitemap = buildSitemap(pages, origin);
+      fs.writeFileSync(path.join(outputDirectory, file), sitemap, "utf8");
+      fs.writeFileSync(path.join(root, file), sitemap, "utf8");
       continue;
     }
     let content = fs.readFileSync(path.join(root, file), "utf8");
