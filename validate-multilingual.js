@@ -5,6 +5,7 @@ const { translateText } = require("./assets/app.js");
 const root = __dirname;
 const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr"];
 const placeholderPattern = /\b(todo|tbd|lorem ipsum|translation needed|not translated)\b|{{[^}]+}}|\[[^\]]*(placeholder|översättning)[^\]]*\]/i;
+const instagramBannerPattern = /<a\b(?=[^>]*\bhref="https:\/\/www\.instagram\.com\/msjoberg1\/")(?=[^>]*\bclass="[^"]*\bretailer-placeholder\b)(?=[^>]*\btarget="_blank")(?=[^>]*\brel="noopener noreferrer")[^>]*>([^<]+)<\/a>/i;
 const excludedDirectories = new Set(["node_modules", "site-output", ".git", ".wrangler"]);
 
 const sourcePages = [];
@@ -29,6 +30,9 @@ for (const file of sourcePages) {
 
   if (/hockeymonkey\.com|rel=["'][^"']*\bsponsored\b/i.test(html)) {
     errors.push(`${page}: contains an affiliate link instead of the retailer placeholder`);
+  }
+  if (html.includes('class="retailer-placeholder"') && !instagramBannerPattern.test(html)) {
+    errors.push(`${page}: retailer banner must link to the Instagram profile`);
   }
 
   const sourceLanguage = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1];
@@ -106,7 +110,10 @@ if (fs.existsSync(buildRoot)) {
     if (/hockeymonkey\.com|rel=["'][^"']*\bsponsored\b/i.test(html)) {
       errors.push(`site-output/${page}: contains an affiliate link instead of the retailer placeholder`);
     }
-    const retailerPlaceholder = html.match(/<p class="retailer-placeholder">([^<]+)<\/p>/);
+    const retailerPlaceholder = html.match(instagramBannerPattern);
+    if (html.includes('class="retailer-placeholder"') && !retailerPlaceholder) {
+      errors.push(`site-output/${page}: retailer banner must link to the Instagram profile`);
+    }
     if (retailerPlaceholder) {
       const htmlLanguage = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1] || "en";
       const language = htmlLanguage === "nb" ? "no" : htmlLanguage;

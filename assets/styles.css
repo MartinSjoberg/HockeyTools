@@ -10,8 +10,10 @@
 @media(max-width:720px){.hero-number{display:none}}
 .site-footer div:last-child{flex-wrap:wrap}
 .tool-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.affiliate-box p.retailer-placeholder,.retailer-placeholder{background:radial-gradient(circle at 100% 0,#ffffff24 0 38px,transparent 39px),linear-gradient(115deg,#081b33 0%,#1769d1 72%,#2b8fe5 100%);border:1px solid #ffffff3d;border-radius:12px;box-shadow:0 10px 24px #1769d129;color:#fff;font-size:.84rem;font-weight:750;line-height:1.45;margin:18px 0 0;max-width:420px;overflow:hidden;padding:16px 16px 16px 22px;position:relative}
+.affiliate-box a.retailer-placeholder,.retailer-placeholder{background:radial-gradient(circle at 100% 0,#ffffff24 0 38px,transparent 39px),linear-gradient(115deg,#081b33 0%,#1769d1 72%,#2b8fe5 100%);border:1px solid #ffffff3d;border-radius:12px;box-shadow:0 10px 24px #1769d129;color:#fff;cursor:pointer;display:block;font-size:.84rem;font-weight:750;line-height:1.45;margin:18px 0 0;max-width:420px;overflow:hidden;padding:16px 16px 16px 22px;position:relative;text-decoration:none;transition:filter .18s ease,transform .18s ease}
 .retailer-placeholder::before{background:var(--orange);border-radius:99px;content:"";inset:8px auto 8px 8px;position:absolute;width:4px}
+.retailer-placeholder:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.retailer-placeholder:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .breadcrumbs{color:var(--muted);font-size:.85rem;margin:14px auto;max-width:1180px;padding:0 24px}
 .breadcrumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .breadcrumbs a{color:var(--blue);font-weight:650}
