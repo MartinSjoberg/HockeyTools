@@ -18,3 +18,26 @@
 .breadcrumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .breadcrumbs a{color:var(--blue);font-weight:650}
 @media(max-width:720px){.tool-grid{grid-template-columns:1fr}}
+.embed-section{padding:42px 24px 72px}
+.embed-panel{background:linear-gradient(145deg,#eff7ff,#fff 72%);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px #09274c0d;margin:0 auto;max-width:900px;padding:clamp(22px,5vw,40px)}
+.embed-panel h2{margin-bottom:14px}
+.embed-panel>p:not(.eyebrow){color:var(--muted)}
+.embed-code-label{font-size:.88rem;font-weight:800;margin:22px 0 8px}
+.embed-code{background:var(--navy);border:1px solid #ffffff24;border-radius:12px;color:#d9e5f2;font: .78rem/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;margin:0;max-height:300px;overflow:auto;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.embed-code code{font:inherit}
+.embed-controls{align-items:center;display:flex;flex-wrap:wrap;gap:14px}
+.embed-controls .button{margin-top:14px}
+#flex-embed-copy-status{color:var(--muted);font-size:.85rem}
+.embed-attribution{display:none}
+body.embed-mode{background:transparent;min-width:0}
+body.embed-mode .site-header,body.embed-mode .breadcrumbs,body.embed-mode .site-footer,body.embed-mode main>:not(#calculator){display:none!important}
+body.embed-mode main{max-width:1180px}
+body.embed-mode #calculator{gap:16px;padding:16px}
+body.embed-mode #calculator .calculator-card,body.embed-mode #calculator .result-card{padding:22px}
+body.embed-mode #calculator .result-card{min-height:300px}
+body.embed-mode .embed-attribution{align-items:center;background:var(--ice);border:1px solid var(--line);border-radius:12px;display:flex;grid-column:1/-1;justify-content:space-between;margin:0;padding:12px 18px}
+body.embed-mode .embed-attribution .brand{font-size:.95rem}
+body.embed-mode .embed-attribution .brand-mark{height:26px;width:26px}
+body.embed-mode .embed-site-link{color:var(--blue);font-size:.85rem;font-weight:800}
+body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:720px){body.embed-mode #calculator{grid-template-columns:1fr;padding:12px}body.embed-mode #calculator .result-card{min-height:260px}body.embed-mode .embed-attribution{padding:10px 14px}}

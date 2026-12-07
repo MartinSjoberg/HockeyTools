@@ -125,7 +125,7 @@
       const node = walker.currentNode;
       if (
         node.textContent.trim() &&
-        !node.parentElement.closest("script, style, select, [data-hockey-measurement-output]")
+        !node.parentElement.closest("script, style, select, [data-hockey-measurement-output], [data-no-translate]")
       ) nodes.push(node);
     }
     nodes.forEach((node) => {
@@ -1047,6 +1047,62 @@
     const activePageKey = pageKey(pageOverride);
     let translated = null;
     const addedCopy = {
+      "Share Hockey Tools": {
+        sv: "Dela Hockey Tools",
+        no: "Del Hockey Tools",
+        da: "Del Hockey Tools",
+        fi: "Jaa Hockey Tools",
+        fr: "Partager Hockey Tools",
+        de: "Hockey Tools teilen"
+      },
+      "Embed the flex calculator": {
+        sv: "Bädda in flexkalkylatorn",
+        no: "Bygg inn flexkalkulatoren",
+        da: "Integrér flexberegneren",
+        fi: "Upota flexlaskuri",
+        fr: "Intégrer le calculateur de flex",
+        de: "Flex-Rechner einbetten"
+      },
+      "Add the interactive Hockey Tools flex calculator to your club or shop website. The embed includes a clickable logo and a link to hockeytools.org.": {
+        sv: "Lägg till Hockey Tools interaktiva flexkalkylator på din klubbs eller butiks webbplats. Inbäddningen innehåller en klickbar logotyp och en länk till hockeytools.org.",
+        no: "Legg den interaktive flexkalkulatoren fra Hockey Tools på klubbens eller butikkens nettsted. Innbetingen inneholder en klikkbar logo og en lenke til hockeytools.org.",
+        da: "Tilføj Hockey Tools' interaktive flexberegner på din klubs eller butiks hjemmeside. Integrationen indeholder et klikbart logo og et link til hockeytools.org.",
+        fi: "Lisää Hockey Toolsin interaktiivinen flexlaskuri seurasi tai kauppasi verkkosivuille. Upote sisältää klikattavan logon ja linkin osoitteeseen hockeytools.org.",
+        fr: "Ajoutez le calculateur de flex interactif de Hockey Tools au site de votre club ou magasin. L’intégration comprend un logo cliquable et un lien vers hockeytools.org.",
+        de: "Binden Sie den interaktiven Flex-Rechner von Hockey Tools auf der Website Ihres Vereins oder Geschäfts ein. Das Widget enthält ein anklickbares Logo und einen Link zu hockeytools.org."
+      },
+      "Copy and paste this code into your website:": {
+        sv: "Kopiera koden och klistra in den på din webbplats:",
+        no: "Kopier koden og lim den inn på nettstedet ditt:",
+        da: "Kopiér koden, og indsæt den på dit websted:",
+        fi: "Kopioi koodi ja liitä se verkkosivustollesi:",
+        fr: "Copiez ce code et collez-le sur votre site web :",
+        de: "Kopieren Sie diesen Code und fügen Sie ihn auf Ihrer Website ein:"
+      },
+      "Copy embed code": {
+        sv: "Kopiera inbäddningskod",
+        no: "Kopier innbyggingskode",
+        da: "Kopiér indlejringskode",
+        fi: "Kopioi upotuskoodi",
+        fr: "Copier le code d’intégration",
+        de: "Einbettungscode kopieren"
+      },
+      "Embed code copied to clipboard.": {
+        sv: "Inbäddningskoden har kopierats.",
+        no: "Innbyggingskoden er kopiert.",
+        da: "Indlejringskoden er kopieret.",
+        fi: "Upotuskoodi kopioitiin leikepöydälle.",
+        fr: "Le code d’intégration a été copié.",
+        de: "Der Einbettungscode wurde kopiert."
+      },
+      "Copy failed. Select and copy the code manually.": {
+        sv: "Kopieringen misslyckades. Markera och kopiera koden manuellt.",
+        no: "Kopieringen mislyktes. Marker og kopier koden manuelt.",
+        da: "Kopieringen mislykkedes. Markér og kopiér koden manuelt.",
+        fi: "Kopiointi epäonnistui. Valitse ja kopioi koodi manuaalisesti.",
+        fr: "La copie a échoué. Sélectionnez et copiez le code manuellement.",
+        de: "Das Kopieren ist fehlgeschlagen. Markieren und kopieren Sie den Code manuell."
+      },
       "Hockey shops: your store link could appear here.": {
         sv: "Hockeybutiker: här kan en länk till er butik visas.",
         no: "Hockeybutikker: her kan en lenke til butikken deres vises.",
@@ -1517,6 +1573,9 @@
 
   const localizedRouteMatch = location.pathname.match(/^\/(sv|no|da|fi|de|fr)(?:\/|$)/);
   const localizedRoute = Boolean(localizedRouteMatch) || document.documentElement.dataset.localizedRouting === "true";
+  if (document.body.dataset.page === "flex" && new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("embed-mode");
+  }
   const language = localizedRouteMatch
     ? localizedRouteMatch[1]
     : localizedRoute
@@ -1534,7 +1593,7 @@
     const t = translations[code];
     document.querySelectorAll("body *").forEach((element) => {
       element.childNodes.forEach((node) => {
-        if (node.nodeType === 3 && node.textContent.trim() && !/^(SCRIPT|STYLE)$/i.test(element.tagName) && !element.closest("select[data-language]") && !element.closest(".brand") && !element.closest("[data-page-locale]")) {
+        if (node.nodeType === 3 && node.textContent.trim() && !/^(SCRIPT|STYLE)$/i.test(element.tagName) && !element.closest("select[data-language]") && !element.closest(".brand") && !element.closest("[data-page-locale]") && !element.closest("[data-no-translate]")) {
           if (!node.__htOriginal) node.__htOriginal = node.textContent;
           node.textContent = translateText(node.__htOriginal, code);
         }
@@ -1894,6 +1953,41 @@
   applyLanguage(language);
 
   const activeLanguage = () => document.querySelector("[data-language]")?.value || localStorage.getItem("hockeytools-language") || "en";
+  const embedCodeElement = $("flex-embed-code");
+  if (embedCodeElement) {
+    const updateEmbedCode = () => {
+      const code = activeLanguage();
+      const localePath = code === "en" ? "" : `${code}/`;
+      const embedUrl = `https://hockeytools.org/${localePath}flex-calculator/?embed=1`;
+      const title = (document.querySelector("h1")?.textContent.trim() || "Hockey Tools flex calculator")
+        .replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      embedCodeElement.textContent = [
+        "<style>",
+        ".hockeytools-flex-embed{display:block;width:100%;height:760px;border:0;border-radius:16px}",
+        "@media(max-width:720px){.hockeytools-flex-embed{height:1100px}}",
+        "</style>",
+        `<iframe class="hockeytools-flex-embed" src="${embedUrl}" title="${title}" loading="lazy"></iframe>`
+      ].join("\n");
+    };
+
+    updateEmbedCode();
+    document.querySelector("[data-language]")?.addEventListener("change", () => {
+      if (!localizedRoute) updateEmbedCode();
+    });
+
+    const copyButton = $("copy-flex-embed-code");
+    const copyStatus = $("flex-embed-copy-status");
+    copyButton?.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(embedCodeElement.textContent || "");
+        if (copyStatus) copyStatus.textContent = translateText("Embed code copied to clipboard.", activeLanguage(), "flex");
+      } catch {
+        if (copyStatus) copyStatus.textContent = translateText("Copy failed. Select and copy the code manually.", activeLanguage(), "flex");
+      }
+    });
+  }
+
   const resultMessage = (messages) => messages[activeLanguage()] || messages.en;
   const calculationCopy = {
     en: {

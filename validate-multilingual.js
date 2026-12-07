@@ -123,6 +123,15 @@ if (fs.existsSync(buildRoot)) {
         errors.push(`site-output/${page}: retailer placeholder is not localized for "${htmlLanguage}"`);
       }
     }
+    if (page.endsWith("flex-calculator/index.html")) {
+      if (!/<pre class="embed-code" data-no-translate><code id="flex-embed-code"><\/code><\/pre>/.test(html)) {
+        errors.push(`site-output/${page}: missing the copyable embed-code field`);
+      }
+      const attributionLinks = [...html.matchAll(/<a\b(?=[^>]*\bhref="https:\/\/hockeytools\.org\/")(?=[^>]*\btarget="_blank")(?=[^>]*\brel="noopener noreferrer")[^>]*>/gi)];
+      if (attributionLinks.length < 2 || !html.includes('class="embed-attribution"')) {
+        errors.push(`site-output/${page}: missing the linked Hockey Tools logo and site link`);
+      }
+    }
     if (!/data-profiling-link="true"/i.test(html) || !/data-about-link="true"/i.test(html) || !/data-instagram-link="true"/i.test(html)) {
       errors.push(`site-output/${page}: missing statically rendered footer links`);
     }

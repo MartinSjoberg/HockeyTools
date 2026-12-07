@@ -215,7 +215,7 @@ function localizeStaticMarkup(html, language, pageCategory) {
     return token;
   };
   const maskedHtml = html.replace(
-    /<(section|article)\b[^>]*\bdata-(?:profile|page)-locale="[^"]+"[^>]*>[\s\S]*?<\/\1>|<a\b[^>]*\bclass="[^"]*\bbrand\b[^"]*"[^>]*>[\s\S]*?<\/a>|<select\b[^>]*\bdata-language\b[^>]*>[\s\S]*?<\/select>/gi,
+    /<(section|article)\b[^>]*\bdata-(?:profile|page)-locale="[^"]+"[^>]*>[\s\S]*?<\/\1>|<pre\b(?=[^>]*\bdata-no-translate\b)[^>]*>[\s\S]*?<\/pre>|<a\b[^>]*\bclass="[^"]*\bbrand\b[^"]*"[^>]*>[\s\S]*?<\/a>|<select\b[^>]*\bdata-language\b[^>]*>[\s\S]*?<\/select>/gi,
     preserve
   );
   const tagPattern = /<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|<[^>]+>/gi;
