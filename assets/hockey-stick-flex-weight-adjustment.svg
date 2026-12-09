@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Hockey stick flex adjustment model by weight and playing style</title>
+  <desc id="desc">Shows weight, strength, playing style and final stick length as factors that adjust the starting flex recommendation.</desc>
+  <rect width="960" height="520" fill="#eff7ff"/>
+  <g font-family="Arial,sans-serif">
+    <circle cx="480" cy="260" r="106" fill="#081b33"/>
+    <text x="480" y="248" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">Final flex</text>
+    <text x="480" y="282" text-anchor="middle" fill="#ff7043" font-size="24" font-weight="700">Test on ice</text>
+    <circle cx="480" cy="92" r="74" fill="#fff" stroke="#1769d1" stroke-width="5"/>
+    <text x="480" y="87" text-anchor="middle" fill="#081b33" font-size="20" font-weight="700">Body weight</text>
+    <text x="480" y="113" text-anchor="middle" fill="#607086" font-size="17">Starting reference</text>
+    <circle cx="178" cy="260" r="74" fill="#fff" stroke="#1769d1" stroke-width="5"/>
+    <text x="178" y="255" text-anchor="middle" fill="#081b33" font-size="20" font-weight="700">Strength</text>
+    <text x="178" y="281" text-anchor="middle" fill="#607086" font-size="17">Load the shaft</text>
+    <circle cx="782" cy="260" r="74" fill="#fff" stroke="#1769d1" stroke-width="5"/>
+    <text x="782" y="255" text-anchor="middle" fill="#081b33" font-size="20" font-weight="700">Playing style</text>
+    <text x="782" y="281" text-anchor="middle" fill="#607086" font-size="17">Quick or power</text>
+    <circle cx="480" cy="428" r="74" fill="#fff" stroke="#1769d1" stroke-width="5"/>
+    <text x="480" y="423" text-anchor="middle" fill="#081b33" font-size="20" font-weight="700">Stick length</text>
+    <text x="480" y="449" text-anchor="middle" fill="#607086" font-size="17">Shorter feels stiffer</text>
+    <path d="M480 166v-18M252 260h122M586 260h122M480 354v-8" stroke="#607086" stroke-width="5" stroke-dasharray="10 8"/>
+  </g>
+</svg>

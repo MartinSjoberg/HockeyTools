@@ -41,3 +41,41 @@ body.embed-mode .embed-attribution .brand-mark{height:26px;width:26px}
 body.embed-mode .embed-site-link{color:var(--blue);font-size:.85rem;font-weight:800}
 body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media(max-width:720px){body.embed-mode #calculator{grid-template-columns:1fr;padding:12px}body.embed-mode #calculator .result-card{min-height:260px}body.embed-mode .embed-attribution{padding:10px 14px}}
+.sharpening-visuals{background:#fff;margin:0 24px;border-radius:16px}
+.sharpening-visual-grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
+.sharpening-visual-card{border:1px solid var(--line);border-radius:16px;padding:18px}
+.sharpening-visual{align-items:center;background:linear-gradient(180deg,#edf5ff,#f8fbff);border-radius:12px;display:flex;justify-content:center;margin-bottom:16px;min-height:190px;overflow:hidden}
+.sharpening-visual svg{display:block;height:auto;width:100%}
+.sharpening-visual-card h3{font-size:1.1rem;margin:8px 0}
+.sharpening-visual-card p{color:var(--muted);margin:0}
+@media(max-width:720px){.sharpening-visuals{margin:0 18px}.sharpening-visual-grid{grid-template-columns:1fr}.sharpening-visual{min-height:0}}
+.profiling-visuals{margin-top:0}
+.profiling-visuals .sharpening-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){.profiling-visuals .sharpening-visual-grid{grid-template-columns:1fr}}
+.concept-figure{background:var(--ice);border:1px solid var(--line);border-radius:16px;margin:30px 0 0;overflow:hidden;padding:18px}
+.concept-figure img{background:#eff7ff;border-radius:10px;display:block;height:auto;width:100%}
+.concept-figure figcaption{color:var(--muted);font-size:.88rem;margin-top:12px}
+.flex-visuals{background:#fff;margin:0 24px;border-radius:16px}
+@media(max-width:720px){.flex-visuals{margin:0 18px}}
+.equipment-flow-section{background:var(--ice);margin:0 24px;border-radius:16px}
+.equipment-flow{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.equipment-flow-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:.2s}
+.equipment-flow-step:hover{border-color:var(--blue);box-shadow:0 12px 30px #09274c12;transform:translateY(-3px)}
+.equipment-step-number{color:var(--orange);display:block;font-size:.72rem;font-weight:900;letter-spacing:.12em}
+.equipment-flow-step svg{display:block;height:130px;margin:8px auto;width:100%}
+.equipment-flow-step h3{font-size:1.05rem;line-height:1.2;margin:8px 0}
+.equipment-flow-step p{color:var(--muted);font-size:.88rem;margin:0}
+.length-visuals{background:#fff;margin:0 24px;border-radius:16px}
+.length-visual-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);margin-top:30px}
+.length-visual-card{border:1px solid var(--line);border-radius:16px;padding:18px}
+.length-visual-card h3{font-size:1.15rem;margin:12px 0 8px}
+.length-visual-card p{color:var(--muted);margin:0}
+.length-stance{align-items:center;background:linear-gradient(180deg,#edf5ff,#f8fbff);border-radius:12px;display:flex;justify-content:center;min-height:260px}
+.length-stance svg{display:block;max-height:260px;width:100%}
+.length-checkpoints{background:linear-gradient(180deg,#edf5ff,#f8fbff);border-radius:12px;min-height:260px;padding:18px}
+.length-checkpoint{align-items:center;border-bottom:1px solid var(--line);display:grid;gap:10px;grid-template-columns:38px 86px 1fr;padding:12px 0}
+.length-checkpoint span{align-items:center;background:var(--orange);border-radius:50%;color:#fff;display:flex;font-weight:900;height:38px;justify-content:center;width:38px}
+.length-checkpoint strong{font-size:.95rem}
+.length-checkpoint p{font-size:.85rem}
+.length-checkpoints svg{height:90px;margin-top:8px;width:100%}
+@media(max-width:720px){.equipment-flow-section,.length-visuals{margin:0 18px}.equipment-flow,.length-visual-grid{grid-template-columns:1fr}.equipment-flow-step svg{height:150px}.length-stance,.length-checkpoints{min-height:0}.length-checkpoint{grid-template-columns:38px 70px 1fr}}

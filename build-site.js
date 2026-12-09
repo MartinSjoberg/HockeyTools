@@ -24,7 +24,18 @@ const ignoredDirectories = new Set([
 const staticFiles = ["404.html", "robots.txt", "sitemap.xml"];
 const binaryFiles = ["favicon.ico"];
 const socialImage = "assets/hockey-tools-social.png";
-const assets = ["assets/app.js", "assets/styles.css", socialImage];
+const assets = [
+  "assets/app.js",
+  "assets/styles.css",
+  socialImage,
+  "assets/hockey-stick-flex-load-and-cutting.svg",
+  "assets/hockey-stick-flex-load-and-cutting-sv.svg",
+  "assets/hockey-stick-flex-load-and-cutting-no.svg",
+  "assets/hockey-stick-flex-load-and-cutting-da.svg",
+  "assets/hockey-stick-flex-load-and-cutting-fi.svg",
+  "assets/hockey-stick-flex-load-and-cutting-de.svg",
+  "assets/hockey-stick-flex-load-and-cutting-fr.svg"
+];
 const aboutNavigationLabels = Object.freeze({
   en: "About the site",
   sv: "Om sajten",
