@@ -90,3 +90,6 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 .stick-source-link:hover{color:var(--orange)}
 .stick-brand-section:nth-of-type(even){background:linear-gradient(180deg,#f8fbff 0%,#fff 100%)}
 @media(max-width:720px){.stick-release-list{grid-template-columns:1fr}.stick-brand-section{padding-bottom:38px;padding-top:42px}}
+.stick-release-card.gabbe-owned h3{min-height:98px;padding-right:112px}
+.gabbe-approved-stamp{background:#071526;border:1px solid #218bea;border-radius:12px;box-shadow:0 6px 18px #04122635;height:96px;object-fit:cover;position:absolute;right:14px;top:14px;width:96px}
+@media(max-width:720px){.stick-release-card.gabbe-owned h3{min-height:88px;padding-right:104px}.gabbe-approved-stamp{height:88px;right:12px;top:12px;width:88px}}

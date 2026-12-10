@@ -27,6 +27,7 @@ const socialImage = "assets/hockey-tools-social.png";
 const assets = [
   "assets/app.js",
   "assets/styles.css",
+  "assets/Gabbe-approved-badge.jpg",
   socialImage,
   "assets/hockey-stick-flex-load-and-cutting.svg",
   "assets/hockey-stick-flex-load-and-cutting-sv.svg",
