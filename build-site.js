@@ -350,6 +350,7 @@ function addSticksNavigation(html, page, language) {
 function getVisibleFaqs(html) {
   const cleanText = (value) => decodeHtmlEntities(value.replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
+    .replace(/\s+([,.;!?])/g, "$1")
     .trim();
   return [...html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/gi)]
     .map(([, content]) => {
@@ -389,14 +390,16 @@ function addEditorialNote(html, page, language) {
   for (const [section] of legacySourceSections) {
     if (!section.includes(legacyReview)) continue;
 
-    const sourceScope = stickPages.has(page.key)
+    const sourceScope = page.key === "skate-sharpening-guide"
+      ? "The 2010 skating study tested 15 volunteers in one agility course. Its results describe that test, not a universal setting for every player."
+      : stickPages.has(page.key)
       ? "This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values."
       : page.key === "skate-profiling"
         ? "These are primary ProSharp sources for the company's published templates and intended uses, not independent performance tests or proof of NHL-wide adoption."
         : "This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.";
     const updatedReview = [
-      `<p>${review("Information and sources last reviewed 15 October 2026.")}</p>`,
-      `<p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p>`,
+      `<p>${review(page.key === "skate-sharpening-guide" ? "Information and sources last reviewed 11 December 2026." : "Information and sources last reviewed 15 October 2026.")}</p>`,
+      `<p>${review(page.key === "skate-sharpening-guide" ? "Reference links last checked 11 December 2026. No independent professional review has been completed." : "Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p>`,
       `<p>${review(sourceScope)}</p>`
     ].join("");
     const updatedSection = section

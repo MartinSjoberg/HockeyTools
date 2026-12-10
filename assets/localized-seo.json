@@ -4,7 +4,7 @@
       "htmlLang": "en",
       "ogLocale": "en_US",
       "socialImageAlt": "Hockey Tools: hockey equipment guides and calculators",
-      "home": {"title": "Hockey Stick Flex, Length & Skate Guides | Hockey Tools", "description": "Find a starting point for hockey stick flex, stick length, skate sharpening and profiling with practical calculators and guides for players, parents and coaches.", "faq": [
+      "home": {"title": "Hockey Equipment Guides & Tools | Stick & Skate Setup", "description": "Compare hockey stick flex and length, skate sharpening and profiles. Use practical calculators, evidence-aware guides and a repeatable method to test changes.", "faq": [
         {"question": "How do I choose hockey stick flex?", "answer": "Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible."},
         {"question": "How long should a hockey stick be?", "answer": "There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting."},
         {"question": "What is the difference between skate sharpening and profiling?", "answer": "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels."}
@@ -22,7 +22,7 @@
         "ccm-stick-flex-chart": "Review CCM flex categories and use weight, height and playing style to find a sensible starting flex.",
         "hockey-stick-cutting-guide": "Learn how cutting a hockey stick changes its length, effective flex and feel, with practical trimming tips.",
         "youth-hockey-stick-sizing-guide": "Choose a youth hockey stick by matching player height, weight and age to a suitable length and flex.",
-        "skate-sharpening-guide": "Compare skate hollow radii, grip and glide, then use the calculator to find a sharpening starting point.",
+        "skate-sharpening-guide": "Learn skate sharpening mechanics, compare common hollow radii, check edge level and understand the research. Includes a calculator and safe care tips.",
         "best-skate-hollow-for-beginners": "Compare common skate hollows for a beginner and learn how to adjust grip and glide one step at a time.",
         "5-8-vs-1-2-skate-sharpening": "Compare 5/8 and 1/2 skate sharpening for grip, glide and stopping, with guidance on which hollow to test.",
         "stick-length-calculator": "Estimate hockey stick length from height, age and position, then check blade contact in skates or shoes.",
@@ -30,11 +30,11 @@
       },
       "titles": {
         "klubbor": "Latest Hockey Sticks | TRUE, CCM, Bauer & Warrior",
-        "index": "Hockey Stick Flex, Length & Skate Guides | Hockey Tools",
+        "index": "Hockey Equipment Guides & Tools | Stick & Skate Setup",
         "about-site": "About the Site | Hockey Tools",
         "flex-calculator": "Hockey Stick Flex Calculator | What Flex Should I Use?",
         "stick-length-calculator": "Hockey Stick Length Calculator | Find the Correct Stick Length",
-        "skate-sharpening-guide": "Hockey Skate Sharpening Guide | Hollow & Calculator",
+        "skate-sharpening-guide": "Hockey Skate Sharpening Guide | Hollow, Edges & Care",
         "skate-profiling": "Hockey Skate Profiling Guide | Quad Zero, Zuperior & History",
         "5-8-vs-1-2-skate-sharpening": "5/8 vs 1/2 Skate Sharpening | Compare Hollows",
         "bauer-stick-flex-chart": "Bauer Stick Flex Chart | Youth, Junior & Senior",
@@ -50,7 +50,7 @@
       "htmlLang": "sv",
       "ogLocale": "sv_SE",
       "socialImageAlt": "Hockey Tools: guider och kalkylatorer för hockeyutrustning",
-      "home": {"title": "Hockeyutrustning | Flex, klubblängd och skridskor", "description": "Hitta en utgångspunkt för klubbflex, klubblängd, skridskoslipning och skridskoprofilering med praktiska guider för spelare, föräldrar och tränare.", "faq": [
+      "home": {"title": "Hockeyguider och verktyg | Klubba och skridskor", "description": "Jämför hockeyklubbans flex och längd, skridskoslipning och profiler. Använd kalkylatorer, källmedvetna guider och en metod för att testa ändringar.", "faq": [
         {"question": "Hur väljer jag flex på hockeyklubban?", "answer": "Vikt kan ge en första riktlinje, men ta även hänsyn till styrka, ålder, skottstil och klubbans slutliga längd. Testa om möjligt en närliggande mjukare eller styvare flex."},
         {"question": "Hur lång ska en hockeyklubba vara?", "answer": "Det finns ingen längd som passar alla. Kontrollera klubban i din vanliga skridskoställning och ta hänsyn till bladets kontakt med isen, position och komfort innan du kapar den."},
         {"question": "Vad är skillnaden mellan skridskoslipning och skridskoprofilering?", "answer": "Slipningen formar skålradien mellan skenans kanter. Profileringen formar skenans längsgående rocker och kontaktyta. De påverkar olika delar av skridskons känsla."}
@@ -68,7 +68,7 @@
         "ccm-stick-flex-chart": "Se CCM:s flexklasser och hitta en startflex utifrån vikt, längd och spelstil.",
         "hockey-stick-cutting-guide": "Läs hur kapning påverkar klubbans längd, upplevda flex och känsla, och få praktiska råd inför kapningen.",
         "youth-hockey-stick-sizing-guide": "Välj klubblängd och flex för unga spelare med vägledning utifrån längd, vikt och ålder.",
-        "skate-sharpening-guide": "Jämför skålradier och hur de påverkar grepp och glid. Använd kalkylatorn för att hitta en utgångspunkt.",
+        "skate-sharpening-guide": "Lär dig hur skålradie och kantnivå fungerar, jämför slipningar och läs vad forskningen visar. Använd kalkylatorn och få råd om säker kontroll och skötsel.",
         "best-skate-hollow-for-beginners": "Hitta en skålradie för nybörjare genom att jämföra grepp och glid och justera ett steg i taget.",
         "5-8-vs-1-2-skate-sharpening": "Jämför 5/8 och 1/2 tum för grepp, glid och stopp. Läs hur du kan välja vilken skålradie du testar.",
         "stick-length-calculator": "Beräkna en ungefärlig klubblängd utifrån längd, ålder och position och kontrollera bladkontakten med eller utan skridskor.",
@@ -76,11 +76,11 @@
       },
       "titles": {
         "klubbor": "Klubbor | Nya modeller från TRUE, CCM, Bauer och Warrior",
-        "index": "Hockeyutrustning | Flex, klubblängd och skridskor",
+        "index": "Hockeyguider och verktyg | Klubba och skridskor",
         "about-site": "Om sajten | Hockey Tools",
         "flex-calculator": "Kalkylator för klubbflex | Vilken flex ska jag välja?",
         "stick-length-calculator": "Kalkylator för klubblängd | Hitta rätt längd",
-        "skate-sharpening-guide": "Guide för skridskoslipning | Skålradie och kalkylator",
+        "skate-sharpening-guide": "Guide för skridskoslipning | Skålradie, kanter och skötsel",
         "skate-profiling": "Skridskoprofilering | Quad Zero, Zuperior och historik",
         "5-8-vs-1-2-skate-sharpening": "5/8 eller 1/2 vid skridskoslipning? Jämför skålradier",
         "bauer-stick-flex-chart": "Bauer flexguide | Junior-, ungdoms- och seniorklubbor",
@@ -96,7 +96,7 @@
       "htmlLang": "nb",
       "ogLocale": "nb_NO",
       "socialImageAlt": "Hockey Tools: guider og kalkulatorer for hockeyutstyr",
-      "home": {"title": "Hockeyutstyr | Flex, køllelengde og skøyteguider", "description": "Finn et utgangspunkt for flex på hockeykøllen, køllelengde, skøytesliping og skøyteprofilering med praktiske guider for spillere, foreldre og trenere.", "faq": [
+      "home": {"title": "Hockeyguider og verktøy | Kølle og skøyter", "description": "Sammenlign kølleflex og -lengde, skøytesliping og profiler. Bruk kalkulatorer, kildebevisste guider og en metode for å teste endringer.", "faq": [
         {"question": "Hvordan velger jeg flex på hockeykøllen?", "answer": "Vekt er ett mulig utgangspunkt. Ta også hensyn til styrke, alder, skuddstil og endelig køllelengde. Prøv om mulig en litt mykere eller stivere flex."},
         {"question": "Hvor lang bør en hockeykølle være?", "answer": "Det finnes ingen lengde som passer alle. Sjekk køllen i vanlig skøytestilling, og vurder bladkontakt, posisjon og komfort før du kapper den."},
         {"question": "Hva er forskjellen på skøytesliping og profilering?", "answer": "Sliping lager buen mellom skøytejernets kanter. Profilering former jernets rocker og kontaktflate langs lengden. De påvirker ulike sider av hvordan skøytene føles."}
@@ -114,7 +114,7 @@
         "ccm-stick-flex-chart": "Se CCMs flexkategorier og finn et passende flexnivå ut fra vekt, høyde og spillestil.",
         "hockey-stick-cutting-guide": "Les hvordan kapping endrer køllens lengde, effektive flex og følelse, med praktiske råd før du kapper.",
         "youth-hockey-stick-sizing-guide": "Velg køllelengde og flex for unge spillere med råd basert på høyde, vekt og alder.",
-        "skate-sharpening-guide": "Sammenlign sliperadier og hvordan de påvirker grep og glid. Bruk kalkulatoren til å finne et utgangspunkt.",
+        "skate-sharpening-guide": "Lær om skøytesliping, uthuling og jevne kanter. Sammenlign vanlige radier, se forskningen og bruk kalkulatoren som utgangspunkt.",
         "best-skate-hollow-for-beginners": "Finn en slipeprofil for nybegynnere ved å sammenligne grep og glid og justere ett trinn om gangen.",
         "5-8-vs-1-2-skate-sharpening": "Sammenlign 5/8 og 1/2 tomme for grep, glid og stopp. Se hvilken slipeprofil du kan teste.",
         "stick-length-calculator": "Beregn en omtrentlig køllelengde ut fra høyde, alder og posisjon, og sjekk bladkontakten med eller uten skøyter.",
@@ -122,11 +122,11 @@
       },
       "titles": {
         "klubbor": "Hockeykøller | Nye modeller fra TRUE, CCM, Bauer og Warrior",
-        "index": "Hockeyutstyr | Kølleflex, lengde og skøyteguider",
+        "index": "Hockeyguider og verktøy | Kølle og skøyter",
         "about-site": "Om nettstedet | Hockey Tools",
         "flex-calculator": "Flexkalkulator for hockeykøller | Hvilken flex bør jeg velge?",
         "stick-length-calculator": "Kalkulator for køllelengde | Finn riktig lengde",
-        "skate-sharpening-guide": "Guide til skøytesliping | Slipeprofil og kalkulator",
+        "skate-sharpening-guide": "Guide til skøytesliping | Uthuling, kanter og vedlikehold",
         "skate-profiling": "Skøyteprofilering | Quad Zero, Zuperior og historie",
         "5-8-vs-1-2-skate-sharpening": "5/8 eller 1/2 ved skøytesliping? Sammenlign radier",
         "bauer-stick-flex-chart": "Bauer flexguide | Junior-, ungdoms- og seniorkøller",
@@ -142,7 +142,7 @@
       "htmlLang": "da",
       "ogLocale": "da_DK",
       "socialImageAlt": "Hockey Tools: guides og beregnere til hockeyudstyr",
-      "home": {"title": "Hockeyudstyr | Stavflex, længde og skøjter", "description": "Find et udgangspunkt for stavflex, stavlængde, skøjteslibning og skøjteprofilering med praktiske guides til spillere, forældre og trænere.", "faq": [
+      "home": {"title": "Hockeyguides og værktøjer | Stav og skøjter", "description": "Sammenlign stavflex og -længde, skøjteslibning og profiler. Brug beregnere, kildebevidste guides og en metode til at teste ændringer.", "faq": [
         {"question": "Hvordan vælger jeg flex på en hockeystav?", "answer": "Brug vægten som ét udgangspunkt, og tag også højde for styrke, alder, skudstil og stavens endelige længde. Prøv om muligt en lidt blødere eller stivere flex."},
         {"question": "Hvor lang skal en hockeystav være?", "answer": "Der findes ikke én længde, der passer til alle. Kontrollér staven i din normale skøjtestilling, og tag højde for bladkontakt, position og komfort, før du afkorter den."},
         {"question": "Hvad er forskellen på skøjteslibning og profilering?", "answer": "Slibning laver hulslibningen mellem skøjtens kanter. Profilering former skøjtens rocker og kontaktflade på langs. De påvirker forskellige dele af skøjtens følelse."}
@@ -160,7 +160,7 @@
         "ccm-stick-flex-chart": "Se CCMs flexkategorier, og find en startflex ud fra vægt, højde og spillestil.",
         "hockey-stick-cutting-guide": "Se, hvordan afkortning påvirker stavens længde, effektive flex og følelse, og få praktiske råd før du skærer.",
         "youth-hockey-stick-sizing-guide": "Find stavlængde og flex til unge spillere med vejledning ud fra højde, vægt og alder.",
-        "skate-sharpening-guide": "Sammenlign sliberadier og deres betydning for greb og glid. Brug beregneren til at finde et udgangspunkt.",
+        "skate-sharpening-guide": "Lær om skøjteslibning, sliberadius og lige kanter. Sammenlign almindelige indstillinger, se forskningen og brug beregneren som udgangspunkt.",
         "best-skate-hollow-for-beginners": "Find en sliberadius til begyndere ved at sammenligne greb og glid og justere ét trin ad gangen.",
         "5-8-vs-1-2-skate-sharpening": "Sammenlign 5/8 og 1/2 tomme for greb, glid og stop. Få hjælp til at vælge, hvilken radius du kan prøve.",
         "stick-length-calculator": "Beregn en vejledende stavlængde ud fra højde, alder og position, og kontrollér klingekontakten med eller uden skøjter.",
@@ -168,11 +168,11 @@
       },
       "titles": {
         "klubbor": "Hockeystave | Nye modeller fra TRUE, CCM, Bauer og Warrior",
-        "index": "Hockeyudstyr | Stavflex, længde og skøjter",
+        "index": "Hockeyguides og værktøjer | Stav og skøjter",
         "about-site": "Om siden | Hockey Tools",
         "flex-calculator": "Beregner til stavflex | Hvilken flex skal jeg bruge?",
         "stick-length-calculator": "Beregner til stavlængde | Find den rette længde",
-        "skate-sharpening-guide": "Guide til skøjteslibning | Sliberadius og beregner",
+        "skate-sharpening-guide": "Guide til skøjteslibning | Sliberadius, kanter og pleje",
         "skate-profiling": "Skøjteprofilering | Quad Zero, Zuperior og historie",
         "5-8-vs-1-2-skate-sharpening": "5/8 eller 1/2 ved skøjteslibning? Sammenlign radier",
         "bauer-stick-flex-chart": "Bauer flexguide | Junior-, ungdoms- og seniorstave",
@@ -188,7 +188,7 @@
       "htmlLang": "fi",
       "ogLocale": "fi_FI",
       "socialImageAlt": "Hockey Tools: jääkiekkovarusteiden oppaat ja laskurit",
-      "home": {"title": "Jääkiekkomaila ja luistimet | Flex- ja teroitusoppaat", "description": "Löydä sopiva lähtökohta mailan flexille ja pituudelle sekä luistinten teroitukselle ja profiloinnille pelaajille, vanhemmille ja valmentajille.", "faq": [
+      "home": {"title": "Jääkiekon varusteoppaat ja työkalut | Maila ja luistimet", "description": "Vertaa mailan flexiä ja pituutta, luistinten teroitusta ja profiileja. Käytä laskureita, lähteistettyjä oppaita ja testausmenetelmää.", "faq": [
         {"question": "Miten valitsen jääkiekkomailan flexin?", "answer": "Käytä painoa yhtenä lähtökohtana ja huomioi myös voima, ikä, laukaisutyyli sekä mailan lopullinen pituus. Kokeile mahdollisuuksien mukaan hieman pehmeämpää tai jäykempää flexiä."},
         {"question": "Kuinka pitkä jääkiekkomailan tulisi olla?", "answer": "Kaikille sopivaa yhtä pituutta ei ole. Tarkista maila tavallisessa luisteluasennossasi ja huomioi lavan kosketus jäähän, pelipaikka ja mukavuus ennen lyhentämistä."},
         {"question": "Mitä eroa on luistinten teroituksella ja profiloinnilla?", "answer": "Teroituksessa muodostetaan terän reunanurien välinen ura. Profiloinnissa muokataan terän pituussuuntaista rockeria ja kosketusaluetta. Ne vaikuttavat luistimen tuntumaan eri tavoin."}
@@ -206,7 +206,7 @@
         "ccm-stick-flex-chart": "Tutustu CCM:n flex-luokkiin ja arvioi sopiva lähtökohta painon, pituuden ja pelityylin avulla.",
         "hockey-stick-cutting-guide": "Lue, miten mailan lyhentäminen vaikuttaa pituuteen, tuntumaan ja koettuun jäykkyyteen, ja katso käytännön vinkit.",
         "youth-hockey-stick-sizing-guide": "Valitse nuorelle pelaajalle sopiva mailan pituus ja flex pituuden, painon ja iän perusteella.",
-        "skate-sharpening-guide": "Vertaa luistinten teroitusuria sekä pidon ja luiston eroja. Laskuri auttaa löytämään sopivan lähtökohdan.",
+        "skate-sharpening-guide": "Lue teroitusuran ja tasaisten reunojen vaikutuksista. Vertaile säteitä, tutustu tutkimukseen ja käytä laskuria lähtökohtana.",
         "best-skate-hollow-for-beginners": "Löydä aloittelijalle sopiva teroitusura vertailemalla pitoa ja luistoa sekä kokeilemalla pieniä muutoksia.",
         "5-8-vs-1-2-skate-sharpening": "Vertaa 5/8- ja 1/2-tuuman teroitusuria pidon, luiston ja pysähtymisen kannalta.",
         "stick-length-calculator": "Arvioi mailan pituus pelaajan pituuden, iän ja pelipaikan perusteella. Tarkista sopivuus luistimet jalassa tai ilman.",
@@ -214,11 +214,11 @@
       },
       "titles": {
         "klubbor": "Jääkiekkomailat | TRUE-, CCM-, Bauer- ja Warrior-mallit",
-        "index": "Jääkiekkomaila ja luistimet | Flex- ja teroitusoppaat",
+        "index": "Jääkiekon varusteoppaat ja työkalut | Maila ja luistimet",
         "about-site": "Tietoa sivustosta | Hockey Tools",
         "flex-calculator": "Jääkiekkomailan flexlaskuri | Minkä flexin valitsen?",
         "stick-length-calculator": "Jääkiekkomailan pituuslaskuri | Löydä sopiva pituus",
-        "skate-sharpening-guide": "Luistinten teroitusopas | Teroitusura ja laskuri",
+        "skate-sharpening-guide": "Luistinten teroitusopas | Ura, reunat ja huolto",
         "skate-profiling": "Luistinten profilointi | Quad Zero, Zuperior ja historia",
         "5-8-vs-1-2-skate-sharpening": "Luistinten teroitus 5/8 vai 1/2? Vertaa uria",
         "bauer-stick-flex-chart": "Bauer-mailan flexopas | Juniori-, nuoriso- ja seniorimailat",
@@ -234,7 +234,7 @@
       "htmlLang": "de",
       "ogLocale": "de_DE",
       "socialImageAlt": "Hockey Tools: Ratgeber und Rechner für Hockeyausrüstung",
-      "home": {"title": "Hockeyausrüstung | Schläger-Flex, Länge & Schlittschuhe", "description": "Finde einen Ausgangspunkt für Schläger-Flex und -Länge, Schlittschuhschliff und Profilierung – mit praktischen Ratgebern für Spieler, Eltern und Trainer.", "faq": [
+      "home": {"title": "Hockey-Ratgeber & Tools | Schläger und Schlittschuhe", "description": "Vergleichen Sie Schläger-Flex und -Länge, Schlittschuhschliff und Profile. Nutzen Sie Rechner, quellenbasierte Ratgeber und eine Testmethode.", "faq": [
         {"question": "Wie wähle ich den Flex meines Hockeyschlägers?", "answer": "Das Gewicht ist nur ein erster Anhaltspunkt. Berücksichtige auch Kraft, Alter, Schussstil und die endgültige Schlägerlänge. Teste nach Möglichkeit einen etwas weicheren oder steiferen Flex."},
         {"question": "Wie lang sollte ein Hockeyschläger sein?", "answer": "Es gibt keine Länge, die für alle passt. Prüfe den Schläger in deiner üblichen Laufhaltung und berücksichtige Blattkontakt, Position und Komfort, bevor du ihn kürzt."},
         {"question": "Was ist der Unterschied zwischen Schlittschuhschliff und Profilierung?", "answer": "Beim Schleifen entsteht der Hohlschliff zwischen den Kufenkanten. Die Profilierung verändert den längs verlaufenden Rocker und die Kontaktfläche. Beides beeinflusst das Laufgefühl auf unterschiedliche Weise."}
@@ -252,7 +252,7 @@
         "ccm-stick-flex-chart": "Sieh dir die CCM-Flexklassen an und finde anhand von Gewicht, Größe und Spielstil einen Flex-Ausgangspunkt.",
         "hockey-stick-cutting-guide": "Erfahre, wie das Kürzen die Länge, den effektiven Flex und das Spielgefühl verändert, mit praktischen Tipps zum Sägen.",
         "youth-hockey-stick-sizing-guide": "Finde die passende Länge und den Flex für junge Spieler anhand von Körpergröße, Gewicht und Alter.",
-        "skate-sharpening-guide": "Vergleiche Hohlschliffe und ihre Wirkung auf Grip und Gleiten. Der Rechner hilft dir, einen Ausgangspunkt zu finden.",
+        "skate-sharpening-guide": "Lerne Schliff, Hohlschliff und Kantenkontrolle kennen. Vergleiche Radien, lies die Forschung und nutze den Rechner als Ausgangspunkt.",
         "best-skate-hollow-for-beginners": "Finde einen passenden Hohlschliff für Anfänger und erfahre, wie du Grip und Gleiten schrittweise anpasst.",
         "5-8-vs-1-2-skate-sharpening": "Vergleiche 5/8 und 1/2 Zoll für Grip, Gleiten und Stopps und finde heraus, welchen Hohlschliff du testen kannst.",
         "stick-length-calculator": "Schätze die Schlägerlänge anhand von Größe, Alter und Position und prüfe den Blattkontakt mit oder ohne Schlittschuhe.",
@@ -260,11 +260,11 @@
       },
       "titles": {
         "klubbor": "Hockeyschläger | Aktuelle Modelle von TRUE, CCM, Bauer und Warrior",
-        "index": "Hockeyausrüstung | Schläger-Flex, Länge & Schlittschuhe",
+        "index": "Hockey-Ratgeber & Tools | Schläger und Schlittschuhe",
         "about-site": "Über die Website | Hockey Tools",
         "flex-calculator": "Hockeyschläger-Flex-Rechner | Welchen Flex sollte ich wählen?",
         "stick-length-calculator": "Hockeyschläger-Längenrechner | Die passende Länge finden",
-        "skate-sharpening-guide": "Ratgeber zum Schlittschuhschliff | Hohlschliff und Rechner",
+        "skate-sharpening-guide": "Ratgeber zum Schlittschuhschliff | Hohlschliff, Kanten und Pflege",
         "skate-profiling": "Schlittschuhprofilierung | Quad Zero, Zuperior & Geschichte",
         "5-8-vs-1-2-skate-sharpening": "Schliff 5/8 oder 1/2? Hohlschliffe vergleichen",
         "bauer-stick-flex-chart": "Bauer-Flex-Ratgeber | Jugend-, Junior- und Senior-Schläger",
@@ -280,7 +280,7 @@
       "htmlLang": "fr",
       "ogLocale": "fr_FR",
       "socialImageAlt": "Hockey Tools : guides et calculateurs sur l’équipement de hockey",
-      "home": {"title": "Équipement de hockey | Flex, longueur et patins", "description": "Trouvez un point de départ pour le flex et la longueur de crosse, l’affûtage et le profilage des patins grâce à nos guides pour joueurs, parents et entraîneurs.", "faq": [
+      "home": {"title": "Guides et outils de hockey | Crosse et patins", "description": "Comparez le flex et la longueur des crosses, l’affûtage et les profils de patins. Utilisez nos calculateurs, guides sourcés et méthode de test.", "faq": [
         {"question": "Comment choisir le flex d’une crosse de hockey ?", "answer": "Le poids est un premier repère parmi d’autres : tenez aussi compte de la force, de l’âge, du style de tir et de la longueur finale de la crosse. Si possible, essayez un flex légèrement plus souple ou plus rigide."},
         {"question": "Quelle longueur doit avoir une crosse de hockey ?", "answer": "Il n’existe pas de longueur idéale pour tout le monde. Vérifiez la crosse dans votre posture de patinage et tenez compte du contact de la lame avec la glace, du poste et du confort avant de la couper."},
         {"question": "Quelle est la différence entre l’affûtage et le profilage des patins ?", "answer": "L’affûtage crée le creux entre les carres ; le profilage façonne le rocker et la zone de contact sur la longueur de la lame. Ces opérations influencent différemment les sensations sur la glace."}
@@ -298,7 +298,7 @@
         "ccm-stick-flex-chart": "Consultez les catégories de flex CCM et trouvez un point de départ selon le poids, la taille et le style de jeu.",
         "hockey-stick-cutting-guide": "Découvrez comment raccourcir une crosse modifie sa longueur, son flex ressenti et ses sensations, avec des conseils pratiques.",
         "youth-hockey-stick-sizing-guide": "Choisissez une longueur et un flex de crosse pour un jeune joueur selon sa taille, son poids et son âge.",
-        "skate-sharpening-guide": "Comparez les creux d’affûtage et leur effet sur l’accroche et la glisse. Le calculateur aide à trouver un point de départ.",
+        "skate-sharpening-guide": "Comprenez le creux d’affûtage et le niveau des carres. Comparez les rayons, consultez la recherche et utilisez le calculateur comme point de départ.",
         "best-skate-hollow-for-beginners": "Comparez les creux d’affûtage adaptés aux débutants et apprenez à ajuster l’accroche et la glisse progressivement.",
         "5-8-vs-1-2-skate-sharpening": "Comparez les creux de 5/8 et 1/2 pouce pour l’accroche, la glisse et les arrêts, et choisissez lequel essayer.",
         "stick-length-calculator": "Estimez la longueur d’une crosse selon la taille, l’âge et le poste, puis vérifiez le contact de la palette avec ou sans patins.",
@@ -306,11 +306,11 @@
       },
       "titles": {
         "klubbor": "Crosses de hockey | Modèles récents de TRUE, CCM, Bauer et Warrior",
-        "index": "Équipement de hockey | Flex, longueur et patins",
+        "index": "Guides et outils de hockey | Crosse et patins",
         "about-site": "À propos du site | Hockey Tools",
         "flex-calculator": "Calculateur de flex de crosse | Quel flex choisir ?",
         "stick-length-calculator": "Calculateur de longueur de crosse | Trouver la bonne taille",
-        "skate-sharpening-guide": "Guide d’affûtage des patins | Creux et calculateur",
+        "skate-sharpening-guide": "Guide d’affûtage des patins | Creux, carres et entretien",
         "skate-profiling": "Profilage des patins | Quad Zero, Zuperior et histoire",
         "5-8-vs-1-2-skate-sharpening": "Affûtage 5/8 ou 1/2 ? Comparer les creux",
         "bauer-stick-flex-chart": "Guide des flex Bauer | Crosses junior, jeune et senior",
