@@ -54,17 +54,6 @@ const sticksNavigationLabels = Object.freeze({
   de: "Schläger",
   fr: "Crosses"
 });
-const localizedPageSlugs = Object.freeze({
-  klubbor: Object.freeze({
-    en: "sticks",
-    sv: "klubbor",
-    no: "hockeykoller",
-    da: "hockeystave",
-    fi: "jaakiekkomailat",
-    de: "schlaeger",
-    fr: "crosses-de-hockey"
-  })
-});
 const breadcrumbLabels = Object.freeze({
   en: { aria: "Breadcrumb", home: "Home" },
   sv: { aria: "Brödsmulor", home: "Hem" },
@@ -155,9 +144,13 @@ function replaceRequired(content, pattern, replacement, description) {
   return content.replace(pattern, replacement);
 }
 
+function getLocalizedSlug(slug, language) {
+  return slug === "klubbor" ? translations[language].sticksSlug : slug;
+}
+
 function getPageUrl(origin, language, slug) {
   const languagePath = language === "en" ? "" : `/${language}`;
-  const localizedSlug = localizedPageSlugs[slug]?.[language] || slug;
+  const localizedSlug = getLocalizedSlug(slug, language);
   const pagePath = localizedSlug ? `/${localizedSlug}` : "";
   return `${origin}${languagePath}${pagePath}/`;
 }
@@ -331,7 +324,7 @@ function addFooterLinks(html, language) {
     `<a class="social-link" data-about-link="true" href="${languagePath}/about-site/" aria-label="${escapeHtml(labels.about)}">${icon.about}<span>${escapeHtml(labels.about)}</span></a>`,
     `<a class="social-link" data-instagram-link="true" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(instagramLabels[language])}">${icon.instagram}<span>Instagram</span></a>`
   ].join("");
-  const sticksSlug = localizedPageSlugs.klubbor[language];
+  const sticksSlug = translations[language].sticksSlug;
   const sticksLink = `<a data-sticks-footer="true" href="${languagePath}/${sticksSlug}/">${escapeHtml(sticksNavigationLabels[language])}</a>`;
 
   return html.replace(/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i, (footer) => {
@@ -341,7 +334,7 @@ function addFooterLinks(html, language) {
 }
 
 function addSticksNavigation(html, page, language) {
-  const sticksSlug = localizedPageSlugs.klubbor[language];
+  const sticksSlug = translations[language].sticksSlug;
   const href = page.slug ? `../${sticksSlug}/` : `${sticksSlug}/`;
   const current = page.key === "klubbor" ? ' aria-current="page" class="active"' : "";
   const link = `<a data-sticks-nav="true" href="${href}"${current}>${escapeHtml(sticksNavigationLabels[language])}</a>`;
@@ -605,7 +598,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     `structured data in ${page.key}`
   );
 
-  const localizedSlug = localizedPageSlugs[page.slug]?.[language] || page.slug;
+  const localizedSlug = getLocalizedSlug(page.slug, language);
   const localizedRoot = language === "en"
     ? path.join(outputDirectory, localizedSlug)
     : path.join(outputDirectory, language, localizedSlug);

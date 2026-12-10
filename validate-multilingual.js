@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { translateText } = require("./assets/app.js");
+const { translateText, translations } = require("./assets/app.js");
 
 const root = __dirname;
 const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr"];
@@ -227,8 +227,10 @@ if (fs.existsSync(buildRoot)) {
     });
     for (const file of sourcePages) {
       const slug = path.relative(root, path.dirname(file)).replace(/\\/g, "/");
-      const pagePath = slug && slug !== "." ? `/${slug}` : "";
       for (const language of supportedLanguages) {
+        const sourceSlug = slug && slug !== "." ? slug : "";
+        const localizedSlug = sourceSlug === "klubbor" ? translations[language].sticksSlug : sourceSlug;
+        const pagePath = localizedSlug ? `/${localizedSlug}` : "";
         const languagePath = language === "en" ? "" : `/${language}`;
         const expectedPath = `${languagePath}${pagePath}/`;
         if (!urls.some((url) => url.endsWith(expectedPath))) {
