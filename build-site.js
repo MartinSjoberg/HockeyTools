@@ -399,7 +399,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   const languageData = seo.languages?.[language];
   const metaKey = page.category === "home" ? "home" : page.category;
   const title = languageData?.titles?.[page.key];
-  const description = languageData?.[metaKey]?.description;
+  const description = languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
 
   if (!title) throw new Error(`Missing localized title for ${page.key} (${language}).`);
   if (!description) throw new Error(`Missing localized description for ${metaKey} (${language}).`);

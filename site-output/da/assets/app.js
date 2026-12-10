@@ -125,7 +125,7 @@
       const node = walker.currentNode;
       if (
         node.textContent.trim() &&
-        !node.parentElement.closest("script, style, select, [data-hockey-measurement-output]")
+        !node.parentElement.closest("script, style, select, [data-hockey-measurement-output], [data-no-translate]")
       ) nodes.push(node);
     }
     nodes.forEach((node) => {
@@ -659,8 +659,8 @@
         "Free, practical calculators and guides for players, parents and coaches. Get a useful starting point in under a minute.": "Gratis, praktiske kalkulatorer og guider for spillere, foreldre og trenere. Få et nyttig utgangspunkt på under ett minutt.",
         "Practical hockey equipment guides": "Praktiske guider om hockeyutstyr",
         "Make informed choices about hockey equipment.": "Ta mer veloverveide valg av hockeyutstyr.",
-        "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Gratis kalkulatorer og praktiske guider hjelper spillere, foreldre og trenere med å finne et utgangspunkt for kølleflex, køllelengde, skøytesliping og skøyteprofilering.",
-        "Calculate stick flex": "Beregn kølleflex", "Explore skate profiling": "Utforsk skøyteprofilering",
+        "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Gratis kalkulatorer og praktiske guider hjelper spillere, foreldre og trenere med å finne et utgangspunkt for køllens flex og lengde, skøytesliping og skøyteprofilering.",
+        "Calculate stick flex": "Beregn flexen på køllen", "Explore skate profiling": "Utforsk skøyteprofilering",
         "Free hockey tools and guides": "Gratis hockeyverktøy og guider", "Choose a practical starting point": "Finn et godt utgangspunkt",
         "Hockey Skate Profiling Guide": "Guide til skøyteprofilering",
         "Understand blade profiles, rocker, pitch and how to discuss a change with your skate technician.": "Lær om skøyteprofiler, rocker, pitch og hva du kan ta opp med skøytesliperen din.",
@@ -668,11 +668,11 @@
         "Clear guidance. No one-size-fits-all answers.": "Tydelige råd – ingen løsninger som passer alle.",
         "Every calculator gives a starting point, not a personal fitting. Compare small changes, consider comfort and technique, and ask a qualified coach or skate sharpener when unsure.": "Hver kalkulator gir et utgangspunkt, ikke en personlig tilpasning. Sammenlign små endringer, tenk på komfort og teknikk, og spør en kvalifisert trener eller skøytesliper hvis du er usikker.",
         "Read how we research recommendations and handle uncertainty.": "Les hvordan vi utarbeider anbefalinger og håndterer usikkerhet.",
-        "Guides for better-informed choices": "Guider for bedre informerte valg", "Go deeper on hockey equipment": "Lær mer om hockeyutstyr",
+        "Guides for better-informed choices": "Guider som hjelper deg med å ta gode valg", "Go deeper on hockey equipment": "Lær mer om hockeyutstyr",
         "Youth hockey stick sizing": "Størrelsesguide for ungdomskøller",
         "Compare stick length and flex considerations for young players.": "Sammenlign råd om køllelengde og flex for unge spillere.",
         "Read the youth sizing guide →": "Les størrelsesguiden for ungdomskøller →",
-        "Hockey stick flex by weight": "Hockeykøllens flex etter vekt",
+        "Hockey stick flex by weight": "Flex på hockeykøller etter vekt",
         "Use broad weight ranges as a starting reference, not a fixed rule.": "Bruk brede vektintervaller som utgangspunkt, ikke som en fast regel.",
         "View the flex chart →": "Se flexoversikten →",
         "5/8 vs 1/2 skate sharpening": "5/8 eller 1/2 ved skøytesliping",
@@ -691,23 +691,23 @@
         "About Hockey Tools": "Om Hockey Tools", "Practical information, sources and clear limitations": "Praktisk informasjon, kilder og tydelige begrensninger",
         "Hockey Tools is an independent educational resource edited by Martin Sjöberg, with Gabriel’s perspective from learning and playing hockey. Learn how we assess sources, explain uncertainty and keep recommendations in context.": "Hockey Tools er en uavhengig kunnskapsressurs redigert av Martin Sjöberg, med Gabriels perspektiv fra hockeyhverdagen. Les hvordan vi vurderer kilder, forklarer usikkerhet og setter anbefalingene i sammenheng.",
         "Our approach and authors →": "Vår metode og våre skribenter →",
-        "Start with stick flex": "Start med kølleflex",
+        "Start with stick flex": "Start med flex på hockeykøllen",
         "Three free tools": "Tre gratis verktøy", "Build a better setup": "Bygg et bedre oppsett",
         "Made for every bench": "For alle spillere", "Useful advice, not gear jargon.": "Nyttige råd, uten utstyrsjargon.",
         "Every result is a starting point. Comfort, confidence and ice time matter more than a perfect number. Test small changes and ask a qualified skate sharpener or coach when in doubt.": "Hvert resultat er et utgangspunkt. Komfort, trygghet og tid på isen er viktigere enn et perfekt tall. Test små endringer, og spør en kvalifisert skøytesliper eller trener hvis du er usikker.",
         "Youth players": "Ungdomsspillere", "Adult recreational players": "Voksne mosjonsspillere",
         "Competitive players": "Konkurransespillere", "Parents": "Foreldre", "Hockey coaches": "Hockeytrenere",
-        "Find a practical starting flex based on weight, position and playing style.": "Finn en praktisk startflex basert på vekt, posisjon og spillestil.",
-        "Learn where your stick should reach in skates and in shoes.": "Lær hvor høyt køllen bør nå med skøyter og sko.",
-        "Choose a starting hollow for grip, glide, weight and ice conditions.": "Velg en startslipeprofil ut fra grep, glid, vekt og isforhold.",
-        "Hockey Stick Flex Calculator": "Kalkulator for hockeykølleflex",
+        "Find a practical starting flex based on weight, position and playing style.": "Finn et godt utgangspunkt for flex på hockeykøllen ut fra vekt, posisjon og spillestil.",
+        "Learn where your stick should reach in skates and in shoes.": "Se hvor høyt køllen bør nå, både med skøyter på og med vanlige sko.",
+        "Choose a starting hollow for grip, glide, weight and ice conditions.": "Velg en sliperadius som utgangspunkt, med tanke på grep, glid, spillerens vekt og isforhold.",
+        "Hockey Stick Flex Calculator": "Flexkalkulator for hockeykøller",
         "Hockey Stick Length Calculator": "Kalkulator for hockeykøllelengde",
         "Skate Sharpening Guide": "Guide til skøytesliping", "Calculate flex →": "Beregn flex →",
         "Find stick length →": "Finn køllelengde →", "Choose a hollow →": "Velg slipeprofil →"
       },
       flex: {
         "Free hockey equipment calculator": "Gratis kalkulator for hockeyutstyr",
-        "Hockey Stick Flex Calculator": "Kalkulator for hockeykølleflex",
+        "Hockey Stick Flex Calculator": "Flexkalkulator for hockeykøller",
         "Wondering what flex hockey stick you should use? Enter your details to get a recommended flex, practical range and an explanation you can use when shopping.": "Lurer du på hvilken flex du bør bruke? Skriv inn opplysningene dine for å få anbefalt flex, et praktisk intervall og en forklaring du kan bruke når du handler.",
         "Find your starting point": "Finn utgangspunktet ditt", "What flex hockey stick should I use?": "Hvilken flex bør jeg bruke?",
         "Stick flex describes how much a shaft bends under load. The right flex helps you load shots without sacrificing accuracy, puck control or comfort. This hockey stick flex calculator combines the traditional weight-based rule with height, age group, skill level and playing style.": "Kølleflex beskriver hvor mye skaftet bøyer seg under belastning. Riktig flex gjør det lettere å lade skudd uten å ofre presisjon, puckkontroll eller komfort. Kalkulatoren kombinerer den tradisjonelle vektregelen med høyde, aldersgruppe, ferdighetsnivå og spillestil.",
@@ -760,21 +760,24 @@
     },
     da: {
       home: {
-        "Simple tools for better hockey gear decisions": "Enkle værktøjer til bedre hockeyudstyr",
-        "Choose hockey gear with confidence.": "Vælg hockeyudstyr med tillid.",
-        "Free, practical calculators and guides for players, parents and coaches. Get a useful starting point in under a minute.": "Gratis, praktiske beregnere og guides til spillere, forældre og trænere. Få et nyttigt udgangspunkt på under et minut.",
-        "Practical hockey equipment guides": "Praktiske guides til hockeyudstyr",
+        "Simple tools for better hockey gear decisions": "Enkle værktøjer til bedre beslutninger om hockeyudstyr",
+        "Choose hockey gear with confidence.": "Vælg hockeyudstyr på et oplyst grundlag.",
+        "Free, practical calculators and guides for players, parents and coaches. Get a useful starting point in under a minute.": "Gratis beregnere og praktiske vejledninger hjælper spillere, forældre og trænere med at finde et godt udgangspunkt på under et minut.",
+        "Practical hockey equipment guides": "Praktiske vejledninger om hockeyudstyr",
         "Make informed choices about hockey equipment.": "Træf velovervejede valg af hockeyudstyr.",
-        "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Gratis beregnere og praktiske guides hjælper spillere, forældre og trænere med at finde et udgangspunkt for stavflex, stavlængde, skøjteslibning og skøjteprofilering.",
+        "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Gratis beregnere og praktiske vejledninger hjælper spillere, forældre og trænere med at finde et godt udgangspunkt for stavens flex og længde samt slibning og profilering af skøjter.",
         "Calculate stick flex": "Beregn stavflex", "Explore skate profiling": "Se guiden til skøjteprofilering",
-        "Free hockey tools and guides": "Gratis hockeyværktøjer og guides", "Choose a practical starting point": "Find et praktisk udgangspunkt",
+        "Free hockey tools and guides": "Gratis hockeyværktøjer og vejledninger", "Choose a practical starting point": "Find et godt udgangspunkt",
+        "Find a practical starting flex based on weight, position and playing style.": "Find et godt udgangspunkt for stavens flex ud fra vægt, position og spillestil.",
+        "Learn where your stick should reach in skates and in shoes.": "Se, hvor staven bør nå, når du har skøjter eller sko på.",
+        "Choose a starting hollow for grip, glide, weight and ice conditions.": "Find en passende sliberadius med hensyn til greb, glid, spillerens vægt og isforhold.",
         "Hockey Skate Profiling Guide": "Guide til skøjteprofilering",
         "Understand blade profiles, rocker, pitch and how to discuss a change with your skate technician.": "Lær om skøjteprofiler, rocker og pitch, og få hjælp til at tale med din skøjtesliber om ændringer.",
         "Made for players, parents and coaches": "Til spillere, forældre og trænere",
-        "Clear guidance. No one-size-fits-all answers.": "Tydelig vejledning – ingen løsninger, der passer til alle.",
-        "Every calculator gives a starting point, not a personal fitting. Compare small changes, consider comfort and technique, and ask a qualified coach or skate sharpener when unsure.": "Hver beregner giver et udgangspunkt, ikke en personlig tilpasning. Sammenlign små ændringer, tænk på komfort og teknik, og spørg en kvalificeret træner eller skøjtesliber, hvis du er i tvivl.",
-        "Read how we research recommendations and handle uncertainty.": "Læs, hvordan vi undersøger anbefalinger og håndterer usikkerhed.",
-        "Guides for better-informed choices": "Guides til bedre informerede valg", "Go deeper on hockey equipment": "Dyk dybere ned i hockeyudstyr",
+        "Clear guidance. No one-size-fits-all answers.": "Klare råd uden løsninger, der skal passe til alle.",
+        "Every calculator gives a starting point, not a personal fitting. Compare small changes, consider comfort and technique, and ask a qualified coach or skate sharpener when unsure.": "Beregnerne giver et udgangspunkt, men erstatter ikke individuel vejledning. Prøv små ændringer, tag hensyn til komfort og teknik, og spørg en kvalificeret træner eller en fagperson med erfaring i skøjteslibning, hvis du er i tvivl.",
+        "Read how we research recommendations and handle uncertainty.": "Læs, hvordan vi undersøger anbefalingerne og beskriver usikkerheden.",
+        "Guides for better-informed choices": "Vejledninger til velovervejede valg", "Go deeper on hockey equipment": "Læs mere om hockeyudstyr",
         "Youth hockey stick sizing": "Størrelsesguide til ungdomsstave",
         "Compare stick length and flex considerations for young players.": "Sammenlign anbefalinger om stavlængde og flex til unge spillere.",
         "Read the youth sizing guide →": "Læs størrelsesguiden til ungdomsstave →",
@@ -787,15 +790,15 @@
         "Common questions": "Ofte stillede spørgsmål", "Hockey equipment FAQs": "Ofte stillede spørgsmål om hockeyudstyr",
         "How do I choose hockey stick flex?": "Hvordan vælger jeg flex på en hockeystav?",
         "Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible.": "Brug vægten som ét udgangspunkt, og tag også højde for styrke, alder, skudstil og stavens endelige længde. Prøv om muligt en lidt blødere eller stivere flex.",
-        "Use the flex calculator.": "Beregn flex med beregneren.",
+        "Use the flex calculator.": "Prøv flexberegneren.",
         "How long should a hockey stick be?": "Hvor lang skal en hockeystav være?",
-        "There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting.": "Der findes ikke én længde, der passer til alle. Kontrollér staven i din normale skøjtestilling, og tag højde for bladkontakt, position og komfort, før du afkorter den.",
-        "Estimate a starting length.": "Beregn en omtrentlig længde.",
+        "There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting.": "Der findes ikke én længde, der passer til alle. Kontrollér staven i din normale skøjtestilling, og tag højde for klingens kontakt med isen, position og komfort, før du afkorter den.",
+        "Estimate a starting length.": "Beregn en vejledende stavlængde.",
         "What is the difference between skate sharpening and profiling?": "Hvad er forskellen på skøjteslibning og profilering?",
-        "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": "Slibning laver hulslibningen mellem skøjtens kanter. Profilering former skøjtens rocker og kontaktflade på langs. De påvirker forskellige dele af skøjtens følelse.",
+        "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": "Slibning skaber den konkave rille mellem skøjtens to skær. Profilering former skøjtejernets kurve på langs og kontaktfladen mod isen. De to ændringer påvirker skøjten forskelligt.",
         "Read the profiling guide": "Læs guiden om skøjteprofilering", "the sharpening guide": "guiden om skøjteslibning",
         "About Hockey Tools": "Om Hockey Tools", "Practical information, sources and clear limitations": "Praktisk viden, kilder og tydelige begrænsninger",
-        "Hockey Tools is an independent educational resource edited by Martin Sjöberg, with Gabriel’s perspective from learning and playing hockey. Learn how we assess sources, explain uncertainty and keep recommendations in context.": "Hockey Tools er en uafhængig vidensressource redigeret af Martin Sjöberg med Gabriels perspektiv fra hockeyhverdagen. Læs, hvordan vi vurderer kilder, forklarer usikkerhed og sætter anbefalingerne i perspektiv.",
+        "Hockey Tools is an independent educational resource edited by Martin Sjöberg, with Gabriel’s perspective from learning and playing hockey. Learn how we assess sources, explain uncertainty and keep recommendations in context.": "Hockey Tools er en uafhængig vidensressource, som redigeres af Martin Sjöberg. Gabriel bidrager med perspektiver fra sin egen læring og erfaring med hockey. Læs, hvordan vi vurderer kilder, forklarer usikkerhed og sætter anbefalingerne i den rette sammenhæng.",
         "Our approach and authors →": "Vores metode og skribenter →",
         "Start with stick flex": "Start med stavflex", "Three free tools": "Tre gratis værktøjer", "Build a better setup": "Skab et bedre setup",
         "Made for every bench": "Til alle spillere", "Useful advice, not gear jargon.": "Nyttige råd uden udstyrsjargon.",
@@ -850,15 +853,18 @@
         "Free, practical calculators and guides for players, parents and coaches. Get a useful starting point in under a minute.": "Ilmaiset, käytännölliset laskurit ja oppaat pelaajille, vanhemmille ja valmentajille. Löydä hyvä lähtökohta alle minuutissa.",
         "Practical hockey equipment guides": "Käytännön oppaita jääkiekkovarusteista",
         "Make informed choices about hockey equipment.": "Tee harkittuja valintoja jääkiekkovarusteista.",
-        "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Ilmaiset laskurit ja käytännön oppaat auttavat pelaajia, vanhempia ja valmentajia löytämään lähtökohdan mailan flexille ja pituudelle sekä luistinten teroitukselle ja profiloinnille.",
+        "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Ilmaiset laskurit ja käytännönläheiset oppaat auttavat pelaajia, vanhempia ja valmentajia löytämään sopivan lähtökohdan mailan flexille ja pituudelle sekä luistinten teroitukselle ja profiloinnille.",
         "Calculate stick flex": "Laske mailan flex", "Explore skate profiling": "Tutustu luistinten profilointiin",
         "Free hockey tools and guides": "Ilmaiset jääkiekkotyökalut ja oppaat", "Choose a practical starting point": "Löydä käytännöllinen lähtökohta",
+        "Find a practical starting flex based on weight, position and playing style.": "Määritä sopiva flexin lähtöarvo pelaajan painon, pelipaikan ja pelityylin perusteella.",
+        "Learn where your stick should reach in skates and in shoes.": "Katso, mille korkeudelle mailan pitäisi ulottua luistimet jalassa tai kengissä.",
+        "Choose a starting hollow for grip, glide, weight and ice conditions.": "Valitse alustava teroitusuran säde pidon, luiston, painon ja jääolosuhteiden perusteella.",
         "Hockey Skate Profiling Guide": "Jääkiekkoluistinten profilointiopas",
         "Understand blade profiles, rocker, pitch and how to discuss a change with your skate technician.": "Tutustu teräprofiileihin, rockeriin ja pitch-kulmaan sekä siihen, miten voit keskustella muutoksista luistinhuoltajan kanssa.",
         "Made for players, parents and coaches": "Pelaajille, vanhemmille ja valmentajille",
         "Clear guidance. No one-size-fits-all answers.": "Selkeää opastusta ilman kaikille sopivia yleisratkaisuja.",
-        "Every calculator gives a starting point, not a personal fitting. Compare small changes, consider comfort and technique, and ask a qualified coach or skate sharpener when unsure.": "Jokainen laskuri antaa lähtökohdan, ei henkilökohtaista sovitusta. Vertaa pieniä muutoksia, huomioi mukavuus ja tekniikka ja kysy tarvittaessa neuvoa pätevältä valmentajalta tai luistinten teroittajalta.",
-        "Read how we research recommendations and handle uncertainty.": "Lue, miten tutkimme suosituksia ja käsittelemme epävarmuutta.",
+        "Every calculator gives a starting point, not a personal fitting. Compare small changes, consider comfort and technique, and ask a qualified coach or skate sharpener when unsure.": "Laskurin tulos on suuntaa antava eikä korvaa henkilökohtaista sovitusta. Kokeile pieniä muutoksia, huomioi mukavuus ja tekniikka sekä kysy tarvittaessa neuvoa pätevältä valmentajalta tai teroittajalta.",
+        "Read how we research recommendations and handle uncertainty.": "Lue, miten laadimme suositukset ja kerromme niihin liittyvästä epävarmuudesta.",
         "Guides for better-informed choices": "Oppaita harkittuihin valintoihin", "Go deeper on hockey equipment": "Tutustu jääkiekkovarusteisiin syvemmin",
         "Youth hockey stick sizing": "Nuorten jääkiekkomailojen koko-opas",
         "Compare stick length and flex considerations for young players.": "Vertaa nuorten pelaajien mailan pituutta ja flexiä koskevia suosituksia.",
@@ -872,15 +878,15 @@
         "Common questions": "Usein kysyttyä", "Hockey equipment FAQs": "Usein kysyttyä jääkiekkovarusteista",
         "How do I choose hockey stick flex?": "Miten valitsen jääkiekkomailan flexin?",
         "Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible.": "Käytä painoa yhtenä lähtökohtana ja huomioi myös voima, ikä, laukaisutyyli sekä mailan lopullinen pituus. Kokeile mahdollisuuksien mukaan hieman pehmeämpää tai jäykempää flexiä.",
-        "Use the flex calculator.": "Laske flex laskurilla.",
+        "Use the flex calculator.": "Kokeile flex-laskuria.",
         "How long should a hockey stick be?": "Kuinka pitkä jääkiekkomailan tulisi olla?",
         "There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting.": "Kaikille sopivaa yhtä pituutta ei ole. Tarkista maila tavallisessa luisteluasennossasi ja huomioi lavan kosketus jäähän, pelipaikka ja mukavuus ennen lyhentämistä.",
-        "Estimate a starting length.": "Arvioi sopiva lähtöpituus.",
+        "Estimate a starting length.": "Arvioi sopiva mailan lähtöpituus.",
         "What is the difference between skate sharpening and profiling?": "Mitä eroa on luistinten teroituksella ja profiloinnilla?",
-        "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": "Teroituksessa muodostetaan terän reunanurien välinen ura. Profiloinnissa muokataan terän pituussuuntaista rockeria ja kosketusaluetta. Ne vaikuttavat luistimen tuntumaan eri tavoin.",
-        "Read the profiling guide": "Lue profilointiopas", "the sharpening guide": "teroittamisen opas",
+        "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": "Teroitus muodostaa terän poikkisuuntaisen uran ja sen reunat. Profilointi muuttaa terän pituussuuntaista kaarta eli rockeria sekä terän kosketusaluetta jäähän. Nämä vaikuttavat luistimen tuntumaan eri tavoin.",
+        "Read the profiling guide": "Lue profilointiopas", "the sharpening guide": "teroitusopas",
         "About Hockey Tools": "Tietoa Hockey Toolsista", "Practical information, sources and clear limitations": "Käytännön tietoa, lähteitä ja selkeät rajoitukset",
-        "Hockey Tools is an independent educational resource edited by Martin Sjöberg, with Gabriel’s perspective from learning and playing hockey. Learn how we assess sources, explain uncertainty and keep recommendations in context.": "Hockey Tools on Martin Sjöbergin toimittama riippumaton tietosivusto, jossa näkyy myös Gabrielin näkökulma jääkiekon oppimiseen ja pelaamiseen. Lue, miten arvioimme lähteitä, selitämme epävarmuuksia ja asetamme suositukset oikeaan yhteyteen.",
+        "Hockey Tools is an independent educational resource edited by Martin Sjöberg, with Gabriel’s perspective from learning and playing hockey. Learn how we assess sources, explain uncertainty and keep recommendations in context.": "Hockey Tools on riippumaton tietosivusto, jota Martin Sjöberg toimittaa. Gabriel tuo sisältöön näkökulmaa jääkiekon oppimiseen ja pelaamiseen. Lue, miten arvioimme lähteitä, kerromme suosituksiin liittyvästä epävarmuudesta ja asetamme ne oikeaan asiayhteyteen.",
         "Our approach and authors →": "Menetelmämme ja kirjoittajamme →",
         "Start with stick flex": "Aloita mailan flexistä", "Three free tools": "Kolme ilmaista työkalua", "Build a better setup": "Rakenna parempi varustus",
         "Made for every bench": "Kaikille pelaajille", "Useful advice, not gear jargon.": "Hyödyllisiä neuvoja ilman varustejargonia.",
@@ -1047,6 +1053,349 @@
     const activePageKey = pageKey(pageOverride);
     let translated = null;
     const addedCopy = {
+      "Bauer Stick Flex Chart": {
+        sv: "Bauer flexguide för hockeyklubbor",
+        fr: "Tableau du flex des crosses Bauer",
+        de: "Bauer-Flex-Tabelle für Hockeyschläger"
+      },
+      "Best Skate Hollow for Beginners": {
+        sv: "Bästa skålradien för nybörjare",
+        fr: "Quel creux d’affûtage choisir quand on débute ?",
+        de: "Der beste Hohlschliff für Anfänger"
+      },
+      "Best Hockey Stick Flex by Weight": {
+        sv: "Hockeyklubbans flex efter spelarens vikt",
+        fr: "Flex de crosse selon le poids du joueur",
+        de: "Hockeyschläger-Flex nach Körpergewicht"
+      },
+      "CCM Stick Flex Chart": {
+        sv: "CCM:s flexguide för hockeyklubbor",
+        fr: "Tableau des flex de crosses CCM",
+        de: "CCM-Flex-Tabelle für Hockeyschläger"
+      },
+      "Hockey Stick Cutting Guide": {
+        sv: "Guide: så kapar du hockeyklubban",
+        fr: "Guide pour raccourcir une crosse de hockey",
+        de: "Ratgeber zum Kürzen eines Hockeyschlägers"
+      },
+      "How Long Should My Hockey Stick Be?": {
+        sv: "Hur lång ska hockeyklubban vara?",
+        fr: "Quelle longueur choisir pour une crosse de hockey ?",
+        de: "Wie lang sollte ein Hockeyschläger sein?"
+      },
+      "Youth Hockey Stick Sizing Guide": {
+        sv: "Storleksguide för ungdomsklubbor",
+        fr: "Guide des tailles de crosses de hockey pour les jeunes",
+        de: "Größenratgeber für Jugend-Hockeyschläger"
+      },
+      "A better setup": {
+        sv: "En bättre utrustning",
+        no: "Et bedre oppsett",
+        da: "Det rette hockeyudstyr",
+        fi: "Parempi varustus",
+        fr: "Une meilleure configuration",
+        de: "Eine bessere Ausrüstung"
+      },
+      "Build your hockey setup in four steps": {
+        sv: "Bygg din hockeyutrustning i fyra steg",
+        no: "Bygg hockeyutstyret ditt i fire steg",
+        da: "Sammensæt dit hockeyudstyr i fire trin",
+        fi: "Kokoa itsellesi sopiva jääkiekkovarustus neljässä vaiheessa",
+        fr: "Construisez votre équipement de hockey en quatre étapes",
+        de: "Stelle deine Hockeyausrüstung in vier Schritten zusammen"
+      },
+      "Four-step process for stick flex, stick length, skate sharpening and skate profiling": {
+        sv: "Fyra steg för klubbflex, klubblängd, skridskoslipning och skridskoprofilering",
+        no: "Fire steg for kølleflex, køllelengde, skøytesliping og skøyteprofilering",
+        da: "Fire trin for stavflex, stavlængde, skøjteslibning og skøjteprofilering",
+        fi: "Nelivaiheinen prosessi mailan flexille, pituudelle, luistinten teroitukselle ja profiloinnille",
+        fr: "Processus en quatre étapes pour le flex, la longueur de crosse, l’affûtage et le profilage des patins",
+        de: "Vier Schritte für Schläger-Flex, Schlägerlänge, Schlittschuhschliff und Profilierung"
+      },
+      "Choose stick flex": { sv: "Välj klubbflex", no: "Velg flex på hockeykøllen", da: "Vælg stavflex", fi: "Valitse mailan flex", fr: "Choisir le flex de crosse", de: "Schläger-Flex wählen" },
+      "Balance load, control and shooting style.": { sv: "Balansera laddning, kontroll och skottstil.", no: "Balanser belastning, kontroll og skuddstil.", da: "Balancer belastning, kontrol og skudstil.", fi: "Tasapainota kuormitus, hallinta ja laukaisutyyli.", fr: "Équilibrez chargement, contrôle et style de tir.", de: "Lasteigenschaft, Kontrolle und Schussstil ausbalancieren." },
+      "Find stick length": { sv: "Välj klubblängd", no: "Finn køllelengde", da: "Find stavlængde", fi: "Valitse mailan pituus", fr: "Trouver la longueur de crosse", de: "Schlägerlänge finden" },
+      "Check reach and blade contact in your stance.": { sv: "Kontrollera räckvidd och bladkontakt i din hållning.", no: "Kontroller rekkevidde og jernkontakt i skøytestillingen.", da: "Kontrollér rækkevidde og klingekontakt i din holdning.", fi: "Tarkista ulottuvuus ja terän kosketus omassa asennossa.", fr: "Vérifiez la portée et le contact de la lame dans votre posture.", de: "Reichweite und Kufenkontakt in deiner Haltung prüfen." },
+      "Select skate sharpening": { sv: "Välj skridskoslipning", no: "Velg skøytesliping", da: "Vælg skøjteslibning", fi: "Valitse luistinten teroitus", fr: "Choisir l’affûtage des patins", de: "Schlittschuhschliff wählen" },
+      "Choose a starting hollow for grip and glide.": { sv: "Välj en startskålradie för grepp och glid.", no: "Velg en sliperadius som utgangspunkt, med tanke på grep og glid.", da: "Vælg en startprofil for greb og glid.", fi: "Valitse lähtöura pidolle ja luistolle.", fr: "Choisissez un rayon de départ pour l’accroche et la glisse.", de: "Wähle einen Ausgangs-Hohlschliff für Grip und Gleiten." },
+      "Understand skate profiling": { sv: "Förstå skridskoprofilering", no: "Forstå skøyteprofilering", da: "Forstå skøjteprofilering", fi: "Ymmärrä luistinprofilointi", fr: "Comprendre le profilage des patins", de: "Schlittschuhprofilierung verstehen" },
+      "Review rocker, pitch and blade contact.": { sv: "Granska rocker, pitch och bladkontakt.", no: "Gå gjennom rocker, pitch og jernkontakt.", da: "Gennemgå rocker, pitch og klingekontakt.", fi: "Tarkista rocker, pitch ja terän kosketus.", fr: "Passez en revue le rocker, le pitch et le contact de lame.", de: "Rocker, Pitch und Kufenkontakt prüfen." },
+      "See the fit": { sv: "Se passformen", no: "Se passformen", da: "Se pasformen", fi: "Katso istuvuus", fr: "Voir l’ajustement", de: "Die Passform sehen" },
+      "Check the stick in a natural stance": { sv: "Kontrollera klubban i en naturlig hållning", no: "Kontroller køllen i en naturlig stilling", da: "Kontrollér staven i en naturlig holdning", fi: "Tarkista maila luonnollisessa asennossa", fr: "Vérifiez la crosse dans une posture naturelle", de: "Prüfe den Schläger in natürlicher Haltung" },
+      "Stick length check with skates on and the blade flat on the ice": { sv: "Kontroll av klubblängd med skridskorna på och bladet platt mot isen", no: "Kontroll av køllelengde med skøyter på og bladet flatt mot isen", da: "Kontrol af stavlængde med skøjter på og bladet plant mod isen", fi: "Mailan pituuden tarkistus luistimet jalassa ja terä tasaisesti jäätä vasten", fr: "Contrôle de la longueur avec les patins aux pieds et la lame à plat sur la glace", de: "Schlägerlängenprüfung mit Schlittschuhen und flach aufliegender Kufe" },
+      "Nose": { sv: "Näsa", no: "Nese", da: "Næse", fi: "Nenään", fr: "Nez", de: "Nase" },
+      "Chin": { sv: "Haka", no: "Hake", da: "Hage", fi: "Leukaan", fr: "Menton", de: "Kinn" },
+      "Flat blade contact": { sv: "Platt bladkontakt", no: "Flat jernkontakt", da: "Plan klingekontakt", fi: "Terän tasainen kosketus", fr: "Contact de lame à plat", de: "Flache Kufenauflage" },
+      "Skates on: check chin and blade": { sv: "Skridskor på: kontrollera haka och blad", no: "Med skøyter på: kontroller hake og jern", da: "Med skøjter på: kontrollér hage og klinge", fi: "Luistimet päällä: tarkista leuka ja terä", fr: "Avec les patins : vérifiez menton et lame", de: "Mit Schlittschuhen: Kinn und Kufe prüfen" },
+      "With skates on, many players start near the chin or slightly toward the nose. The blade should sit naturally on the ice.": { sv: "Med skridskor på börjar många spelare vid hakan eller något närmare näsan. Bladet ska ligga naturligt mot isen.", no: "Med skøyter på starter mange spillere ved haken eller litt mot nesen. Jernet bør ligge naturlig på isen.", da: "Med skøjter på starter mange spillere ved hagen eller lidt mod næsen. Klingen bør hvile naturligt på isen.", fi: "Luistimet jalassa monet pelaajat aloittavat leuan tasolta tai hieman nenän suunnasta. Terän tulee olla luonnollisesti jäässä.", fr: "Avec les patins, beaucoup de joueurs commencent près du menton ou légèrement vers le nez. La lame doit reposer naturellement sur la glace.", de: "Mit Schlittschuhen beginnen viele Spieler am Kinn oder etwas näher zur Nase. Die Kufe sollte natürlich auf dem Eis liegen." },
+      "Three stick length checkpoints for control, stance and reach": { sv: "Tre kontrollpunkter för klubbens längd: kontroll, hållning och räckvidd", no: "Tre kontrollpunkter for køllelengde: kontroll, stilling og rekkevidde", da: "Tre kontrolpunkter for stavlængde: kontrol, holdning og rækkevidde", fi: "Kolme mailan pituuden tarkistuspistettä: hallinta, asento ja ulottuvuus", fr: "Trois points de contrôle pour la longueur : contrôle, posture et portée", de: "Drei Prüfpunkte für die Schlägerlänge: Kontrolle, Haltung und Reichweite" },
+      "Blade": { sv: "Blad", no: "Jern", da: "Klinge", fi: "Terä", fr: "Lame", de: "Kufe" },
+      "Flat and stable": { sv: "Plant och stabilt", no: "Flatt og stabilt", da: "Plant og stabilt", fi: "Tasainen ja vakaa", fr: "Plate et stable", de: "Flach und stabil" },
+      "Stance": { sv: "Hållning", no: "Stilling", da: "Holdning", fi: "Asento", fr: "Posture", de: "Haltung" },
+      "Hands feel natural": { sv: "Händerna känns naturliga", no: "Hendene føles naturlige", da: "Hænderne føles naturlige", fi: "Kädet tuntuvat luonnollisilta", fr: "Les mains sont naturelles", de: "Hände fühlen sich natürlich an" },
+      "Top": { sv: "Topp", no: "Topp", da: "Top", fi: "Yläpää", fr: "Sommet", de: "Oberseite" },
+      "Control or reach": { sv: "Kontroll eller räckvidd", no: "Kontroll eller rekkevidde", da: "Kontrol eller rækkevidde", fi: "Hallinta tai ulottuvuus", fr: "Contrôle ou portée", de: "Kontrolle oder Reichweite" },
+      "Three checks before cutting": { sv: "Tre kontroller före kapning", no: "Tre kontroller før kapp", da: "Tre kontroller før kapning", fi: "Kolme tarkistusta ennen katkaisua", fr: "Trois vérifications avant de couper", de: "Drei Prüfungen vor dem Kürzen" },
+      "Confirm blade contact, skating posture and puck control before a permanent cut. The preferred top position can differ by position and preference.": {       sv: "Kontrollera bladkontakt, skridskohållning och puckkontroll innan permanent kapning. Önskad toppnivå kan skilja sig åt efter position och preferens.", no: "Bekreft jernkontakt, skøytestilling og puckkontroll før en permanent kapping. Ønsket toppnivå kan variere etter posisjon og preferanse.", da: "Bekræft klingekontakt, skøjteholdning og puckkontrol før en permanent kapning. Den foretrukne topposition kan variere efter position og præference.", fi: "Varmista terän kosketus, luisteluasento ja kiekonhallinta ennen pysyvää katkaisua. Haluttu yläpään korkeus voi vaihdella pelipaikan ja mieltymyksen mukaan.", fr: "Confirmez le contact de lame, la posture de patinage et le contrôle de la rondelle avant une coupe définitive. La position souhaitée varie selon le poste et les préférences.", de: "Prüfe Kufenkontakt, Skating-Haltung und Puckkontrolle vor dem endgültigen Kürzen. Die bevorzugte Oberseite variiert je nach Position und Vorliebe." },
+      "See how flex works": {
+        sv: "Se hur flexen fungerar", no: "Se hvordan flex fungerer", da: "Se hvordan flex fungerer",
+        fi: "Näe miten flex toimii", fr: "Voir comment fonctionne le flex", de: "So funktioniert der Flex"
+      },
+      "Load, bend and final stick length": {
+        sv: "Belastning, böjning och slutlig klubblängd", no: "Belastning, bøying og endelig køllelengde", da: "Belastning, bøjning og endelig stavlængde",
+        fi: "Kuormitus, taivutus ja lopullinen mailan pituus", fr: "Charge, flexion et longueur finale de crosse", de: "Belastung, Biegung und endgültige Schlägerlänge"
+      },
+      "Shaft load, flex and final length work together. A shorter stick usually feels stiffer even when the printed flex stays the same.": {
+        sv: "Skaftets belastning, flex och slutliga längd samverkar. En kortare klubba känns vanligtvis styvare även när tryckt flex är densamma.",
+        no: "Skaftbelastning, flex og endelig lengde virker sammen. En kortere kølle føles vanligvis stivere selv når angitt flex er uendret.",
+        da: "Skaftbelastning, flex og endelig længde virker sammen. En kortere stav føles normalt stivere, selv når den trykte flex er den samme.",
+        fi: "Varren kuormitus, flex ja lopullinen pituus vaikuttavat yhdessä. Lyhyempi maila tuntuu yleensä jäykemmältä, vaikka painettu flex-arvo pysyy samana.",
+        fr: "Charge du shaft, flex et longueur finale agissent ensemble. Une crosse plus courte paraît généralement plus rigide même si le flex indiqué reste le même.",
+        de: "Schaftbelastung, Flex und endgültige Länge wirken zusammen. Ein kürzerer Schläger fühlt sich meist steifer an, auch wenn der angegebene Flex unverändert bleibt."
+      },
+      "See the difference": {
+        sv: "Se skillnaden", no: "Se forskjellen", da: "Se forskellen",
+        fi: "Näe ero", fr: "Voir la différence", de: "Den Unterschied sehen"
+      },
+      "5/8 inch and 1/2 inch side by side": {
+        sv: "5/8 tum och 1/2 tum sida vid sida", no: "5/8 tomme og 1/2 tomme side ved side", da: "5/8 tomme og 1/2 tomme side om side",
+        fi: "5/8 tuumaa ja 1/2 tuumaa rinnakkain", fr: "5/8 pouce et 1/2 pouce côte à côte", de: "5/8 Zoll und 1/2 Zoll nebeneinander"
+      },
+      "1/2 inch cuts a deeper groove for more edge bite. 5/8 inch leaves a shallower groove for smoother glide.": {
+        sv: "1/2 tum ger ett djupare spår för mer kantbett. 5/8 tum ger ett grundare spår för jämnare glid.",
+        no: "1/2 tomme lager et dypere spor for mer kantgrep. 5/8 tomme gir et grunnere spor for jevnere glid.",
+        da: "1/2 tomme skærer en dybere rille for mere kantgreb. 5/8 tomme efterlader en grundere rille for mere jævnt glid.",
+        fi: "1/2 tuumaa leikkaa syvemmän uran lisääntyneelle teräpitoisuudelle. 5/8 tuumaa jättää matalamman uran sujuvampaa luistoa varten.",
+        fr: "1/2 pouce crée une rainure plus profonde pour plus d’accroche. 5/8 pouce laisse une rainure moins profonde pour une glisse plus douce.",
+        de: "1/2 Zoll schneidet eine tiefere Rille für mehr Kantenbiss. 5/8 Zoll lässt eine flachere Rille für gleichmäßigeres Gleiten."
+      },
+      "See the factors": {
+        sv: "Se faktorerna", no: "Se faktorene", da: "Se faktorerne",
+        fi: "Näe tekijät", fr: "Voir les facteurs", de: "Die Faktoren ansehen"
+      },
+      "Weight is one part of the final flex": {
+        sv: "Vikt är bara en del av slutlig flex", no: "Vekt er bare en del av den endelige flexen", da: "Vægt er kun en del af den endelige flex",
+        fi: "Paino on vain osa lopullista flexiä", fr: "Le poids est seulement une partie du flex final", de: "Gewicht ist nur ein Teil des endgültigen Flex"
+      },
+      "Body weight gives a starting reference. Strength, playing style and final stick length adjust the flex you should test on ice.": {
+        sv: "Kroppsvikt ger en utgångspunkt. Styrka, spelstil och slutlig klubblängd påverkar vilken flex du bör testa på is.",
+        no: "Kroppsvekt gir et utgangspunkt. Styrke, spillestil og endelig køllelengde justerer hvilken flex du bør teste på is.",
+        da: "Kropsvægt giver et udgangspunkt. Styrke, spillestil og endelig stavlængde justerer den flex, du bør teste på is.",
+        fi: "Kehonpaino antaa lähtöviitteen. Voima, pelityyli ja lopullinen mailan pituus säätävät flexiä, jota kannattaa testata jäällä.",
+        fr: "Le poids du corps donne un point de départ. La force, le style de jeu et la longueur finale ajustent le flex à tester sur glace.",
+        de: "Das Körpergewicht gibt eine Ausgangsbasis. Kraft, Spielstil und endgültige Schlägerlänge beeinflussen den Flex, den du auf dem Eis testen solltest."
+      },
+      "Three profile concepts": {
+        sv: "Tre profilbegrepp",
+        no: "Tre profilbegreper",
+        da: "Tre profilbegreber",
+        fi: "Kolme profiilikäsitettä",
+        fr: "Trois concepts de profil",
+        de: "Drei Profilkonzepte"
+      },
+      "Side view of tighter and longer skate blade rockers": {
+        sv: "Sidovy av kortare och längre rocker på skridskoskenan",
+        no: "Sidevisning av kortere og lengre rocker på skøytejernet",
+        da: "Sidevisning af kortere og længere rocker på skøjtebladet",
+        fi: "Luistinterän lyhyemmän ja pitemmän rockerin sivukuva",
+        fr: "Vue latérale de rockers de lame plus serrés ou plus longs",
+        de: "Seitenansicht von engeren und längeren Rockern der Schlittschuhkufe"
+      },
+      "Rocker / side view": {
+        sv: "Rocker / sidovy",
+        no: "Rocker / sidevisning",
+        da: "Rocker / sidevisning",
+        fi: "Rocker / sivukuva",
+        fr: "Rocker / vue latérale",
+        de: "Rocker / Seitenansicht"
+      },
+      "Rocker is the side curve": {
+        sv: "Rocker är sidokurvan",
+        no: "Rocker er sidekurven",
+        da: "Rocker er sidekurven",
+        fi: "Rocker on sivukaari",
+        fr: "Le rocker est la courbe latérale",
+        de: "Der Rocker ist die Seitenkurve"
+      },
+      "A shorter, tighter rocker engages more quickly. A longer rocker leaves more blade in contact with the ice.": {
+        sv: "En kortare, mer välvd rocker engagerar kanterna snabbare. En längre rocker ger mer skenkontakt mot isen.",
+        no: "En kortere, mer buet rocker engasjerer kantene raskere. En lengre rocker gir mer jernkontakt med isen.",
+        da: "En kortere, mere buet rocker engagerer kanterne hurtigere. En længere rocker giver mere klingekontakt med isen.",
+        fi: "Lyhyempi, kaarevampi rocker tarttuu isoon nopeammin. Pidempi rocker pitää enemmän terää kosketuksissa jäähän.",
+        fr: "Un rocker plus court et plus serré engage les carres plus rapidement. Un rocker plus long laisse davantage de lame en contact avec la glace.",
+        de: "Ein kürzerer, engerer Rocker greift schneller an. Ein längerer Rocker lässt mehr Kufe mit dem Eis in Kontakt."
+      },
+      "Blade showing toe, middle and heel profile zones": {
+        sv: "Skena som visar profilzonerna för tå, mitt och häl",
+        no: "Skøytejern som viser profilsoner for tå, midt og hæl",
+        da: "Klinge som viser profilzonerne for tå, midte og hæl",
+        fi: "Terä, jossa näkyvät kärjen, keskiosan ja kantapään profiilivyöhykkeet",
+        fr: "Lame montrant les zones de profil pointe, milieu et talon",
+        de: "Kufe mit Profilzonen für Spitze, Mitte und Absatz"
+      },
+      "Toe": { sv: "Tå", no: "Tå", da: "Tå", fi: "Kärki", fr: "Pointe", de: "Spitze" },
+      "Middle": { sv: "Mitt", no: "Midt", da: "Midte", fi: "Keskiosa", fr: "Milieu", de: "Mitte" },
+      "Heel": { sv: "Häl", no: "Hæl", da: "Hæl", fi: "Takapää", fr: "Talon", de: "Absatz" },
+      "Profiles have zones": {
+        sv: "Profiler har zoner",
+        no: "Profiler har soner",
+        da: "Profiler har zoner",
+        fi: "Profiileissa on vyöhykkeitä",
+        fr: "Les profils ont des zones",
+        de: "Profile haben Zonen"
+      },
+      "Single, double, triple and quad profiles divide or describe the blade curve in different ways. The exact cut matters more than the name.": {
+        sv: "Single-, double-, triple- och quad-profiler beskriver skenans kurva på olika sätt. Det exakta snittet är viktigare än namnet.",
+        no: "Single-, double-, triple- og quad-profiler beskriver skøytejernets kurve på ulike måter. Det nøyaktige snittet betyr mer enn navnet.",
+        da: "Single-, double-, triple- og quadprofiler beskriver klingens kurve på forskellige måder. Det præcise snit er vigtigere end navnet.",
+        fi: "Yksi-, kaksi-, kolme- ja nelisädeiset profiilit kuvaavat terän kaarta eri tavoin. Tarkka leikkaus on tärkeämpi kuin nimi.",
+        fr: "Les profils simple, double, triple et quad décrivent la courbe de la lame différemment. La coupe exacte compte plus que le nom.",
+        de: "Einfach-, Doppel-, Dreifach- und Vierfachprofile beschreiben die Kufenkrümmung unterschiedlich. Der genaue Schnitt zählt mehr als der Name."
+      },
+      "Comparison of blade pitch and resulting fore or heel weight balance": {
+        sv: "Jämförelse av skenans pitch och balansen mellan tå och häl",
+        no: "Sammenligning av skøytejernets pitch og balansen mellom tå og hæl",
+        da: "Sammenligning af klingens pitch og balancen mellem tå og hæl",
+        fi: "Vertailee terän pitchiä ja painopisteen siirtymistä kärjen ja takapään välillä",
+        fr: "Comparaison du pitch de lame et de l’équilibre avant/arrière",
+        de: "Vergleich des Kufenpitchs und der Gewichtsverteilung zwischen Spitze und Absatz"
+      },
+      "Pitch changes balance": {
+        sv: "Pitch ändrar balansen",
+        no: "Pitch endrer balansen",
+        da: "Pitch ændrer balancen",
+        fi: "Pitch muuttaa tasapainoa",
+        fr: "Le pitch change l’équilibre",
+        de: "Pitch verändert die Balance"
+      },
+      "Pitch is a separate adjustment": {
+        sv: "Pitch är en separat inställning",
+        no: "Pitch er en egen justering",
+        da: "Pitch er en separat justering",
+        fi: "Pitch on erillinen säätö",
+        fr: "Le pitch est un réglage distinct",
+        de: "Pitch ist eine separate Einstellung"
+      },
+      "Pitch changes the blade angle in the holder. It can move balance and edge engagement without changing the profile name.": {
+        sv: "Pitch ändrar skenans lutning i hållaren. Det kan flytta balansen och kantengagemanget utan att profilnamnet ändras.",
+        no: "Pitch endrer skøytejernets vinkel i holderen. Det kan flytte balansen og kantkontakt uten at profilnavnet endres.",
+        da: "Pitch ændrer klingen vinkel i holderen. Det kan flytte balancen og kantindgrebet uden at profilnavnet ændres.",
+        fi: "Pitch muuttaa terän kulmaa pidikkeessä. Se voi siirtää tasapainoa ja terien käyttämistä muuttamatta profiilin nimeä.",
+        fr: "Le pitch change l’inclinaison de la lame dans le porte-lame. Il peut déplacer l’équilibre et l’engagement des carres sans changer le nom du profil.",
+        de: "Pitch verändert den Kufenwinkel im Holder. Er kann Balance und Kantenkontakt verschieben, ohne den Profilnamen zu ändern."
+      },
+      "Comparison of longitudinal profile, crosswise hollow and blade pitch": {
+        sv: "Jämförelse av längsgående profil, tvärgående skålradie och skenans pitch",
+        no: "Sammenligning av langsgående profil, tverrgående slipeprofil og skøytejernets pitch",
+        da: "Sammenligning af langsgående profil, tværgående skålradie og klingens pitch",
+        fi: "Pituussuuntaisen profiilin, poikittaisen uran ja terän pitchin vertailu",
+        fr: "Comparaison du profil longitudinal, du creux transversal et du pitch de lame",
+        de: "Vergleich von Längsprofil, Querhohlschliff und Kufenpitch"
+      },
+      "Profiling: toe to heel": {
+        sv: "Profilering: tå till häl",
+        no: "Profilering: tå til hæl",
+        da: "Profilering: tå til hæl",
+        fi: "Profilointi: kärjestä takapäähän",
+        fr: "Profilage : pointe à talon",
+        de: "Profilierung: Spitze bis Absatz"
+      },
+      "Hollow: across the blade": {
+        sv: "Skålradie: tvärs över skenan",
+        no: "Slipeprofil: på tvers over jernet",
+        da: "Skålradie: på tværs af klingen",
+        fi: "Ura: terän poikki",
+        fr: "Creux : sur la largeur de la lame",
+        de: "Hohlschliff: quer zur Kufe"
+      },
+      "Pitch adjusts the angle": {
+        sv: "Pitch ändrar vinkeln",
+        no: "Pitch justerer vinkelen",
+        da: "Pitch ændrer vinklen",
+        fi: "Pitch säätää kulmaa",
+        fr: "Le pitch ajuste l’angle",
+        de: "Pitch stellt den Winkel ein"
+      },
+      "Profiling is not sharpening": {
+        sv: "Profilering är inte slipning",
+        no: "Profilering er ikke sliping",
+        da: "Profilering er ikke slibning",
+        fi: "Profilointi ei ole teroitus",
+        fr: "Le profilage n’est pas l’affûtage",
+        de: "Profilierung ist nicht Schliff"
+      },
+      "Profiling shapes the blade from toe to heel. Hollow sharpening creates a groove across the blade. Pitch is the angle of the whole blade.": {
+        sv: "Profilering formar skenan från tå till häl. Slipning skapar ett spår tvärs över skenan. Pitch är hela skenans lutning.",
+        no: "Profilering former jernet fra tå til hæl. Sliping lager et spor på tvers over jernet. Pitch er hele jernets vinkel.",
+        da: "Profilering former klingen fra tå til hæl. Slibning laver en rille på tværs af klingen. Pitch er hele klingens vinkel.",
+        fi: "Profilointi muuttaa terän muotoa kärjestä takapäähän. Teroitus luo uran terän poikki. Pitch on koko terän kulma.",
+        fr: "Le profilage façonne la lame de la pointe au talon. L’affûtage crée une rainure sur la largeur de la lame. Le pitch est l’angle de toute la lame.",
+        de: "Profilierung formt die Kufe von der Spitze zum Absatz. Der Schliff erzeugt eine Rille quer über die Kufe. Pitch ist der Winkel der gesamten Kufe."
+      },
+      "Share Hockey Tools": {
+        sv: "Dela Hockey Tools",
+        no: "Del Hockey Tools",
+        da: "Del Hockey Tools",
+        fi: "Jaa Hockey Tools",
+        fr: "Partager Hockey Tools",
+        de: "Hockey Tools teilen"
+      },
+      "Embed the flex calculator": {
+        sv: "Bädda in flexkalkylatorn",
+        no: "Bygg inn flexkalkulatoren",
+        da: "Integrér flexberegneren",
+        fi: "Upota flexlaskuri",
+        fr: "Intégrer le calculateur de flex",
+        de: "Flex-Rechner einbetten"
+      },
+      "Add the interactive Hockey Tools flex calculator to your club or shop website. The embed includes a clickable logo and a link to hockeytools.org.": {
+        sv: "Lägg till Hockey Tools interaktiva flexkalkylator på din klubbs eller butiks webbplats. Inbäddningen innehåller en klickbar logotyp och en länk till hockeytools.org.",
+        no: "Legg den interaktive flexkalkulatoren fra Hockey Tools på klubbens eller butikkens nettsted. Innbetingen inneholder en klikkbar logo og en lenke til hockeytools.org.",
+        da: "Tilføj Hockey Tools' interaktive flexberegner på din klubs eller butiks hjemmeside. Integrationen indeholder et klikbart logo og et link til hockeytools.org.",
+        fi: "Lisää Hockey Toolsin interaktiivinen flexlaskuri seurasi tai kauppasi verkkosivuille. Upote sisältää klikattavan logon ja linkin osoitteeseen hockeytools.org.",
+        fr: "Ajoutez le calculateur de flex interactif de Hockey Tools au site de votre club ou magasin. L’intégration comprend un logo cliquable et un lien vers hockeytools.org.",
+        de: "Binden Sie den interaktiven Flex-Rechner von Hockey Tools auf der Website Ihres Vereins oder Geschäfts ein. Das Widget enthält ein anklickbares Logo und einen Link zu hockeytools.org."
+      },
+      "Copy and paste this code into your website:": {
+        sv: "Kopiera koden och klistra in den på din webbplats:",
+        no: "Kopier koden og lim den inn på nettstedet ditt:",
+        da: "Kopiér koden, og indsæt den på dit websted:",
+        fi: "Kopioi koodi ja liitä se verkkosivustollesi:",
+        fr: "Copiez ce code et collez-le sur votre site web :",
+        de: "Kopieren Sie diesen Code und fügen Sie ihn auf Ihrer Website ein:"
+      },
+      "Copy embed code": {
+        sv: "Kopiera inbäddningskod",
+        no: "Kopier innbyggingskode",
+        da: "Kopiér indlejringskode",
+        fi: "Kopioi upotuskoodi",
+        fr: "Copier le code d’intégration",
+        de: "Einbettungscode kopieren"
+      },
+      "Embed code copied to clipboard.": {
+        sv: "Inbäddningskoden har kopierats.",
+        no: "Innbyggingskoden er kopiert.",
+        da: "Indlejringskoden er kopieret.",
+        fi: "Upotuskoodi kopioitiin leikepöydälle.",
+        fr: "Le code d’intégration a été copié.",
+        de: "Der Einbettungscode wurde kopiert."
+      },
+      "Copy failed. Select and copy the code manually.": {
+        sv: "Kopieringen misslyckades. Markera och kopiera koden manuellt.",
+        no: "Kopieringen mislyktes. Marker og kopier koden manuelt.",
+        da: "Kopieringen mislykkedes. Markér og kopiér koden manuelt.",
+        fi: "Kopiointi epäonnistui. Valitse ja kopioi koodi manuaalisesti.",
+        fr: "La copie a échoué. Sélectionnez et copiez le code manuellement.",
+        de: "Das Kopieren ist fehlgeschlagen. Markieren und kopieren Sie den Code manuell."
+      },
+      "Hockey shops: your store link could appear here.": {
+        sv: "Hockeybutiker: här kan en länk till er butik visas.",
+        no: "Hockeybutikker: her kan en lenke til butikken deres vises.",
+        da: "Hockeybutikker: her kan et link til jeres butik vises.",
+        fi: "Jääkiekkomyymälät: tässä voi näkyä linkki myymäläänne.",
+        fr: "Boutiques de hockey : un lien vers votre boutique pourrait apparaître ici.",
+        de: "Hockeyshops: Hier könnte ein Link zu Ihrem Geschäft erscheinen."
+      },
       "Use weight and final stick length as rough references, then adjust for age, height, strength, skill and playing style. Test a small range rather than treating one number as exact.": {
         sv: "Använd vikt och slutlig klubblängd som grova referenser och justera sedan efter ålder, längd, styrka, nivå och spelstil. Testa ett mindre intervall i stället för att se ett tal som exakt.",
         no: "Bruk vekt og endelig køllelengde som grove referanser, og juster deretter for alder, høyde, styrke, nivå og spillestil. Test et mindre område i stedet for å behandle ett tall som nøyaktig.",
@@ -1097,6 +1446,126 @@
         no: "Sammenlign anbefalingen med et litt mykere og et litt stivere alternativ hvis mulig. Velg køllen du kan belaste komfortabelt.",
         da: "Sammenlign om muligt anbefalingen med en lidt blødere og en lidt stivere mulighed. Vælg den stav, du kan belaste komfortabelt.",
         fi: "Vertaa suositusta mahdollisuuksien mukaan hieman pehmeämpään ja jäykempään vaihtoehtoon. Valitse maila, jota pystyt kuormittamaan mukavasti."
+      },
+      "See the difference": {
+        sv: "Se skillnaden",
+        no: "Se forskjellen",
+        da: "Se forskellen",
+        fi: "Näe ero",
+        fr: "Voir la différence",
+        de: "Den Unterschied sehen"
+      },
+      "Three important concepts": {
+        sv: "Tre viktiga begrepp",
+        no: "Tre viktige begreper",
+        da: "Tre vigtige begreber",
+        fi: "Kolme tärkeää käsitettä",
+        fr: "Trois concepts importants",
+        de: "Drei wichtige Konzepte"
+      },
+      "Cross-section comparison of a deeper and a shallower skate blade hollow": {
+        sv: "Tvärsnittsbild som jämför en djupare och en grundare skålradie",
+        no: "Tverrsnitt som sammenligner en dypere og en grunnere slipespor",
+        da: "Tværsnitsbillede der sammenligner en dybere og en grundere slibeprofil",
+        fi: "Poikkileikkaus vertaa syvempää ja matalampaa luistintersää",
+        fr: "Coupe comparant un rayon profond et un rayon peu profond",
+        de: "Querschnittsvergleich eines tieferen und eines flacheren Hohlschliffs"
+      },
+      "Deep hollow": {
+        sv: "Djup skålradie",
+        no: "Dyp slipeprofil",
+        da: "Dybt slid",
+        fi: "Syvä ura",
+        fr: "Rayon profond",
+        de: "Tiefer Hohlschliff"
+      },
+      "Hollow = the groove": {
+        sv: "Skålradie = spåret",
+        no: "Slipeprofil = sporet",
+        da: "Skålradie = rillen",
+        fi: "Ura = kuja",
+        fr: "Rayon = la rainure",
+        de: "Hohlschliff = die Rille"
+      },
+      "The two edges are separated by a curved groove. A smaller radius cuts deeper and usually creates more edge bite.": {
+        sv: "De två kanterna skiljs åt av ett böjt spår. En mindre radie ger ett djupare spår och vanligtvis mer kantbett.",
+        no: "De to kantene skilles av et buet spor. En mindre radius gir et dypere spor og vanligvis mer kantgrep.",
+        da: "De to kanter adskilles af en buet rille. En mindre radius skærer dybere og giver normalt mere kantgreb.",
+        fi: "Kaksi terää erottaa kaareva ura. Pienempi säde leikkaa syvemmän uran ja yleensä lisää terien pitoa.",
+        fr: "Les deux carres sont séparées par une rainure courbe. Un rayon plus petit crée une rainure plus profonde et généralement plus d’accroche.",
+        de: "Die beiden Kanten werden durch eine gebogene Rille getrennt. Ein kleinerer Radius schneidet tiefer und erzeugt meist mehr Kantenbiss."
+      },
+      "Scale comparing skate hollow radii from more grip to more glide": {
+        sv: "Skala som jämför skålradier från mer grepp till mer glid",
+        no: "Skala som sammenligner slipeprofiler fra mer grep til mer glid",
+        da: "Skala der sammenligner skålradier fra mere greb til mere glid",
+        fi: "Mittakaava, joka vertaa teräuria enemmän pidosta enemmän luistoisuuteen",
+        fr: "Échelle comparant les rayons de patin du plus d’accroche au plus de glisse",
+        de: "Skala zum Vergleich von Hohlschliffen von mehr Grip bis mehr Gleiten"
+      },
+      "More grip": {
+        sv: "Mer grepp",
+        no: "Mer grep",
+        da: "Mere greb",
+        fi: "Enemmän pitoa",
+        fr: "Plus d’accroche",
+        de: "Mehr Grip"
+      },
+      "More glide": {
+        sv: "Mer glid",
+        no: "Mer glid",
+        da: "Mere glid",
+        fi: "Enemmän luistoa",
+        fr: "Plus de glisse",
+        de: "Mehr Gleiten"
+      },
+      "Move one step at a time": {
+        sv: "Byt ett steg i taget",
+        no: "Endre ett trinn om gangen",
+        da: "Skift ét trin ad gangen",
+        fi: "Muuta vain yksi askel kerrallaan",
+        fr: "Changez d’un cran à la fois",
+        de: "Ändere jeweils nur einen Schritt"
+      },
+      "1/2 inch usually gives more bite than 5/8 inch. 3/4 and 7/8 inch move the balance toward glide and less drag.": {
+        sv: "1/2 tum ger vanligtvis mer bett än 5/8 tum. 19 mm och 22 mm flyttar balansen mot mer glid och mindre motstånd.",
+        no: "1/2 tomme gir vanligvis mer grep enn 5/8 tomme. 3/4 og 7/8 tomme flytter balansen mot mer glid og mindre motstand.",
+        da: "1/2 tomme giver normalt mere greb end 5/8 tomme. 3/4 og 7/8 tomme flytter balancen mod mere glid og mindre modstand.",
+        fi: "1/2 tuuma antaa yleensä enemmän pitoa kuin 5/8 tuuma. 3/4 ja 7/8 tuumaa siirtävät tasapainoa kohti luistoa ja pienempää vastusta.",
+        fr: "1/2 pouce offre généralement plus d’accroche que 5/8 pouce. 3/4 et 7/8 pouce privilégient davantage la glisse et moins de traînée.",
+        de: "1/2 Zoll gibt normalerweise mehr Biss als 5/8 Zoll. 3/4 und 7/8 Zoll verschieben die Balance zu mehr Gleiten und weniger Widerstand."
+      },
+      "Skater turning to illustrate a controlled edge test": {
+        sv: "Skridskoåkare i sväng som illustrerar ett kontrollerat kanttest",
+        no: "Skøyteløper i sving som illustrerer en kontrollert kanttest",
+        da: "Skøjteløber i sving, der illustrerer en kontrolleret kanttest",
+        fi: "Luistelija käännöksessä havainnollistamassa hallittua terätestiä",
+        fr: "Patineur en virage illustrant un test de carre contrôlé",
+        de: "Eisläufer beim Kurvenfahren zur Illustration eines kontrollierten Kantentests"
+      },
+      "Test stops and turns": {
+        sv: "Testa stopp och svängar",
+        no: "Test stopp og svinger",
+        da: "Test stop og sving",
+        fi: "Testaa pysähdyksiä ja käännöksiä",
+        fr: "Testez les arrêts et les virages",
+        de: "Teste Stopps und Kurven"
+      },
+      "Trust controlled feel": {
+        sv: "Lita på kontrollerad känsla",
+        no: "Stol på kontrollert følelse",
+        da: "Stol på den kontrollerede fornemmelse",
+        fi: "Luota hallittuun tuntumaan",
+        fr: "Fiez-vous aux sensations contrôlées",
+        de: "Vertraue auf das kontrollierte Gefühl"
+      },
+      "Test the same stops and turns for several sessions. Keep the rest of the setup unchanged and record what improved or worsened.": {
+        sv: "Testa samma stopp och svängar under flera tillfällen. Behåll övrig utrustning oförändrad och anteckna vad som förbättrades eller försämrades.",
+        no: "Test de samme stoppene og svingene over flere økter. Hold resten av utstyret uendret, og noter hva som ble bedre eller dårligere.",
+        da: "Test de samme stop og sving over flere ture. Lad resten af udstyret være uændret, og notér hvad der blev bedre eller værre.",
+        fi: "Testaa samat pysähdykset ja käännökset useilla kerroilla. Pidä muu varustelu muuttumattomana ja kirjaa muistiin, mikä parani tai heikkeni.",
+        fr: "Testez les mêmes arrêts et virages pendant plusieurs séances. Gardez le reste du matériel inchangé et notez ce qui s’est amélioré ou dégradé.",
+        de: "Teste dieselben Stopps und Kurven über mehrere Einheiten. Halte den Rest der Ausrüstung unverändert und notiere, was besser oder schlechter wurde."
       },
       "Decide on your final stick length before cutting. Shortening a shaft makes it feel stiffer; ask a shop if you are unsure.": {
         sv: "Bestäm klubbans slutliga längd innan du kapar den. Ett kortare skaft känns styvare; fråga en butik om du är osäker.",
@@ -1509,6 +1978,9 @@
 
   const localizedRouteMatch = location.pathname.match(/^\/(sv|no|da|fi|de|fr)(?:\/|$)/);
   const localizedRoute = Boolean(localizedRouteMatch) || document.documentElement.dataset.localizedRouting === "true";
+  if (document.body.dataset.page === "flex" && new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("embed-mode");
+  }
   const language = localizedRouteMatch
     ? localizedRouteMatch[1]
     : localizedRoute
@@ -1526,7 +1998,7 @@
     const t = translations[code];
     document.querySelectorAll("body *").forEach((element) => {
       element.childNodes.forEach((node) => {
-        if (node.nodeType === 3 && node.textContent.trim() && !/^(SCRIPT|STYLE)$/i.test(element.tagName) && !element.closest("select[data-language]") && !element.closest(".brand") && !element.closest("[data-page-locale]")) {
+        if (node.nodeType === 3 && node.textContent.trim() && !/^(SCRIPT|STYLE)$/i.test(element.tagName) && !element.closest("select[data-language]") && !element.closest(".brand") && !element.closest("[data-page-locale]") && !element.closest("[data-no-translate]")) {
           if (!node.__htOriginal) node.__htOriginal = node.textContent;
           node.textContent = translateText(node.__htOriginal, code);
         }
@@ -1886,6 +2358,125 @@
   applyLanguage(language);
 
   const activeLanguage = () => document.querySelector("[data-language]")?.value || localStorage.getItem("hockeytools-language") || "en";
+  const flexConceptAltText = {
+    en: "Hockey stick flex diagram comparing shaft bending under load with the effect of cutting a stick shorter",
+    sv: "Diagram som visar böjning av hockeyklubban under belastning och hur en kortare klubba känns styvare",
+    no: "Diagram som viser bøying av hockeykøllen under belastning og hvordan en kortere kølle føles stivere",
+    da: "Diagram der viser bøjning af hockeystavens skaft under belastning og hvordan en kortere stav føles stivere",
+    fi: "Kaavio, joka näyttää jääkiekkomailan taivutuksen kuormituksen alla ja miten lyhyempi maila tuntuu jäykemmältä",
+    de: "Diagramm zur Biegung eines Hockeyschläger-Schafts unter Belastung und zum Effekt eines kürzeren Schlägers",
+    fr: "Diagramme de flexion du manche de crosse de hockey sous charge et effet d’une crosse plus courte"
+  };
+  const flexConceptTitleText = {
+    en: "Hockey Stick Flex and Shaft Cutting Diagram",
+    sv: "Diagram för hockeyklubbans flex och kapning",
+    no: "Diagram for hockeykølleens flex og kapping",
+    da: "Diagram for hockeystavens flex og kapning",
+    fi: "Jääkiekkomailan flexin ja katkaisun kaavio",
+    de: "Diagramm zu Hockeyschläger-Flex und Kürzen",
+    fr: "Diagramme du flex et de la coupe de crosse de hockey"
+  };
+  const flexConceptImage = document.querySelector("[data-flex-concept-image]");
+  const updateFlexConceptImage = () => {
+    if (!flexConceptImage) return;
+    const code = activeLanguage();
+    const suffix = code === "en" ? "" : `-${code}`;
+    flexConceptImage.src = `../assets/hockey-stick-flex-load-and-cutting${suffix}.svg`;
+    flexConceptImage.alt = flexConceptAltText[code] || flexConceptAltText.en;
+    flexConceptImage.title = flexConceptTitleText[code] || flexConceptTitleText.en;
+  };
+  updateFlexConceptImage();
+  document.querySelectorAll("[data-language]").forEach((select) => {
+    select.addEventListener("change", () => setTimeout(updateFlexConceptImage, 0));
+  });
+  const hollowConceptImage = document.querySelector("[data-hollow-concept-image]");
+  const hollowAltText = {
+    en: "5/8 inch versus 1/2 inch skate sharpening hollow cross-section comparison",
+    sv: "Jämförelse av 5/8 tum och 1/2 tum i tvärsnitt av skridskoslipning",
+    no: "Sammenligning av 5/8 tomme og 1/2 tomme i tverrsnitt av skøytesliping",
+    da: "Sammenligning af 5/8 tomme og 1/2 tomme i tværsnit af skøjteslibning",
+    fi: "5/8 tuuman ja 1/2 tuuman luistinteräuran poikkileikkausvertailu",
+    de: "Querschnittsvergleich des Schlittschuhhohlschliffs mit 5/8 Zoll und 1/2 Zoll",
+    fr: "Comparaison en coupe des creux d’affûtage 5/8 pouce et 1/2 pouce"
+  };
+  const hollowTitleText = {
+    en: "5/8 Inch vs 1/2 Inch Skate Sharpening Hollow",
+    sv: "Jämförelse av skålradierna 5/8 tum och 1/2 tum",
+    no: "Sammenligning av slipeprofilene 5/8 tomme og 1/2 tomme",
+    da: "Sammenligning af skålradierne 5/8 tomme og 1/2 tomme",
+    fi: "Luistinteräurien 5/8 tuuma ja 1/2 tuuma vertailu",
+    de: "Vergleich der Schlittschuh-Hohlschliffe 5/8 Zoll und 1/2 Zoll",
+    fr: "Comparaison des creux d’affûtage 5/8 pouce et 1/2 pouce"
+  };
+  const weightConceptImage = document.querySelector("[data-weight-concept-image]");
+  const weightAltText = {
+    en: "Hockey stick flex adjustment diagram based on weight strength playing style and final stick length",
+    sv: "Diagram som visar hur vikt, styrka, spelstil och slutlig klubblängd påverkar klubbflexen",
+    no: "Diagram som viser hvordan vekt, styrke, spillestil og endelig køllelengde påvirker kølleflexen",
+    da: "Diagram der viser hvordan vægt, styrke, spillestil og endelig stavlængde påvirker stavflex",
+    fi: "Kaavio mailan flexin säätämisestä painon, voiman, pelityylin ja lopullisen pituuden perusteella",
+    de: "Diagramm zur Anpassung des Schläger-Flex anhand von Gewicht, Kraft, Spielstil und endgültiger Länge",
+    fr: "Diagramme d’ajustement du flex selon le poids, la force, le style de jeu et la longueur finale"
+  };
+  const weightTitleText = {
+    en: "Hockey Stick Flex by Weight Adjustment Factors",
+    sv: "Faktorer som justerar klubbflexen utifrån vikt",
+    no: "Faktorer som justerer kølleflexen ut fra vekt",
+    da: "Faktorer der justerer stavflex ud fra vægt",
+    fi: "Painoon perustuvan mailaflexin säätötekijät",
+    de: "Faktoren zur Anpassung des Schläger-Flex anhand des Gewichts",
+    fr: "Facteurs d’ajustement du flex de crosse selon le poids"
+  };
+  const updateConceptMetadata = () => {
+    const code = activeLanguage();
+    if (hollowConceptImage) {
+      hollowConceptImage.alt = hollowAltText[code] || hollowAltText.en;
+      hollowConceptImage.title = hollowTitleText[code] || hollowTitleText.en;
+    }
+    if (weightConceptImage) {
+      weightConceptImage.alt = weightAltText[code] || weightAltText.en;
+      weightConceptImage.title = weightTitleText[code] || weightTitleText.en;
+    }
+  };
+  updateConceptMetadata();
+  document.querySelectorAll("[data-language]").forEach((select) => {
+    select.addEventListener("change", () => setTimeout(updateConceptMetadata, 0));
+  });
+  const embedCodeElement = $("flex-embed-code");
+  if (embedCodeElement) {
+    const updateEmbedCode = () => {
+      const code = activeLanguage();
+      const localePath = code === "en" ? "" : `${code}/`;
+      const embedUrl = `https://hockeytools.org/${localePath}flex-calculator/?embed=1`;
+      const title = (document.querySelector("h1")?.textContent.trim() || "Hockey Tools flex calculator")
+        .replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      embedCodeElement.textContent = [
+        "<style>",
+        ".hockeytools-flex-embed{display:block;width:100%;height:760px;border:0;border-radius:16px}",
+        "@media(max-width:720px){.hockeytools-flex-embed{height:1100px}}",
+        "</style>",
+        `<iframe class="hockeytools-flex-embed" src="${embedUrl}" title="${title}" loading="lazy"></iframe>`
+      ].join("\n");
+    };
+
+    updateEmbedCode();
+    document.querySelector("[data-language]")?.addEventListener("change", () => {
+      if (!localizedRoute) updateEmbedCode();
+    });
+
+    const copyButton = $("copy-flex-embed-code");
+    const copyStatus = $("flex-embed-copy-status");
+    copyButton?.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(embedCodeElement.textContent || "");
+        if (copyStatus) copyStatus.textContent = translateText("Embed code copied to clipboard.", activeLanguage(), "flex");
+      } catch {
+        if (copyStatus) copyStatus.textContent = translateText("Copy failed. Select and copy the code manually.", activeLanguage(), "flex");
+      }
+    });
+  }
+
   const resultMessage = (messages) => messages[activeLanguage()] || messages.en;
   const calculationCopy = {
     en: {
