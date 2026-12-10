@@ -45,6 +45,26 @@ const aboutNavigationLabels = Object.freeze({
   de: "Über die Website",
   fr: "À propos du site"
 });
+const sticksNavigationLabels = Object.freeze({
+  en: "Sticks",
+  sv: "Klubbor",
+  no: "Hockeykøller",
+  da: "Hockeystave",
+  fi: "Mailat",
+  de: "Schläger",
+  fr: "Crosses"
+});
+const localizedPageSlugs = Object.freeze({
+  klubbor: Object.freeze({
+    en: "sticks",
+    sv: "klubbor",
+    no: "hockeykoller",
+    da: "hockeystave",
+    fi: "jaakiekkomailat",
+    de: "schlaeger",
+    fr: "crosses-de-hockey"
+  })
+});
 const breadcrumbLabels = Object.freeze({
   en: { aria: "Breadcrumb", home: "Home" },
   sv: { aria: "Brödsmulor", home: "Hem" },
@@ -137,7 +157,8 @@ function replaceRequired(content, pattern, replacement, description) {
 
 function getPageUrl(origin, language, slug) {
   const languagePath = language === "en" ? "" : `/${language}`;
-  const pagePath = slug ? `/${slug}` : "";
+  const localizedSlug = localizedPageSlugs[slug]?.[language] || slug;
+  const pagePath = localizedSlug ? `/${localizedSlug}` : "";
   return `${origin}${languagePath}${pagePath}/`;
 }
 
@@ -310,9 +331,25 @@ function addFooterLinks(html, language) {
     `<a class="social-link" data-about-link="true" href="${languagePath}/about-site/" aria-label="${escapeHtml(labels.about)}">${icon.about}<span>${escapeHtml(labels.about)}</span></a>`,
     `<a class="social-link" data-instagram-link="true" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(instagramLabels[language])}">${icon.instagram}<span>Instagram</span></a>`
   ].join("");
+  const sticksSlug = localizedPageSlugs.klubbor[language];
+  const sticksLink = `<a data-sticks-footer="true" href="${languagePath}/${sticksSlug}/">${escapeHtml(sticksNavigationLabels[language])}</a>`;
 
-  return html.replace(/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i, (footer) =>
-    footer.replace(/<\/div>\s*<\/footer>$/i, `${additions}</div></footer>`)
+  return html.replace(/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i, (footer) => {
+    const withSticksLink = footer.replace(/<\/div>\s*<div>(?=<a\b)/i, (match) => `${match}${sticksLink}`);
+    return withSticksLink.replace(/<\/div>\s*<\/footer>$/i, `${additions}</div></footer>`);
+  });
+}
+
+function addSticksNavigation(html, page, language) {
+  const sticksSlug = localizedPageSlugs.klubbor[language];
+  const href = page.slug ? `../${sticksSlug}/` : `${sticksSlug}/`;
+  const current = page.key === "klubbor" ? ' aria-current="page" class="active"' : "";
+  const link = `<a data-sticks-nav="true" href="${href}"${current}>${escapeHtml(sticksNavigationLabels[language])}</a>`;
+  return replaceRequired(
+    html,
+    /(<nav\b[^>]*>)/i,
+    `$1${link}`,
+    `sticks navigation in ${page.key}`
   );
 }
 
@@ -417,6 +454,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
   html = addEditorialNote(html, page, language);
+  html = addSticksNavigation(html, page, language);
   html = replaceRequired(
     html,
     /(<a\b[^>]*\bdata-about-nav\b[^>]*>)[\s\S]*?(<\/a>)/i,
@@ -567,9 +605,10 @@ function buildLocalizedPage(page, language, origin, seo) {
     `structured data in ${page.key}`
   );
 
+  const localizedSlug = localizedPageSlugs[page.slug]?.[language] || page.slug;
   const localizedRoot = language === "en"
-    ? path.join(outputDirectory, page.slug)
-    : path.join(outputDirectory, language, page.slug);
+    ? path.join(outputDirectory, localizedSlug)
+    : path.join(outputDirectory, language, localizedSlug);
   fs.mkdirSync(localizedRoot, { recursive: true });
   fs.writeFileSync(path.join(localizedRoot, "index.html"), html, "utf8");
 }

@@ -15,6 +15,7 @@
       "sharpening": {"description": "Understand hockey skate hollow radius in mm, compare 5/8\" (15.9 mm) and 1/2\" (12.7 mm) for grip and glide, and use a calculator to find a starting point."},
       "profiling": {"description": "A sourced guide to hockey skate profiling: Quad Zero, Quad, Zuperior, Ellipse and single-radius geometry, history, biomechanics, comparisons and FAQ."},
       "pageDescriptions": {
+        "klubbor": "Browse five of the newest player sticks from TRUE, CCM, Bauer and Warrior, with a short explanation of what sets each model apart.",
         "flex-calculator": "Estimate a starting hockey stick flex from weight, height, age and playing style, and compare nearby options before choosing a stick.",
         "best-stick-flex-by-weight": "Compare hockey stick flex ranges by player weight, then adjust for strength, age and the stick's final length.",
         "bauer-stick-flex-chart": "Compare Bauer youth, junior, intermediate and senior flex categories by player size before choosing a stick.",
@@ -28,6 +29,7 @@
         "how-long-should-my-hockey-stick-be": "Learn how to measure hockey stick length in skates and shoes and how stance, position and comfort affect the fit."
       },
       "titles": {
+        "klubbor": "Latest Hockey Sticks | TRUE, CCM, Bauer & Warrior",
         "index": "Hockey Stick Flex, Length & Skate Guides | Hockey Tools",
         "about-site": "About the Site | Hockey Tools",
         "flex-calculator": "Hockey Stick Flex Calculator | What Flex Should I Use?",
@@ -59,6 +61,7 @@
       "sharpening": {"description": "Jämför 5/8\" (15,9 mm) och 1/2\" (12,7 mm) skålradie för grepp och glid och hitta en startpunkt för skridskoslipning."},
       "profiling": {"description": "Källbelagd guide till skridskoprofilering: Quad Zero, Quad, Zuperior och Ellipse. Läs om historia, geometri, biomekanik, jämförelser och vanliga frågor."},
       "pageDescriptions": {
+        "klubbor": "Jämför fem av de senaste utespelarklubborna från TRUE, CCM, Bauer och Warrior och se vad som utmärker varje modell.",
         "flex-calculator": "Beräkna en startflex utifrån vikt, längd, ålder och spelstil. Jämför närliggande alternativ innan du väljer klubba.",
         "best-stick-flex-by-weight": "Jämför flexintervall efter spelarens vikt och ta även hänsyn till styrka, ålder och klubbans slutliga längd.",
         "bauer-stick-flex-chart": "Jämför Bauers flexklasser för ungdoms-, junior- och seniorklubbor och hitta ett lämpligt startvärde.",
@@ -72,6 +75,7 @@
         "how-long-should-my-hockey-stick-be": "Lär dig mäta klubban med skridskor eller skor och hur hållning, position och komfort påverkar längdvalet."
       },
       "titles": {
+        "klubbor": "Klubbor | Nya modeller från TRUE, CCM, Bauer och Warrior",
         "index": "Hockeyutrustning | Flex, klubblängd och skridskor",
         "about-site": "Om sajten | Hockey Tools",
         "flex-calculator": "Kalkylator för klubbflex | Vilken flex ska jag välja?",
@@ -103,6 +107,7 @@
       "sharpening": {"description": "Sammenlign 5/8\" (15,9 mm) og 1/2\" (12,7 mm) slipeprofil for grep og glid, og finn et utgangspunkt for skøytesliping."},
       "profiling": {"description": "Kildebelagt guide til skøyteprofilering: Quad Zero, Quad, Zuperior og Ellipse. Historie, geometri, biomekanikk, sammenligninger og FAQ."},
       "pageDescriptions": {
+        "klubbor": "Se fem av de nyeste spillerkøllene fra TRUE, CCM, Bauer og Warrior, med en kort forklaring av hva som skiller hver modell.",
         "flex-calculator": "Finn et passende utgangspunkt for flex på hockeykøllen ut fra vekt, høyde, alder og spillestil. Sammenlign ulike flexnivåer før du velger kølle.",
         "best-stick-flex-by-weight": "Se hvordan spillerens vekt kan gi en pekepinn på flexen, og juster etter styrke, alder og køllens endelige lengde.",
         "bauer-stick-flex-chart": "Sammenlign Bauers flexkategorier for ungdom, junior, intermediate og senior ut fra spillerens størrelse.",
@@ -116,6 +121,7 @@
         "how-long-should-my-hockey-stick-be": "Lær å måle køllen med skøyter eller sko på, og hvordan stilling, posisjon og komfort påvirker lengdevalget."
       },
       "titles": {
+        "klubbor": "Hockeykøller | Nye modeller fra TRUE, CCM, Bauer og Warrior",
         "index": "Hockeyutstyr | Kølleflex, lengde og skøyteguider",
         "about-site": "Om nettstedet | Hockey Tools",
         "flex-calculator": "Flexkalkulator for hockeykøller | Hvilken flex bør jeg velge?",
@@ -147,6 +153,7 @@
       "sharpening": {"description": "Sammenlign 5/8\" (15,9 mm) og 1/2\" (12,7 mm) sliberadius for greb og glid, og find et udgangspunkt for skøjteslibning."},
       "profiling": {"description": "Kildebelagt guide til skøjteprofilering: Quad Zero, Quad, Zuperior og Ellipse. Historie, geometri, biomekanik, sammenligninger og FAQ."},
       "pageDescriptions": {
+        "klubbor": "Se fem af de nyeste spillerstave fra TRUE, CCM, Bauer og Warrior, og læs hvad der kendetegner hver model.",
         "flex-calculator": "Find en startflex ud fra spillerens vægt, højde, alder og spillestil. Sammenlign nærliggende muligheder, før du vælger stav.",
         "best-stick-flex-by-weight": "Sammenlign stavens flex efter spillerens vægt, og tag også højde for styrke, alder og stavens endelige længde.",
         "bauer-stick-flex-chart": "Sammenlign Bauers flexkategorier for ungdoms-, junior- og seniorstave, og find et passende udgangspunkt.",
@@ -160,6 +167,7 @@
         "how-long-should-my-hockey-stick-be": "Lær at måle staven med skøjter eller sko på, og hvordan holdning, position og komfort påvirker længdevalget."
       },
       "titles": {
+        "klubbor": "Hockeystave | Nye modeller fra TRUE, CCM, Bauer og Warrior",
         "index": "Hockeyudstyr | Stavflex, længde og skøjter",
         "about-site": "Om siden | Hockey Tools",
         "flex-calculator": "Beregner til stavflex | Hvilken flex skal jeg bruge?",
@@ -191,6 +199,7 @@
       "sharpening": {"description": "Vertaa 5/8\" (15,9 mm) ja 1/2\" (12,7 mm) teroitusuraa pidon ja luiston kannalta ja löydä sopiva lähtökohta luistinten teroitukseen."},
       "profiling": {"description": "Lähteisiin perustuva opas luistinten profilointiin: Quad Zero, Quad, Zuperior ja Ellipse. Historia, geometria, biomekaniikka, vertailut ja usein kysyttyä."},
       "pageDescriptions": {
+        "klubbor": "Tutustu viiteen uusimpaan pelaajan mailamalliin tuotemerkeiltä TRUE, CCM, Bauer ja Warrior. Lue, mikä tekee kustakin mallista omanlaisensa.",
         "flex-calculator": "Arvioi mailan flexin lähtökohta painon, pituuden, iän ja pelityylin perusteella. Vertaa vaihtoehtoja ennen mailan valintaa.",
         "best-stick-flex-by-weight": "Vertaa mailan flex-vaihtoehtoja pelaajan painon mukaan ja huomioi myös voima, ikä ja mailan lopullinen pituus.",
         "bauer-stick-flex-chart": "Vertaa Bauerin nuorten, juniorien ja aikuisten mailojen flex-luokkia pelaajan koon perusteella.",
@@ -204,6 +213,7 @@
         "how-long-should-my-hockey-stick-be": "Lue, miten mailan pituutta mitataan luistimet jalassa ja ilman sekä miten asento ja pelipaikka vaikuttavat valintaan."
       },
       "titles": {
+        "klubbor": "Jääkiekkomailat | TRUE-, CCM-, Bauer- ja Warrior-mallit",
         "index": "Jääkiekkomaila ja luistimet | Flex- ja teroitusoppaat",
         "about-site": "Tietoa sivustosta | Hockey Tools",
         "flex-calculator": "Jääkiekkomailan flexlaskuri | Minkä flexin valitsen?",
@@ -235,6 +245,7 @@
       "sharpening": {"description": "Vergleiche 5/8\" (15,9 mm) und 1/2\" (12,7 mm) Hohlschliff für Grip und Gleiten und finde einen Ausgangspunkt für den Schlittschuhschliff."},
       "profiling": {"description": "Quellenbasierter Ratgeber zur Schlittschuhprofilierung: Quad Zero, Quad, Zuperior und Ellipse. Geschichte, Geometrie, Biomechanik, Vergleiche und FAQ."},
       "pageDescriptions": {
+        "klubbor": "Entdecke fünf aktuelle Spieler-Schlägermodelle von TRUE, CCM, Bauer und Warrior und erfahre, was jedes Modell auszeichnet.",
         "flex-calculator": "Finde anhand von Gewicht, Größe, Alter und Spielstil einen Flex-Ausgangspunkt und vergleiche passende Optionen vor dem Kauf.",
         "best-stick-flex-by-weight": "Vergleiche Hockeyschläger-Flex nach Körpergewicht und berücksichtige zusätzlich Kraft, Alter und die endgültige Schlägerlänge.",
         "bauer-stick-flex-chart": "Vergleiche Bauers Flexklassen für Jugend-, Junior- und Senior-Schläger und finde einen passenden Ausgangswert.",
@@ -248,6 +259,7 @@
         "how-long-should-my-hockey-stick-be": "Erfahre, wie du die Schlägerlänge mit und ohne Schlittschuhe misst und wie Haltung und Position die Wahl beeinflussen."
       },
       "titles": {
+        "klubbor": "Hockeyschläger | Aktuelle Modelle von TRUE, CCM, Bauer und Warrior",
         "index": "Hockeyausrüstung | Schläger-Flex, Länge & Schlittschuhe",
         "about-site": "Über die Website | Hockey Tools",
         "flex-calculator": "Hockeyschläger-Flex-Rechner | Welchen Flex sollte ich wählen?",
@@ -279,6 +291,7 @@
       "sharpening": {"description": "Comparez un creux de 5/8\" (15,9 mm) et de 1/2\" (12,7 mm) pour l’accroche et la glisse, et trouvez un point de départ pour l’affûtage."},
       "profiling": {"description": "Guide sourcé du profilage des patins : Quad Zero, Quad, Zuperior et Ellipse. Histoire, géométrie, biomécanique, comparaisons et FAQ."},
       "pageDescriptions": {
+        "klubbor": "Découvrez cinq modèles récents de crosses de joueur chez TRUE, CCM, Bauer et Warrior, avec une présentation de leurs particularités.",
         "flex-calculator": "Estimez un flex de départ selon le poids, la taille, l’âge et le style de jeu, puis comparez les options proches avant de choisir une crosse.",
         "best-stick-flex-by-weight": "Comparez les plages de flex selon le poids du joueur, puis tenez compte de sa force, de son âge et de la longueur finale de la crosse.",
         "bauer-stick-flex-chart": "Comparez les catégories de flex Bauer pour jeunes, juniors, intermédiaires et seniors selon le gabarit du joueur.",
@@ -292,6 +305,7 @@
         "how-long-should-my-hockey-stick-be": "Apprenez à mesurer une crosse avec ou sans patins et à tenir compte de la posture, du poste et du confort."
       },
       "titles": {
+        "klubbor": "Crosses de hockey | Modèles récents de TRUE, CCM, Bauer et Warrior",
         "index": "Équipement de hockey | Flex, longueur et patins",
         "about-site": "À propos du site | Hockey Tools",
         "flex-calculator": "Calculateur de flex de crosse | Quel flex choisir ?",

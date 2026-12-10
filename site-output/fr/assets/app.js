@@ -171,13 +171,13 @@
   };
 
   const translations = {
-    en: { language: "Language", flex: "Stick Flex", length: "Stick Length", skates: "Skate Sharpening", profiling: "Skate Profiling", about: "About the site", recommended: "Your recommendation" },
-    sv: { language: "Språk", flex: "Klubbflex", length: "Klubblängd", skates: "Skridskoslipning", profiling: "Skridskoprofilering", about: "Om sajten", recommended: "Din rekommendation" },
-    fr: { language: "Langue", flex: "Flex de crosse", length: "Longueur de crosse", skates: "Affûtage des patins", profiling: "Profilage des patins", about: "À propos du site", recommended: "Votre recommandation" },
-    de: { language: "Sprache", flex: "Schläger-Flex", length: "Schlägerlänge", skates: "Schlittschliff", profiling: "Schlittschuhprofilierung", about: "Über die Website", recommended: "Ihre Empfehlung" },
-    no: { language: "Språk", flex: "Kølleflex", length: "Køllelengde", skates: "Skøytesliping", profiling: "Skøyteprofilering", about: "Om nettstedet", recommended: "Din anbefaling" },
-    da: { language: "Sprog", flex: "Stavflex", length: "Stavlængde", skates: "Skøjteslibning", profiling: "Skøjteprofilering", about: "Om siden", recommended: "Din anbefaling" },
-    fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
+    en: { language: "Language", flex: "Stick Flex", length: "Stick Length", skates: "Skate Sharpening", profiling: "Skate Profiling", sticks: "Sticks", about: "About the site", recommended: "Your recommendation" },
+    sv: { language: "Språk", flex: "Klubbflex", length: "Klubblängd", skates: "Skridskoslipning", profiling: "Skridskoprofilering", sticks: "Klubbor", about: "Om sajten", recommended: "Din rekommendation" },
+    fr: { language: "Langue", flex: "Flex de crosse", length: "Longueur de crosse", skates: "Affûtage des patins", profiling: "Profilage des patins", sticks: "Crosses", about: "À propos du site", recommended: "Votre recommandation" },
+    de: { language: "Sprache", flex: "Schläger-Flex", length: "Schlägerlänge", skates: "Schlittschliff", profiling: "Schlittschuhprofilierung", sticks: "Schläger", about: "Über die Website", recommended: "Ihre Empfehlung" },
+    no: { language: "Språk", flex: "Kølleflex", length: "Køllelengde", skates: "Skøytesliping", profiling: "Skøyteprofilering", sticks: "Hockeykøller", about: "Om nettstedet", recommended: "Din anbefaling" },
+    da: { language: "Sprog", flex: "Stavflex", length: "Stavlængde", skates: "Skøjteslibning", profiling: "Skøjteprofilering", sticks: "Hockeystave", about: "Om siden", recommended: "Din anbefaling" },
+    fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", sticks: "Mailat", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
   };
   const sharpeningBandLabels = {
     en: "Suggested test band (±1/8 in; not a confidence interval):",
@@ -1978,6 +1978,15 @@
 
   const localizedRouteMatch = location.pathname.match(/^\/(sv|no|da|fi|de|fr)(?:\/|$)/);
   const localizedRoute = Boolean(localizedRouteMatch) || document.documentElement.dataset.localizedRouting === "true";
+  const localizedSticksSlugs = {
+    en: "sticks",
+    sv: "klubbor",
+    no: "hockeykoller",
+    da: "hockeystave",
+    fi: "jaakiekkomailat",
+    de: "schlaeger",
+    fr: "crosses-de-hockey"
+  };
   if (document.body.dataset.page === "flex" && new URLSearchParams(location.search).get("embed") === "1") {
     document.body.classList.add("embed-mode");
   }
@@ -2250,12 +2259,16 @@
       if (href.includes("length")) link.textContent = t.length;
       if (href.includes("sharpening")) link.textContent = t.skates;
       if (href.includes("profiling")) link.textContent = t.profiling;
+      if (link.hasAttribute("data-sticks-nav")) link.textContent = t.sticks;
       if (href.includes("about-site")) link.textContent = t.about;
     });
     document.querySelectorAll(".site-footer").forEach((footer) => {
       const footerLinks = footer.querySelector("div:last-child");
       if (!footerLinks) return;
-      footerLinks.querySelectorAll("a").forEach((link) => link.classList.add("social-link"));
+      footerLinks.querySelectorAll("a").forEach((link) => {
+        link.classList.add("social-link");
+        if (link.hasAttribute("data-sticks-footer")) link.textContent = t.sticks;
+      });
       const ensurePageLink = (kind, href, label, icon) => {
         let link = footerLinks.querySelector(`[data-${kind}-link]`);
         if (!link) {
@@ -2343,6 +2356,12 @@
   };
 
   document.querySelectorAll("[data-language]").forEach((select) => select.addEventListener("change", () => {
+    if (document.body.dataset.page === "sticks") {
+      const languagePath = select.value === "en" ? "" : `/${select.value}`;
+      const targetPath = `${languagePath}/${localizedSticksSlugs[select.value]}/`;
+      location.assign(`${targetPath}${location.search}${location.hash}`);
+      return;
+    }
     if (localizedRoute) {
       const targetPath = localizedRouteMatch
         ? select.value === "en"

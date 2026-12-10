@@ -79,3 +79,14 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 .length-checkpoint p{font-size:.85rem}
 .length-checkpoints svg{height:90px;margin-top:8px;width:100%}
 @media(max-width:720px){.equipment-flow-section,.length-visuals{margin:0 18px}.equipment-flow,.length-visual-grid{grid-template-columns:1fr}.equipment-flow-step svg{height:150px}.length-stance,.length-checkpoints{min-height:0}.length-checkpoint{grid-template-columns:38px 70px 1fr}}
+.stick-brand-section{border-top:1px solid var(--line);padding-bottom:54px;padding-top:58px}
+.stick-brand-section h2{margin-bottom:26px}
+.stick-release-list{counter-reset:stick-model;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.stick-release-card{background:#fff;border:1px solid var(--line);border-radius:14px;counter-increment:stick-model;min-width:0;padding:22px;position:relative}
+.stick-release-card:before{color:var(--orange);content:counter(stick-model,decimal-leading-zero);font-size:.76rem;font-weight:850;letter-spacing:.08em}
+.stick-release-card h3{color:var(--navy);font-size:1.16rem;line-height:1.25;margin:10px 0}
+.stick-release-card p{color:var(--muted);margin:0}
+.stick-source-link{color:var(--blue);display:inline-block;font-size:.86rem;font-weight:800;margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+.stick-source-link:hover{color:var(--orange)}
+.stick-brand-section:nth-of-type(even){background:linear-gradient(180deg,#f8fbff 0%,#fff 100%)}
+@media(max-width:720px){.stick-release-list{grid-template-columns:1fr}.stick-brand-section{padding-bottom:38px;padding-top:42px}}
