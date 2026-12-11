@@ -21,7 +21,7 @@ const ignoredDirectories = new Set([
   "node_modules",
   "site-output"
 ]);
-const staticFiles = ["404.html", "robots.txt", "sitemap.xml"];
+const staticFiles = ["404.html", "robots.txt", "sitemap.xml", "BingSiteAuth.xml"];
 const binaryFiles = ["favicon.ico"];
 const socialImage = "assets/hockey-tools-social.png";
 const assets = [
