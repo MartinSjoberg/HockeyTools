@@ -22,10 +22,23 @@ Every visible source page must include all seven language options. English is th
 5. Keep beginner, advanced and professional guidance in one article where relevant.
 6. Update FAQ questions and answers in every supported language at the same time.
 7. Update title, description, Open Graph locale and hreflang metadata through `assets/localized-seo.json`; `build-site.js` generates the localized output.
-8. Keep the retailer placeholder translated in `assets/app.js`; do not restore affiliate links without updating this workflow.
+8. Keep the retailer placeholder translated in `assets/app.js` and linked to `../about-site/#advertising`; do not restore affiliate links without updating this workflow.
 9. Keep the flex embed panel copy translated in `assets/app.js`, and preserve its `data-no-translate` code block.
 
 The About page declares `lang="sv"` and `data-source-language="sv"`. Keep one complete `<article data-page-locale="…">` block for each supported language, with matching section order and internal links. The build selects exactly one block per output language.
+Each About article must have an `advertising-section`; the build adds the shared `#advertising` anchor to the selected language.
+
+The topic and audience pages are defined in `content-pages.js`. Each entry supplies a title, introduction and body in every language, plus a shared list of links. Grouped pages also define translated headings and link counts. The build renders these pages, their localized metadata and the new main navigation; update the content there rather than editing `site-output`. Existing article URLs remain unchanged.
+
+Breadcrumbs follow the primary navigation hierarchy, not browsing history. Grouped links use the group's stable `id` as an anchor on the parent page, and the same translated breadcrumb trail is included in structured data. Keep group IDs stable when editing their labels or links.
+
+The header and footer use the same primary navigation labels and routes, defined in `assets/app.js`. Keep both menus synchronized in every language; the footer also retains the Instagram link.
+
+Older brand guides and the hollow, stick-sizing, stick-length, cutting and weight-based flex guides use exact text-node translations in `shortGuideTranslations` in `assets/app.js`, ordered Swedish, Norwegian, Danish, Finnish, German and French. Inline markup can split a sentence into separate nodes; translate each part and check the rendered result. Fully translated guides are marked to prevent runtime retranslation. Keep localized SVG diagrams and their alternative text synchronized with the English diagrams.
+
+The profiling page's `profileText` table is shared by the browser and the static builder. Keep its values valid JSON strings and the `const profileText = { ... };` declaration immediately before `const applyProfileText`; the builder parses that layout without evaluating JavaScript and fails if it cannot find a language. Profiling locale blocks remain separate.
+
+Built pages have `data-localized-routing="true"` and are translated during the build, not a second time by the browser. Interactive controls still update dynamically; source-page previews without that attribute use runtime translation. The multilingual and browser validators check representative content and FAQ schema, but do not prove that every page is fully translated.
 
 ## Internal linking
 
@@ -59,7 +72,10 @@ npm test
 $env:SITE_ORIGIN='https://www.example.com'
 npm run build
 npm test
+npm run test:browser
 ```
+
+The browser check uses Playwright's installed Chromium browser and a temporary local server.
 
 ## Cloudflare Workers Static Assets
 

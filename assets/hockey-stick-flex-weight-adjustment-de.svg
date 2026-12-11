@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc" lang="de">
+  <title id="title">Anpassung des Schläger-Flex nach Gewicht und Spielstil</title>
+  <desc id="desc">Gewicht, Kraft, Spielstil und endgültige Schlägerlänge beeinflussen den empfohlenen Ausgangsflex.</desc>
+  <rect width="960" height="520" fill="#eff7ff"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <circle cx="480" cy="260" r="106" fill="#081b33"/>
+    <text x="480" y="248" fill="#fff" font-size="24" font-weight="700">Endgültiger Flex</text>
+    <text x="480" y="282" fill="#ff7043" font-size="24" font-weight="700">Auf Eis testen</text>
+    <g fill="#fff" stroke="#1769d1" stroke-width="5"><circle cx="480" cy="92" r="74"/><circle cx="178" cy="260" r="74"/><circle cx="782" cy="260" r="74"/><circle cx="480" cy="428" r="74"/></g>
+    <g fill="#081b33" font-size="18" font-weight="700"><text x="480" y="87">Körpergewicht</text><text x="178" y="255">Kraft</text><text x="782" y="255">Spielstil</text><text x="480" y="423">Schlägerlänge</text></g>
+    <g fill="#607086" font-size="14"><text x="480" y="113">Ausgangspunkt</text><text x="178" y="281">Schaft laden</text><text x="782" y="281">Schnell / kräftig</text><text x="480" y="449">Kürzer = steifer</text></g>
+    <path d="M480 166v-18M252 260h122M586 260h122M480 354v-8" fill="none" stroke="#607086" stroke-width="5" stroke-dasharray="10 8"/>
+  </g>
+</svg>

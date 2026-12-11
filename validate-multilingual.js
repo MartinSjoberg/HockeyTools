@@ -1,11 +1,12 @@
 const fs = require("fs");
 const path = require("path");
 const { translateText, translations } = require("./assets/app.js");
+const contentPages = require("./content-pages.js");
 
 const root = __dirname;
 const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr"];
 const placeholderPattern = /\b(todo|tbd|lorem ipsum|translation needed|not translated)\b|{{[^}]+}}|\[[^\]]*(placeholder|översättning)[^\]]*\]/i;
-const instagramBannerPattern = /<a\b(?=[^>]*\bhref="https:\/\/www\.instagram\.com\/msjoberg1\/")(?=[^>]*\bclass="[^"]*\bretailer-placeholder\b)(?=[^>]*\btarget="_blank")(?=[^>]*\brel="noopener noreferrer")[^>]*>([^<]+)<\/a>/i;
+const retailerBannerPattern = /<a\b(?=[^>]*\bclass="[^"]*\bretailer-placeholder\b)[^>]*>([^<]+)<\/a>/gi;
 const excludedDirectories = new Set(["node_modules", "site-output", ".git", ".wrangler"]);
 
 const sourcePages = [];
@@ -23,6 +24,24 @@ inspectDirectory(root);
 
 const errors = [];
 const relativePage = (file) => path.relative(root, file).replace(/\\/g, "/");
+const validateRetailerBanners = (html, page) => {
+  const banners = [...html.matchAll(retailerBannerPattern)];
+  for (const banner of banners) {
+    if (!/\bhref="\.\.\/about-site\/#advertising"/i.test(banner[0]) || /\btarget=/i.test(banner[0])) {
+      errors.push(`${page}: retailer banner must link to the advertising section in the same tab`);
+    }
+  }
+  return banners;
+};
+
+for (const page of contentPages) {
+  for (const language of supportedLanguages) {
+    const content = page.languages[language];
+    if (!content?.title || !content?.intro || !content?.body) {
+      errors.push(`${page.slug}: missing complete content for "${language}"`);
+    }
+  }
+}
 
 for (const file of sourcePages) {
   const html = fs.readFileSync(file, "utf8");
@@ -31,9 +50,7 @@ for (const file of sourcePages) {
   if (/hockeymonkey\.com|rel=["'][^"']*\bsponsored\b/i.test(html)) {
     errors.push(`${page}: contains an affiliate link instead of the retailer placeholder`);
   }
-  if (html.includes('class="retailer-placeholder"') && !instagramBannerPattern.test(html)) {
-    errors.push(`${page}: retailer banner must link to the Instagram profile`);
-  }
+  validateRetailerBanners(html, page);
 
   const sourceLanguage = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1];
   const declaredSourceLanguage = html.match(/<html\b[^>]*\bdata-source-language="([a-z]{2})"/i)?.[1] || "en";
@@ -110,11 +127,8 @@ if (fs.existsSync(buildRoot)) {
     if (/hockeymonkey\.com|rel=["'][^"']*\bsponsored\b/i.test(html)) {
       errors.push(`site-output/${page}: contains an affiliate link instead of the retailer placeholder`);
     }
-    const retailerPlaceholder = html.match(instagramBannerPattern);
-    if (html.includes('class="retailer-placeholder"') && !retailerPlaceholder) {
-      errors.push(`site-output/${page}: retailer banner must link to the Instagram profile`);
-    }
-    if (retailerPlaceholder) {
+    const retailerPlaceholders = validateRetailerBanners(html, `site-output/${page}`);
+    for (const retailerPlaceholder of retailerPlaceholders) {
       const htmlLanguage = html.match(/<html\b[^>]*\blang="([a-z]{2})"/i)?.[1] || "en";
       const language = htmlLanguage === "nb" ? "no" : htmlLanguage;
       const pageCategory = html.match(/<body\b[^>]*\bdata-page="([^"]+)"/i)?.[1] || "home";
@@ -122,6 +136,9 @@ if (fs.existsSync(buildRoot)) {
       if (retailerPlaceholder[1] !== expectedCopy) {
         errors.push(`site-output/${page}: retailer placeholder is not localized for "${htmlLanguage}"`);
       }
+    }
+    if (page.endsWith("about-site/index.html") && !/<section class="advertising-section" id="advertising">/i.test(html)) {
+      errors.push(`site-output/${page}: missing advertising section anchor`);
     }
     if (page.endsWith("flex-calculator/index.html")) {
       if (!/<pre class="embed-code" data-no-translate><code id="flex-embed-code"><\/code><\/pre>/.test(html)) {
@@ -132,8 +149,17 @@ if (fs.existsSync(buildRoot)) {
         errors.push(`site-output/${page}: missing the linked Hockey Tools logo and site link`);
       }
     }
-    if (!/data-profiling-link="true"/i.test(html) || !/data-about-link="true"/i.test(html) || !/data-instagram-link="true"/i.test(html)) {
-      errors.push(`site-output/${page}: missing statically rendered footer links`);
+    const headerNav = html.match(/<header\b[^>]*class="[^"]*\bsite-header\b[^"]*"[^>]*>[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
+    const footer = html.match(/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i)?.[0] || "";
+    const footerNav = footer.match(/<nav\b[^>]*\bdata-footer-nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
+    const navLinks = (nav) => [...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]+)<\/a>/gi)].map(([, href, text]) => [href, text]);
+    const headerLinks = navLinks(headerNav);
+    const footerLinks = navLinks(footerNav);
+    if (headerLinks.length !== 4 || JSON.stringify(footerLinks) !== JSON.stringify(headerLinks)) {
+      errors.push(`site-output/${page}: footer navigation does not match the main navigation`);
+    }
+    if (!/data-instagram-link="true"/i.test(footer)) {
+      errors.push(`site-output/${page}: footer is missing the Instagram link`);
     }
     const sourceNoteCount = [...html.matchAll(/<section\b(?=[^>]*class="[^"]*\bsource-check-note\b)/gi)].length;
     if (sourceNoteCount > 1) errors.push(`site-output/${page}: has duplicate source review notes`);
@@ -188,6 +214,56 @@ if (fs.existsSync(buildRoot)) {
 
   inspectBuiltDirectory(buildRoot);
 
+  for (const language of supportedLanguages) {
+    const languageRoot = language === "en" ? buildRoot : path.join(buildRoot, language);
+    for (const page of contentPages) {
+      const file = path.join(languageRoot, page.slug, "index.html");
+      if (!fs.existsSync(file)) {
+        errors.push(`${page.slug}: missing built page for "${language}"`);
+        continue;
+      }
+      const html = fs.readFileSync(file, "utf8");
+      if (!html.includes(`data-page-locale="${language}"`)) {
+        errors.push(`${page.slug}: missing selected "${language}" article`);
+      }
+      const article = html.match(/<article\b[^>]*data-page-locale="[^"]+"[^>]*>[\s\S]*?<\/article>/i)?.[0] || "";
+      const articlePaths = [...article.matchAll(/\bhref="([^"]+)"/g)].map(([, href]) => {
+        try {
+          return new URL(href, "https://hockeytools.org").pathname;
+        } catch {
+          return "";
+        }
+      });
+      for (const target of page.links) {
+        const slug = target === "klubbor" ? translations[language].sticksSlug : target;
+        const languagePath = language === "en" ? "" : `/${language}`;
+        if (!articlePaths.includes(`${languagePath}/${slug}/`)) {
+          errors.push(`${page.slug}: missing localized link to ${slug} (${language})`);
+        }
+        if (!fs.existsSync(path.join(languageRoot, slug, "index.html"))) {
+          errors.push(`${page.slug}: link target ${slug} is missing (${language})`);
+        }
+      }
+    }
+    const home = path.join(languageRoot, "index.html");
+    if (fs.existsSync(home)) {
+      const html = fs.readFileSync(home, "utf8");
+      const nav = html.match(/<header\b[^>]*class="[^"]*\bsite-header\b[^"]*"[^>]*>[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
+      const paths = [...nav.matchAll(/\bhref="([^"]+)"/g)].map(([, href]) => {
+        try {
+          return new URL(href, "https://hockeytools.org").pathname;
+        } catch {
+          return "";
+        }
+      });
+      const prefix = language === "en" ? "" : `/${language}`;
+      const expected = ["stick-guides", "skate-guides", "for-players", "about-site"].map((slug) => `${prefix}/${slug}/`);
+      if (paths.length !== expected.length || paths.some((value, index) => value !== expected[index])) {
+        errors.push(`${language}: main navigation does not contain the four localized routes`);
+      }
+    }
+  }
+
   for (const language of supportedLanguages.filter((code) => code !== "en")) {
     const homePage = path.join(buildRoot, language, "index.html");
     if (!fs.existsSync(homePage)) continue;
@@ -195,6 +271,47 @@ if (fs.existsSync(buildRoot)) {
     const localizedHeading = translateText("Make informed choices about hockey equipment.", language, "home");
     if (!html.includes(`<h1>${localizedHeading}</h1>`)) {
       errors.push(`site-output/${language}/index.html: home heading is not statically localized`);
+    }
+  }
+
+  const brandGuideCopy = {
+    sv: ["En enkel guide till att välja CCM-klubbans kategori och flex efter spelaren.", "Flexintervall", "Tryckt flex:", "Känns CCM-klubbor olika beroende på modell?", "Ja. Tacks kan kännas styvare", "Använder Bauer samma flex för alla modeller?"],
+    no: ["En enkel guide til valg av CCM-køllekategori og flex som passer spilleren.", "Flexområde", "Påtrykt flex:", "Føles CCM-køller ulike fra modell til modell?", "Ja. Tacks kan føles stivere", "Bruker Bauer samme flex på alle modeller?"],
+    da: ["En enkel guide til valg af CCM-stavkategori og flex, der passer til spilleren.", "Flexinterval", "Påtrykt flex:", "Føles CCM-stave forskellige fra model til model?", "Ja. Tacks kan føles stivere", "Bruger Bauer samme flex på alle modeller?"],
+    fi: ["Yksinkertainen opas pelaajalle sopivan CCM-mailaluokan ja flexin valintaan.", "Flexalue", "Merkitty flex:", "Tuntuvatko CCM-mailat erilaisilta mallista riippuen?", "Kyllä. Tacks voi tuntua", "Käyttääkö Bauer samaa flexiä kaikissa malleissa?"],
+    de: ["Ein einfacher Ratgeber zur passenden CCM-Schlägerkategorie und zum Flex.", "Flexbereich", "Aufgedruckter Flex:", "Fühlen sich CCM-Schläger je nach Modell anders an?", "Ja. Tacks kann sich", "Verwendet Bauer bei allen Modellen denselben Flex?"],
+    fr: ["Un guide simple pour choisir une catégorie et un flex de crosse CCM adaptés au joueur.", "Plage de flex", "Flex inscrit :", "Les crosses CCM donnent-elles des sensations différentes selon le modèle ?", "Oui. Une Tacks peut sembler", "Bauer utilise-t-il le même flex pour tous les modèles ?"]
+  };
+  for (const [language, [intro, tableHeading, inlineLabel, ccmQuestion, answerStart, bauerQuestion]] of Object.entries(brandGuideCopy)) {
+    for (const [slug, question, target] of [
+      ["ccm-stick-flex-chart", ccmQuestion, "bauer-stick-flex-chart"],
+      ["bauer-stick-flex-chart", bauerQuestion, "ccm-stick-flex-chart"]
+    ]) {
+      const file = path.join(buildRoot, language, slug, "index.html");
+      if (!fs.existsSync(file)) {
+        errors.push(`${language}/${slug}: missing localized brand guide`);
+        continue;
+      }
+      const html = fs.readFileSync(file, "utf8");
+      for (const expected of [`<th>${tableHeading}</th>`, `<b>${inlineLabel}</b>`, `<summary>${question}</summary>`, `href="../${target}/"`]) {
+        if (!html.includes(expected)) errors.push(`${language}/${slug}: missing localized content or link: ${expected}`);
+      }
+      if (slug === "ccm-stick-flex-chart" && !html.includes(intro)) {
+        errors.push(`${language}/${slug}: missing localized introduction`);
+      }
+      const script = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+      if (script) {
+        try {
+          const graph = JSON.parse(script[1])["@graph"];
+          const faq = Array.isArray(graph) && graph.find((item) => item["@type"] === "FAQPage");
+          const firstQuestion = faq?.mainEntity?.[0];
+          if (firstQuestion?.name !== question.replace(/\s+([?!])/g, "$1") || (slug === "ccm-stick-flex-chart" && !firstQuestion?.acceptedAnswer?.text?.startsWith(answerStart))) {
+            errors.push(`${language}/${slug}: localized FAQ schema does not match the guide`);
+          }
+        } catch (error) {
+          errors.push(`${language}/${slug}: invalid FAQ schema (${error.message})`);
+        }
+      }
     }
   }
 
@@ -212,7 +329,7 @@ if (fs.existsSync(buildRoot)) {
     }
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
-    const expectedUrlCount = sourcePages.length * supportedLanguages.length;
+    const expectedUrlCount = (sourcePages.length + contentPages.length) * supportedLanguages.length;
     if (urls.length !== expectedUrlCount) {
       errors.push(`site-output/sitemap.xml: expected ${expectedUrlCount} localized URLs, found ${urls.length}`);
     }
@@ -250,4 +367,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Multilingual validation passed for ${sourcePages.length} source pages.`);
+console.log(`Multilingual validation passed for ${sourcePages.length} source pages and ${contentPages.length} content pages.`);

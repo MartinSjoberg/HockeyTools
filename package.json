@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node build-site.js && node validate-multilingual.js",
     "validate:translations": "node validate-multilingual.js",
-    "test": "npm run validate:translations"
+    "test": "npm run validate:translations",
+    "test:browser": "node test-localized-navigation.js"
   },
   "engines": {
     "node": ">=20"

@@ -3,8 +3,11 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const contentPages = require("./content-pages.js");
 const {
   formatHockeyMeasurementsAsText,
+  navigationLabels,
+  primaryNavigationSlugs,
   staticOptionLabels,
   translateText,
   translations
@@ -28,6 +31,8 @@ const assets = [
   "assets/app.js",
   "assets/styles.css",
   "assets/Gabbe-approved-badge.jpg",
+  "assets/gabbe-portrait.jpg",
+  "assets/stenungsunds-hockey-logo.png",
   socialImage,
   "assets/hockey-stick-flex-load-and-cutting.svg",
   "assets/hockey-stick-flex-load-and-cutting-sv.svg",
@@ -35,7 +40,21 @@ const assets = [
   "assets/hockey-stick-flex-load-and-cutting-da.svg",
   "assets/hockey-stick-flex-load-and-cutting-fi.svg",
   "assets/hockey-stick-flex-load-and-cutting-de.svg",
-  "assets/hockey-stick-flex-load-and-cutting-fr.svg"
+  "assets/hockey-stick-flex-load-and-cutting-fr.svg",
+  "assets/hockey-stick-flex-weight-adjustment.svg",
+  "assets/hockey-stick-flex-weight-adjustment-sv.svg",
+  "assets/hockey-stick-flex-weight-adjustment-no.svg",
+  "assets/hockey-stick-flex-weight-adjustment-da.svg",
+  "assets/hockey-stick-flex-weight-adjustment-fi.svg",
+  "assets/hockey-stick-flex-weight-adjustment-de.svg",
+  "assets/hockey-stick-flex-weight-adjustment-fr.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-sv.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-no.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-da.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-fi.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-de.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-fr.svg"
 ];
 const aboutNavigationLabels = Object.freeze({
   en: "About the site",
@@ -45,15 +64,6 @@ const aboutNavigationLabels = Object.freeze({
   fi: "Tietoa sivustosta",
   de: "Über die Website",
   fr: "À propos du site"
-});
-const sticksNavigationLabels = Object.freeze({
-  en: "Sticks",
-  sv: "Klubbor",
-  no: "Hockeykøller",
-  da: "Hockeystave",
-  fi: "Mailat",
-  de: "Schläger",
-  fr: "Crosses"
 });
 const breadcrumbLabels = Object.freeze({
   en: { aria: "Breadcrumb", home: "Home" },
@@ -149,11 +159,15 @@ function getLocalizedSlug(slug, language) {
   return slug === "klubbor" ? translations[language].sticksSlug : slug;
 }
 
-function getPageUrl(origin, language, slug) {
+function getPagePath(language, slug) {
   const languagePath = language === "en" ? "" : `/${language}`;
   const localizedSlug = getLocalizedSlug(slug, language);
   const pagePath = localizedSlug ? `/${localizedSlug}` : "";
-  return `${origin}${languagePath}${pagePath}/`;
+  return `${languagePath}${pagePath}/`;
+}
+
+function getPageUrl(origin, language, slug) {
+  return `${origin}${getPagePath(language, slug)}`;
 }
 
 function discoverPages() {
@@ -180,7 +194,103 @@ function discoverPages() {
     });
   }
 
+  for (const content of contentPages) {
+    if (pages.some((page) => page.slug === content.slug)) {
+      throw new Error(`Duplicate page slug: ${content.slug}`);
+    }
+    pages.push({ slug: content.slug, key: content.slug, category: "content", content });
+  }
   return pages;
+}
+
+function getNavigationSection(page) {
+  return primaryNavigationSlugs.includes(page.slug) ? page.slug
+    : primaryNavigationSlugs.find((slug) => contentPages.find((item) => item.slug === slug)?.links.includes(page.slug));
+}
+
+function addPrimaryNavigation(html, page, language) {
+  const activeSection = getNavigationSection(page);
+  const links = primaryNavigationSlugs.map((slug, index) => {
+    const current = page.slug === slug ? ' aria-current="page" class="active"'
+      : activeSection === slug ? ' class="active"' : "";
+    return `<a href="${getPagePath(language, slug)}"${current}>${escapeHtml(navigationLabels[language][index])}</a>`;
+  }).join("");
+  return replaceRequired(html, /<nav\b[^>]*>[\s\S]*?<\/nav>/i,
+    `<nav aria-label="${escapeHtml(translateText("Main navigation", language, page.category))}">${links}</nav>`,
+    `primary navigation in ${page.key}`);
+}
+
+function getBreadcrumbs(page, language, title) {
+  if (!page.slug) return [];
+  const crumbs = [{ name: breadcrumbLabels[language].home, slug: "" }];
+  const sectionSlug = getNavigationSection(page);
+  if (sectionSlug && sectionSlug !== page.slug) {
+    const sectionIndex = primaryNavigationSlugs.indexOf(sectionSlug);
+    crumbs.push({ name: navigationLabels[language][sectionIndex], slug: sectionSlug });
+    const section = contentPages.find((item) => item.slug === sectionSlug);
+    const linkIndex = section.links.indexOf(page.slug);
+    let offset = 0;
+    for (const group of section.groups || []) {
+      if (linkIndex >= offset && linkIndex < offset + group.count) {
+        crumbs.push({ name: group.labels[language], slug: sectionSlug, fragment: group.id });
+        break;
+      }
+      offset += group.count;
+    }
+  }
+  crumbs.push({ name: title.split("|")[0].trim(), slug: page.slug });
+  return crumbs;
+}
+
+function renderContentPage(page, language, seo) {
+  const content = page.content.languages[language];
+  if (!content || !content.title || !content.intro || !content.body) {
+    throw new Error(`Missing complete content for ${page.key} (${language}).`);
+  }
+
+  const renderLinks = (slugs) => slugs.map((slug) => {
+    const linkedContent = contentPages.find((item) => item.slug === slug);
+    const title = linkedContent
+      ? linkedContent.languages[language]?.title
+      : seo.languages[language].titles[slug];
+    if (!title) throw new Error(`Missing link title for ${slug} (${language}).`);
+    return `<li><a href="${getPagePath(language, slug)}">${escapeHtml(title.split("|")[0].trim())}</a></li>`;
+  }).join("");
+  let linkSections;
+  if (page.content.groups) {
+    let offset = 0;
+    const groupIds = new Set();
+    linkSections = page.content.groups.map((group) => {
+      const links = page.content.links.slice(offset, offset + group.count);
+      offset += group.count;
+      if (!group.labels[language]) throw new Error(`Missing group label for ${page.key} (${language}).`);
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(group.id || "") || groupIds.has(group.id)) {
+        throw new Error(`Missing or duplicate group id for ${page.key}.`);
+      }
+      groupIds.add(group.id);
+      return `<section id="${group.id}"><h2>${escapeHtml(group.labels[language])}</h2><ul class="content-links">${renderLinks(links)}</ul></section>`;
+    }).join("");
+    if (offset !== page.content.links.length) throw new Error(`Invalid link groups for ${page.key}.`);
+  } else {
+    const labels = { en: "Explore further", sv: "Läs vidare", no: "Les videre", da: "Læs videre", fi: "Lue lisää", de: "Weiterlesen", fr: "Pour aller plus loin" };
+    linkSections = `<section><h2>${labels[language]}</h2><ul class="content-links">${renderLinks(page.content.links)}</ul></section>`;
+  }
+  const template = fs.readFileSync(path.join(root, "flex-calculator", "index.html"), "utf8");
+  const article = `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}"><header class="hero tool-hero"><div><h1>${escapeHtml(content.title)}</h1><p class="hero-copy">${escapeHtml(content.intro)}</p></div></header><div class="section intro-copy"><p>${escapeHtml(content.body)}</p>${linkSections}</div></article>`;
+  return template
+    .replace(/data-page="flex"/, 'data-page="content"')
+    .replace(/<main>[\s\S]*?<\/main>/i, `<main>${article}</main>`);
+}
+
+function addHomeNavigation(html, language) {
+  const slugs = ["stick-guides", "skate-guides", "for-players"];
+  const cards = slugs.map((slug) => {
+    const content = contentPages.find((page) => page.slug === slug).languages[language];
+    return `<a class="tool-card" href="${getPagePath(language, slug)}"><h3>${escapeHtml(content.title)}</h3><p>${escapeHtml(content.intro)}</p></a>`;
+  }).join("");
+  return replaceRequired(html, /(<section\b[^>]*class="[^"]*\bhero-home\b[^"]*"[^>]*>[\s\S]*?<\/section>)/i,
+    `$1<section class="section"><div class="tool-grid">${cards}</div></section>`,
+    "home navigation cards");
 }
 
 function localizeLanguageBlocks(html, language, source) {
@@ -227,13 +337,19 @@ function decodeHtmlEntities(value) {
   });
 }
 
-function localizeTextNode(value, language, pageCategory) {
+function localizeText(value, language, pageCategory, overrides) {
   const decoded = decodeHtmlEntities(value);
-  const translated = translateText(decoded, language, pageCategory);
-  return escapeHtml(formatHockeyMeasurementsAsText(translated, language, pageCategory));
+  const key = decoded.trim();
+  return key && overrides && Object.hasOwn(overrides, key)
+    ? decoded.replace(key, overrides[key])
+    : translateText(decoded, language, pageCategory);
 }
 
-function localizeStaticMarkup(html, language, pageCategory) {
+function localizeTextNode(value, language, pageCategory, overrides) {
+  return escapeHtml(formatHockeyMeasurementsAsText(localizeText(value, language, pageCategory, overrides), language, pageCategory));
+}
+
+function localizeStaticMarkup(html, language, pageCategory, overrides) {
   const preservedBlocks = [];
   const preserve = (match) => {
     const token = `\uE100${preservedBlocks.length}\uE101`;
@@ -248,19 +364,28 @@ function localizeStaticMarkup(html, language, pageCategory) {
   let localizedHtml = "";
   let cursor = 0;
   for (const match of maskedHtml.matchAll(tagPattern)) {
-    localizedHtml += localizeTextNode(maskedHtml.slice(cursor, match.index), language, pageCategory);
+    localizedHtml += localizeTextNode(maskedHtml.slice(cursor, match.index), language, pageCategory, overrides);
     const tag = match[0];
     const isBrand = /\bclass=["'][^"']*\bbrand\b[^"']*["']/i.test(tag);
     localizedHtml += isBrand
       ? tag
       : tag.replace(/(\b(?:aria-label|title|placeholder)=)(["'])(.*?)\2/gi, (_attribute, prefix, quote, value) =>
-        `${prefix}${quote}${escapeHtml(translateText(decodeHtmlEntities(value), language, pageCategory))}${quote}`
+        `${prefix}${quote}${escapeHtml(localizeText(value, language, pageCategory, overrides))}${quote}`
       );
     cursor = match.index + tag.length;
   }
-  localizedHtml += localizeTextNode(maskedHtml.slice(cursor), language, pageCategory);
+  localizedHtml += localizeTextNode(maskedHtml.slice(cursor), language, pageCategory, overrides);
   for (const [token, block] of preservedBlocks) localizedHtml = localizedHtml.replace(token, block);
   return localizedHtml;
+}
+
+function getProfileTranslations(html, language) {
+  const match = html.match(/const profileText = (\{[\s\S]*?\n      \});\s*\n\s*const applyProfileText/);
+  if (!match) throw new Error("Could not read the skate profiling translation table.");
+  const json = match[1].replace(/^(\s*)(en|sv|no|da|fi|de|fr):\s*\{/gm, '$1"$2": {');
+  const translations = JSON.parse(json);
+  if (!translations[language]) throw new Error(`Missing skate profiling translations for ${language}.`);
+  return translations[language];
 }
 
 function setLocalizedOptions(html, language) {
@@ -304,13 +429,6 @@ function selectCurrentLanguage(html, language) {
 }
 
 function addFooterLinks(html, language) {
-  const labels = translations[language];
-  const languagePath = language === "en" ? "" : `/${language}`;
-  const icon = {
-    profiling: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17c0-6 2-10 6-10s6 4 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    about: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg>'
-  };
   const instagramLabels = {
     en: "Follow Hockey Tools on Instagram",
     sv: "Följ Hockey Tools på Instagram",
@@ -320,31 +438,13 @@ function addFooterLinks(html, language) {
     de: "Hockey Tools auf Instagram folgen",
     fr: "Suivre Hockey Tools sur Instagram"
   };
-  const additions = [
-    `<a class="social-link" data-profiling-link="true" href="${languagePath}/skate-profiling/" aria-label="${escapeHtml(labels.profiling)}">${icon.profiling}<span>${escapeHtml(labels.profiling)}</span></a>`,
-    `<a class="social-link" data-about-link="true" href="${languagePath}/about-site/" aria-label="${escapeHtml(labels.about)}">${icon.about}<span>${escapeHtml(labels.about)}</span></a>`,
-    `<a class="social-link" data-instagram-link="true" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(instagramLabels[language])}">${icon.instagram}<span>Instagram</span></a>`
-  ].join("");
-  const sticksSlug = translations[language].sticksSlug;
-  const sticksLink = `<a data-sticks-footer="true" href="${languagePath}/${sticksSlug}/">${escapeHtml(sticksNavigationLabels[language])}</a>`;
-
-  return html.replace(/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i, (footer) => {
-    const withSticksLink = footer.replace(/<\/div>\s*<div>(?=<a\b)/i, (match) => `${match}${sticksLink}`);
-    return withSticksLink.replace(/<\/div>\s*<\/footer>$/i, `${additions}</div></footer>`);
-  });
-}
-
-function addSticksNavigation(html, page, language) {
-  const sticksSlug = translations[language].sticksSlug;
-  const href = page.slug ? `../${sticksSlug}/` : `${sticksSlug}/`;
-  const current = page.key === "klubbor" ? ' aria-current="page" class="active"' : "";
-  const link = `<a data-sticks-nav="true" href="${href}"${current}>${escapeHtml(sticksNavigationLabels[language])}</a>`;
-  return replaceRequired(
-    html,
-    /(<nav\b[^>]*>)/i,
-    `$1${link}`,
-    `sticks navigation in ${page.key}`
-  );
+  const links = primaryNavigationSlugs.map((slug, index) =>
+    `<a href="${getPagePath(language, slug)}">${escapeHtml(navigationLabels[language][index])}</a>`
+  ).join("");
+  const nav = `<nav class="footer-navigation" data-footer-nav data-no-translate aria-label="${escapeHtml(translateText("Main navigation", language, "home"))}">${links}</nav>`;
+  const instagram = `<a class="social-link" data-instagram-link="true" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(instagramLabels[language])}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg><span>Instagram</span></a>`;
+  return replaceRequired(html, /(<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"[^>]*>\s*<div>[\s\S]*?<\/div>\s*<div>)[\s\S]*?(<\/div>\s*<\/footer>)/i,
+    `$1${nav}${instagram}$2`, "footer navigation");
 }
 
 function getVisibleFaqs(html) {
@@ -418,7 +518,7 @@ function addEditorialNote(html, page, language) {
   if (stickPages.has(page.key)) {
     note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values.")}</p><ul><li><a href="https://www.usahockey.com/news_article/show/971864" rel="noopener noreferrer" target="_blank">${review("USA Hockey: Tips for buying equipment as an adult")}</a></li></ul></section>`;
   } else if (skatePages.has(page.key)) {
-    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.")}</p><ul><li><a href="https://www.betterhockey.com/blogs/hockey-training/hockey-skate-sharpening-guide" rel="noopener noreferrer" target="_blank">Better Hockey: Hockey Skate Sharpening and Profiling Explained</a></li></ul></section>`;
+    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.")}</p><ul><li><a href="https://www.betterhockey.com/blogs/hockey-training/hockey-skate-sharpening-guide" rel="noopener noreferrer" target="_blank">${review("Better Hockey: Hockey Skate Sharpening and Profiling Explained")}</a></li></ul></section>`;
   } else if (page.key === "skate-profiling") {
     note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("These are primary ProSharp sources for the company's published templates and intended uses, not independent performance tests or proof of NHL-wide adoption.")}</p></section>`;
   } else if (page.category === "about") {
@@ -480,8 +580,9 @@ function addSupplementalFaq(html, page, language) {
 function buildLocalizedPage(page, language, origin, seo) {
   const languageData = seo.languages?.[language];
   const metaKey = page.category === "home" ? "home" : page.category;
-  const title = languageData?.titles?.[page.key];
-  const description = languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
+  const content = page.content?.languages[language];
+  const title = content ? `${content.title} | Hockey Tools` : languageData?.titles?.[page.key];
+  const description = content ? content.intro : languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
 
   if (!title) throw new Error(`Missing localized title for ${page.key} (${language}).`);
   if (!description) throw new Error(`Missing localized description for ${metaKey} (${language}).`);
@@ -491,26 +592,67 @@ function buildLocalizedPage(page, language, origin, seo) {
   const localizedDescription = formatHockeyMeasurementsAsText(description, language, page.category);
   const safeTitle = escapeHtml(localizedTitle);
   const safeDescription = escapeHtml(localizedDescription);
-  let html = fs.readFileSync(page.source, "utf8");
+  let html = page.content
+    ? renderContentPage(page, language, seo)
+    : fs.readFileSync(page.source, "utf8");
 
-  html = localizeLanguageBlocks(html, language, page.source);
-  html = localizeStaticMarkup(html, language, page.category);
+  const profileTranslations = page.key === "skate-profiling" ? getProfileTranslations(html, language) : null;
+  html = localizeLanguageBlocks(html, language, page.source || page.key);
+  if (page.key === "about-site") {
+    html = replaceRequired(html, /<section class="advertising-section"(?: id="advertising")?>/i,
+      '<section class="advertising-section" id="advertising">', `advertising section in ${language}`);
+  }
+  html = localizeStaticMarkup(html, language, page.category, profileTranslations);
+  if (!page.slug) {
+    html = replaceRequired(html, /<p class="source-note">(?=(?:(?!<\/p>)[\s\S])*?<a href="https:\/\/www\.latimes\.com\/archives\/la-xpm-2003-may-19-fi-sticks19-story\.html")/i,
+      '<p class="source-note" data-no-translate>', "historical source note");
+  }
+  if (["best-skate-hollow-for-beginners", "best-stick-flex-by-weight", "5-8-vs-1-2-skate-sharpening", "youth-hockey-stick-sizing-guide", "how-long-should-my-hockey-stick-be", "hockey-stick-cutting-guide"].includes(page.key)) {
+    // The full guide is localized at build time; avoid re-translating it in the browser.
+    html = replaceRequired(html, /<main>/i, "<main data-no-translate>", `localized guide in ${page.key}`);
+  }
+  if (page.key === "5-8-vs-1-2-skate-sharpening") {
+    html = replaceRequired(html, /<img\b(?=[^>]*\bdata-hollow-concept-image\b)[^>]*>/i, (tag) => {
+      const suffix = language === "en" ? "" : `-${language}`;
+      return tag.replace("skate-hollow-5-8-inch-vs-1-2-inch.svg", `skate-hollow-5-8-inch-vs-1-2-inch${suffix}.svg`)
+        .replace(/(\balt=")([^"]*)(")/i, (_match, start, value, end) =>
+          `${start}${escapeHtml(translateText(decodeHtmlEntities(value), language, page.category))}${end}`);
+    }, `hollow diagram in ${page.key}`);
+  }
+  if (page.key === "flex-calculator") {
+    html = replaceRequired(html, /<img\b(?=[^>]*\bdata-flex-concept-image\b)[^>]*>/i, (tag) => {
+      const suffix = language === "en" ? "" : `-${language}`;
+      return tag.replace("hockey-stick-flex-load-and-cutting.svg", `hockey-stick-flex-load-and-cutting${suffix}.svg`)
+        .replace(/(\balt=")([^"]*)(")/i, (_match, start, value, end) =>
+          `${start}${escapeHtml(translateText(decodeHtmlEntities(value), language, page.category))}${end}`);
+    }, `flex diagram in ${page.key}`);
+  }
+  if (page.key === "best-stick-flex-by-weight") {
+    html = replaceRequired(html, /<img\b(?=[^>]*\bdata-weight-concept-image\b)[^>]*>/i, (tag) => {
+      const suffix = language === "en" ? "" : `-${language}`;
+      return tag.replace("hockey-stick-flex-weight-adjustment.svg", `hockey-stick-flex-weight-adjustment${suffix}.svg`)
+        .replace(/(\balt=")([^"]*)(")/i, (_match, start, value, end) =>
+          `${start}${escapeHtml(translateText(decodeHtmlEntities(value), language, page.category))}${end}`);
+    }, `weight diagram in ${page.key}`);
+  }
+  html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
+    "assets/styles.css?v=16", `stylesheet in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
   html = addEditorialNote(html, page, language);
   html = addEditorialByline(html, page, language);
   html = addSupplementalFaq(html, page, language);
-  html = addSticksNavigation(html, page, language);
-  html = replaceRequired(
-    html,
-    /(<a\b[^>]*\bdata-about-nav\b[^>]*>)[\s\S]*?(<\/a>)/i,
-    `$1${escapeHtml(aboutNavigationLabels[language])}$2`,
-    `About navigation in ${page.key}`
-  );
-  const breadcrumbTitle = title.split("|")[0].trim();
-  const breadcrumb = page.slug
-    ? `<nav class="breadcrumbs" aria-label="${escapeHtml(breadcrumbLabels[language].aria)}"><ol><li><a href="${getPageUrl(origin, language, "")}">${escapeHtml(breadcrumbLabels[language].home)}</a></li><li aria-current="page">${escapeHtml(breadcrumbTitle)}</li></ol></nav>`
+  if (!page.slug) html = addHomeNavigation(html, language);
+  html = addPrimaryNavigation(html, page, language);
+  const crumbs = getBreadcrumbs(page, language, title);
+  const breadcrumb = crumbs.length
+    ? `<nav class="breadcrumbs" data-no-translate aria-label="${escapeHtml(breadcrumbLabels[language].aria)}"><ol>${crumbs.map((crumb, index) => {
+      const name = escapeHtml(crumb.name);
+      if (index === crumbs.length - 1) return `<li aria-current="page">${name}</li>`;
+      const href = `${getPagePath(language, crumb.slug)}${crumb.fragment ? `#${crumb.fragment}` : ""}`;
+      return `<li><a href="${escapeHtml(href)}">${name}</a></li>`;
+    }).join("")}</ol></nav>`
     : "";
   html = replaceRequired(
     html,
@@ -606,20 +748,12 @@ function buildLocalizedPage(page, language, origin, seo) {
     schemaGraph.push({
       "@type": "BreadcrumbList",
       "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: breadcrumbLabels[language].home,
-          item: getPageUrl(origin, language, "")
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: breadcrumbTitle,
-          item: url
-        }
-      ]
+      itemListElement: crumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: `${getPageUrl(origin, language, crumb.slug)}${crumb.fragment ? `#${crumb.fragment}` : ""}`
+      }))
     });
   }
   const pageFaqs = getVisibleFaqs(html);
@@ -682,6 +816,7 @@ function copyStaticFiles(origin, pages) {
       continue;
     }
     let content = fs.readFileSync(path.join(root, file), "utf8");
+    if (file === "404.html") content = addFooterLinks(content, "en");
     content = content
       .replaceAll("{{SITE_ORIGIN}}", origin)
       .replaceAll("https://hockeytools.org", origin);

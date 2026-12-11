@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc" lang="fr">
+  <title id="title">Ajustement du flex selon le poids et le style de jeu</title>
+  <desc id="desc">Le poids, la force, le style de jeu et la longueur finale de la crosse influencent le flex de départ recommandé.</desc>
+  <rect width="960" height="520" fill="#eff7ff"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <circle cx="480" cy="260" r="106" fill="#081b33"/>
+    <text x="480" y="248" fill="#fff" font-size="24" font-weight="700">Flex final</text>
+    <text x="480" y="282" fill="#ff7043" font-size="24" font-weight="700">Tester sur glace</text>
+    <g fill="#fff" stroke="#1769d1" stroke-width="5"><circle cx="480" cy="92" r="74"/><circle cx="178" cy="260" r="74"/><circle cx="782" cy="260" r="74"/><circle cx="480" cy="428" r="74"/></g>
+    <g fill="#081b33" font-size="18" font-weight="700"><text x="480" y="87">Poids corporel</text><text x="178" y="255">Force</text><text x="782" y="255">Style de jeu</text><text x="480" y="423" font-size="15">Crosse : longueur</text></g>
+    <g fill="#607086" font-size="14"><text x="480" y="113">Point de départ</text><text x="178" y="281">Charger le manche</text><text x="782" y="281">Rapide / puissant</text><text x="480" y="449" font-size="12">Plus courte = plus rigide</text></g>
+    <path d="M480 166v-18M252 260h122M586 260h122M480 354v-8" fill="none" stroke="#607086" stroke-width="5" stroke-dasharray="10 8"/>
+  </g>
+</svg>
