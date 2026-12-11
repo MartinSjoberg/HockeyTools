@@ -429,6 +429,54 @@ function addEditorialNote(html, page, language) {
   return replaceRequired(html, /<\/main>/i, `${note}\n</main>`, `editorial note in ${page.key}`);
 }
 
+function addEditorialByline(html, page, language) {
+  if (page.category === "about") return html;
+
+  const copy = translateText(
+    "Research and editing: Martin Sjöberg. Gabriel contributes a young-player perspective. No independent professional review is claimed unless a reviewer is named.",
+    language,
+    page.category
+  );
+  const aboutLabel = aboutNavigationLabels[language];
+  const languagePath = language === "en" ? "" : `/${language}`;
+  const byline = `<p class="page-editorial-byline">${escapeHtml(copy)} <a href="${languagePath}/about-site/">${escapeHtml(aboutLabel)}</a>.</p>`;
+
+  return replaceRequired(html, /<\/main>/i, `${byline}\n</main>`, `editorial byline in ${page.key}`);
+}
+
+function addSupplementalFaq(html, page, language) {
+  const faqSets = {
+    "about-site": {
+      title: "About HockeyTools FAQ",
+      questions: [
+        ["Who researches and edits HockeyTools?", "Martin Sjöberg researches and edits the site. Gabriel contributes a young player's perspective. HockeyTools does not present either as an independent equipment-fitting professional."],
+        ["Are calculator results exact?", "No. They are starting estimates based on simplified inputs. Check equipment in a natural stance and verify changes through practice or on ice."],
+        ["Does Gabbe Approved mean a product passed an independent test?", "No. It reflects Gabbe's personal approval from the perspective of a young hockey player. It is not an independent test or a guarantee that a product will fit everyone."],
+        ["How does HockeyTools check technical claims?", "We prioritize manufacturer information, patents, technical documents and published research. We distinguish manufacturer claims, documented facts and interpretation, and identify uncertainty where evidence is limited."],
+        ["Does advertising mean HockeyTools endorses an advertiser's products?", "No. An ad placement is not an endorsement. Manufacturer claims and editorial guidance should be read with their attribution and context." ]
+      ]
+    },
+    klubbor: {
+      title: "Hockey stick models FAQ",
+      questions: [
+        ["Are the model descriptions independent product tests?", "No. They summarize information published by manufacturers and link to product pages. Manufacturer performance claims are not presented as independent test results."],
+        ["Is this a complete list of available hockey sticks?", "No. The page highlights selected models from each listed brand. Product ranges, names and availability can change during a season."],
+        ["How are the model descriptions prepared?", "Descriptions are based on the linked manufacturer information. Where a claim comes from a manufacturer, it is identified as such; this page does not claim hands-on testing of every model."],
+        ["What does the Gabbe Approved badge mean?", "It reflects Gabbe's personal opinion from the perspective of a young hockey player. It is not an independent product test or a guarantee that the stick will suit everyone."]
+      ]
+    }
+  };
+  const config = faqSets[page.key];
+  if (!config) return html;
+
+  const localize = (text) => escapeHtml(translateText(text, language, page.category));
+  const questions = config.questions.map(([question, answer]) =>
+    `<details><summary>${localize(question)}</summary><p>${localize(answer)}</p></details>`
+  ).join("");
+  const section = `<section class="faq section"><p class="eyebrow">${localize("Common questions")}</p><h2>${localize(config.title)}</h2>${questions}</section>`;
+  return replaceRequired(html, /<\/main>/i, `${section}\n</main>`, `supplemental FAQ in ${page.key}`);
+}
+
 function buildLocalizedPage(page, language, origin, seo) {
   const languageData = seo.languages?.[language];
   const metaKey = page.category === "home" ? "home" : page.category;
@@ -451,6 +499,8 @@ function buildLocalizedPage(page, language, origin, seo) {
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
   html = addEditorialNote(html, page, language);
+  html = addEditorialByline(html, page, language);
+  html = addSupplementalFaq(html, page, language);
   html = addSticksNavigation(html, page, language);
   html = replaceRequired(
     html,

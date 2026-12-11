@@ -96,3 +96,4 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 @media(max-width:720px){.comparison-grid{grid-template-columns:1fr}.comparison-section{margin:0 18px}.history-section{padding-left:22px}}
 .gabbe-about-badge{float:right;width:88px;height:88px;object-fit:cover;border-radius:12px;margin:0 0 8px 16px;box-shadow:0 6px 18px #04122635}
 @media(max-width:720px){.gabbe-about-badge{width:76px;height:76px;margin-left:12px}}
+.page-editorial-byline{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;margin:10px auto 0;max-width:1180px;padding:22px 24px}.page-editorial-byline a{color:var(--blue);font-weight:750;text-decoration:underline;text-underline-offset:2px}

@@ -1253,6 +1253,224 @@
     const activePageKey = pageKey(pageOverride);
     let translated = null;
     const addedCopy = {
+      "Common questions": { sv: "Vanliga frågor", no: "Vanlige spørsmål", da: "Ofte stillede spørgsmål", fi: "Usein kysytyt kysymykset", fr: "Questions fréquentes", de: "Häufige Fragen" },
+      "About HockeyTools FAQ": { sv: "Vanliga frågor om HockeyTools", no: "Vanlige spørsmål om HockeyTools", da: "FAQ om HockeyTools", fi: "Usein kysyttyä HockeyToolsista", fr: "FAQ sur HockeyTools", de: "Häufige Fragen zu HockeyTools" },
+      "Hockey stick models FAQ": { sv: "Vanliga frågor om hockeyklubbsmodeller", no: "Vanlige spørsmål om hockeykøllemodeller", da: "FAQ om hockeystavmodeller", fi: "Usein kysyttyä jääkiekkomailamalleista", fr: "FAQ sur les modèles de crosses de hockey", de: "FAQ zu Hockeyschlägermodellen" },
+      "Who researches and edits HockeyTools?": { sv: "Vem gör research och redigerar HockeyTools?", no: "Hvem står for research og redigering av HockeyTools?", da: "Hvem researcher og redigerer HockeyTools?", fi: "Kuka tutkii ja toimittaa HockeyToolsin sisältöä?", fr: "Qui effectue les recherches et rédige le contenu de HockeyTools ?", de: "Wer recherchiert und redigiert HockeyTools?" },
+      "Martin Sjöberg researches and edits the site. Gabriel contributes a young player's perspective. HockeyTools does not present either as an independent equipment-fitting professional.": {
+        sv: "Martin Sjöberg gör research och redigerar sajten. Gabriel bidrar med en ung spelares perspektiv. HockeyTools framställer inte någon av dem som en oberoende professionell utprovare av hockeyutrustning.",
+        no: "Martin Sjöberg står for research og redigering av nettstedet. Gabriel bidrar med perspektivet til en ung spiller. HockeyTools fremstiller ingen av dem som en uavhengig fagperson innen tilpasning av hockeyutstyr.",
+        da: "Martin Sjöberg researcher og redigerer siden. Gabriel bidrager med en ung spillers perspektiv. HockeyTools fremstiller ingen af dem som en uafhængig fagperson i tilpasning af hockeyudstyr.",
+        fi: "Martin Sjöberg tutkii ja toimittaa sivuston sisältöä. Gabriel tuo mukaan nuoren pelaajan näkökulman. HockeyTools ei esitä kumpaakaan riippumattomana jääkiekkovarusteiden sovitusammattilaisena.",
+        fr: "Martin Sjöberg effectue les recherches et rédige le contenu du site. Gabriel apporte le point de vue d’un jeune joueur. HockeyTools ne présente ni l’un ni l’autre comme un professionnel indépendant de l’ajustement des équipements.",
+        de: "Martin Sjöberg recherchiert und redigiert die Website. Gabriel bringt die Perspektive eines jungen Spielers ein. HockeyTools stellt keinen von beiden als unabhängigen Fachmann für die Anpassung von Hockeyausrüstung dar."
+      },
+      "Are calculator results exact?": { sv: "Är kalkylatorernas resultat exakta?", no: "Er resultatene fra kalkulatorene nøyaktige?", da: "Er beregnernes resultater præcise?", fi: "Ovatko laskureiden tulokset tarkkoja?", fr: "Les résultats des calculateurs sont-ils exacts ?", de: "Sind die Ergebnisse der Rechner exakt?" },
+      "No. They are starting estimates based on simplified inputs. Check equipment in a natural stance and verify changes through practice or on ice.": {
+        sv: "Nej. De är uppskattningar att utgå från och bygger på förenklade indata. Kontrollera utrustningen i en naturlig ställning och utvärdera ändringar under träning eller på isen.",
+        no: "Nei. De er startestimater basert på forenklede inndata. Kontroller utstyret i en naturlig stilling, og vurder endringer på trening eller på isen.",
+        da: "Nej. De er startestimater baseret på forenklede oplysninger. Kontrollér udstyret i en naturlig stilling, og afprøv ændringer til træning eller på isen.",
+        fi: "Eivät. Ne ovat yksinkertaistettuihin lähtötietoihin perustuvia arvioita. Tarkista varusteiden sopivuus luonnollisessa peliasennossa ja kokeile muutoksia harjoituksissa tai jäällä.",
+        fr: "Non. Ce sont des estimations de départ fondées sur des données simplifiées. Vérifiez l’équipement dans une posture naturelle et évaluez les changements à l’entraînement ou sur la glace.",
+        de: "Nein. Sie sind Ausgangsschätzungen auf Basis vereinfachter Eingaben. Prüfe die Ausrüstung in einer natürlichen Haltung und bewerte Änderungen im Training oder auf dem Eis."
+      },
+      "Does Gabbe Approved mean a product passed an independent test?": { sv: "Betyder Gabbe Approved att produkten har klarat ett oberoende test?", no: "Betyr Gabbe Approved at produktet har bestått en uavhengig test?", da: "Betyder Gabbe Approved, at produktet har bestået en uafhængig test?", fi: "Tarkoittaako Gabbe Approved, että tuote on läpäissyt riippumattoman testin?", fr: "Le badge Gabbe Approved signifie-t-il que le produit a passé un test indépendant ?", de: "Bedeutet Gabbe Approved, dass das Produkt einen unabhängigen Test bestanden hat?" },
+      "No. It reflects Gabbe's personal approval from the perspective of a young hockey player. It is not an independent test or a guarantee that a product will fit everyone.": {
+        sv: "Nej. Märket uttrycker Gabbes personliga bedömning utifrån hans perspektiv som ung hockeyspelare. Det är inte ett oberoende test eller en garanti för att produkten passar alla.",
+        no: "Nei. Merket uttrykker Gabbes personlige vurdering fra perspektivet til en ung hockeyspiller. Det er ikke en uavhengig test eller en garanti for at produktet passer for alle.",
+        da: "Nej. Mærket viser Gabbes personlige vurdering fra en ung ishockeyspillers perspektiv. Det er ikke en uafhængig test eller en garanti for, at produktet passer til alle.",
+        fi: "Ei. Merkki kertoo Gaben henkilökohtaisesta arviosta nuoren jääkiekkoilijan näkökulmasta. Se ei ole riippumaton testi eikä takuu siitä, että tuote sopii kaikille.",
+        fr: "Non. Le badge exprime l’avis personnel de Gabbe du point de vue d’un jeune joueur de hockey. Il ne s’agit pas d’un test indépendant ni d’une garantie que le produit conviendra à tout le monde.",
+        de: "Nein. Das Abzeichen gibt Gabbes persönliche Einschätzung aus der Sicht eines jungen Hockeyspielers wieder. Es ist weder ein unabhängiger Test noch eine Garantie, dass das Produkt für alle passt."
+      },
+      "How does HockeyTools check technical claims?": { sv: "Hur kontrollerar HockeyTools tekniska påståenden?", no: "Hvordan kontrollerer HockeyTools tekniske påstander?", da: "Hvordan kontrollerer HockeyTools tekniske påstande?", fi: "Miten HockeyTools tarkistaa tekniset väitteet?", fr: "Comment HockeyTools vérifie-t-il les affirmations techniques ?", de: "Wie überprüft HockeyTools technische Aussagen?" },
+      "We prioritize manufacturer information, patents, technical documents and published research. We distinguish manufacturer claims, documented facts and interpretation, and identify uncertainty where evidence is limited.": {
+        sv: "Vi prioriterar tillverkarinformation, patent, tekniska dokument och publicerad forskning. Vi skiljer mellan tillverkarnas påståenden, dokumenterade fakta och tolkningar och markerar osäkerhet när underlaget är begränsat.",
+        no: "Vi prioriterer produsentinformasjon, patenter, tekniske dokumenter og publisert forskning. Vi skiller mellom produsentpåstander, dokumenterte fakta og tolkninger, og markerer usikkerhet når grunnlaget er begrenset.",
+        da: "Vi prioriterer producentoplysninger, patenter, tekniske dokumenter og publiceret forskning. Vi skelner mellem producentpåstande, dokumenterede fakta og fortolkninger og gør opmærksom på usikkerhed, når grundlaget er begrænset.",
+        fi: "Suosimme valmistajien tietoja, patentteja, teknisiä asiakirjoja ja julkaistua tutkimusta. Erittelemme valmistajien väitteet, dokumentoidut faktat ja tulkinnat sekä kerromme, jos näyttö on rajallista.",
+        fr: "Nous privilégions les informations des fabricants, les brevets, les documents techniques et les recherches publiées. Nous distinguons les affirmations des fabricants, les faits documentés et les interprétations, et signalons les incertitudes lorsque les données sont limitées.",
+        de: "Wir bevorzugen Herstellerinformationen, Patente, technische Dokumente und veröffentlichte Forschung. Wir unterscheiden zwischen Herstellerangaben, dokumentierten Fakten und Interpretationen und benennen Unsicherheiten bei begrenzter Beweislage."
+      },
+      "Does advertising mean HockeyTools endorses an advertiser's products?": { sv: "Betyder en annons att HockeyTools rekommenderar annonsörens produkter?", no: "Betyr en annonse at HockeyTools anbefaler annonsørens produkter?", da: "Betyder en annonce, at HockeyTools anbefaler annoncørens produkter?", fi: "Tarkoittaako mainos, että HockeyTools suosittelee mainostajan tuotteita?", fr: "Une publicité signifie-t-elle que HockeyTools recommande les produits de l’annonceur ?", de: "Bedeutet eine Anzeige, dass HockeyTools die Produkte des Werbenden empfiehlt?" },
+      "No. An ad placement is not an endorsement. Manufacturer claims and editorial guidance should be read with their attribution and context.": {
+        sv: "Nej. En annonsplats är inte en rekommendation. Tillverkarpåståenden och redaktionella råd ska läsas med hänsyn till källan och sammanhanget.",
+        no: "Nei. En annonseplassering er ikke en anbefaling. Produsentpåstander og redaksjonelle råd må leses med kildeangivelse og sammenheng.",
+        da: "Nej. En annonceplacering er ikke en anbefaling. Producentpåstande og redaktionelle råd skal læses med kildeangivelse og sammenhæng.",
+        fi: "Ei. Mainospaikka ei ole suositus. Valmistajien väitteet ja toimitukselliset ohjeet tulee lukea lähde ja asiayhteys huomioiden.",
+        fr: "Non. La présence d’une annonce ne constitue pas une recommandation. Les affirmations des fabricants et les conseils éditoriaux doivent être lus avec leur attribution et leur contexte.",
+        de: "Nein. Eine Anzeigenplatzierung ist keine Empfehlung. Herstellerangaben und redaktionelle Hinweise sollten mit Quellenangabe und Kontext gelesen werden."
+      },
+      "Are the model descriptions independent product tests?": { sv: "Är modellbeskrivningarna oberoende produkttester?", no: "Er modellbeskrivelsene uavhengige produkttester?", da: "Er modelbeskrivelserne uafhængige produkttests?", fi: "Ovatko mallikuvaukset riippumattomia tuotetestejä?", fr: "Les descriptions des modèles sont-elles des tests indépendants ?", de: "Sind die Modellbeschreibungen unabhängige Produkttests?" },
+      "No. They summarize information published by manufacturers and link to product pages. Manufacturer performance claims are not presented as independent test results.": {
+        sv: "Nej. De sammanfattar information som tillverkarna har publicerat och länkar till produktsidor. Tillverkarnas prestandapåståenden presenteras inte som oberoende testresultat.",
+        no: "Nei. De oppsummerer informasjon publisert av produsentene og lenker til produktsider. Produsentenes påstander om ytelse presenteres ikke som resultater fra uavhengige tester.",
+        da: "Nej. De sammenfatter oplysninger fra producenterne og linker til produktsider. Producenternes præstationspåstande præsenteres ikke som uafhængige testresultater.",
+        fi: "Eivät. Ne kokoavat valmistajien julkaisemaa tietoa ja linkittävät tuotesivuille. Valmistajien suorituskykyväitteitä ei esitetä riippumattomien testien tuloksina.",
+        fr: "Non. Elles résument les informations publiées par les fabricants et renvoient à leurs pages produit. Les affirmations de performance des fabricants ne sont pas présentées comme des résultats de tests indépendants.",
+        de: "Nein. Sie fassen von Herstellern veröffentlichte Informationen zusammen und verlinken auf Produktseiten. Leistungsangaben der Hersteller werden nicht als Ergebnisse unabhängiger Tests dargestellt."
+      },
+      "Is this a complete list of available hockey sticks?": { sv: "Är det här en komplett lista över tillgängliga hockeyklubbor?", no: "Er dette en komplett liste over tilgjengelige hockeykøller?", da: "Er dette en komplet liste over tilgængelige hockeystave?", fi: "Onko tämä kattava luettelo saatavilla olevista jääkiekkomailoista?", fr: "Cette liste couvre-t-elle toutes les crosses de hockey disponibles ?", de: "Ist dies eine vollständige Liste aller verfügbaren Hockeyschläger?" },
+      "No. The page highlights selected models from each listed brand. Product ranges, names and availability can change during a season.": {
+        sv: "Nej. Sidan visar ett urval av modeller från varje märke som listas. Sortiment, modellnamn och tillgänglighet kan förändras under säsongen.",
+        no: "Nei. Siden viser et utvalg modeller fra hvert merke. Sortiment, modellnavn og tilgjengelighet kan endres i løpet av sesongen.",
+        da: "Nej. Siden viser et udvalg af modeller fra hvert mærke. Sortiment, modelnavne og tilgængelighed kan ændre sig i løbet af sæsonen.",
+        fi: "Ei. Sivulla esitellään valikoituja malleja kustakin mukana olevasta tuotemerkistä. Valikoima, mallinimet ja saatavuus voivat muuttua kauden aikana.",
+        fr: "Non. La page présente une sélection de modèles pour chaque marque citée. Les gammes, les noms et la disponibilité peuvent évoluer au cours de la saison.",
+        de: "Nein. Die Seite stellt ausgewählte Modelle der aufgeführten Marken vor. Sortiment, Modellnamen und Verfügbarkeit können sich während der Saison ändern."
+      },
+      "How are the model descriptions prepared?": { sv: "Hur tar ni fram modellbeskrivningarna?", no: "Hvordan utarbeides modellbeskrivelsene?", da: "Hvordan udarbejdes modelbeskrivelserne?", fi: "Miten mallikuvaukset laaditaan?", fr: "Comment les descriptions des modèles sont-elles préparées ?", de: "Wie werden die Modellbeschreibungen erstellt?" },
+      "Descriptions are based on the linked manufacturer information. Where a claim comes from a manufacturer, it is identified as such; this page does not claim hands-on testing of every model.": {
+        sv: "Beskrivningarna bygger på den länkade informationen från tillverkarna. Tillverkarnas påståenden anges som sådana; sidan gör inte anspråk på att varje modell har testats praktiskt.",
+        no: "Beskrivelsene bygger på den lenkede produsentinformasjonen. Påstander fra produsentene oppgis som dette; siden hevder ikke at alle modellene er praktisk testet.",
+        da: "Beskrivelserne bygger på de linkede producentoplysninger. Producentpåstande angives som sådanne; siden hævder ikke, at alle modeller er blevet afprøvet i praksis.",
+        fi: "Kuvaukset perustuvat linkitettyihin valmistajatietoihin. Valmistajan väitteet merkitään sellaisiksi; sivu ei väitä, että jokaista mallia olisi testattu käytännössä.",
+        fr: "Les descriptions reposent sur les informations des fabricants auxquelles elles renvoient. Les affirmations des fabricants sont signalées comme telles ; la page ne prétend pas avoir testé chaque modèle sur le terrain.",
+        de: "Die Beschreibungen beruhen auf den verlinkten Herstellerinformationen. Herstellerangaben werden als solche gekennzeichnet; die Seite behauptet nicht, jedes Modell selbst getestet zu haben."
+      },
+      "What does the Gabbe Approved badge mean?": { sv: "Vad betyder Gabbe Approved-märket?", no: "Hva betyr Gabbe Approved-merket?", da: "Hvad betyder Gabbe Approved-mærket?", fi: "Mitä Gabbe Approved -merkki tarkoittaa?", fr: "Que signifie le badge Gabbe Approved ?", de: "Was bedeutet das Gabbe-Approved-Abzeichen?" },
+      "It reflects Gabbe's personal opinion from the perspective of a young hockey player. It is not an independent product test or a guarantee that the stick will suit everyone.": {
+        sv: "Det uttrycker Gabbes personliga uppfattning utifrån perspektivet som ung hockeyspelare. Det är inte ett oberoende produkttest eller en garanti för att klubban passar alla.",
+        no: "Det uttrykker Gabbes personlige mening fra perspektivet til en ung hockeyspiller. Det er ikke en uavhengig produkttest eller en garanti for at køllen passer for alle.",
+        da: "Det udtrykker Gabbes personlige mening fra en ung ishockeyspillers perspektiv. Det er ikke en uafhængig produkttest eller en garanti for, at staven passer til alle.",
+        fi: "Merkki kertoo Gaben henkilökohtaisesta mielipiteestä nuoren jääkiekkoilijan näkökulmasta. Se ei ole riippumaton tuotetesti eikä takuu siitä, että maila sopii kaikille.",
+        fr: "Il exprime l’avis personnel de Gabbe du point de vue d’un jeune joueur de hockey. Ce n’est ni un test indépendant ni une garantie que la crosse conviendra à tout le monde.",
+        de: "Es gibt Gabbes persönliche Meinung aus der Sicht eines jungen Hockeyspielers wieder. Es ist weder ein unabhängiger Produkttest noch eine Garantie, dass der Schläger für alle geeignet ist."
+      },
+      "Research and editing: Martin Sjöberg. Gabriel contributes a young-player perspective. No independent professional review is claimed unless a reviewer is named.": {
+        sv: "Research och redigering: Martin Sjöberg. Gabriel bidrar med en ung spelares perspektiv. Vi uppger inte att en sakkunnig har granskat innehållet oberoende om ingen granskare anges.",
+        no: "Research og redigering: Martin Sjöberg. Gabriel bidrar med perspektivet til en ung spiller. Vi hevder ikke at en fagperson har vurdert innholdet uavhengig hvis ingen fagperson er navngitt.",
+        da: "Research og redigering: Martin Sjöberg. Gabriel bidrager med en ung spillers perspektiv. Vi hævder ikke, at indholdet er uafhængigt fagligt vurderet, medmindre en fagperson er navngivet.",
+        fi: "Tutkimus ja toimitus: Martin Sjöberg. Gabriel tuo mukaan nuoren pelaajan näkökulman. Emme väitä asiantuntijan tarkistaneen sisältöä riippumattomasti, ellei tarkistajaa ole nimetty.",
+        fr: "Recherche et rédaction : Martin Sjöberg. Gabriel apporte le point de vue d’un jeune joueur. Nous ne prétendons pas qu’un spécialiste a effectué une vérification indépendante si aucun relecteur n’est nommé.",
+        de: "Recherche und Redaktion: Martin Sjöberg. Gabriel bringt die Perspektive eines jungen Spielers ein. Eine unabhängige fachliche Prüfung wird nur dann behauptet, wenn eine prüfende Person genannt ist."
+      },
+      "5/8 vs 1/2 Skate Sharpening": {
+        sv: "Skridskoslipning: 5/8 eller 1/2 tum?", no: "Skøytesliping: 5/8 eller 1/2 tomme?", da: "Skøjteslibning: 5/8 eller 1/2 tomme?", fi: "Luistinten teroitus: 5/8 vai 1/2 tuumaa?", fr: "Affûtage des patins : 5/8 ou 1/2 pouce ?", de: "Schlittschuhschliff: 5/8 oder 1/2 Zoll?"
+      },
+      "Which one has more grip?": {
+        sv: "Vilken ger bäst grepp?", no: "Hvilken gir best grep?", da: "Hvilken giver mest kantgreb?", fi: "Kumpi antaa enemmän pitoa?", fr: "Quel rayon offre le plus d’accroche ?", de: "Welcher Hohlschliff bietet mehr Grip?"
+      },
+      "5/8 vs 1/2 side-by-side": {
+        sv: "5/8 jämfört med 1/2 tum", no: "5/8 sammenlignet med 1/2 tomme", da: "5/8 sammenlignet med 1/2 tomme", fi: "5/8 ja 1/2 tuuman vertailu", fr: "Comparaison entre 5/8 et 1/2 pouce", de: "5/8 und 1/2 Zoll im Vergleich"
+      },
+      "5/8 inch: the balanced option": {
+        sv: "5/8 tum: ett balanserat alternativ", no: "5/8 tomme: et balansert alternativ", da: "5/8 tomme: et afbalanceret valg", fi: "5/8 tuumaa: tasapainoinen vaihtoehto", fr: "5/8 pouce : une option équilibrée", de: "5/8 Zoll: die ausgewogene Option"
+      },
+      "1/2 inch: the grip-first option": {
+        sv: "1/2 tum: alternativet med mer grepp", no: "1/2 tomme: alternativet med mer grep", da: "1/2 tomme: løsningen med mere kantgreb", fi: "1/2 tuumaa: pitävämpi vaihtoehto", fr: "1/2 pouce : priorité à l’accroche", de: "1/2 Zoll: die grifforientierte Option"
+      },
+      "When to switch between them": {
+        sv: "När du kan byta mellan dem", no: "Når du kan bytte mellom dem", da: "Hvornår du kan skifte mellem dem", fi: "Milloin vaihtaa niiden välillä", fr: "Quand passer de l’un à l’autre", de: "Wann ein Wechsel sinnvoll sein kann"
+      },
+      "5/8 vs 1/2 FAQ": {
+        sv: "Vanliga frågor om 5/8 och 1/2 tum", no: "Vanlige spørsmål om 5/8 og 1/2 tomme", da: "FAQ om 5/8 og 1/2 tomme", fi: "Usein kysyttyä 5/8 ja 1/2 tuumasta", fr: "FAQ : 5/8 ou 1/2 pouce", de: "FAQ zu 5/8 und 1/2 Zoll"
+      },
+      "Match the category to the player": {
+        sv: "Matcha flexklassen med spelaren", no: "Tilpass flexklassen til spilleren", da: "Tilpas flexklassen til spilleren", fi: "Valitse pelaajalle sopiva flexluokka", fr: "Choisir la catégorie adaptée au joueur", de: "Die Flex-Kategorie auf den Spieler abstimmen"
+      },
+      "Bauer stick flex categories": {
+        sv: "Bauers flexklasser för hockeyklubbor", no: "Bauers flexklasser for hockeykøller", da: "Bauers flexklasser for hockeystave", fi: "Bauerin mailojen flexluokat", fr: "Catégories de flex des crosses Bauer", de: "Bauers Flex-Kategorien für Hockeyschläger"
+      },
+      "Choosing your Bauer stick": {
+        sv: "Så väljer du Bauer-klubba", no: "Slik velger du Bauer-kølle", da: "Sådan vælger du en Bauer-stav", fi: "Näin valitset Bauer-mailan", fr: "Choisir une crosse Bauer", de: "Den passenden Bauer-Schläger wählen"
+      },
+      "Five things to check before you buy": {
+        sv: "Fem saker att kontrollera före köp", no: "Fem ting du bør sjekke før kjøp", da: "Fem ting, du bør kontrollere før køb", fi: "Viisi asiaa, jotka kannattaa tarkistaa ennen ostoa", fr: "Cinq points à vérifier avant l’achat", de: "Fünf Punkte vor dem Kauf"
+      },
+      "Bauer flex FAQ": {
+        sv: "Vanliga frågor om Bauer-klubbors flex", no: "Vanlige spørsmål om flex på Bauer-køller", da: "FAQ om flex på Bauer-stave", fi: "Usein kysyttyä Bauer-mailojen flexistä", fr: "FAQ sur le flex des crosses Bauer", de: "FAQ zum Flex von Bauer-Schlägern"
+      },
+      "Why 5/8 is a useful starting point": {
+        sv: "Därför kan 5/8 tum vara en användbar startpunkt", no: "Derfor kan 5/8 tomme være et nyttig utgangspunkt", da: "Derfor kan 5/8 tomme være et nyttigt udgangspunkt", fi: "Miksi 5/8 tuumaa voi olla hyödyllinen lähtökohta", fr: "Pourquoi 5/8 pouce peut être un bon point de départ", de: "Warum 5/8 Zoll ein sinnvoller Ausgangspunkt sein kann"
+      },
+      "Beginner hollow comparison": {
+        sv: "Jämförelse av skålradier för nybörjare", no: "Sammenligning av sliperadier for nybegynnere", da: "Sammenligning af sliberadier for begyndere", fi: "Aloittelijoille sopivien urasäteiden vertailu", fr: "Comparaison des rayons d’affûtage pour débutants", de: "Hohlschliff-Vergleich für Anfänger"
+      },
+      "Step-by-step: choosing your first hollow": {
+        sv: "Steg för steg: välj din första skålradie", no: "Trinn for trinn: velg din første sliperadius", da: "Trin for trin: vælg din første sliberadius", fi: "Vaihe vaiheelta: valitse ensimmäinen urasäde", fr: "Étape par étape : choisir son premier rayon d’affûtage", de: "Schritt für Schritt: den ersten Hohlschliff wählen"
+      },
+      "Beginner hollow FAQ": {
+        sv: "Vanliga frågor om skålradie för nybörjare", no: "Vanlige spørsmål om sliperadius for nybegynnere", da: "FAQ om sliberadius for begyndere", fi: "Usein kysyttyä aloittelijan urasäteestä", fr: "FAQ sur le rayon d’affûtage pour débutants", de: "FAQ zum Hohlschliff für Anfänger"
+      },
+      "A practical weight-to-flex starting point": {
+        sv: "Praktisk utgångspunkt för flex utifrån vikt", no: "Praktisk utgangsverdi for flex etter vekt", da: "Praktisk flexudgangspunkt efter vægt", fi: "Käytännön painoon perustuva flex-lähtökohta", fr: "Un point de départ pratique selon le poids", de: "Praktischer Flex-Ausgangspunkt nach Gewicht"
+      },
+      "Weight-to-flex chart": {
+        sv: "Tabell över vikt och flex", no: "Tabell over vekt og flex", da: "Oversigt over vægt og flex", fi: "Painon ja flexin taulukko", fr: "Tableau poids et flex", de: "Tabelle: Körpergewicht und Flex"
+      },
+      "How to adjust your flex": {
+        sv: "Så justerar du flexvalet", no: "Slik justerer du flexvalget", da: "Sådan justerer du flexvalget", fi: "Näin tarkennat flexvalintaa", fr: "Ajuster le choix du flex", de: "Den Flex passend abstimmen"
+      },
+      "Best stick flex FAQ": {
+        sv: "Vanliga frågor om klubbflex efter vikt", no: "Vanlige spørsmål om kølleflex etter vekt", da: "FAQ om stavflex efter vægt", fi: "Usein kysyttyä mailan flexistä painon mukaan", fr: "FAQ sur le flex selon le poids", de: "FAQ zum Schläger-Flex nach Gewicht"
+      },
+      "Use flex as a range": {
+        sv: "Se flex som ett intervall", no: "Bruk flex som et intervall", da: "Se flex som et interval", fi: "Käsittele flexiä vaihteluvälinä", fr: "Considérer le flex comme une plage", de: "Flex als Bereich betrachten"
+      },
+      "CCM stick categories and flex": {
+        sv: "CCM:s klubbstorlekar och flex", no: "CCMs køllekategorier og flex", da: "CCM-stavkategorier og flex", fi: "CCM-mailaluokat ja flex", fr: "Catégories de crosses CCM et flex", de: "CCM-Schlägerkategorien und Flex"
+      },
+      "CCM model differences": {
+        sv: "Skillnader mellan CCM-modeller", no: "Forskjeller mellom CCM-modeller", da: "Forskelle mellem CCM-modeller", fi: "CCM-mallien erot", fr: "Différences entre les modèles CCM", de: "Unterschiede zwischen CCM-Modellen"
+      },
+      "CCM flex FAQ": {
+        sv: "Vanliga frågor om CCM-klubbors flex", no: "Vanlige spørsmål om flex på CCM-køller", da: "FAQ om flex på CCM-stave", fi: "Usein kysyttyä CCM-mailojen flexistä", fr: "FAQ sur le flex des crosses CCM", de: "FAQ zum Flex von CCM-Schlägern"
+      },
+      "Cut once, measure twice": {
+        sv: "Mät två gånger, kapa en gång", no: "Mål to ganger, kapp én gang", da: "Mål to gange, og skær én gang", fi: "Mittaa kahdesti, katkaise kerran", fr: "Mesurez deux fois, coupez une fois", de: "Zweimal messen, einmal kürzen"
+      },
+      "How cutting changes your stick": {
+        sv: "Så påverkar kapning klubban", no: "Slik påvirker kapping køllen", da: "Sådan påvirker afkortning staven", fi: "Näin lyhentäminen vaikuttaa mailaan", fr: "Comment la coupe modifie la crosse", de: "Wie das Kürzen den Schläger verändert"
+      },
+      "Safe cutting steps": {
+        sv: "Så kapar du klubban säkert", no: "Slik kapper du køllen trygt", da: "Sådan afkorter du staven sikkert", fi: "Mailan turvallinen katkaisu", fr: "Étapes pour couper la crosse en toute sécurité", de: "Den Schläger sicher kürzen"
+      },
+      "Step-by-step cutting guide": {
+        sv: "Steg för steg: kapa hockeyklubban", no: "Trinnvis guide til å kappe hockeykøllen", da: "Trin for trin: afkort hockeystaven", fi: "Vaiheittainen ohje mailan lyhentämiseen", fr: "Guide étape par étape pour couper une crosse", de: "Schritt für Schritt: Hockeyschläger kürzen"
+      },
+      "Common mistakes": {
+        sv: "Vanliga misstag", no: "Vanlige feil", da: "Almindelige fejl", fi: "Yleiset virheet", fr: "Erreurs fréquentes", de: "Häufige Fehler"
+      },
+      "Stick cutting FAQ": {
+        sv: "Vanliga frågor om att kapa klubban", no: "Vanlige spørsmål om å kappe køllen", da: "FAQ om at afkorte staven", fi: "Usein kysyttyä mailan katkaisemisesta", fr: "FAQ sur la coupe des crosses", de: "FAQ zum Kürzen des Schlägers"
+      },
+      "Chin or nose?": {
+        sv: "Hakan eller näsan?", no: "Hake eller nese?", da: "Hage eller næse?", fi: "Leuka vai nenä?", fr: "Au menton ou au nez ?", de: "Kinn oder Nase?"
+      },
+      "Stick length by position": {
+        sv: "Klubblängd efter position", no: "Køllelengde etter posisjon", da: "Stavlængde efter position", fi: "Mailan pituus pelipaikan mukaan", fr: "Longueur de crosse selon le poste", de: "Schlägerlänge nach Position"
+      },
+      "Measuring in the right stance": {
+        sv: "Mät i rätt ställning", no: "Mål i riktig stilling", da: "Mål i den rette stilling", fi: "Mittaa oikeassa peliasennossa", fr: "Mesurer dans la bonne posture", de: "In der richtigen Haltung messen"
+      },
+      "Young players grow too": {
+        sv: "Unga spelare växer också", no: "Unge spillere vokser også", da: "Unge spillere vokser også", fi: "Nuoret pelaajatkin kasvavat", fr: "Les jeunes joueurs grandissent aussi", de: "Auch junge Spieler wachsen"
+      },
+      "Common mistakes to avoid": {
+        sv: "Vanliga misstag att undvika", no: "Vanlige feil du bør unngå", da: "Almindelige fejl, du bør undgå", fi: "Yleisiä vältettäviä virheitä", fr: "Erreurs fréquentes à éviter", de: "Häufige Fehler vermeiden"
+      },
+      "Stick length FAQ": {
+        sv: "Vanliga frågor om klubblängd", no: "Vanlige spørsmål om køllelengde", da: "FAQ om stavlængde", fi: "Usein kysyttyä mailan pituudesta", fr: "FAQ sur la longueur de crosse", de: "FAQ zur Schlägerlänge"
+      },
+      "Length and flex work together": {
+        sv: "Klubblängd och flex påverkar varandra", no: "Køllelengde og flex virker sammen", da: "Stavlængde og flex påvirker hinanden", fi: "Mailan pituus ja flex vaikuttavat yhdessä", fr: "La longueur et le flex fonctionnent ensemble", de: "Länge und Flex wirken zusammen"
+      },
+      "Youth sizing by height": {
+        sv: "Storleksguide för unga efter längd", no: "Størrelsesguide for unge etter høyde", da: "Størrelsesguide til unge efter højde", fi: "Nuorten kokotaulukko pituuden mukaan", fr: "Tailles jeunesse selon la taille du joueur", de: "Jugendgrößen nach Körpergröße"
+      },
+      "How to size youth sticks": {
+        sv: "Så väljer du storlek på ungdomsklubbor", no: "Slik finner du riktig køllestørrelse for unge", da: "Sådan finder du den rette stavstørrelse til unge", fi: "Nuorten mailan koon valinta", fr: "Choisir la taille d’une crosse pour jeune joueur", de: "Die passende Schlägergröße für junge Spieler finden"
+      },
+      "Three sizing rules for youth players": {
+        sv: "Tre storleksråd för unga spelare", no: "Tre størrelsesråd for unge spillere", da: "Tre størrelsesråd til unge spillere", fi: "Kolme kokovinkkiä nuorille pelaajille", fr: "Trois règles de taille pour les jeunes joueurs", de: "Drei Größenregeln für junge Spieler"
+      },
+      "When to cut": {
+        sv: "När du bör kapa klubban", no: "Når du bør kappe køllen", da: "Hvornår du bør afkorte staven", fi: "Milloin mailaa kannattaa lyhentää", fr: "Quand couper la crosse", de: "Wann der Schläger gekürzt werden sollte"
+      },
+      "Youth stick FAQ": {
+        sv: "Vanliga frågor om ungdomsklubbor", no: "Vanlige spørsmål om køller for unge spillere", da: "FAQ om stave til unge spillere", fi: "Usein kysyttyä nuorten mailoista", fr: "FAQ sur les crosses pour jeunes", de: "FAQ zu Jugend-Hockeyschlägern"
+      },
       "Bauer Stick Flex Chart": {
         sv: "Bauer flexguide för hockeyklubbor",
         fr: "Tableau du flex des crosses Bauer",
