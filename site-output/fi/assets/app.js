@@ -1588,13 +1588,13 @@
         fr: "La copie a échoué. Sélectionnez et copiez le code manuellement.",
         de: "Das Kopieren ist fehlgeschlagen. Markieren und kopieren Sie den Code manuell."
       },
-      "Hockey shops: your store link could appear here.": {
-        sv: "Hockeybutiker: här kan en länk till er butik visas.",
-        no: "Hockeybutikker: her kan en lenke til butikken deres vises.",
-        da: "Hockeybutikker: her kan et link til jeres butik vises.",
-        fi: "Jääkiekkomyymälät: tässä voi näkyä linkki myymäläänne.",
-        fr: "Boutiques de hockey : un lien vers votre boutique pourrait apparaître ici.",
-        de: "Hockeyshops: Hier könnte ein Link zu Ihrem Geschäft erscheinen."
+      "Your ad could appear here.": {
+        sv: "Här kan du ha din annons.",
+        no: "Her kan du ha annonsen din.",
+        da: "Her kan du have din annonce.",
+        fi: "Mainoksesi voi olla tässä.",
+        fr: "Votre annonce peut apparaître ici.",
+        de: "Hier kann Ihre Anzeige erscheinen."
       },
       "Use weight and final stick length as rough references, then adjust for age, height, strength, skill and playing style. Test a small range rather than treating one number as exact.": {
         sv: "Använd vikt och slutlig klubblängd som grova referenser och justera sedan efter ålder, längd, styrka, nivå och spelstil. Testa ett mindre intervall i stället för att se ett tal som exakt.",
