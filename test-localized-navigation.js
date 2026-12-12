@@ -516,19 +516,15 @@ const server = http.createServer((request, response) => {
       await portrait.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector(".gabbe-portrait").naturalWidth > 0);
       assert.ok((await portrait.boundingBox()).x > (await gabbeHeading.boundingBox()).x, `${language}: portrait beside heading`);
-      const clubLink = page.locator(".gabbe-team a");
+      assert.equal(await page.locator(".gabbe-team").count(), 0, `${language}: no duplicate club sentence`);
       const clubBanner = page.locator(".club-banner").first();
       const clubLogo = clubBanner.locator("img.club-banner-mark");
-      assert.equal(await clubLink.textContent(), `${clubCopy[language]}.`, `${language}: club sentence`);
       assert.equal(await clubBanner.locator("strong").textContent(), clubCopy[language], `${language}: club banner text`);
       assert.equal(await clubLogo.getAttribute("alt"), "", `${language}: decorative club logo`);
       assert.equal(await clubLogo.getAttribute("src"), "../assets/stenungsunds-hockey-logo.png", `${language}: club logo source`);
       await clubLogo.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector(".club-banner-mark").naturalWidth > 0);
-      for (const link of [clubLink, clubBanner]) {
-        assert.equal(await link.getAttribute("href"), "http://www.stenungsundshockey.se/", `${language}: club destination`);
-      }
-      assert.ok((await clubBanner.boundingBox()).y > (await clubLink.boundingBox()).y, `${language}: banner follows the profile text`);
+      assert.equal(await clubBanner.getAttribute("href"), "http://www.stenungsundshockey.se/", `${language}: club destination`);
       for (const [slug, parent, group, parentIndex, groupIndex] of breadcrumbCases) {
         const localizedSlug = slug === "klubbor" ? translations[language].sticksSlug : slug;
         await page.goto(`${origin}${prefix}/${localizedSlug}/`);
