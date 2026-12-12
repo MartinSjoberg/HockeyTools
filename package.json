@@ -6,7 +6,8 @@
     "build": "node build-site.js && node validate-multilingual.js",
     "validate:translations": "node validate-multilingual.js",
     "test": "npm run validate:translations",
-    "test:browser": "node test-localized-navigation.js"
+    "test:browser": "node test-localized-navigation.js",
+    "test:consent": "node test-consent.js"
   },
   "engines": {
     "node": ">=20"

@@ -193,7 +193,7 @@ const server = http.createServer((request, response) => {
   const origin = `http://127.0.0.1:${server.address().port}`;
   let browser;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {});
     const page = await browser.newPage();
     const noJsPage = await browser.newPage({ javaScriptEnabled: false });
     for (const language of Object.keys(lengthHeroLabels)) {
@@ -236,6 +236,25 @@ const server = http.createServer((request, response) => {
     assert.notEqual(frames[0].color, frames[3].color, "highlight changes the text color");
     assert.equal(frames[3].color, frames[4].color, "highlighted color holds for one second");
     assert.equal(frames[0].color, frames[6].color, "original color returns at the loop boundary");
+    await animatedLink.hover();
+    assert.equal(await animatedLink.evaluate((node) => getComputedStyle(node, "::after").animationName), "calculator-highlight",
+      "calculator highlight continues while hovered");
+    await page.mouse.move(0, 0);
+    await page.keyboard.press("Tab");
+    await animatedLink.focus();
+    assert.equal(await animatedLink.evaluate((node) => node.matches(":focus-visible")), true);
+    assert.equal(await animatedLink.evaluate((node) => getComputedStyle(node, "::after").animationName), "calculator-highlight",
+      "calculator highlight continues with keyboard focus");
+    const footer = page.locator(".site-footer");
+    const footerHeight = await footer.evaluate((node) => node.getBoundingClientRect().height);
+    assert.ok(footerHeight <= 70, `desktop footer is compact: ${footerHeight}px`);
+    const footerTopGap = await footer.locator("div:first-child strong").evaluate((node) =>
+      node.getBoundingClientRect().top - node.closest(".site-footer").getBoundingClientRect().top);
+    assert.ok(footerTopGap <= 10, `space below the footer separator is compact: ${footerTopGap}px`);
+    const bylineHeight = await page.locator(".page-editorial-byline").evaluate((node) => node.getBoundingClientRect().height);
+    assert.ok(bylineHeight <= 40, `desktop editorial byline is compact: ${bylineHeight}px`);
+    assert.equal(await footer.locator("[data-instagram-link]").evaluate((node) => getComputedStyle(node).borderStyle), "none",
+      "Instagram footer link has no border");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`${origin}/sv/`);
     const reducedMotionLink = page.locator('.site-header nav a[href$="#calculators"]');

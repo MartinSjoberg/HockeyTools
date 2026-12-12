@@ -30,6 +30,7 @@ const binaryFiles = ["favicon.ico"];
 const socialImage = "assets/hockey-tools-social.png";
 const assets = [
   "assets/app.js",
+  "assets/consent.js",
   "assets/styles.css",
   "assets/Gabbe-approved-badge.jpg",
   "assets/gabbe-portrait.jpg",
@@ -535,6 +536,11 @@ function addFooterLinks(html, language) {
     `$1${nav}${instagram}$2`, "footer navigation");
 }
 
+function addConsentScript(html) {
+  return replaceRequired(html, /<\/body>/i,
+    '<script src="/assets/consent.js?v=1" defer></script>\n</body>', "consent script");
+}
+
 function getVisibleFaqs(html) {
   const cleanText = (value) => decodeHtmlEntities(value.replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
@@ -731,7 +737,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=22", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=26", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
     "assets/app.js?v=46", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
@@ -882,6 +888,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     `<script type="application/ld+json">${schema}</script>\n</head>`,
     `structured data in ${page.key}`
   );
+  html = addConsentScript(html);
 
   const localizedSlug = getLocalizedSlug(page.slug, language);
   const localizedRoot = language === "en"
@@ -913,7 +920,10 @@ function copyStaticFiles(origin, pages) {
       continue;
     }
     let content = fs.readFileSync(path.join(root, file), "utf8");
-    if (file === "404.html") content = addFooterLinks(content, "en");
+    if (file === "404.html") {
+      content = addConsentScript(addFooterLinks(content, "en"))
+        .replace("assets/styles.css?v=22", "assets/styles.css?v=26");
+    }
     content = content
       .replaceAll("{{SITE_ORIGIN}}", origin)
       .replaceAll("https://hockeytools.org", origin);
