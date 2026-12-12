@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { chromium } = require("playwright");
-const { translations } = require("./assets/app.js");
+const { formatHockeyMeasurementsAsText, staticOptionLabels, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
 
 const root = path.join(__dirname, "site-output");
@@ -116,6 +116,16 @@ const gabbeHeadings = {
   en: "About Gabbe", sv: "Om Gabbe", no: "Om Gabbe", da: "Om Gabbe",
   fi: "Gabbesta", de: "Über Gabbe", fr: "À propos de Gabbe"
 };
+const portraitDescriptions = {
+  sv: ["Porträtt av Martin Sjöberg, redaktör för Hockey Tools", "Gabbe i hockeyutrustning"],
+  en: ["Portrait of Martin Sjöberg, editor of Hockey Tools", "Gabbe in hockey gear"],
+  cs: ["Portrét Martina Sjöberga, redaktora webu Hockey Tools", "Gabbe v hokejové výstroji"],
+  no: ["Portrett av Martin Sjöberg, redaktør for Hockey Tools", "Gabbe i hockeyutstyr"],
+  da: ["Portræt af Martin Sjöberg, redaktør for Hockey Tools", "Gabbe i hockeyudstyr"],
+  fi: ["Hockey Toolsin toimittajan Martin Sjöbergin muotokuva", "Gabbe jääkiekkovarusteissa"],
+  de: ["Porträt von Martin Sjöberg, Redakteur von Hockey Tools", "Gabbe in Eishockeyausrüstung"],
+  fr: ["Portrait de Martin Sjöberg, rédacteur de Hockey Tools", "Gabbe en équipement de hockey"]
+};
 const clubCopy = {
   en: "Gabbe plays for Stenungsunds Hockey", sv: "Gabbe spelar i Stenungsunds Hockey",
   no: "Gabbe spiller for Stenungsunds Hockey", da: "Gabbe spiller for Stenungsunds Hockey",
@@ -152,6 +162,19 @@ const server = http.createServer((request, response) => {
 });
 
 (async () => {
+  const czechQuestion = "Does cutting my stick change the flex?";
+  const czechAnswer = "Yes. Every inch you cut makes the stick feel noticeably stiffer. Finalize your length before choosing a flex.";
+  assert.equal(translateText(czechQuestion, "cs", "flex"), "Změní zkrácení hokejky její flex?");
+  assert.equal(translateText(czechAnswer, "cs", "flex"), "Ano. Každý zkrácený palec způsobí, že hokejka bude působit znatelně tužší. Před výběrem flexu si určete konečnou délku.");
+  assert.equal(translateText(`  ${czechQuestion}  `, "cs", "flex"), "  Změní zkrácení hokejky její flex?  ");
+  assert.equal(translateText("Make informed choices about hockey equipment.", "cs", "home"), "Vybírejte hokejovou výstroj s přehledem.");
+  assert.equal(translateText("How long should my hockey stick be?", "cs", "length"), "Jak dlouhá má být moje hokejka?");
+  assert.equal(translateText("What hollow should I use?", "cs", "sharpening"), "Jaký žlábek mám zvolit?");
+  assert.equal(translateText("Pitch is a separate adjustment", "cs", "profiling"), "Náklon je samostatná úprava");
+  assert.equal(staticOptionLabels.sharpening.ice.cs.length, staticOptionLabels.sharpening.ice.en.length);
+  assert.equal(formatHockeyMeasurementsAsText("1/2 palce", "cs", "sharpening"), "1/2 palce (13 mm)");
+  assert.equal(formatHockeyMeasurementsAsText("1–2 palce", "cs", "length"), "1–2 palce (2,5–5,1 cm)");
+  assert.equal(formatHockeyMeasurementsAsText("6-9 stop", "cs", "profiling"), "6-9 stop (1,83–2,74 m)");
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
   let browser;
@@ -159,6 +182,297 @@ const server = http.createServer((request, response) => {
     browser = await chromium.launch();
     const page = await browser.newPage();
     const noJsPage = await browser.newPage({ javaScriptEnabled: false });
+    const assertAuthorLink = async (testPage, language) => {
+      const prefix = language === "en" ? "" : `/${language}`;
+      const author = testPage.locator(".page-editorial-byline a").filter({ hasText: "Martin Sjöberg" });
+      assert.equal(await author.count(), 1, `${language}: author link`);
+      assert.equal(await author.getAttribute("href"), `${prefix}/about-site/#om-martin`, `${language}: author destination`);
+    };
+    const assertAuthorDestination = async (testPage, language) => {
+      const prefix = language === "en" ? "" : `/${language}`;
+      await testPage.goto(`${origin}${prefix}/flex-calculator/`);
+      await assertAuthorLink(testPage, language);
+      await testPage.locator(".page-editorial-byline a").filter({ hasText: "Martin Sjöberg" }).click();
+      assert.equal(new URL(testPage.url()).pathname + new URL(testPage.url()).hash, `${prefix}/about-site/#om-martin`);
+      assert.ok(await testPage.locator("#om-martin").isVisible(), `${language}: author heading visible`);
+      assert.equal(await testPage.locator("[data-language]").inputValue(), language, `${language}: author page language`);
+    };
+    const assertMartinPortrait = async (testPage, language) => {
+      const portrait = testPage.locator(".martin-portrait");
+      const gabbe = testPage.locator(".gabbe-portrait");
+      assert.equal(await portrait.count(), 1, `${language}: Martin portrait`);
+      assert.equal(await portrait.getAttribute("alt"), portraitDescriptions[language][0], `${language}: Martin portrait description`);
+      assert.equal(await gabbe.getAttribute("alt"), portraitDescriptions[language][1], `${language}: Gabbe portrait description`);
+      assert.equal(await portrait.getAttribute("src"), "../assets/martin-portrait.jpg", `${language}: Martin portrait source`);
+      await portrait.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
+      await testPage.waitForFunction(() => document.querySelector(".martin-portrait").naturalWidth > 0);
+      const martinBox = await portrait.boundingBox();
+      const gabbeBox = await gabbe.boundingBox();
+      const headingBox = await testPage.locator(".martin-profile h2").boundingBox();
+      assert.ok(martinBox.x > headingBox.x, `${language}: Martin portrait beside heading`);
+      assert.ok(Math.abs(martinBox.width - gabbeBox.width) < 1 && Math.abs(martinBox.height - gabbeBox.height) < 1,
+        `${language}: portraits have matching dimensions`);
+      assert.equal(await portrait.evaluate((element) => getComputedStyle(element).borderRadius),
+        await gabbe.evaluate((element) => getComputedStyle(element).borderRadius), `${language}: matching portrait corners`);
+    };
+    const assertClubBanners = async (testPage, language) => {
+      const banners = testPage.locator(".club-banner");
+      assert.equal(await banners.count(), 2, `${language}: two club banners`);
+      const club = banners.nth(0);
+      const team = banners.nth(1);
+      assert.equal(await club.getAttribute("href"), "http://www.stenungsundshockey.se/", `${language}: club banner destination`);
+      assert.equal(await team.getAttribute("href"), "https://www.stenungsundshockey.se/start/?ID=474352", `${language}: team banner destination`);
+      for (const banner of [club, team]) {
+        assert.equal(await banner.getAttribute("target"), "_blank", `${language}: new tab`);
+        assert.equal(await banner.getAttribute("rel"), "noopener noreferrer", `${language}: safe external link`);
+        assert.ok((await banner.locator(".club-banner-new-tab").textContent()).trim(), `${language}: new-tab notice`);
+      }
+      assert.equal(await team.locator("strong").textContent(), "Stenungsund Hockey Team 2015");
+      const logos = team.locator(".club-banner-logos img");
+      assert.deepEqual(await logos.evaluateAll((images) => images.map((image) => [image.getAttribute("src"), image.getAttribute("alt")])),
+        [["../assets/stenungsunds-hockey-logo.png", ""], ["../assets/stenungsund-team-2015.svg", ""]], `${language}: team logos`);
+      await team.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
+      await testPage.waitForFunction(() => [...document.querySelectorAll(".club-banner img")].every((image) => image.complete && image.naturalWidth > 0));
+      for (const width of [320, 375, 600, 1280]) {
+        await testPage.setViewportSize({ width, height: 900 });
+        const clubBox = await club.boundingBox();
+        const teamBox = await team.boundingBox();
+        const firstLogo = await logos.nth(0).boundingBox();
+        const secondLogo = await logos.nth(1).boundingBox();
+        assert.ok(Math.abs(clubBox.width - teamBox.width) < 1 && Math.abs(clubBox.height - teamBox.height) < 1,
+          `${language} ${width}px: matching banner dimensions`);
+        assert.ok(firstLogo.x + firstLogo.width <= secondLogo.x && Math.abs(firstLogo.y - secondLogo.y) < 1,
+          `${language} ${width}px: side-by-side logos`);
+        assert.ok(teamBox.x + teamBox.width <= width, `${language} ${width}px: banner fits viewport`);
+        assert.ok(await team.locator(".club-banner-copy").evaluate((element) => element.scrollWidth <= element.clientWidth),
+          `${language} ${width}px: team copy fits`);
+        assert.equal(await club.locator("strong").evaluate((element) => getComputedStyle(element).fontSize),
+          await team.locator("strong").evaluate((element) => getComputedStyle(element).fontSize), `${language}: matching typography`);
+      }
+      await testPage.setViewportSize({ width: 1280, height: 720 });
+    };
+    const profileSource = fs.readFileSync(path.join(__dirname, "skate-profiling", "index.html"), "utf8");
+    await noJsPage.setContent(profileSource);
+    const profileStructure = await noJsPage.evaluate(() => {
+      const describe = (selector) => {
+        const section = document.querySelector(selector);
+        return {
+          headings: [...section.querySelectorAll("h2, h3")].map((heading) => [heading.tagName, heading.id]),
+          links: [...section.querySelectorAll("a")].map((link) => link.getAttribute("href")),
+          tables: [...section.querySelectorAll("table")].map((table) => table.rows.length),
+          lists: [...section.querySelectorAll("ol, ul")].map((list) => list.children.length),
+          details: section.querySelectorAll("details").length
+        };
+      };
+      return {
+        en: describe('.profiling-reference[data-profile-locale="en"]'),
+        cs: describe('.profiling-reference[data-profile-locale="cs"]'),
+        swedishExtra: describe(".elite-guide[data-swedish-content]"),
+        czechExtra: describe('.elite-guide[data-profile-locale="cs"]'),
+        directoryEn: [...document.querySelectorAll('.profile-directory[data-profile-locale="en"] tbody strong')].map((item) => item.textContent),
+        directoryCs: [...document.querySelectorAll('.profile-directory[data-profile-locale="cs"] tbody strong')].map((item) => item.textContent)
+      };
+    });
+    assert.deepEqual(profileStructure.cs, profileStructure.en, "Czech profile guide retains sections, links, tables and FAQs");
+    assert.deepEqual(profileStructure.czechExtra, profileStructure.swedishExtra, "Czech profile guide retains the Swedish extra section");
+    assert.deepEqual(profileStructure.directoryCs, profileStructure.directoryEn, "Czech profile directory retains all profiles");
+    for (const source of [
+      "Side view of tighter and longer skate blade rockers",
+      "Blade showing toe, middle and heel profile zones",
+      "Comparison of blade pitch and resulting fore or heel weight balance",
+      "Comparison of longitudinal profile, crosswise hollow and blade pitch"
+    ]) assert.notEqual(translateText(source, "cs", "profiling"), source, `Czech profile diagram label: ${source}`);
+    const czechErrors = [];
+    page.on("pageerror", (error) => czechErrors.push(error.message));
+    const prepareCzechCalculator = async (slug) => {
+      await page.goto(`${origin}/cs/${slug}/`);
+      assert.equal(await page.locator("[data-language]").inputValue(), "cs");
+    };
+    const assertCzechBreakdown = async (kind) => {
+      const report = await page.locator(`#${kind}-calculation-breakdown`).innerText();
+      assert.match(report, /Jak se doporučení počítá/);
+      assert.match(report, /Použité údaje/);
+      assert.match(report, /Nejistota/);
+      assert.match(report, /Spolehlivost: nízká/);
+      assert.doesNotMatch(report, /\b(?:undefined|NaN)\b/);
+      return report;
+    };
+    const assertSameCalculation = async (kind, resultIds) => {
+      const readResults = async (language) => {
+        await page.evaluate((code) => { document.querySelector("[data-language]").value = code; }, language);
+        await page.locator(`#${kind}-form button[type=submit]`).click();
+        return Promise.all(resultIds.map((id) => page.locator(`#${id}`).innerText()));
+      };
+      assert.deepEqual(await readResults("cs"), await readResults("en"), `${kind}: Czech calculation matches English`);
+    };
+    await prepareCzechCalculator("flex-calculator");
+    await page.locator("#flex-age").selectOption("youth");
+    await page.locator("#flex-form button[type=submit]").click();
+    assert.match(await page.locator("#flex-message").innerText(), /Hokejka s flexem v tomto měkčím rozmezí.*hráči snadněji prohýbat/);
+    let czechReport = await assertCzechBreakdown("flex");
+    assert.match(czechReport, /Konečná délka hokejky: nezadáno/);
+    assert.match(czechReport, /referenční délka je 152 cm/);
+    await page.locator("#flex-age").selectOption("senior");
+    await page.locator("#flex-skill").selectOption("beginner");
+    await page.locator("#flex-length-cm").fill("149");
+    await page.locator("#flex-form button[type=submit]").click();
+    assert.match(await page.locator("#flex-message").innerText(), /naučit se ji prohýbat/);
+    assert.match(await page.locator("#flex-length-message").innerText(), /4 body flexu/);
+    czechReport = await assertCzechBreakdown("flex");
+    assert.match(czechReport, /2,54/);
+    assert.match(czechReport, /Úprava podle délky hokejky:.*\+4 body flexu/);
+    await page.locator("#flex-length-cm").fill("151");
+    await page.locator("#flex-form button[type=submit]").click();
+    assert.match(await page.locator("#flex-length-message").innerText(), /1 bod flexu/);
+    await page.locator("#flex-skill").selectOption("recreational");
+    await page.locator("#flex-length-cm").fill("155");
+    await page.locator("#flex-form button[type=submit]").click();
+    assert.match(await page.locator("#flex-message").innerText(), /vyvážený výchozí flex/);
+    assert.match(await page.locator("#flex-length-message").innerText(), /směrem k měkčí hokejce/);
+    await page.locator("#flex-length-cm").fill("152");
+    await page.locator("#flex-form button[type=submit]").click();
+    assert.match(await page.locator("#flex-length-message").innerText(), /blíží referenčním/);
+    await assertSameCalculation("flex", ["flex-number", "flex-range"]);
+
+    await prepareCzechCalculator("stick-length-calculator");
+    await page.locator("#length-skates").selectOption("off");
+    await page.locator("#length-position").selectOption("defense");
+    await page.locator("#length-form button[type=submit]").click();
+    assert.match(await page.locator("#length-message").innerText(), /vypichování puku/);
+    assert.match(await page.locator("#length-flex-note").innerText(), /Konečná délka ovlivňuje flex/);
+    czechReport = await assertCzechBreakdown("length");
+    assert.match(czechReport, /Post: Obránce/);
+    assert.match(czechReport, /Úprava bez bruslí: −1,5 palce/);
+    assert.match(czechReport, /Úprava podle postu: \+2 palce/);
+    assert.doesNotMatch(czechReport, /178–25,4 cm/);
+    await assertSameCalculation("length", ["length-number", "length-range"]);
+    await page.evaluate(() => { document.querySelector("[data-language]").value = "cs"; });
+    await page.locator("#length-position").selectOption("goalie");
+    await page.locator("#length-form button[type=submit]").click();
+    assert.match(await page.locator("#length-message").innerText(), /přirozený bruslařský postoj/);
+    assert.match(await page.locator("#length-calculation-breakdown").innerText(), /Úprava podle postu: −1 palec/);
+
+    await prepareCzechCalculator("skate-sharpening-guide");
+    await page.locator("#skate-weight").fill("90");
+    await page.locator("#skate-level").selectOption("competitive");
+    await page.locator("#ice-condition").selectOption("soft");
+    await page.locator("#skate-preference").selectOption("grip");
+    await page.locator("#sharpening-form button[type=submit]").click();
+    assert.match(await page.locator("#hollow-number").innerText(), /3\/8/);
+    assert.match(await page.locator("#hollow-message").innerText(), /hlubší žlábek/);
+    czechReport = await assertCzechBreakdown("sharpening");
+    assert.match(czechReport, /Led: Měkký \/ pomalý led/);
+    assert.match(czechReport, /Omezení na 3\/8–7\/8 palce/);
+    assert.match(czechReport, /min\(0,875; max\(0,375;/);
+    await page.locator("#skate-level").selectOption("recreational");
+    await page.locator("#ice-condition").selectOption("mixed");
+    await page.locator("#skate-preference").selectOption("balanced");
+    await page.locator("#sharpening-form button[type=submit]").click();
+    assert.match(await page.locator("#hollow-number").innerText(), /5\/8/);
+    assert.match(await page.locator("#hollow-message").innerText(), /výchozí srovnávací bod/);
+    assert.match(await page.locator("#sharpening-calculation-breakdown").innerText(), /Preference: Vyvážený záběr a skluz/);
+    await assertSameCalculation("sharpening", ["hollow-number", "hollow-range"]);
+    await page.evaluate(() => { document.querySelector("[data-language]").value = "cs"; });
+    await page.locator("#skate-weight").fill("40");
+    await page.locator("#skate-level").selectOption("beginner");
+    await page.locator("#ice-condition").selectOption("hard");
+    await page.locator("#skate-preference").selectOption("glide");
+    await page.locator("#sharpening-form button[type=submit]").click();
+    assert.match(await page.locator("#hollow-number").innerText(), /7\/8/);
+    assert.match(await page.locator("#hollow-message").innerText(), /mělčí žlábek/);
+    for (const slug of pageSlugs) {
+      const localizedSlug = slug === "klubbor" ? translations.cs.sticksSlug : slug;
+      const route = `/cs/${localizedSlug}${localizedSlug ? "/" : ""}`;
+      for (const testPage of [page, noJsPage]) {
+        const response = await testPage.goto(`${origin}${route}`);
+        assert.equal(response.status(), 200, `Czech ${route}: response`);
+        assert.equal(await testPage.locator("html").getAttribute("lang"), "cs", `Czech ${route}: html language`);
+        assert.equal(await testPage.locator("[data-language]").inputValue(), "cs", `Czech ${route}: selected language`);
+        assert.deepEqual(await testPage.locator(".site-header nav a").allTextContents(),
+          ["Hokejky", "Brusle", "Pro koho?", "O webu"], `Czech ${route}: navigation`);
+        assert.deepEqual(await testPage.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) =>
+          nodes.map((node) => new URL(node.href).pathname)),
+        ["stick-guides", "skate-guides", "for-players", "about-site"].map((item) => `/cs/${item}/`), `Czech ${route}: footer routes`);
+        assert.equal(await testPage.locator('link[rel="alternate"][hreflang="cs"]').count(), 1, `Czech ${route}: hreflang`);
+        assert.equal(await testPage.locator('link[rel="canonical"]').getAttribute("href"),
+          `https://hockeytools.org${route}`, `Czech ${route}: canonical`);
+        const schema = JSON.parse(await testPage.locator('script[type="application/ld+json"]').textContent());
+        const webPage = schema["@graph"].find((item) => item["@type"] === "WebPage");
+        const title = await testPage.title();
+        const description = await testPage.locator('meta[name="description"]').getAttribute("content");
+        assert.equal(webPage.inLanguage, "cs", `Czech ${route}: structured data`);
+        assert.equal(webPage.name, title, `Czech ${route}: structured title`);
+        assert.equal(webPage.description, description, `Czech ${route}: structured description`);
+        assert.equal(await testPage.locator('meta[property="og:title"]').getAttribute("content"), title, `Czech ${route}: Open Graph title`);
+        assert.equal(await testPage.locator('meta[property="og:description"]').getAttribute("content"), description, `Czech ${route}: Open Graph description`);
+        assert.equal(await testPage.locator("main h1:visible").count(), 1, `Czech ${route}: visible H1`);
+        const internalLinks = await testPage.locator("main a[href]").evaluateAll((nodes) =>
+          nodes.filter((node) => node.origin === location.origin && node.pathname.startsWith("/cs/")).map((node) => node.pathname));
+        for (const target of internalLinks) {
+          assert.ok(fs.existsSync(path.join(root, target, "index.html")), `Czech ${route}: missing link target ${target}`);
+        }
+        const ctaLabels = await testPage.locator("main a.button:visible, main a.retailer-placeholder:visible, main button:visible, main .text-link:visible").allTextContents();
+        for (const label of ctaLabels) {
+          const words = label.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu) || [];
+          assert.ok(words.length > 0 && words.length <= 8, `Czech ${route}: CTA exceeds eight words: ${label}`);
+        }
+        if (slug !== "about-site") await assertAuthorLink(testPage, "cs");
+        if (slug === "about-site") {
+          await assertMartinPortrait(testPage, "cs");
+          await assertClubBanners(testPage, "cs");
+        }
+      }
+    }
+    for (const testPage of [page, noJsPage]) {
+      await assertAuthorDestination(testPage, "cs");
+      await testPage.goto(`${origin}/cs/`);
+      assert.match(await testPage.locator("main").innerText(), /podle hmotnosti, věku a herního stylu/);
+      assert.equal((await testPage.locator("main .text-link").last().innerText()).trim(), "Porovnat poloměry žlábku →");
+      assert.match(await testPage.locator("main a.button").last().innerText(), /Poznejte náš přístup a autory/);
+      await testPage.goto(`${origin}/cs/hockey-parents/`);
+      assert.equal(await testPage.locator("main h1").innerText(), "Dětská hokejová výstroj: průvodce pro rodiče");
+      assert.match(await testPage.locator("main").innerText(), /V mládežnickém hokeji, například v přípravce/);
+      assert.equal(await testPage.locator('main p a[href="/cs/youth-hockey-stick-sizing-guide/"]').count(), 1);
+      assert.match(await testPage.locator("main h2").last().innerText(), /Související průvodci a nástroje/);
+      await testPage.goto(`${origin}/cs/flex-calculator/`);
+      assert.ok(await testPage.locator("[data-czech-content]").isVisible(), "Czech flex guide is visible without JavaScript");
+      assert.match(await testPage.locator("#flex-form button[type=submit]").innerText(), /Vypočítat výchozí flex/);
+      assert.equal(await testPage.locator("#flex-unit").getAttribute("aria-label"), "Jednotka hmotnosti");
+      assert.match(await testPage.locator("[data-flex-concept-image]").getAttribute("alt"), /hokejky/);
+      assert.deepEqual(await testPage.locator("#flex-style option").allTextContents(),
+        ["Rychlé uvolnění střely a střela zápěstím", "Silová střela", "Kontrola puku a přihrávky", "Vyvážený herní styl"]);
+      assert.match(await testPage.locator("main").textContent(), /při kterém dokážete hokejku pohodlně prohnout/);
+      await testPage.goto(`${origin}/cs/skate-sharpening-guide/`);
+      assert.ok(await testPage.locator("[data-czech-content]").isVisible(), "Czech sharpening guide is visible without JavaScript");
+      assert.match(await testPage.locator("#sharpening-form button[type=submit]").innerText(), /Zjistit výchozí žlábek/);
+      assert.match(await testPage.locator("main").textContent(), /žlábek s nejbližším menším poloměrem/);
+      assert.match(await testPage.locator("main").innerText(), /Poloměr můžete s brusičem probrat v milimetrech/);
+      assert.equal(await testPage.locator('main p a[href="/cs/5-8-vs-1-2-skate-sharpening/"]').count(), 1);
+      assert.deepEqual(await testPage.locator("#ice-condition option").allTextContents(),
+        staticOptionLabels.sharpening.ice.cs, "Czech ice options");
+      await testPage.goto(`${origin}/cs/skate-profiling/`);
+      assert.equal(await testPage.locator("main h1").innerText(), "Profilace bruslí: profily hokejových nožů");
+      assert.ok(await testPage.locator('.profiling-reference[data-profile-locale="cs"]').isVisible(), "Czech profiling reference is visible");
+      assert.ok(await testPage.locator('.elite-guide[data-profile-locale="cs"]').isVisible(), "Czech profiling extra is visible");
+    }
+    await page.goto(`${origin}/cs/ccm-stick-flex-chart/`);
+    await page.locator("[data-language]").selectOption("sv");
+    await page.waitForURL(`${origin}/sv/ccm-stick-flex-chart/`);
+    await page.locator("[data-language]").selectOption("cs");
+    await page.waitForURL(`${origin}/cs/ccm-stick-flex-chart/`);
+    await page.goto(`${origin}/404.html`);
+    assert.equal(await page.locator("html").getAttribute("lang"), "cs", "404 remembers Czech");
+    assert.equal(await page.locator("main h1").textContent(), "Stránka nebyla nalezena");
+    assert.equal(await page.locator("[data-home-link]").getAttribute("href"), "/cs/");
+    assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), ["Hokejky", "Brusle", "Pro koho?", "O webu"]);
+    await page.setViewportSize({ width: 375, height: 812 });
+    for (const slug of ["", "flex-calculator/", "skate-profiling/", "about-site/"]) {
+      await page.goto(`${origin}/cs/${slug}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+        `Czech ${slug || "home"}: fits mobile viewport`);
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+    assert.deepEqual(czechErrors, []);
     for (const language of ["en", ...Object.keys(copy)]) {
       const prefix = language === "en" ? "" : `/${language}`;
       const labels = breadcrumbs[language];
@@ -168,6 +482,7 @@ const server = http.createServer((request, response) => {
       for (const slug of pageSlugs) {
         const localizedSlug = slug === "klubbor" ? translations[language].sticksSlug : slug;
         await page.goto(`${origin}${prefix}/${localizedSlug}${localizedSlug ? "/" : ""}`);
+        if (slug !== "about-site") await assertAuthorLink(page, language);
         const banners = page.locator("a.retailer-placeholder");
         bannerCount += await banners.count();
         for (const banner of await banners.all()) {
@@ -184,12 +499,15 @@ const server = http.createServer((request, response) => {
       }
       assert.ok(bannerCount > 0, `${language}: advertising banners found`);
       for (const testPage of [page, noJsPage]) {
+        await assertAuthorDestination(testPage, language);
         await testPage.goto(`${origin}${prefix}/flex-calculator/`);
         await testPage.locator("a.retailer-placeholder").click();
         assert.equal(new URL(testPage.url()).pathname + new URL(testPage.url()).hash, `${prefix}/about-site/#advertising`);
         assert.equal(await testPage.locator("#advertising").count(), 1, `${language}: advertising anchor`);
         assert.ok(await testPage.locator("#advertising h2").isVisible(), `${language}: advertising section is visible`);
         assert.equal(await testPage.locator("[data-language]").inputValue(), language, `${language}: language preserved`);
+        await assertMartinPortrait(testPage, language);
+        await assertClubBanners(testPage, language);
       }
       const gabbeHeading = page.locator("#about-gabriel");
       const portrait = page.locator(".gabbe-portrait");
@@ -199,7 +517,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => document.querySelector(".gabbe-portrait").naturalWidth > 0);
       assert.ok((await portrait.boundingBox()).x > (await gabbeHeading.boundingBox()).x, `${language}: portrait beside heading`);
       const clubLink = page.locator(".gabbe-team a");
-      const clubBanner = page.locator(".club-banner");
+      const clubBanner = page.locator(".club-banner").first();
       const clubLogo = clubBanner.locator("img.club-banner-mark");
       assert.equal(await clubLink.textContent(), `${clubCopy[language]}.`, `${language}: club sentence`);
       assert.equal(await clubBanner.locator("strong").textContent(), clubCopy[language], `${language}: club banner text`);
@@ -426,7 +744,13 @@ const server = http.createServer((request, response) => {
     const mobilePortrait = await page.locator(".gabbe-portrait").boundingBox();
     assert.ok(mobilePortrait.y >= mobileHeading.y + mobileHeading.height, "portrait follows heading on mobile");
     assert.ok(mobilePortrait.x + mobilePortrait.width <= 375, "portrait fits on mobile");
-    const mobileBanner = await page.locator(".club-banner").boundingBox();
+    const mobileMartinHeading = await page.locator(".martin-profile h2").boundingBox();
+    const mobileMartinPortrait = await page.locator(".martin-portrait").boundingBox();
+    assert.ok(mobileMartinPortrait.y >= mobileMartinHeading.y + mobileMartinHeading.height, "Martin portrait follows heading on mobile");
+    assert.ok(mobileMartinPortrait.x + mobileMartinPortrait.width <= 375, "Martin portrait fits on mobile");
+    assert.ok(Math.abs(mobileMartinPortrait.width - mobilePortrait.width) < 1 && Math.abs(mobileMartinPortrait.height - mobilePortrait.height) < 1,
+      "mobile portraits have matching dimensions");
+    const mobileBanner = await page.locator(".club-banner").first().boundingBox();
     assert.ok(mobileBanner.x + mobileBanner.width <= 375, "club banner fits on mobile");
     await page.goto(`${origin}/fi/ccm-stick-flex-chart/`);
     const breadcrumbFits = await page.locator(".breadcrumbs").evaluate((element) => element.scrollWidth <= element.clientWidth);

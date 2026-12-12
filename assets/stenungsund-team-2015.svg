@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="192" viewBox="0 0 208 192">
+  <rect x="1" y="1" width="206" height="190" rx="20" fill="#080807"/>
+  <rect x="10" y="10" width="188" height="172" rx="15" fill="none" stroke="#f1b63c" stroke-width="4"/>
+  <path d="M28 54h152M28 139h152" fill="none" stroke="#f1b63c" stroke-width="3"/>
+  <text x="104" y="44" text-anchor="middle" fill="#f1b63c" font-family="Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="3">TEAM</text>
+  <text x="104" y="119" text-anchor="middle" fill="#f1b63c" font-family="Arial, sans-serif" font-size="56" font-weight="900">2015</text>
+  <circle cx="104" cy="158" r="5" fill="#f1b63c"/>
+  <path d="M75 158h18m22 0h18" stroke="#f1b63c" stroke-width="3" stroke-linecap="round"/>
+</svg>

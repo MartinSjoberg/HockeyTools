@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Flex hokejky a zkrácení shaftu</title>
+  <desc id="desc">Porovnání ohybu shaftu při zatížení a vlivu zkrácení hokejky na vnímanou tuhost.</desc>
+  <rect width="960" height="520" fill="#eff7ff"/>
+  <g font-family="Arial,sans-serif">
+    <text x="80" y="55" fill="#081b33" font-size="24" font-weight="700">Ohyb shaftu při zatížení</text>
+    <path d="M95 390L390 130" fill="none" stroke="#081b33" stroke-width="18" stroke-linecap="round"/>
+    <path d="M95 390c95 45 170 10 295-260" fill="none" stroke="#ff7043" stroke-width="8" stroke-dasharray="16 12"/>
+    <path d="M390 130l32 26M390 130l-28 28" fill="none" stroke="#1769d1" stroke-width="8" stroke-linecap="round"/>
+    <text x="105" y="430" fill="#607086" font-size="20">Čepel a postoj</text>
+    <text x="75" y="475" fill="#607086" font-size="18">Větší ohyb: měkčí hokejka</text>
+    <path d="M95 390l295-260" fill="none" stroke="#1769d1" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <g font-family="Arial,sans-serif">
+    <text x="555" y="55" fill="#081b33" font-size="24" font-weight="700">Zkrácení zvyšuje tuhost</text>
+    <path d="M560 390L840 100" fill="none" stroke="#081b33" stroke-width="18" stroke-linecap="round"/>
+    <path d="M560 390L780 390" fill="none" stroke="#b8c9da" stroke-width="18" stroke-linecap="round"/>
+    <path d="M840 100v290" stroke="#ff7043" stroke-width="5" stroke-dasharray="12 10"/>
+    <path d="M560 390l220 0" fill="none" stroke="#1769d1" stroke-width="9" stroke-dasharray="14 10"/>
+    <text x="548" y="430" fill="#607086" font-size="20">Kratší shaft</text>
+    <text x="548" y="475" fill="#607086" font-size="18">Stejný uvedený flex působí tužší</text>
+  </g>
+</svg>

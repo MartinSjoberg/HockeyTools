@@ -11,7 +11,7 @@
   });
   const metricSuffix = String.raw`(?:\s*\(\s*[\d.,\s–−-]+\s*(?:mm|cm|m)\s*\))?`;
   const inchNumber = String.raw`(?:\d+\/\d+|\d+(?:[.,]\d+)?)`;
-  const inchUnit = String.raw`(?:"|″|inch(?:es)?|in\.?|tum(?:s)?|tomme(?:r)?|tuumaa?|zoll|pouces?)`;
+  const inchUnit = String.raw`(?:"|″|inch(?:es)?|in\.?|tum(?:s)?|tomme(?:r)?|tuumaa?|zoll|pouces?|palec|palce|palců)`;
 
   const measurementValue = (value) => {
     const [numerator, denominator] = value.replace(",", ".").split("/");
@@ -55,11 +55,11 @@
   const formatHockeyMeasurements = (text, code, page) => {
     const suffix = String.raw`(?<existing>${metricSuffix})`;
     const footRange = new RegExp(
-      String.raw`(?<imperial>\d+(?:\s*[-–]\s*\d+)+\s*(?:ft|feet|foot)\b)(?!\uE000)${suffix}`,
+      String.raw`(?<imperial>\d+(?:\s*[-–]\s*\d+)+\s*(?:ft|feet|foot|stop(?:a|y)?)\b)(?!\uE000)${suffix}`,
       "gi"
     );
     const footList = new RegExp(
-      String.raw`(?<imperial>\d+(?:\s*,\s*\d+)*(?:\s*(?:and|og|et|und)\s*\d+)?\s*(?:ft|feet|foot)\b)(?!\uE000)${suffix}`,
+      String.raw`(?<imperial>\d+(?:\s*,\s*\d+)*(?:\s*(?:and|og|et|und|a)\s*\d+)?\s*(?:ft|feet|foot|stop(?:a|y)?)\b)(?!\uE000)${suffix}`,
       "gi"
     );
     const footInch = new RegExp(
@@ -67,7 +67,7 @@
       "gi"
     );
     const feet = new RegExp(
-      String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?\s*(?:(?:feet|foot|ft)\b|[′’']))(?!\uE000)(?!\s*\d+\s*(?:"|″))${suffix}`,
+      String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?\s*(?:(?:feet|foot|ft|stop(?:a|y)?)\b|[′’']))(?!\uE000)(?!\s*\d+\s*(?:"|″))${suffix}`,
       "gi"
     );
     const inchRange = new RegExp(
@@ -125,7 +125,7 @@
       const node = walker.currentNode;
       if (
         node.textContent.trim() &&
-        !node.parentElement.closest("script, style, select, [data-hockey-measurement-output], [data-no-translate]")
+        !node.parentElement.closest("script, style, select, [data-hockey-measurement-output], [data-no-measurement-format], [data-no-translate]")
       ) nodes.push(node);
     }
     nodes.forEach((node) => {
@@ -171,6 +171,7 @@
   };
 
   const translations = {
+    cs: { language: "Jazyk", flex: "Flex hokejky", length: "Délka hokejky", skates: "Broušení bruslí", profiling: "Profilování bruslí", sticks: "Hokejky", sticksSlug: "hokejky", about: "O webu", recommended: "Vaše doporučení" },
     en: { language: "Language", flex: "Stick Flex", length: "Stick Length", skates: "Skate Sharpening", profiling: "Skate Profiling", sticks: "Sticks", sticksSlug: "sticks", about: "About the site", recommended: "Your recommendation" },
     sv: { language: "Språk", flex: "Klubbflex", length: "Klubblängd", skates: "Skridskoslipning", profiling: "Skridskoprofilering", sticks: "Klubbor", sticksSlug: "klubbor", about: "Om sajten", recommended: "Din rekommendation" },
     fr: { language: "Langue", flex: "Flex de crosse", length: "Longueur de crosse", skates: "Affûtage des patins", profiling: "Profilage des patins", sticks: "Crosses", sticksSlug: "crosses-de-hockey", about: "À propos du site", recommended: "Votre recommandation" },
@@ -180,6 +181,7 @@
     fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", sticks: "Mailat", sticksSlug: "jaakiekkomailat", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
   };
   const navigationLabels = {
+    cs: ["Hokejky", "Brusle", "Pro koho?", "O webu"],
     en: ["Sticks", "Skates", "For whom?", "About the site"],
     sv: ["Klubbor", "Skridskor", "För vem?", "Om sajten"],
     no: ["Køller", "Skøyter", "For hvem?", "Om nettstedet"],
@@ -190,6 +192,7 @@
   };
   const primaryNavigationSlugs = ["stick-guides", "skate-guides", "for-players", "about-site"];
   const sharpeningBandLabels = {
+    cs: "Navržené testovací rozmezí (±1/8 palce; nejde o interval spolehlivosti):",
     en: "Suggested test band (±1/8 in; not a confidence interval):",
     sv: "Föreslaget testintervall (±1/8 tum; inte ett konfidensintervall):",
     no: "Foreslått testområde (±1/8 tomme; ikke et konfidensintervall):",
@@ -1213,7 +1216,7 @@
     }
   };
 
-  const pageKey = (pageOverride) => pageOverride || document.body.dataset.page || (location.pathname === "/" || /^\/(?:en|sv|no|da|fi|de|fr)\/?$/.test(location.pathname) ? "home" : location.pathname.replace(/^\/(?:en|sv|no|da|fi|de|fr)\//, "").replace(/^\/|\/$/g, ""));
+  const pageKey = (pageOverride) => pageOverride || document.body.dataset.page || (location.pathname === "/" || /^\/(?:en|sv|no|da|fi|de|fr|cs)\/?$/.test(location.pathname) ? "home" : location.pathname.replace(/^\/(?:en|sv|no|da|fi|de|fr|cs)\//, "").replace(/^\/|\/$/g, ""));
   const nordicWords = {
     no: {
       Hockey: "hockey", stick: "kølle", sticks: "køller", skate: "skøyte", skates: "skøyter", sharpening: "sliping",
@@ -1560,6 +1563,929 @@
     "No. The same flex label can feel different between Vapor, Supreme, Nexus and Tacking models. Always check reviews for the specific model.": ["Nej. Samma flexvärde kan kännas olika mellan modellerna Vapor, Supreme, Nexus och Tacking. Läs omdömen om den specifika modellen.", "Nei. Samme flexverdi kan føles ulik på modellene Vapor, Supreme, Nexus og Tacking. Les omtaler av den aktuelle modellen.", "Nej. Samme flexværdi kan føles forskelligt mellem modellerne Vapor, Supreme, Nexus og Tacking. Læs anmeldelser af den konkrete model.", "Ei. Sama flexmerkintä voi tuntua erilaiselta Vapor-, Supreme-, Nexus- ja Tacking-malleissa. Tutustu kyseisen mallin arvioihin.", "Nein. Derselbe Flexwert kann sich bei den Modellen Vapor, Supreme, Nexus und Tacking anders anfühlen. Lies Bewertungen zum konkreten Modell.", "Non. Une même valeur de flex peut produire des sensations différentes entre les modèles Vapor, Supreme, Nexus et Tacking. Consultez les avis sur le modèle précis."],
     "How do I know if my flex is too stiff?": ["Hur vet jag om flexen är för styv?", "Hvordan vet jeg om flexen er for stiv?", "Hvordan ved jeg, om flexen er for stiv?", "Mistä tiedän, onko flex liian jäykkä?", "Woran erkenne ich, dass mein Flex zu steif ist?", "Comment savoir si mon flex est trop rigide ?"],
     "If you cannot load the stick for snapshots without excessive effort, try a softer flex. A well-loaded stick should bend easily under your hands.": ["Om du inte kan ladda klubban vid snabba skott utan stor ansträngning kan du prova en mjukare flex. Klubban ska gå att böja bekvämt under händerna.", "Hvis du ikke klarer å belaste køllen ved raske skudd uten stor anstrengelse, prøv en mykere flex. Køllen bør kunne bøyes komfortabelt under hendene.", "Hvis du ikke kan belaste staven ved hurtige skud uden stor anstrengelse, så prøv en blødere flex. Staven bør kunne bøjes behageligt under hænderne.", "Jos et saa mailaa taipumaan nopeissa laukauksissa ilman suurta ponnistelua, kokeile pehmeämpää flexiä. Mailan pitäisi taipua käsien alla mukavasti.", "Wenn du den Schläger bei schnellen Schüssen nur mit großer Anstrengung laden kannst, probiere einen weicheren Flex. Der Schaft sollte sich unter deinen Händen angenehm biegen lassen.", "Si vous ne pouvez pas charger la crosse pour un tir rapide sans effort excessif, essayez un flex plus souple. Le manche doit pouvoir se courber confortablement sous vos mains."]
+  };
+  const czechGuideTranslations = {
+    "Four-step process for stick flex, stick length, skate sharpening and skate profiling": "Čtyři kroky: flex a délka hokejky, broušení a profilování bruslí",
+    "Stick length check with skates on and the blade flat on the ice": "Kontrola délky hokejky v bruslích s čepelí položenou na ledě",
+    "Three stick length checkpoints for control, stance and reach": "Tři hlediska při kontrole délky hokejky: ovládání, postoj a dosah",
+    "Cross-section comparison of a deeper and a shallower skate blade hollow": "Porovnání příčného řezu hlubšího a mělčího žlábku na noži brusle",
+    "Scale comparing skate hollow radii from more grip to more glide": "Stupnice poloměrů žlábku od většího záběru po lepší skluz",
+    "Skater turning to illustrate a controlled edge test": "Bruslař v zatáčce znázorňuje kontrolovanou zkoušku hran",
+    "Weight unit": "Jednotka hmotnosti",
+    "Height in centimetres": "Výška v centimetrech",
+    "Final stick length in centimetres": "Konečná délka hokejky v centimetrech",
+    "Hockey stick flex diagram comparing shaft bending under load with the effect of cutting a stick shorter": "Diagram porovnává ohyb hokejky při zatížení a vliv zkrácení na její tuhost",
+    "Hockey Stick Flex and Shaft Cutting Diagram": "Flex hokejky a vliv zkrácení",
+    "5/8 inch versus 1/2 inch skate sharpening hollow cross-section comparison": "Porovnání příčného řezu žlábků o poloměru 5/8 a 1/2 palce",
+    "5/8 Inch vs 1/2 Inch Skate Sharpening Hollow": "Porovnání žlábků 5/8 a 1/2 palce",
+    "Hockey stick flex adjustment diagram based on weight strength playing style and final stick length": "Diagram úpravy flexu podle hmotnosti, síly, herního stylu a konečné délky hokejky",
+    "Hockey Stick Flex by Weight Adjustment Factors": "Faktory pro úpravu flexu podle hmotnosti",
+    "Youth (under 12)": "Děti (do 12 let)",
+    "Junior (12–17)": "Junioři (12–17 let)",
+    "Senior (18+)": "Senioři (18 a více let)",
+    "Quick release and snapshots": "Rychlé uvolnění střely a střela zápěstím",
+    "Power shooter": "Silová střela",
+    "Puck control and passing": "Kontrola puku a přihrávky",
+    "Balanced all-around": "Vyvážený herní styl",
+    "That page is gone": "Tato stránka už tu není",
+    "Page not found": "Stránka nebyla nalezena",
+    "That page is missing or has moved. It might have been renamed, or you might have followed a broken link.": "Stránka chybí nebo byla přesunuta. Možná změnila název nebo jste použili neplatný odkaz.",
+    "Try returning to the homepage or one of the tools above. Hockey Tools offers free calculators and guides for stick flex, stick length, skate sharpening and skate profiling.": "Vraťte se na úvodní stránku nebo použijte některý z nástrojů v nabídce. Hockey Tools nabízí bezplatné kalkulačky a průvodce výběrem hokejky, broušením a profilováním bruslí.",
+    "Go to Hockey Tools home →": "Vraťte se na úvodní stránku →",
+    "Side view of tighter and longer skate blade rockers": "Boční pohled na kratší a delší zakřivení nože brusle",
+    "Blade showing toe, middle and heel profile zones": "Nůž se zónami profilu na špičce, uprostřed a na patě",
+    "Comparison of blade pitch and resulting fore or heel weight balance": "Porovnání náklonu nože a výsledného rozložení váhy směrem ke špičce nebo patě",
+    "Comparison of longitudinal profile, crosswise hollow and blade pitch": "Porovnání podélného profilu, příčného žlábku a náklonu nože",
+    "Embed code copied to clipboard.": "Kód pro vložení byl zkopírován do schránky.",
+    "Copy failed. Select and copy the code manually.": "Kopírování se nezdařilo. Vyberte a zkopírujte kód ručně.",
+    "Pro shop sharpening": "Odborné broušení bruslí",
+    "Skate Profiling": "Profilace bruslí: profily hokejových nožů",
+    "A skate profile is the blade’s curve from toe to heel. It affects how much blade contacts the ice and how the skate feels underfoot. It is different from the hollow ground across the blade.": "Profil brusle je zakřivení nože od špičky k patě. Ovlivňuje, jak velká část nože je v kontaktu s ledem a jak brusle působí pod nohama. Liší se od žlábku broušeného napříč nožem.",
+    "What matters": "Co je důležité",
+    "Choose the profile that matches your game.": "Vyberte profil odpovídající vašemu stylu hry.",
+    "A more rounded profile can feel quicker to turn, while a flatter profile can provide more blade contact and a steadier feel. The experience varies by skater, blade and setup. A profile name identifies a design or template, not a universal geometry.": "Zaoblenější profil může působit obratněji při zatáčení, zatímco plošší profil může zajistit větší kontakt nože s ledem a stabilnější pocit. Zkušenost se liší podle bruslaře, nože a nastavení. Název profilu označuje návrh nebo šablonu, nikoli univerzální geometrii.",
+    "Hollow sharpening is a separate choice: it shapes a groove across the blade and mainly changes bite and glide. Use the": "Broušení žlábku je samostatná volba: vytváří drážku napříč nožem a mění především záběr a skluz. Použijte",
+    "hollow guide": "průvodce žlábky",
+    "for that adjustment.": "pro tuto úpravu.",
+    "Use the sharpening guide →": "Prohlédněte si průvodce broušením →",
+    "Check your flex →": "Zjistěte svůj flex →",
+    "Three profile concepts": "Tři důležité pojmy profilování",
+    "Tighter and longer skate blade rocker side view": "Boční pohled na kratší a delší zakřivení nože brusle",
+    "Rocker / side view": "Zakřivení / boční pohled",
+    "Rocker is the side curve": "Rocker je podélné zakřivení",
+    "A shorter, tighter rocker engages more quickly. A longer rocker leaves more blade in contact with the ice.": "Kratší a výraznější zakřivení rychleji mění kontakt s ledem. Delší zakřivení ponechává větší část nože v kontaktu s ledem.",
+    "Toe": "Špička",
+    "Middle": "Střed",
+    "Heel": "Pata",
+    "Profiles have zones": "Profily mají zóny",
+    "Single, double, triple and quad profiles divide or describe the blade curve in different ways. The exact cut matters more than the name.": "Jednoduché, dvojité, trojité a čtyřité profily rozdělují nebo popisují křivku nože různými způsoby. Přesný výbrus je důležitější než název.",
+    "Pitch changes balance": "Náklon mění rovnováhu",
+    "Pitch is a separate adjustment": "Náklon je samostatná úprava",
+    "Pitch changes the blade angle in the holder. It can move balance and edge engagement without changing the profile name.": "Náklon mění úhel nože v držáku. Může posunout rovnováhu a záběr hran, aniž by se změnil název profilu.",
+    "Profiling: toe to heel": "Profilování: od špičky k patě",
+    "Hollow: across the blade": "Žlábek: napříč nožem",
+    "Pitch adjusts the angle": "Náklon upravuje úhel",
+    "Profiling is not sharpening": "Profilování není broušení žlábku",
+    "Profiling shapes the blade from toe to heel. Hollow sharpening creates a groove across the blade. Pitch is the angle of the whole blade.": "Profilování tvaruje nůž od špičky k patě. Broušení žlábku vytváří drážku napříč nožem. Náklon je úhel celého nože.",
+    "ProSharp profile names and types": "Názvy a typy profilů ProSharp",
+    "Official profile names in ProSharp articles": "Oficiální názvy profilů v článcích ProSharp",
+    "ProSharp’s linked profiling articles from 2015 distinguish profile types from named templates. “Single,” “double,” “triple” and “quad” describe radius combinations; they are not all standalone template names. The articles are historical, so confirm current availability and the exact template with your sharpener.": "Odkazované články ProSharp o profilování z roku 2015 rozlišují typy profilů a pojmenované šablony. „Single“, „double“, „triple“ a „quad“ popisují kombinace poloměrů; ne vždy jde o samostatné názvy šablon. Články jsou historické, proto si aktuální dostupnost a přesnou šablonu ověřte u brusiče.",
+    "Four-radius templates": "Šablony se čtyřmi poloměry",
+    "Quad 1 and Quad 2": "Quad 1 a Quad 2",
+    "ProSharp lists Quad 1 as 6-9-12-15 ft and Quad 2 as 7-10-13-16 ft. The article says Quad 2 adds stability and speed.": "ProSharp uvádí Quad 1 s poloměry 6-9-12-15 stop a Quad 2 s poloměry 7-10-13-16 stop. Podle článku Quad 2 přidává stabilitu a rychlost.",
+    "Three-radius templates": "Šablony se třemi poloměry",
+    "Zuperior S, M, L and V": "Zuperior S, M, L a V",
+    "ProSharp lists four Zuperior variants: S (6-12-26 ft), M (6-13-26 ft), L (6-14-26 ft) and V (6-17-26 ft). The article associates them with different holder sizes and skater groups.": "ProSharp uvádí čtyři varianty Zuperior: S (6-12-26 ft), M (6-13-26 ft), L (6-14-26 ft) a V (6-17-26 ft). Článek je spojuje s různými velikostmi držáků a skupinami bruslařů.",
+    "The source describes S for lighter skaters, M for medium-weight skaters, L for heavier skaters and V for goalies or heavier recreational skaters.": "Zdroj popisuje S pro lehčí bruslaře, M pro bruslaře střední hmotnosti, L pro těžší bruslaře a V pro brankáře nebo těžší rekreační bruslaře.",
+    "Two-radius (double) examples": "Příklady se dvěma poloměry (double)",
+    "Detroit, Toronto, Combo and Win": "Detroit, Toronto, Combo a Win",
+    "ProSharp’s double-profile article names Detroit 1 and 2, Toronto 1, 2 and 3, Win 1 and 2, Combo 9-10 ft and Combo 10-13 ft. “Double radius” is the profile category, not one named template.": "Článek ProSharp o dvojitých profilech uvádí Detroit 1 a 2, Toronto 1, 2 a 3, Win 1 a 2, Combo 9-10 ft a Combo 10-13 ft. „Double radius“ je kategorie profilu, nikoli jedna pojmenovaná šablona.",
+    "Single-radius sizes": "Velikosti s jedním poloměrem",
+    "7, 8, 9, 10, 11, 12, 13, 14, 15, 17 and 19 ft": "7, 8, 9, 10, 11, 12, 13, 14, 15, 17 a 19 ft",
+    "ProSharp’s single-profile article lists these radii. They describe single-radius geometry, not separate branded model names.": "Článek ProSharp o jednoduchých profilech uvádí tyto poloměry. Popisují geometrii s jedním poloměrem, nikoli samostatné názvy značkových modelů.",
+    "Goalie template": "Brankářská šablona",
+    "ProSharp’s 2014 template announcement lists Goalie Sam for goalies. Since this is an older source, verify current availability with the shop.": "Oznámení šablon ProSharp z roku 2014 uvádí Goalie Sam pro brankáře. Protože jde o starší zdroj, ověřte aktuální dostupnost v prodejně.",
+    "Official ProSharp source articles (2014–2015):": "Oficiální zdrojové články ProSharp (2014–2015):",
+    "Quad radius profiles (2015)": "Profily se čtyřmi poloměry (2015)",
+    "Triple profiles (2015)": "Trojité profily (2015)",
+    "Double profiles (2015)": "Dvojité profily (2015)",
+    "Single profiles (2015)": "Jednoduché profily (2015)",
+    "Template set announcement (2014)": "Oznámení sady šablon (2014)",
+    "Other established systems": "Další zavedené systémy",
+    "Profiles found outside ProSharp": "Profily mimo nabídku ProSharp",
+    "Manufacturers and pro shops also use their own fit labels and geometry. These options describe broader, documented profile concepts rather than claiming that every shop uses identical measurements.": "Výrobci a odborné prodejny používají také vlastní označení a geometrie. Tyto možnosti popisují širší doložené koncepty profilů a netvrdí, že každá prodejna používá stejné rozměry.",
+    "BAUER system": "Systém BAUER",
+    "A BAUER fitting system that adapts blade profile, position and balance to the skater. CAG profile options are supplied as manufacturer-specific codes and may change as new blade models and fitting methods are introduced.": "Systém BAUER pro přizpůsobení profilu, polohy a vyvážení nože bruslaři. Varianty profilů CAG jsou označeny kódy výrobce a mohou se měnit s novými modely nožů a metodami nastavení.",
+    "Uses skating style and player position as part of the fitting process.": "Při nastavení zohledňuje styl bruslení a hráčský post.",
+    "Ask for the exact radius or cut chart behind the CAG code.": "Požádejte o přesný poloměr nebo tabulku výbrusů odpovídající kódu CAG.",
+    "Do not assume a CAG number from another shop is mechanically identical.": "Nepředpokládejte, že stejné číslo CAG z jiné prodejny znamená mechanicky shodné nastavení.",
+    "Blade geometry": "Geometrie nože",
+    "Traditional Radius Profile": "Tradiční profil s jedním poloměrem",
+    "A constant-radius curve along the length of the blade. It is one of the clearest baseline profiles and is often described by a radius such as 9’, 10’, 11’ or a larger value.": "Křivka s konstantním poloměrem po délce nože. Jde o jeden z nejjednodušších výchozích profilů, často popisovaný poloměrem například 9’, 10’, 11’ nebo větším.",
+    "A tighter radius generally creates a more rockered, responsive feel.": "Menší poloměr obvykle vytváří výraznější zakřivení a pohotovější pocit.",
+    "A larger radius leaves more blade in contact and can feel more stable.": "Větší poloměr ponechává větší část nože v kontaktu s ledem a může působit stabilněji.",
+    "Useful for comparing any named profile against a simple curve.": "Užitečný pro srovnání libovolného pojmenovaného profilu s jednoduchou křivkou.",
+    "Goalie-specific": "Pro brankáře",
+    "Pitch Profile": "Profil s náklonem",
+    "A goalie-oriented blade setup that changes the pitch or angle of the blade relative to the ice. It can shift weight distribution, edge engagement and ease of post-to-post movement.": "Brankářské nastavení nože, které mění jeho náklon nebo úhel vůči ledu. Může změnit rozložení váhy, záběr hran a snadnost pohybu od tyče k tyči.",
+    "Used to match stance, butterfly depth and preferred movement.": "Používá se k přizpůsobení postoji, hloubce rozkleku a preferovanému pohybu.",
+    "Small pitch changes can alter balance immediately.": "Malé změny náklonu mohou okamžitě změnit rovnováhu.",
+    "Requires an experienced goalie fitter or skate technician.": "Vyžaduje zkušeného specialistu na brankářskou výstroj nebo technika bruslí.",
+    "Goalie + specialty": "Brankářské a speciální použití",
+    "Double-Rocker Profile": "Profil Double-Rocker",
+    "A curve with pronounced relief at more than one end of the blade. It is primarily used for specialized movement patterns, especially goalie situations that require short push-offs or frequent lateral movement.": "Křivka s výrazným odlehčením na více než jednom konci nože. Používá se především pro specifické pohyby, zejména brankářské situace vyžadující krátké odrazy nebo častý boční pohyb.",
+    "Reduces the flat contact area compared with a basic hockey profile.": "Oproti základnímu hokejovému profilu zmenšuje plochou kontaktní oblast.",
+    "May improve quick pivots but reduce straight-line stability.": "Může zlepšit rychlé obraty, ale snížit stabilitu při přímé jízdě.",
+    "Not a standard recommendation for every player or position.": "Není standardním doporučením pro každého hráče ani post.",
+    "System or profile": "Systém nebo profil",
+    "Main character": "Hlavní charakteristika",
+    "Common use": "Běžné použití",
+    "Important check": "Důležitá kontrola",
+    "Custom fitting system": "Systém individuálního nastavení",
+    "Position, skating style and balance": "Post, styl bruslení a rovnováha",
+    "Confirm exact radius/code at the shop": "Ověřte přesný poloměr nebo kód v prodejně",
+    "Traditional radius": "Tradiční poloměr",
+    "Simple constant curve": "Jednoduchá konstantní křivka",
+    "Baseline comparison": "Výchozí srovnání",
+    "Smaller radius = more rocker; larger = more stability": "Menší poloměr = větší zakřivení; větší = větší stabilita",
+    "Pitch": "Náklon",
+    "Blade angle and balance": "Úhel nože a rovnováha",
+    "Goalie stance and movement": "Brankářský postoj a pohyb",
+    "Requires precise measurement and fitting": "Vyžaduje přesné měření a nastavení",
+    "Rocker at multiple blade areas": "Zakřivení ve více oblastech nože",
+    "Specialized goalie movement": "Specifický brankářský pohyb",
+    "May reduce flat contact and straight-line stability": "Může snížit plochý kontakt a stabilitu při přímé jízdě",
+    "Names such as Quad, Detroit and Superior are commercial labels for specific templates or systems. They do not by themselves tell you the exact geometry. Ask what radii or cut will be applied to your blade; the profile shapes the blade from toe to heel, while the hollow is a separate groove across the blade.": "Názvy jako Quad, Detroit a Superior jsou obchodní označení konkrétních šablon nebo systémů. Samy o sobě neurčují přesnou geometrii. Zeptejte se, jaké poloměry nebo jaký výbrus budou použity; profil tvaruje nůž od špičky k patě, zatímco žlábek je samostatná příčná drážka.",
+    "Tell the sharpener what you feel on the ice and ask them to check your current profile before recommending a change.": "Řekněte brusiči, co na ledě cítíte, a požádejte ho o kontrolu současného profilu před doporučením změny.",
+    "Ask what the proposed geometry is expected to change for your balance and skating, rather than choosing by the profile name alone.": "Zeptejte se, co má navržená geometrie změnit na vaší rovnováze a bruslení, místo výběru pouze podle názvu profilu.",
+    "Keep the hollow the same while testing a profile change. Record your setup and change one variable at a time.": "Při testování změny profilu ponechte stejný žlábek. Zaznamenejte nastavení a měňte vždy jen jednu proměnnou.",
+    "Use the": "Použijte",
+    "to adjust bite or glide separately.": "pro samostatnou úpravu záběru nebo skluzu.",
+    "BAUER: Custom hockey equipment overview": "BAUER: Přehled individuálně upravené hokejové výstroje",
+    "Better Hockey: Skate sharpening guide": "Better Hockey: Průvodce broušením bruslí",
+    "Hockey Skate Sharpening Guide": "Průvodce broušením hokejových bruslí",
+    "A short history": "Stručná historie",
+    "From grindstone to measured machine sharpening": "Od brusného kamene ke strojnímu broušení s měřením",
+    "The exact inventor and date of hollow grinding for skates are not firmly established in the sources available here. A documented 1852 skating text already advises grinding a blade so its underside has a slight concavity, an early written example rather than proof of when the practice began.": "Dostupné zdroje spolehlivě neurčují vynálezce ani přesné datum zavedení žlábku na bruslích. Doložený text o bruslení z roku 1852 již doporučuje brousit spodní stranu nože do mírného vydutí; jde o raný písemný příklad, nikoli důkaz počátku této praxe.",
+    "As powered grinding wheels and blade-holding fixtures became available, shops could reproduce a chosen hollow more consistently than hand grinding alone. Modern machines add alignment checks and repeatable wheel shapes; newer flat-bottom systems offer alternative cross-sections. The core job remains the same: restore sound edges while preserving the blade’s intended geometry.": "S příchodem poháněných brusných kotoučů a držáků nožů mohly dílny zvolený žlábek opakovat přesněji než při samotném ručním broušení. Moderní stroje přidávají kontrolu vyrovnání a opakovatelné tvary kotoučů; novější systémy s plochým dnem nabízejí alternativní průřezy. Základní úkol zůstává stejný: obnovit kvalitní hrany při zachování zamýšlené geometrie nože.",
+    "A 1978 U.S. patent for skate-sharpening apparatus describes hollow radii used on hockey skates. It documents machine-era sharpening practice; it does not identify who first introduced the hollow.": "Americký patent na zařízení pro broušení bruslí z roku 1978 popisuje poloměry žlábků používané u hokejových bruslí. Dokládá praxi v éře strojního broušení; neurčuje, kdo žlábek zavedl jako první.",
+    "What research can tell us": "Co nám říká výzkum",
+    "Grip, glide and the limits of the evidence": "Záběr, skluz a omezení důkazů",
+    "A deeper hollow creates more pronounced edges and tends to increase blade–ice friction in controlled measurements. That can feel like more bite, but friction is only one part of skating: technique, blade angle, loading, ice surface and the skater’s adaptation also matter. The physics of skate–ice friction is still an active research topic; a simple “pressure melts the ice” explanation is incomplete.": "Hlubší žlábek vytváří výraznější hrany a při kontrolovaných měřeních zpravidla zvyšuje tření mezi nožem a ledem. Může to působit jako větší záběr, tření je však jen jednou součástí bruslení: záleží také na technice, úhlu nože, zatížení, povrchu ledu a přizpůsobení bruslaře. Fyzika tření mezi bruslí a ledem je stále předmětem výzkumu; jednoduché vysvětlení „tlak rozpouští led“ je neúplné.",
+    "In a 2010 study, 15 volunteers completed an agility course on three hollow radii. The smallest tested radius (3.18 mm) slowed group performance by about 1.7%; between 9.53 and 22.23 mm, group run times did not differ significantly, and individual responses varied. This was a small study using one test, so it cannot identify a best hollow for every player or predict game performance.": "Ve studii z roku 2010 absolvovalo 15 dobrovolníků dráhu obratnosti se třemi poloměry žlábku. Nejmenší testovaný poloměr (3,18 mm) zpomalil skupinový výkon asi o 1,7 %; mezi 9,53 a 22,23 mm se skupinové časy významně nelišily a individuální reakce byly různé. Šlo o malou studii s jediným testem, proto nemůže určit nejlepší žlábek pro každého hráče ani předpovědět výkon v zápase.",
+    "Practical takeaway: use common hollow charts as starting points, not prescriptions. A controlled personal comparison is more informative than copying a pro, a teammate or a single formula.": "Praktický závěr: běžné tabulky žlábků používejte jako výchozí bod, nikoli jako předpis. Kontrolované osobní srovnání poskytne více informací než kopírování profesionála, spoluhráče nebo jediného vzorce.",
+    "For advanced players and coaches": "Pro pokročilé hráče a trenéry",
+    "How to evaluate a sharpening change": "Jak vyhodnotit změnu broušení",
+    "Record the baseline:": "Zaznamenejte výchozí stav:",
+    "write down the requested ROH or grind, steel and profile, sharpening date, rink and the problem you want to address.": "zapište požadované ROH nebo typ broušení, nůž a profil, datum broušení, stadion a problém, který chcete řešit.",
+    "Ask for quality checks:": "Požádejte o kontrolu kvality:",
+    "confirm the hollow is centered, both edges are level, and the burr has been removed. An edge checker is safer and more informative than running a bare finger along a blade.": "ověřte, že je žlábek vystředěný, obě hrany jsou stejně vysoké a otřep byl odstraněn. Měrka hran je bezpečnější a poskytne více informací než přejetí holým prstem po noži.",
+    "keep the profile, steel and other setup choices the same while comparing hollows. Test controlled stops, both inside and outside edges, turns in each direction and straight-line glide.": "při porovnávání žlábků ponechte stejný profil, nůž a ostatní nastavení. Vyzkoušejte kontrolovaná zastavení, vnitřní i vnější hrany, zatáčky na obě strany a přímý skluz.",
+    "Repeat before deciding:": "Před rozhodnutím test zopakujte:",
+    "compare more than one session and note ice conditions. A single practice or one unusual sheet of ice can mislead.": "porovnejte více tréninků a poznamenejte si stav ledu. Jediný trénink nebo neobvyklá ledová plocha mohou zkreslit závěr.",
+    "Teams may use athlete-specific setups, but there is no public universal NHL or SHL hollow standard. Copying a professional setting without matching the skater, blade and ice is not evidence-based fitting.": "Týmy mohou používat nastavení přizpůsobená jednotlivým sportovcům, neexistuje však veřejný univerzální standard žlábku NHL nebo SHL. Kopírování profesionálního nastavení bez zohlednění bruslaře, nože a ledu není výběrem založeným na důkazech.",
+    "Inspection and care": "Kontrola a údržba",
+    "When to sharpen—and how to check safely": "Kdy brousit a jak bezpečně kontrolovat",
+    "There is no reliable schedule that fits every skater. Sharpen when edges are damaged or performance has changed, and base the interval on ice time, steel, surface conditions and preference rather than a fixed number of hours.": "Neexistuje spolehlivý rozvrh vhodný pro každého bruslaře. Bruste při poškození hran nebo změně výkonu a interval určujte podle času na ledě, nože, povrchu a preferencí, nikoli pevného počtu hodin.",
+    "Look for visible nicks, flattened or rolled edges, and rust after drying.": "Po osušení zkontrolujte viditelné záseky, zploštělé nebo ohnuté hrany a rez.",
+    "If turns or stops suddenly feel inconsistent, ask a sharpener to check edge level and the hollow before changing to a different radius.": "Pokud jsou zatáčky nebo zastavení náhle nejisté, požádejte před změnou poloměru brusiče o kontrolu výšky hran a žlábku.",
+    "Use a purpose-made edge checker or ask the shop to inspect the steel. Do not slide a bare finger along an edge; freshly sharpened steel can cut.": "Použijte měrku určenou ke kontrole hran nebo požádejte prodejnu o kontrolu nože. Nepřejíždějte holým prstem po hraně; čerstvě nabroušený nůž může pořezat.",
+    "Dry the blade after skating and use rigid guards only off the ice. Soft soakers are for storage, not walking.": "Po bruslení nůž osušte a tvrdé chrániče používejte pouze mimo led. Měkké návleky slouží ke skladování, nikoli k chůzi.",
+    "Every sharpening removes a small amount of steel. Avoid unnecessary full grinds; ask the sharpener whether a light touch-up can restore the edges and whether the steel still has enough height for future sharpening.": "Každé broušení odstraní malé množství oceli. Vyhněte se zbytečnému úplnému přebroušení; zeptejte se brusiče, zda lze hrany obnovit lehkým přebroušením a zda má nůž dostatečnou výšku pro další broušení.",
+    "Beginner guide": "Průvodce pro začátečníky",
+    "How to adjust your sharpening": "Jak upravit broušení",
+    "If skates repeatedly slip in stops or turns, first ask the shop to check edge condition and level and consider your technique. If those are sound, try one nearby, smaller hollow for more bite. If the edges feel grabby or glide feels laborious, test one nearby, larger hollow. These are clues, not diagnoses.": "Pokud brusle opakovaně podkluzují při zastavení nebo zatáčení, nejprve požádejte prodejnu o kontrolu stavu a výšky hran a zvažte svou techniku. Pokud jsou v pořádku, zkuste pro větší záběr žlábek s nejbližším menším poloměrem. Pokud se hrany nepříjemně zakusují nebo je skluz namáhavý, vyzkoušejte žlábek s nejbližším větším poloměrem. Jde o vodítka, nikoli diagnózy.",
+    "1/2 inch (12.7 mm) is a smaller radius and forms a deeper groove than 5/8 inch (15.9 mm). Some skaters perceive more bite and drag at 1/2; 5/8 may feel easier to glide on. Compare them on the same steel and profile, and keep the result that works for your skating.": "Poloměr 1/2 palce (12,7 mm) je menší a vytváří hlubší žlábek než 5/8 palce (15,9 mm). Někteří bruslaři u 1/2 vnímají větší záběr a odpor; při 5/8 může být skluz snazší. Porovnejte je na stejném noži a profilu a ponechte nastavení, které vyhovuje vašemu bruslení.",
+    "Find your stick length →": "Zjistěte délku hokejky →",
+    "Protect your edges": "Chraňte své hrany",
+    "Shop skate care essentials": "Základní pomůcky pro péči o brusle",
+    "Use guards, a towel and a skate care kit to help keep freshly sharpened edges clean and dry.": "Používejte chrániče, ručník a sadu pro péči o brusle, aby čerstvě nabroušené hrany zůstaly čisté a suché.",
+    "Martin Sjöberg researches and edits this guide. Hockey Tools does not claim that it has been independently reviewed by a professional skate sharpener.": "Rešerše a redakci tohoto průvodce zajišťuje Martin Sjöberg. Hockey Tools netvrdí, že průvodce nezávisle zkontroloval profesionální brusič bruslí.",
+    "Federolf & Redmond (2010): Does skate sharpening affect individual skating performance?": "Federolf a Redmond (2010): Ovlivňuje broušení bruslí individuální bruslařský výkon?",
+    "Lever et al. (2021): Revisiting mechanics of ice–skate friction": "Lever a kol. (2021): Nový pohled na mechaniku tření mezi ledem a bruslí",
+    "BAUER PROSHARP: Radius of hollow and sharpening FAQ": "BAUER PROSHARP: Časté dotazy k poloměru žlábku a broušení",
+    "Blackstone Sports: FBV system description (manufacturer source)": "Blackstone Sports: Popis systému FBV (zdroj výrobce)",
+    "U.S. patent 4,078,337 (1978): Apparatus for sharpening ice skate blades": "Americký patent 4 078 337 (1978): Zařízení pro broušení nožů bruslí",
+    "Historical note: published skate-sharpening advice from 1852": "Historická poznámka: publikovaná rada pro broušení bruslí z roku 1852",
+    "Hockey skate sharpening FAQ": "Časté dotazy k broušení hokejových bruslí",
+    "What hollow should I use for hockey skates?": "Jaký žlábek mám zvolit pro hokejové brusle?",
+    "There is no default that suits every blade and skater. If you have no preference to start from, 5/8 inch (15.9 mm) is one practical comparison point, not a proven best setting. Ask the shop what you currently use and change by one nearby option.": "Neexistuje výchozí nastavení vhodné pro každý nůž a každého bruslaře. Pokud nemáte žádnou výchozí preferenci, 5/8 palce (15,9 mm) je jeden praktický srovnávací bod, nikoli prokázaně nejlepší nastavení. Zeptejte se v prodejně, co nyní používáte, a změňte nastavení o jeden blízký stupeň.",
+    "What is the best hockey skate hollow?": "Jaký je nejlepší žlábek hokejových bruslí?",
+    "There is no universal best hollow. Weight, blade width, technique, ice, preferred edge feel and the rest of the blade geometry all affect the result. Use a chart or calculator only to choose a starting point.": "Univerzálně nejlepší žlábek neexistuje. Výsledek ovlivňují hmotnost, šířka nože, technika, led, preferovaný pocit z hran i ostatní geometrie nože. Tabulku nebo kalkulačku použijte pouze pro výběr výchozího bodu.",
+    "What is the difference between 5/8 and 1/2 skate sharpening?": "Jaký je rozdíl mezi broušením bruslí 5/8 a 1/2?",
+    "1/2 inch (12.7 mm) is a smaller radius and cuts a deeper groove than 5/8 inch (15.9 mm). It often feels like more bite and drag; 5/8 often feels like less bite and easier glide. Individual results vary.": "Poloměr 1/2 palce (12,7 mm) je menší a vytváří hlubší žlábek než 5/8 palce (15,9 mm). Bruslaři při něm často vnímají větší záběr a odpor; při 5/8 často vnímají menší záběr a snazší skluz. Individuální výsledky se liší.",
+    "How do I choose between 3/4 and 7/8?": "Jak vybrat mezi 3/4 a 7/8?",
+    "Both are shallower hollows than 1/2 or 5/8. 7/8 inch (22.2 mm) is shallower than 3/4 inch (19.1 mm) and may feel like less bite. Test a small change with the same steel and profile.": "Oba žlábky jsou mělčí než 1/2 nebo 5/8. Žlábek 7/8 palce (22,2 mm) je mělčí než 3/4 palce (19,1 mm) a může působit menším záběrem. Malou změnu otestujte na stejném noži a profilu.",
+    "How often should hockey skates be sharpened?": "Jak často brousit hokejové brusle?",
+    "There is no reliable fixed number of hours. Consider edge damage, how often and where you skate, and whether control has changed. Ask the sharpener to inspect the edges rather than sharpening by the calendar alone.": "Neexistuje spolehlivý pevný počet hodin. Zvažte poškození hran, četnost a místo bruslení i případnou změnu kontroly. Požádejte brusiče o kontrolu hran místo broušení pouze podle kalendáře.",
+    "Is hollow radius the same as hollow depth?": "Je poloměr žlábku totéž co jeho hloubka?",
+    "No. The ROH number is the radius of the circle that shapes the crosswise groove. A smaller radius makes a deeper groove, but actual depth also depends on blade width.": "Ne. Číslo ROH je poloměr kružnice, která tvaruje příčný žlábek. Menší poloměr vytváří hlubší žlábek, skutečná hloubka však závisí také na šířce nože.",
+    "Is skate profiling the same as sharpening?": "Je profilování bruslí totéž co broušení?",
+    "No. Sharpening sets the crosswise hollow and edges. Profiling shapes the blade’s rocker along its length. They are separate adjustments; see the": "Ne. Broušení vytváří příčný žlábek a hrany. Profilování tvaruje podélné zakřivení nože. Jde o samostatné úpravy; přečtěte si",
+    "profiling guide": "průvodce profilováním",
+    "How can I tell if my edges are uneven?": "Jak poznám nestejně vysoké hrany?",
+    "Ask a qualified sharpener to check edge height with an edge checker. Do not run a bare finger along the blade. A centered hollow and two level edges are quality checks separate from choosing a hollow radius.": "Požádejte kvalifikovaného brusiče o kontrolu výšky hran měrkou. Nepřejíždějte holým prstem po noži. Vystředěný žlábek a stejně vysoké hrany jsou kontroly kvality oddělené od volby poloměru žlábku.",
+    "Is Flat Bottom V better than a traditional hollow?": "Je Flat Bottom V lepší než tradiční žlábek?",
+    "FBV® is one branded alternative geometry. Its manufacturer describes the design and intended feel, but independent evidence does not establish that it is faster or better for every skater. Confirm the exact system and setting with the shop.": "FBV® je jedna ze značkových alternativních geometrií. Výrobce popisuje její konstrukci a zamýšlený pocit, nezávislé důkazy však neprokazují, že je rychlejší nebo lepší pro každého bruslaře. Přesný systém a nastavení ověřte v prodejně.",
+    "Free hockey equipment guide": "Bezplatný průvodce hokejovou výstrojí",
+    "Find a standard starting hollow for grip and glide, then learn what to try next when your edges do not feel right.": "Najděte běžný výchozí žlábek pro záběr a skluz a zjistěte, co vyzkoušet, když vám hrany nevyhovují.",
+    "Choose your hollow": "Vyberte žlábek",
+    "What hollow should I use?": "Jaký žlábek mám zvolit?",
+    "The hollow is the curved groove cut between the two edges of a skate blade. A smaller number, such as 1/2 inch, cuts a deeper groove and usually gives more grip. A larger number, such as 3/4 inch, gives a shallower groove and usually more glide.": "Žlábek, někdy označovaný jako dutina nože brusle, je zakřivená drážka vybroušená mezi dvěma hranami. Menší číslo, například 1/2 palce, znamená hlubší žlábek a obvykle větší záběr. Větší číslo, například 3/4 palce, znamená mělčí žlábek a obvykle lepší skluz. Poloměr můžete s brusičem probrat v milimetrech; palcové označení pomáhá při porovnání uvedených hodnot.",
+    "There is no single best hockey skate hollow. This calculator applies disclosed heuristics to weight, selected skill level, ice and preference to produce a comparison point. It is not a measured fitting or a proven optimum. Use the result as one starting option, then consider your technique, edge checks and on-ice feel.": "Neexistuje jediný nejlepší žlábek hokejových bruslí. Tato kalkulačka používá zveřejněná orientační pravidla pro hmotnost, zvolenou úroveň dovedností, led a preference, aby nabídla srovnávací bod. Nejde o nastavení podle měření ani prokázané optimum. Výsledek použijte jako jednu z výchozích možností a zohledněte svou techniku, kontrolu hran a pocit na ledě.",
+    "See the difference": "Podívejte se na rozdíl",
+    "Three important concepts": "Tři důležité pojmy",
+    "Cross-section of deep and shallow skate blade hollows": "Příčný řez hlubokým a mělkým žlábkem nože brusle",
+    "Deep hollow": "Hluboký žlábek",
+    "Hollow = the groove": "Žlábek = drážka",
+    "The two edges are separated by a curved groove. A smaller radius cuts deeper and usually creates more edge bite.": "Obě hrany odděluje zakřivená drážka. Menší poloměr vytváří hlubší žlábek a obvykle větší záběr hran.",
+    "More grip": "Větší záběr",
+    "More glide": "Lepší skluz",
+    "Move one step at a time": "Postupujte po jednom kroku",
+    "1/2 inch usually gives more bite than 5/8 inch. 3/4 and 7/8 inch move the balance toward glide and less drag.": "Žlábek 1/2 palce obvykle poskytuje větší záběr než 5/8 palce. Hodnoty 3/4 a 7/8 palce posouvají rovnováhu směrem ke skluzu a menšímu odporu.",
+    "Test stops and turns": "Vyzkoušejte zastavení a zatáčky",
+    "Trust controlled feel": "Sledujte pocit při kontrolované jízdě",
+    "Test the same stops and turns for several sessions. Keep the rest of the setup unchanged and record what improved or worsened.": "Po několik tréninků zkoušejte stejná zastavení a zatáčky. Ostatní nastavení ponechte beze změny a zaznamenejte, co se zlepšilo nebo zhoršilo.",
+    "Calculator estimate": "Odhad kalkulačky",
+    "Find your starting hollow": "Zjistěte výchozí žlábek",
+    "Ice conditions": "Stav ledu",
+    "Preference": "Preference",
+    "Find my hollow": "Zjistit výchozí žlábek",
+    "Estimated starting hollow": "Odhadovaný výchozí žlábek",
+    "Suggested test band (±1/8 in; not a confidence interval):": "Navržené testovací rozmezí (±1/8 palce; nejde o interval spolehlivosti):",
+    "Change one variable at a time and tell your sharpener exactly what you felt on the ice.": "Měňte vždy jen jednu proměnnou a řekněte brusiči přesně, co jste na ledě cítili.",
+    "Skate sharpening chart": "Tabulka broušení bruslí",
+    "These are comparison points, not prescriptions. The same radius can feel different with another blade width, technique, sharpening quality or ice surface.": "Jde o srovnávací body, nikoli pevná doporučení. Stejný poloměr může působit odlišně při jiné šířce nože, technice, kvalitě broušení nebo povrchu ledu.",
+    "Hollow (ROH)": "Žlábek (ROH)",
+    "Typical comparison": "Typické srovnání",
+    "May suit when": "Může vyhovovat, když",
+    "Trade-off to assess": "Co je třeba zvážit",
+    "Testing note": "Poznámka k testování",
+    "Deeper groove": "Hlubší žlábek",
+    "You want a strong bite feel": "Chcete výrazný pocit záběru",
+    "More drag; may feel grabby": "Větší odpor; brusle se mohou nepříjemně zakusovat",
+    "A substantial change from common starting options": "Výrazná změna oproti běžným výchozím možnostem",
+    "More bite than larger ROH": "Větší záběr než větší ROH",
+    "You prefer a grip-first feel": "Upřednostňujete záběr",
+    "Less glide than a shallower hollow for many skaters": "Pro mnoho bruslařů horší skluz než u mělčího žlábku",
+    "Compare with 5/8 on the same steel and profile": "Porovnejte s 5/8 na stejném noži a profilu",
+    "Middle-of-range option": "Možnost uprostřed rozmezí",
+    "You need a practical comparison point": "Potřebujete praktický srovnávací bod",
+    "Not a guaranteed balance for every player": "Nezaručuje vyváženost pro každého hráče",
+    "Record how it feels before changing": "Před změnou zaznamenejte své pocity",
+    "Shallower groove": "Mělčí žlábek",
+    "You prefer a glide-first feel": "Upřednostňujete skluz",
+    "May feel like less bite than a smaller ROH": "Může působit méně záběrně než menší ROH",
+    "Change gradually and test edge control": "Měňte nastavení postupně a ověřujte kontrolu hran",
+    "Shallower still": "Ještě mělčí",
+    "You want to test a flatter feel": "Chcete vyzkoušet plošší pocit",
+    "May feel less secure in some turns": "V některých zatáčkách může působit méně jistě",
+    "Preference and steel geometry matter": "Záleží na preferencích a geometrii nože",
+    "This is a starting suggestion for the hollow ground across the blade. It is not a recommendation for the blade profile along its length. A smaller hollow radius makes a deeper groove and usually more bite; a larger radius makes a shallower groove and usually more glide.": "Jde o výchozí návrh žlábku broušeného napříč nožem, nikoli doporučení jeho podélného profilu. Menší poloměr vytváří hlubší žlábek a obvykle větší záběr; větší poloměr vytváří mělčí žlábek a obvykle lepší skluz.",
+    "Tell your sharpener the hollow you use now and what you notice: slipping on turns, heavy glide, or comfortable balance.": "Řekněte brusiči, jaký žlábek nyní používáte a čeho si všímáte: podkluzování v zatáčkách, těžkého skluzu nebo příjemné rovnováhy.",
+    "Change only one step at a time, keep a note of the result, and ask a qualified skate sharpener if you are unsure.": "Měňte nastavení vždy jen o jeden krok, výsledek si zapište a v případě nejistoty se poraďte s kvalifikovaným brusičem.",
+    "Use the chart below as a comparison, not a guarantee. Your weight, technique, blade and ice can change how the same hollow feels.": "Následující tabulku použijte ke srovnání, nikoli jako záruku. Pocit ze stejného žlábku mohou změnit vaše hmotnost, technika, nůž a led.",
+    "The geometry": "Geometrie",
+    "What a skate sharpening changes": "Co broušení brusle mění",
+    "A conventional radius-of-hollow (ROH) sharpening grinds a shallow concave groove across the bottom of the steel. The groove leaves two ridges, called the inside and outside edges. Those edges provide the angled contact the skater uses to push, turn and stop.": "Běžné broušení s daným poloměrem žlábku (ROH) vytváří napříč spodní stranou nože mělkou vydutou drážku. Na jejích stranách zůstávají dvě hrany, vnitřní a vnější. Ty umožňují šikmý kontakt s ledem, který bruslař využívá k odrazu, zatáčení a zastavení.",
+    "Hollow depth": "Hloubka žlábku",
+    "ROH is the radius of the circle used to shape the groove, not the groove’s depth. A smaller radius makes a deeper hollow; a larger radius makes a shallower one. The depth also depends on blade width.": "ROH je poloměr kružnice použité k vytvoření žlábku, nikoli jeho hloubka. Menší poloměr vytváří hlubší žlábek, větší mělčí. Hloubka závisí také na šířce nože.",
+    "Level and centered edges": "Stejně vysoké hrany a vystředěný žlábek",
+    "A good sharpening aims to leave both edges at the same height and the hollow centered across the steel. Hollow radius and edge level are separate checks: the right radius can still feel wrong if the edges are uneven or the groove is off-center.": "Cílem kvalitního broušení je ponechat obě hrany ve stejné výšce a žlábek vystředěný napříč nožem. Poloměr žlábku a výška hran jsou samostatné kontroly: i správný poloměr může působit špatně, pokud jsou hrany nestejné nebo žlábek mimo střed.",
+    "Sharpening versus profiling": "Broušení a profilování",
+    "Hollow is the crosswise shape under the blade. Profiling is the blade’s lengthwise rocker from toe to heel. Sharpening does not choose a player’s profile, and profiling does not set the hollow. See the": "Žlábek je příčný tvar pod nožem. Profilování upravuje podélné zakřivení nože od špičky k patě. Broušení neurčuje profil hráče a profilování neurčuje žlábek. Podívejte se na",
+    "skate profiling guide": "průvodce profilováním bruslí",
+    "Why “1/2 inch” is not a half-inch-deep groove": "Proč „1/2 palce“ neznamená půl palce hluboký žlábek",
+    "It names a circle radius: 1/2 inch equals 12.7 mm. For an ideal circular hollow, the depth can be estimated from the blade’s width": "Označuje poloměr kružnice: 1/2 palce odpovídá 12,7 mm. U ideálního kruhového žlábku lze hloubku odhadnout ze šířky nože",
+    "and hollow radius": "a poloměru žlábku",
+    "This geometry explains why the same labeled ROH can form a slightly different edge angle on blades of different widths. Real sharpening also depends on machine setup, blade alignment and finishing.": "Tato geometrie vysvětluje, proč stejné označení ROH může na různě širokých nožích vytvořit mírně odlišný úhel hrany. Skutečné broušení závisí také na nastavení stroje, vyrovnání nože a dokončení.",
+    "Compare the methods": "Porovnejte metody",
+    "Traditional hollow, flat-bottom shapes and profiling": "Tradiční žlábek, ploché tvary a profilování",
+    "These terms describe different things. Ask the shop what geometry its machine will put on your specific steel; brand names and numeric settings are not always interchangeable.": "Tyto pojmy popisují různé věci. Zeptejte se v prodejně, jakou geometrii stroj vytvoří na vašem konkrétním noži; názvy značek a číselná nastavení nejsou vždy zaměnitelná.",
+    "Adjustment": "Úprava",
+    "What is shaped": "Co se tvaruje",
+    "What it can change": "Co může změnit",
+    "What to keep in mind": "Na co pamatovat",
+    "Traditional ROH": "Tradiční ROH",
+    "Concave groove across the blade": "Vydutý žlábek napříč nožem",
+    "Edge geometry and the player’s balance of bite and glide": "Geometrii hran a rovnováhu mezi záběrem a skluzem",
+    "Smaller radius means a deeper groove; it does not guarantee better turning or speed.": "Menší poloměr znamená hlubší žlábek; nezaručuje lepší zatáčení ani rychlost.",
+    "Flat-bottom / V-style grind": "Ploché broušení / broušení typu V",
+    "A flatter central land with defined edges; exact shapes vary by system": "Plošší střední plocha s vymezenými hranami; přesné tvary se liší podle systému",
+    "A different combination of glide feel and edge engagement": "Jinou kombinaci pocitu ze skluzu a záběru hran",
+    "FBV® is a Blackstone trademarked system. Performance language on manufacturer pages is a product claim, not independent proof that it is faster or better for every skater.": "FBV® je ochrannou známkou označený systém společnosti Blackstone. Údaje o výkonu na stránkách výrobce jsou tvrzením o výrobku, nikoli nezávislým důkazem, že je rychlejší nebo lepší pro každého bruslaře.",
+    "Blade profiling": "Profilování nože",
+    "The lengthwise rocker from toe to heel": "Podélné zakřivení od špičky k patě",
+    "Where the blade contacts the ice and how it feels during acceleration, turns and glide": "Místo kontaktu nože s ledem a pocit při zrychlení, zatáčení a skluzu",
+    "This is a separate operation. It can be changed without choosing a new hollow.": "Jde o samostatný úkon. Lze jej změnit bez volby nového žlábku.",
+    "A different grind may feel unfamiliar even when it is technically even. Change one setup variable at a time and allow repeated sessions before judging it.": "Jiné broušení může působit nezvykle, i když je technicky rovnoměrné. Měňte vždy jednu proměnnou nastavení a před hodnocením absolvujte několik tréninků.",
+    "Find the correct hockey stick length for your height, skates, age group and playing position.": "Najděte vhodnou délku hokejky podle výšky, bruslí, věkové kategorie a herního postu.",
+    "Choose the right size": "Vyberte správnou velikost",
+    "How long should my hockey stick be?": "Jak dlouhá má být moje hokejka?",
+    "The right stick length helps you skate, handle the puck and shoot with a balanced stance. A common starting point is around the chin with skates on, but height, age, position and personal preference all matter.": "Správná délka hokejky pomáhá bruslit, ovládat puk a střílet ve vyváženém postoji. Běžným výchozím bodem je délka přibližně po bradu v bruslích, záleží však také na výšce, věku, postu a osobních preferencích.",
+    "Use this calculator before you shop, then confirm the actual stick in your skating stance. A stick that is too long can be hard to control; one that is too short may reduce reach and leverage.": "Kalkulačku použijte před nákupem a konkrétní hokejku potom ověřte v bruslařském postoji. Příliš dlouhá hokejka se může špatně ovládat; příliš krátká může zmenšit dosah a páku.",
+    "See the fit": "Podívejte se na správné nastavení",
+    "Check the stick in a natural stance": "Zkontrolujte hokejku v přirozeném postoji",
+    "Hockey stick length with skates on": "Délka hokejky v bruslích",
+    "Nose": "Nos",
+    "Chin": "Brada",
+    "Flat blade contact": "Plochý kontakt čepele s ledem",
+    "Skates on: check chin and blade": "V bruslích: zkontrolujte bradu a čepel",
+    "With skates on, many players start near the chin or slightly toward the nose. The blade should sit naturally on the ice.": "V bruslích mnoho hráčů začíná s délkou přibližně po bradu nebo o něco blíže k nosu. Čepel by měla přirozeně doléhat na led.",
+    "Blade": "Čepel",
+    "Flat and stable": "Plochá a stabilní",
+    "Stance": "Postoj",
+    "Hands feel natural": "Přirozená poloha rukou",
+    "Top": "Konec hole",
+    "Control or reach": "Kontrola nebo dosah",
+    "Three checks before cutting": "Tři kontroly před zkrácením",
+    "Confirm blade contact, skating posture and puck control before a permanent cut. The preferred top position can differ by position and preference.": "Před nevratným zkrácením ověřte kontakt čepele s ledem, bruslařský postoj a kontrolu puku. Upřednostňovaná výška konce hole se může lišit podle postu a osobních preferencí.",
+    "Calculate your stick length": "Vypočítejte si délku hokejky",
+    "Player height": "Výška hráče",
+    "Enter height in centimetres.": "Zadejte výšku v centimetrech.",
+    "Skates on or off?": "S bruslemi, nebo bez?",
+    "Playing position": "Herní post",
+    "Calculate stick length": "Vypočítat délku hokejky",
+    "Recommended stick length": "Doporučená délka hokejky",
+    "Acceptable range:": "Přijatelné rozmezí:",
+    "Check flex for this length →": "Ověřte flex pro tuto délku →",
+    "With skates on, many players prefer the top near the chin. Always check blade contact and stance before cutting.": "V bruslích mnoho hráčů upřednostňuje konec hole přibližně u brady. Před zkrácením vždy zkontrolujte kontakt čepele s ledem a postoj.",
+    "Buying guide": "Průvodce nákupem",
+    "How to choose the correct hockey stick length": "Jak vybrat správnou délku hokejky",
+    "Stand in your skates with the blade on the ice and your hands in a natural hockey stance. For many forwards, the shaft reaches around the chin. A player who wants more reach, poke-check range or leverage may prefer closer to the nose.": "Postavte se v bruslích s čepelí na ledě a rukama v přirozeném hokejovém postoji. Mnohým útočníkům sahá hůl přibližně po bradu. Hráč, který chce větší dosah, dosah při vypichování puku nebo páku, může preferovat délku blíže k nosu.",
+    "Hockey stick length buying tips": "Tipy pro nákup hokejky správné délky",
+    "Buy for today’s stance:": "Vybírejte pro současný postoj:",
+    "do not choose an excessively long stick just to grow into it.": "nevybírejte příliš dlouhou hokejku jen proto, aby do ní hráč dorostl.",
+    "Remember flex:": "Pamatujte na flex:",
+    "cutting a stick shorter makes it feel stiffer, which can affect shooting.": "zkrácená hokejka působí tužší, což může ovlivnit střelbu.",
+    "Check the blade:": "Zkontrolujte čepel:",
+    "the blade should sit flat while skating and handling the puck.": "při bruslení a práci s pukem by měla čepel doléhat na led.",
+    "Position is a preference:": "Post je vodítko, ne pravidlo:",
+    "defense players often add length, while forwards may favor control.": "obránci často volí delší hokejku, zatímco útočníci mohou upřednostňovat kontrolu.",
+    "Calculate your stick flex →": "Vypočítejte flex hokejky →",
+    "Find sticks by size": "Najděte hokejky podle velikosti",
+    "Compare youth, junior, intermediate and senior sticks after checking your target length and flex.": "Po ověření požadované délky a flexu porovnejte dětské, juniorské, intermediate a seniorské hokejky.",
+    "Use this measurement to narrow your options, then check the actual stick in your normal skating stance. Body proportions and preference are not captured by height alone.": "Pomocí tohoto rozměru zužte výběr a konkrétní hokejku pak zkontrolujte v běžném bruslařském postoji. Samotná výška nevystihuje tělesné proporce ani osobní preference.",
+    "Stand in skates with the blade on a flat surface. Check that the blade sits naturally and that you can handle the puck without changing your posture.": "Postavte se v bruslích s čepelí na rovné ploše. Zkontrolujte, zda čepel přirozeně doléhá a zda můžete ovládat puk bez změny postoje.",
+    "Treat the result as a fitting aid, not a required measurement. If you are buying for a child, recheck fit as they grow rather than choosing an overly long stick to grow into.": "Výsledek berte jako pomůcku při výběru, nikoli povinný rozměr. Při nákupu pro dítě průběžně kontrolujte velikost podle růstu místo výběru příliš dlouhé hokejky do zásoby.",
+    "Before cutting, check the finished length and consider the change in flex. Ask a qualified shop to help if you are unsure.": "Před zkrácením zkontrolujte konečnou délku a zvažte změnu flexu. Pokud si nejste jisti, požádejte o pomoc odbornou prodejnu.",
+    "Hockey stick sizing chart": "Tabulka velikostí hokejek",
+    "This youth hockey stick size chart and adult reference provide broad starting points. Always prioritize the player’s actual height and comfortable stance.": "Tato tabulka velikostí dětských hokejek a orientační přehled pro dospělé nabízejí široké výchozí hodnoty. Vždy upřednostněte skutečnou výšku hráče a pohodlný postoj.",
+    "Category": "Kategorie",
+    "Typical height": "Typická výška",
+    "Stick class": "Velikostní řada hokejky",
+    "Approx. length": "Přibližná délka",
+    "Intermediate": "Intermediate",
+    "Senior": "Senior",
+    "Defense preference": "Preference obránce",
+    "Any category": "Libovolná kategorie",
+    "Same class": "Stejná řada",
+    "Add about 1–2 in": "Přidejte přibližně 1–2 palce",
+    "Hockey stick length FAQ": "Časté dotazy k délce hokejky",
+    "For many players, the stick reaches around the chin while wearing skates. Forwards may choose slightly shorter for control, while defense players often prefer extra reach.": "Mnoha hráčům sahá hokejka v bruslích přibližně po bradu. Útočníci mohou pro lepší kontrolu volit o něco kratší, obránci často preferují větší dosah.",
+    "Should a hockey stick reach my chin or nose?": "Má mi hokejka sahat po bradu, nebo po nos?",
+    "With skates on, the top commonly lands between the chin and nose. Chin height favors handling; closer to the nose provides more reach and leverage.": "V bruslích konec hole běžně sahá mezi bradu a nos. Výška po bradu usnadňuje ovládání; blíže k nosu poskytuje větší dosah a páku.",
+    "Do defense players need a longer stick?": "Potřebují obránci delší hokejku?",
+    "Many defense players prefer one or two extra inches for poke checks and reach, but the player must still be able to control the puck comfortably.": "Mnoho obránců dává přednost délce navíc o jeden až dva palce kvůli vypichování a dosahu, hráč však stále musí být schopen pohodlně ovládat puk.",
+    "What size hockey stick does a youth player need?": "Jakou velikost hokejky potřebuje mladý hráč?",
+    "Use height, age group and actual stance together. Avoid choosing an excessively long stick for growth because it can hurt control and change flex.": "Zohledněte současně výšku, věkovou kategorii a skutečný postoj. Nevybírejte příliš dlouhou hokejku do zásoby, protože může zhoršit kontrolu a změnit flex.",
+    "Can I cut a hockey stick shorter?": "Mohu hokejku zkrátit?",
+    "Yes, but cutting makes it feel stiffer. Measure and test the desired length before making a permanent cut.": "Ano, zkrácením však bude působit tužší. Před nevratným zkrácením požadovanou délku změřte a vyzkoušejte.",
+    "Free hockey equipment calculator": "Bezplatná kalkulačka hokejové výstroje",
+    "Wondering what flex hockey stick you should use? Enter your details to get a recommended flex, practical range and an explanation you can use when shopping.": "Přemýšlíte, jaký flex hokejky zvolit? Zadejte své údaje a získáte doporučený flex, praktické rozmezí a vysvětlení, které můžete využít při nákupu.",
+    "Find your starting point": "Začněte s výběrem flexu",
+    "What flex hockey stick should I use?": "Jaký flex hokejky bych měl zvolit?",
+    "Stick flex describes how much a shaft bends under load. The right flex helps you load shots without sacrificing accuracy, puck control or comfort. This hockey stick flex calculator combines the traditional weight-based rule with height, age group, skill level and playing style.": "Flex označuje tvrdost hokejky a popisuje, jak moc se hůl při zatížení prohne. Pro tělo hokejky se používá také označení shaft. Správný flex vám pomůže hokejku při střelbě prohnout bez ztráty přesnosti, kontroly puku nebo pohodlí. Kalkulačka kombinuje tradiční pravidlo podle hmotnosti s výškou, věkovou kategorií, úrovní dovedností a herním stylem.",
+    "Results are a starting recommendation, not a strict rule. Try a nearby flex when possible, especially if you cut the stick shorter or are between age categories.": "Výsledek je výchozí doporučení, nikoli pevné pravidlo. Pokud můžete, vyzkoušejte i blízký flex, zejména pokud hokejku zkracujete nebo jste mezi věkovými kategoriemi.",
+    "See how flex works": "Podívejte se, jak flex funguje",
+    "Load, bend and final stick length": "Zatížení, prohnutí a konečná délka hokejky",
+    "Shaft load, flex and final length work together. A shorter stick usually feels stiffer even when the printed flex stays the same.": "Zatížení hole, flex a konečná délka spolu souvisejí. Kratší hokejka obvykle působí tužší, i když uvedený flex zůstává stejný.",
+    "Personalized recommendation": "Individuální doporučení",
+    "Calculate your stick flex": "Vypočítejte si flex hokejky",
+    "Player weight": "Hmotnost hráče",
+    "Height": "Výška",
+    "Final stick length (optional)": "Konečná délka hokejky (nepovinné)",
+    "Add the expected length after cutting to account for the change in effective stiffness.": "Zadejte očekávanou délku po zkrácení, aby se zohlednila změna vnímané tuhosti hokejky.",
+    "Age group": "Věková kategorie",
+    "Skill level": "Úroveň dovedností",
+    "Playing style": "Herní styl",
+    "Calculate recommended flex": "Vypočítat výchozí flex",
+    "Your recommendation": "Vaše doporučení",
+    "Flex range:": "Rozmezí flexu:",
+    "Enter your details to see your personalized explanation.": "Zadejte své údaje pro zobrazení individuálního vysvětlení.",
+    "Test the recommended flex and one step above or below. Cutting a stick shorter makes it feel stiffer.": "Vyzkoušejte doporučený flex i o stupeň vyšší nebo nižší. Zkrácená hokejka působí tužší.",
+    "What to do next": "Co dál",
+    "How to interpret the recommendation": "Jak doporučení interpretovat",
+    "Treat this number as a starting point, not a rule. Stick flex labels and feel can vary between models, and the calculator cannot assess your shooting technique or comfort.": "Toto číslo berte jako výchozí bod, nikoli pravidlo. Označení flexu a výsledný pocit se mohou mezi modely lišit a kalkulačka nedokáže posoudit vaši techniku střelby ani pohodlí.",
+    "Check the flex and length information for the exact stick model you are considering.": "Ověřte údaje o flexu a délce konkrétního modelu hokejky, který zvažujete.",
+    "If possible, compare the recommendation with one nearby softer and one stiffer option, and choose the one you can load comfortably.": "Pokud můžete, porovnejte doporučení s blízkou měkčí a tužší variantou a vyberte tu, kterou dokážete pohodlně prohnout.",
+    "Decide on your final stick length before cutting. Shortening a shaft makes it feel stiffer; ask a shop if you are unsure.": "Před zkrácením se rozhodněte pro konečnou délku hokejky. Zkrácená hůl působí tužší; pokud si nejste jisti, poraďte se v prodejně.",
+    "Common hockey stick flex recommendations": "Běžná doporučení flexu hokejky",
+    "Use these broad ranges as a youth hockey stick flex chart and senior hockey stick flex chart. Player strength and final stick height can move the best choice.": "Tato široká rozmezí použijte jako orientační tabulku flexu mládežnických a seniorských hokejek. Nejvhodnější volbu může ovlivnit síla hráče a konečná délka hokejky.",
+    "Common flex": "Běžný flex",
+    "Best starting point": "Nejlepší výchozí bod",
+    "Easy to load": "Snadné prohnutí",
+    "Balanced control": "Vyvážená kontrola",
+    "Comfort and release": "Pohodlí a uvolnění střely",
+    "Load and stability": "Prohnutí a stabilita",
+    "Strength and power": "Síla a razance",
+    "Understand your result": "Porozumějte svému výsledku",
+    "How to choose the best hockey stick flex": "Jak vybrat nejlepší flex hokejky",
+    "A lower flex is easier to bend and can help younger, lighter or quick-release players load the shaft. A higher flex can feel more stable and powerful when a strong player can consistently bend it.": "Hokejka s nižším flexem se snadněji prohýbá a může mladším, lehčím nebo rychle střílejícím hráčům pomoci hokejku při střele zatížit. Hokejka s vyšším flexem může působit stabilněji a razantněji, pokud ji silný hráč dokáže opakovaně prohnout.",
+    "Three flex adjustments that matter": "Tři důležité faktory ovlivňující flex",
+    "Stick height:": "Délka hokejky:",
+    "cutting the shaft shorter increases the effective stiffness.": "zkrácení hokejky zvyšuje její vnímanou tuhost.",
+    "beginners often benefit from a forgiving flex, while experienced shooters may prefer more stability.": "začátečníkům často vyhovuje poddajnější flex, zatímco zkušení střelci mohou dát přednost větší stabilitě.",
+    "Playing style:": "Herní styl:",
+    "quick-release players usually test softer; power shooters may test stiffer.": "hráči střílející rychle obvykle zkoušejí měkčí flex; siloví střelci mohou zkusit tužší.",
+    "Check your stick length →": "Ověřte délku hokejky →",
+    "Use your result as a filter when comparing youth, junior and senior sticks from hockey retailers.": "Při porovnávání dětských, juniorských a seniorských hokejek u prodejců použijte svůj výsledek jako filtr.",
+    "Fact-check and sources": "Ověření informací a zdroje",
+    "Hockey stick flex FAQ": "Časté dotazy k flexu hokejky",
+    "Use weight and final stick length as rough references, then adjust for age, height, strength, skill and playing style. Test a small range rather than treating one number as exact.": "Hmotnost a konečnou délku hokejky použijte jako hrubé vodítko a přihlédněte k věku, výšce, síle, dovednostem a hernímu stylu. Vyzkoušejte malé rozmezí místo toho, abyste jedno číslo považovali za přesné.",
+    "What is the best hockey stick flex?": "Jaký je nejlepší flex hokejky?",
+    "The best flex is the one you can load comfortably while maintaining accuracy and puck control. Softer is not always better, and stiffer is not automatically more powerful.": "Nejlepší flex je takový, při kterém dokážete hokejku pohodlně prohnout a zároveň zachovat přesnost a kontrolu puku. Měkčí není vždy lepší a tužší neznamená automaticky razantnější.",
+    "What flex should a youth hockey player use?": "Jaký flex by měl používat mladý hokejista?",
+    "Youth players generally need a softer flex they can bend without forcing the shot. Weight, height and confidence should guide the final choice.": "Mladí hráči obvykle potřebují hokejku s měkčím flexem, kterou dokážou prohnout bez násilného pohybu při střelbě. Konečný výběr by měl zohlednit hmotnost, výšku a jistotu hráče.",
+    "Does cutting a stick change flex?": "Změní zkrácení hokejky flex?",
+    "Yes. Cutting the shaft shorter makes it feel stiffer, so choose and test the final stick length before making a large cut.": "Ano. Zkrácená hůl působí tužší, proto před výrazným zkrácením vyberte a vyzkoušejte konečnou délku.",
+    "How do I use a senior hockey stick flex chart?": "Jak používat tabulku flexu seniorských hokejek?",
+    "Match your approximate weight to a range, then adjust for shooting style, strength and stick length. Our calculator combines those factors for a more personalized starting point.": "Najděte rozmezí odpovídající přibližné hmotnosti a poté zohledněte styl střelby, sílu a délku hokejky. Naše kalkulačka tyto faktory kombinuje pro osobnější výchozí doporučení.",
+    "Share Hockey Tools": "Sdílejte Hockey Tools",
+    "Embed the flex calculator": "Vložte kalkulačku flexu",
+    "Add the interactive Hockey Tools flex calculator to your club or shop website. The embed includes a clickable logo and a link to hockeytools.org.": "Přidejte interaktivní kalkulačku flexu Hockey Tools na web svého klubu nebo prodejny. Vložený prvek obsahuje klikací logo a odkaz na hockeytools.org.",
+    "Copy and paste this code into your website:": "Zkopírujte a vložte tento kód na svůj web:",
+    "Copy embed code": "Zkopírovat kód pro vložení",
+    "Practical hockey equipment guides": "Praktičtí průvodci hokejovou výstrojí",
+    "Make informed choices about hockey equipment.": "Vybírejte hokejovou výstroj s přehledem.",
+    "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Bezplatné kalkulačky a praktičtí průvodci pomáhají hráčům, rodičům a trenérům najít výchozí nastavení flexu a délky hokejky, broušení a profilování bruslí.",
+    "Calculate stick flex": "Vypočítat flex hokejky",
+    "Explore skate profiling": "Poznejte profilaci bruslí",
+    "A better setup": "Nastavte si výstroj",
+    "Build your hockey setup in four steps": "Nastavte si hokejovou výstroj ve čtyřech krocích",
+    "Choose stick flex": "Vyberte flex hokejky",
+    "Balance load, control and shooting style.": "Zvažte prohnutí, kontrolu a styl střelby.",
+    "Find stick length": "Najděte délku hokejky",
+    "Check reach and blade contact in your stance.": "Zkontrolujte dosah a kontakt čepele s ledem ve svém postoji.",
+    "Select skate sharpening": "Zvolte broušení bruslí",
+    "Choose a starting hollow for grip and glide.": "Vyberte výchozí žlábek pro záběr a skluz.",
+    "Understand skate profiling": "Poznejte profilaci bruslí",
+    "Review rocker, pitch and blade contact.": "Seznamte se se zakřivením, náklonem a kontaktem nože s ledem.",
+    "Free hockey tools and guides": "Bezplatné hokejové nástroje a průvodci",
+    "Choose a practical starting point": "Začněte s výběrem výstroje",
+    "Hockey Stick Flex Calculator": "Kalkulačka flexu hokejky",
+    "Find a practical starting flex based on weight, position and playing style.": "Najděte praktický výchozí flex podle hmotnosti, věku a herního stylu.",
+    "Calculate flex →": "Vypočítejte flex →",
+    "Hockey Stick Length Calculator": "Kalkulačka délky hokejky",
+    "Learn where your stick should reach in skates and in shoes.": "Zjistěte, kam by měla hokejka sahat v bruslích a v botách.",
+    "Find stick length →": "Zjistěte délku hokejky →",
+    "Skate Sharpening Guide": "Průvodce broušením bruslí",
+    "Choose a starting hollow for grip, glide, weight and ice conditions.": "Vyberte výchozí žlábek podle záběru, skluzu, hmotnosti a stavu ledu.",
+    "Choose a hollow →": "Vyberte žlábek →",
+    "Hockey Skate Profiling Guide": "Průvodce profilováním hokejových bruslí",
+    "Understand blade profiles, rocker, pitch and how to discuss a change with your skate technician.": "Porozumějte profilům nožů, jejich zakřivení a náklonu a zjistěte, jak změnu probrat s brusičem.",
+    "Explore skate profiling →": "Poznejte profilaci bruslí →",
+    "Understand the basics": "Poznejte základy",
+    "What each equipment adjustment changes": "Co jednotlivé úpravy výstroje mění",
+    "These settings affect different parts of your equipment. Knowing which one you are changing makes advice easier to compare.": "Tato nastavení ovlivňují různé části výstroje. Když víte, které měníte, snáze porovnáte jednotlivá doporučení.",
+    "Setting": "Nastavení",
+    "What it changes": "Co mění",
+    "What it does not tell you": "Co vám neřekne",
+    "Start here": "Začněte zde",
+    "Stick flex": "Flex hokejky",
+    "How the shaft bends under load. The rating is a starting reference, but it does not capture every model’s bending and torsional behavior.": "Jak se hůl při zatížení prohýbá. Udávaný flex je výchozí orientační údaj, ale nevystihuje veškeré chování jednotlivých modelů při ohybu a kroucení.",
+    "It does not guarantee shot speed. Stick length and construction matter too.": "Nezaručuje rychlost střely. Záleží také na délce a konstrukci hokejky.",
+    "Flex calculator": "Kalkulačka flexu",
+    "Stick length": "Délka hokejky",
+    "Reach, leverage and where the blade meets the ice in your skating stance.": "Dosah, páku a místo, kde se čepel v bruslařském postoji dotýká ledu.",
+    "There is no single correct height for every position or player; cutting the shaft also changes its feel.": "Neexistuje jediná správná délka pro všechny posty a hráče; zkrácení hokejky navíc mění její vnímanou tuhost.",
+    "Length calculator": "Kalkulačka délky",
+    "Hollow / sharpening": "Žlábek / broušení",
+    "The groove across the blade that forms the two edges. A smaller hollow radius makes a deeper groove; ice, technique and load also affect grip.": "Příčný žlábek na noži, který vytváří dvě hrany. Menší poloměr žlábku znamená hlubší žlábek; záběr ovlivňují také led, technika a zatížení.",
+    "It does not change the blade’s lengthwise rocker or profile.": "Nemění podélné zakřivení ani profil nože.",
+    "Sharpening guide": "Průvodce broušením",
+    "Profile / rocker": "Profil / zakřivení",
+    "The blade’s lengthwise curve from toe to heel, which changes how its contact region moves as you skate.": "Podélná křivka nože od špičky k patě, která mění, jak se při bruslení posouvá jeho kontaktní oblast.",
+    "It does not sharpen the edges or specify the hollow. A profile name alone may not give its exact geometry.": "Neostří hrany ani neurčuje žlábek. Samotný název profilu nemusí vystihovat jeho přesnou geometrii.",
+    "Profiling guide": "Průvodce profilováním",
+    "A 2014 bench study found different bending and torsional responses in two sticks with similar published flex ratings; it did not test shooting performance.": "Laboratorní studie z roku 2014 zjistila rozdílné chování při ohybu a kroucení u dvou hokejek s podobným udávaným flexem; výkon při střelbě netestovala.",
+    "Behrmann et al., stick bending and torsion study": "Behrmann a kol., studie ohybu a kroucení hokejek",
+    "For a useful comparison, write down the actual model and setup, change one setting at a time, and judge comfort and control as well as any timed drill.": "Pro užitečné srovnání si zapište přesný model a nastavení, měňte vždy jen jednu věc a kromě měřených cvičení hodnoťte i pohodlí a kontrolu.",
+    "Made for players, parents and coaches": "Pro hráče, rodiče a trenéry",
+    "Clear guidance. No one-size-fits-all answers.": "Srozumitelné rady. Žádné univerzální odpovědi.",
+    "Youth players": "Mladí hráči",
+    "Adult recreational players": "Dospělí rekreační hráči",
+    "Competitive players": "Soutěžní hráči",
+    "Parents": "Rodiče",
+    "Hockey coaches": "Hokejoví trenéři",
+    "Every calculator gives a starting point, not a personal fitting. Compare small changes, consider comfort and technique, and ask a qualified coach or skate sharpener when unsure.": "Každá kalkulačka nabízí výchozí bod, nikoli individuální výběr výstroje. Porovnávejte malé změny, zohledněte pohodlí a techniku a v případě nejistoty se poraďte s kvalifikovaným trenérem nebo brusičem.",
+    "Read how we research recommendations and handle uncertainty.": "Zjistěte, jak tvoříme doporučení a posuzujeme nejistotu.",
+    "Guides for better-informed choices": "Průvodci pro informovanější výběr",
+    "Go deeper on hockey equipment": "Prozkoumejte hokejovou výstroj podrobněji",
+    "Youth hockey stick sizing": "Velikost hokejky pro mladé hráče",
+    "Compare stick length and flex considerations for young players.": "Porovnejte, co je důležité při výběru délky a flexu hokejky pro mladé hráče.",
+    "Hockey stick flex by weight": "Flex hokejky podle hmotnosti",
+    "Use broad weight ranges as a starting reference, not a fixed rule.": "Široká hmotnostní rozmezí používejte jako výchozí orientaci, nikoli jako pevné pravidlo.",
+    "View the flex chart →": "Prohlédněte si tabulku flexu →",
+    "5/8 vs 1/2 skate sharpening": "Broušení bruslí 5/8 vs. 1/2",
+    "Understand how hollow radius affects the balance between grip and glide.": "Zjistěte, jak poloměr žlábku ovlivňuje rovnováhu mezi záběrem a skluzem.",
+    "Compare hollow sizes →": "Porovnat poloměry žlábku →",
+    "A short equipment history": "Stručná historie výstroje",
+    "How hockey sticks changed": "Jak se hokejky vyvíjely",
+    "One documented example of equipment evolution: materials and construction changed what manufacturers could tune, while player technique and preference remained central.": "Jeden doložený příklad vývoje výstroje: materiály a konstrukce změnily možnosti výrobců, zatímco technika a preference hráče zůstaly zásadní.",
+    "Period": "Období",
+    "Documented development": "Doložený vývoj",
+    "Why it matters": "Proč na tom záleží",
+    "Traditional era": "Tradiční éra",
+    "Wooden sticks, including laminated constructions, were the familiar baseline before newer shaft materials became prominent.": "Dřevěné hokejky včetně vrstvených konstrukcí byly běžným standardem před nástupem novějších materiálů hole.",
+    "Players developed preferences around the weight, feel and durability of the equipment they knew.": "Hráči si vytvářeli preference podle hmotnosti, pocitu a odolnosti výstroje, kterou znali.",
+    "Early 1980s": "Začátek 80. let",
+    "Easton introduced a two-piece design with a hollow aluminum shaft and replaceable wooden blade.": "Easton představil dvoudílnou konstrukci s dutou hliníkovou holí a vyměnitelnou dřevěnou čepelí.",
+    "A shaft and blade that could be replaced separately changed the construction and repair trade-offs.": "Možnost samostatné výměny hole a čepele změnila možnosti konstrukce a oprav.",
+    "Around 2000": "Kolem roku 2000",
+    "Easton launched Synergy, its one-piece carbon/Kevlar composite model, with a different weight and flex design.": "Easton uvedl Synergy, jednodílný kompozitový model z karbonu a kevlaru s odlišnou hmotností a flexem.",
+    "Composite construction gave designers new ways to tune shaft response. A technology milestone does not mean every player benefits from the same flex or kick point.": "Kompozitová konstrukce dala konstruktérům nové možnosti ladění odezvy hole. Technologický milník neznamená, že každému hráči vyhovuje stejný flex nebo bod ohybu.",
+    "Historical context:": "Historické souvislosti:",
+    "Los Angeles Times, 2003 report on stick development": "Los Angeles Times, zpráva o vývoji hokejek z roku 2003",
+    ". It describes Easton’s early aluminum-shaft model and Synergy launch; this is a brief timeline, not a complete history of every maker or invention.": ". Popisuje raný model Easton s hliníkovou holí a uvedení Synergy; jde o stručný přehled, nikoli úplnou historii všech výrobců a vynálezů.",
+    "For players who want to fine-tune": "Pro hráče, kteří chtějí doladit výstroj",
+    "Compare equipment changes without guessing": "Porovnávejte změny výstroje bez hádání",
+    "On-ice hockey testing commonly uses skating tasks such as acceleration, sprinting and changes of direction. A home or team comparison can borrow that principle, but it is not a controlled research trial.": "Při hokejovém testování na ledě se běžně používají bruslařské úkoly, například zrychlení, sprint a změny směru. Domácí nebo týmové porovnání se tím může inspirovat, nejde však o kontrolovanou výzkumnou studii.",
+    "Set a baseline:": "Zaznamenejte výchozí stav:",
+    "record the exact stick model, flex, cut length and curve, or the skate steel, hollow and profile. Note when each was last changed.": "zapište přesný model hokejky, flex, délku po zkrácení a zahnutí čepele nebo nůž brusle, žlábek a profil. Poznamenejte si, kdy se jednotlivé položky naposledy změnily.",
+    "Change one thing:": "Změňte jednu věc:",
+    "avoid changing flex, length and curve together, or hollow and profile together. Otherwise it is hard to tell what caused a different feel.": "neměňte současně flex, délku a zahnutí ani žlábek a profil. Jinak je těžké poznat, co způsobilo odlišný pocit.",
+    "Repeat comparable tasks:": "Opakujte srovnatelné úkoly:",
+    "use the same warm-up and repeat a short acceleration, a straight sprint, turns in both directions and stops. Keep the rink and effort as similar as practical.": "použijte stejnou rozcvičku a opakujte krátké zrychlení, přímý sprint, zatáčky na obě strany a zastavení. Snažte se zachovat co nejpodobnější ledovou plochu a úsilí.",
+    "Track more than time:": "Sledujte více než čas:",
+    "note control, confidence, comfort and consistency. A faster single run can come from effort or conditions, not only equipment.": "zaznamenejte kontrolu, jistotu, pohodlí a vyrovnanost. Jediný rychlejší pokus může být důsledkem úsilí nebo podmínek, nejen výstroje.",
+    "For advanced players, measurements are most useful when the test, equipment and conditions are documented. A 2023 review of hockey testing describes on-ice tests for acceleration, speed and agility, while also emphasizing that protocols need to fit the athlete and purpose.": "Pro pokročilé hráče jsou měření nejužitečnější, když jsou zaznamenány test, výstroj i podmínky. Přehled hokejového testování z roku 2023 popisuje testy zrychlení, rychlosti a obratnosti na ledě a zároveň zdůrazňuje, že postupy musí odpovídat sportovci a účelu.",
+    "Read the systematic review": "Přečtěte si přehled výzkumu",
+    "Hockey equipment FAQs": "Časté dotazy k hokejové výstroji",
+    "How do I choose hockey stick flex?": "Jak vybrat flex hokejky?",
+    "Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible.": "Hmotnost použijte jako jeden z výchozích údajů a zvažte také sílu, věk, styl střelby a konečnou délku hokejky. Pokud můžete, vyzkoušejte i blízký měkčí nebo tužší flex.",
+    "Use the flex calculator.": "Vyzkoušejte kalkulačku flexu.",
+    "How long should a hockey stick be?": "Jak dlouhá má být hokejka?",
+    "There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting.": "Neexistuje jediná správná délka pro každého hráče. Před zkrácením zkontrolujte hokejku v bruslařském postoji a zvažte kontakt čepele s ledem, post a pohodlí.",
+    "Estimate a starting length.": "Zjistěte výchozí délku.",
+    "What is the difference between skate sharpening and profiling?": "Jaký je rozdíl mezi broušením a profilováním bruslí?",
+    "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": "Broušení vytváří žlábek mezi hranami nože; profilování tvaruje jeho podélné zakřivení a kontaktní plochu. Každé ovlivňuje jinou stránku pocitu z bruslení.",
+    "Read the profiling guide": "Přečtěte si průvodce profilováním",
+    "or": "nebo",
+    "the sharpening guide": "průvodce broušením",
+    "Should I follow a calculator result exactly?": "Mám se přesně řídit výsledkem kalkulačky?",
+    "No. Treat it as a starting estimate. Brand specifications, stick construction, final cut length, skating technique, fit and personal comfort can change what works. When possible, compare a nearby option before replacing equipment.": "Ne. Berte jej jako výchozí odhad. Vhodnou volbu mohou změnit parametry značky, konstrukce a konečná délka hokejky, technika bruslení, padnutí výstroje i osobní pohodlí. Pokud můžete, před výměnou výstroje porovnejte blízkou alternativu.",
+    "Does a higher-priced or NHL-used setup mean it is better for me?": "Znamená vyšší cena nebo používání v NHL, že je nastavení lepší i pro mě?",
+    "No. Professional players may use customized equipment matched to their body, technique and preferences. Price and pro use do not establish that a setup will improve another player’s performance. Choose based on fit, needs and a careful trial.": "Ne. Profesionální hráči mohou používat výstroj upravenou podle své postavy, techniky a preferencí. Cena ani profesionální použití nedokazují, že nastavení zlepší výkon jiného hráče. Vybírejte podle padnutí, potřeb a pečlivého vyzkoušení.",
+    "Can a more flexible stick make my shot faster?": "Může pružnější hokejka zrychlit mou střelu?",
+    "Not by itself, and there is no single flex that is best for every player. In a 2026 crossover study, 30 male competitive junior players tested three same-model sticks: their habitual flex and options 15 flex units softer or stiffer. The group’s shooting results were best with its habitual, body-mass-congruent flex, but the study used specific standardized tasks and a selected population. It does not set a flex for every player or predict game performance.": "Sama o sobě ne a neexistuje jediný flex nejlepší pro každého hráče. Ve zkřížené studii z roku 2026 testovalo 30 soutěžních juniorských hráčů tři hokejky stejného modelu: svůj obvyklý flex a varianty o 15 jednotek měkčí a tužší. Skupina dosáhla nejlepších střeleckých výsledků s obvyklým flexem odpovídajícím tělesné hmotnosti, studie však použila konkrétní standardizované úkoly a vybranou skupinu. Neurčuje flex pro každého hráče ani nepředpovídá výkon v zápase.",
+    "Read the 2026 study": "Přečtěte si studii z roku 2026",
+    ". A shaft’s response also interacts with strength, timing, technique, final stick length and construction.": ". Odezva hole souvisí také se silou, načasováním, technikou, konečnou délkou a konstrukcí hokejky.",
+    "How do I know whether an equipment change helped?": "Jak poznám, zda změna výstroje pomohla?",
+    "Record the old and new setup, change one variable at a time, and repeat comparable skating or shooting tasks over more than one session. Compare feel and consistency alongside times; one result is not proof that the equipment caused the difference.": "Zaznamenejte staré i nové nastavení, měňte vždy jednu proměnnou a opakujte srovnatelné bruslařské nebo střelecké úkoly během více tréninků. Vedle časů porovnávejte i pocit a vyrovnanost; jeden výsledek nedokazuje, že rozdíl způsobila výstroj.",
+    "About Hockey Tools": "O Hockey Tools",
+    "Practical information, sources and clear limitations": "Praktické informace, zdroje a jasně uvedená omezení",
+    "Hockey Tools is an independent educational resource edited by Martin Sjöberg, with Gabriel’s perspective from learning and playing hockey. Learn how we assess sources, explain uncertainty and keep recommendations in context.": "Hockey Tools je nezávislý vzdělávací zdroj redigovaný Martinem Sjöbergem, doplněný Gabrielovým pohledem na učení a hraní hokeje. Zjistěte, jak hodnotíme zdroje, vysvětlujeme nejistotu a zasazujeme doporučení do souvislostí.",
+    "Our approach and authors →": "Poznejte náš přístup a autory →",
+    "Quick reference": "Rychlý přehled",
+    "Common questions": "Časté dotazy",
+    "Shop smarter": "Vybírejte s rozmyslem",
+    "Your ad could appear here.": "Zjistěte více o inzerci.",
+    "In depth": "Podrobněji",
+    "Youth": "Dětská",
+    "Junior": "Juniorská",
+    "Typical weight": "Obvyklá hmotnost",
+    "Flex range": "Rozsah flexu",
+    "Notes": "Poznámky",
+    "Buying tips": "Rady před nákupem",
+    "Extra-stiff": "Velmi tuhá",
+    "Printed flex:": "Uvedený flex:",
+    "trust the number on the shaft, not the model name.": "řiďte se číslem na shaftu, nikoli názvem modelu.",
+    "Stick length:": "Délka hokejky:",
+    "Shooting style:": "Styl střelby:",
+    "Age and strength:": "Věk a síla:",
+    "younger players should err on the softer side.": "mladší hráči by měli spíše volit měkčí hokejku.",
+    "Test the feel:": "Vyzkoušejte pocit:",
+    "View weight-based chart →": "Prohlédněte si tabulku podle hmotnosti →",
+    "Brand sizing guide": "Průvodce výběrem značky",
+    "Bauer Stick Flex Chart": "Tabulka flexu hokejek Bauer",
+    "Compare youth, junior, intermediate and senior starting flex categories before shopping for a Bauer stick.": "Před nákupem hokejky Bauer porovnejte výchozí kategorie flexu dětských, juniorských, intermediate a seniorských modelů.",
+    "Match the category to the player": "Přizpůsobte kategorii hráči",
+    "Bauer flex labels vary by model, so always use the printed flex on the specific stick. Weight, height and the final cut length matter more than the brand name alone.": "Označení flexu Bauer se liší podle modelu, proto vždy ověřte hodnotu uvedenou na konkrétní hokejce. Hmotnost, výška a konečná délka po zkrácení jsou důležitější než samotná značka.",
+    "Calculate your starting flex →": "Vypočítejte výchozí flex →",
+    "For a second brand reference, see the": "Pro srovnání s další značkou si prohlédněte",
+    "CCM stick flex chart": "tabulku flexu hokejek CCM",
+    "Bauer stick flex categories": "Kategorie flexu hokejek Bauer",
+    "These ranges help you start. Verify the printed flex on the exact stick you plan to use.": "Tyto rozsahy slouží jako výchozí bod. Ověřte flex uvedený na konkrétní hokejce, kterou chcete používat.",
+    "Bauer category": "Kategorie Bauer",
+    "Easy to load; built for younger players": "Snadno se prohne; pro mladší hráče",
+    "Balanced control; growing players": "Vyvážená kontrola; pro rostoucí hráče",
+    "Transition zone for smaller adults": "Přechodná kategorie pro menší dospělé",
+    "Most adult recreational and competitive players": "Většina dospělých rekreačních a soutěžních hráčů",
+    "Stronger players who can load a stiff shaft": "Silnější hráči, kteří dokážou zatížit tuhý shaft",
+    "Choosing your Bauer stick": "Výběr hokejky Bauer",
+    "Bauer model families feel different even at the same flex. A Vapor loads more easily than a Nexus; a Supreme feels stiffer. Weight and length are the most reliable guides.": "Modelové řady Bauer mohou působit odlišně i při stejném flexu. Vapor se snáze prohne než Nexus; Supreme působí tužší. Hmotnost a délka jsou nejspolehlivějšími vodítky.",
+    "Five things to check before you buy": "Pět věcí, které zkontrolovat před nákupem",
+    "each inch cut raises effective flex by ~5–10 points.": "každý zkrácený palec zvýší vnímaný flex přibližně o 5–10 bodů.",
+    "quick-release shooters want softer flex than power shooters.": "hráči s rychlou střelou obvykle volí měkčí flex než siloví střelci.",
+    "hold the stick in your stance before cutting.": "před zkrácením držte hokejku ve svém herním postoji.",
+    "Compare with CCM →": "Porovnejte s CCM →",
+    "Find Bauer sticks by flex": "Vyhledejte hokejky Bauer podle flexu",
+    "Use your target flex to filter Bauer sticks at hockey retailers.": "Při hledání hokejky Bauer u prodejců použijte požadovaný flex jako filtr.",
+    "Bauer flex FAQ": "Časté dotazy k flexu Bauer",
+    "Does Bauer use the same flex across all models?": "Používá Bauer u všech modelů stejný flex?",
+    "No. The same flex label can feel different between Vapor, Supreme, Nexus and Tacking models. Always check reviews for the specific model.": "Ne. Stejné označení flexu může u modelů Vapor, Supreme, Nexus a Tacking působit odlišně. Vždy si přečtěte hodnocení konkrétního modelu.",
+    "How do I know if my flex is too stiff?": "Jak poznám, že je flex příliš tuhý?",
+    "If you cannot load the stick for snapshots without excessive effort, try a softer flex. A well-loaded stick should bend easily under your hands.": "Pokud při rychlé střele nedokážete hokejku prohnout bez nadměrného úsilí, vyzkoušejte měkčí flex. Při správném zatížení by se měla pod rukama pohodlně ohýbat.",
+    "CCM Stick Flex Chart": "Tabulka flexu hokejek CCM",
+    "A simple guide to choosing a CCM stick category and flex that fits the player.": "Jednoduchý průvodce výběrem kategorie a flexu hokejky CCM podle hráče.",
+    "Use flex as a range": "Flex berte jako rozsah",
+    "CCM model families feel different even at the same flex. Start from weight and age group, then test the nearest options for release, accuracy and control.": "Modelové řady CCM mohou působit odlišně i při stejném flexu. Začněte podle hmotnosti a věkové skupiny a poté vyzkoušejte blízké možnosti z hlediska rychlosti střely, přesnosti a kontroly.",
+    "Calculate your CCM starting flex →": "Vypočítejte výchozí flex pro CCM →",
+    "Compare this with our": "Porovnejte také naši",
+    "Bauer stick flex chart": "tabulku flexu hokejek Bauer",
+    "CCM stick categories and flex": "Kategorie a flex hokejek CCM",
+    "Verify the printed flex on the exact stick you plan to use.": "Ověřte flex uvedený na konkrétní hokejce, kterou chcete používat.",
+    "CCM category": "Kategorie CCM",
+    "Soft enough for developing strength": "Dostatečně měkká pro hráče, kteří získávají sílu",
+    "Balanced for growing players": "Vyvážená pro rostoucí hráče",
+    "Smaller adults and strong youth": "Menší dospělí a silnější mladí hráči",
+    "Recreational and competitive adults": "Dospělí rekreační a soutěžní hráči",
+    "Power shooters and heavier skaters": "Siloví střelci a těžší hráči",
+    "CCM model differences": "Rozdíly mezi modely CCM",
+    "A Tacks feels stiffer than a Ribcor; a Jetspeed sits in between. Weight and length are the most reliable guides, but feel matters too.": "Tacks může působit tužší než Ribcor; Jetspeed je mezi nimi. Hmotnost a délka jsou nejspolehlivějšími vodítky, ale důležitý je i vlastní pocit.",
+    "quick-release players want softer flex than power shooters.": "hráči s rychlou střelou obvykle volí měkčí flex než siloví střelci.",
+    "hold it in your stance before cutting.": "před zkrácením ji držte ve svém herním postoji.",
+    "Compare with Bauer →": "Porovnejte s Bauer →",
+    "Find CCM sticks by flex": "Vyhledejte hokejky CCM podle flexu",
+    "Use your target flex to filter CCM sticks at hockey retailers.": "Při hledání hokejky CCM u prodejců použijte požadovaný flex jako filtr.",
+    "CCM flex FAQ": "Časté dotazy k flexu CCM",
+    "Do CCM sticks feel different by model?": "Liší se pocit z hokejek CCM podle modelu?",
+    "Yes. Tacks sticks tend to feel stiffer than Ribcor sticks at the same flex. Jetspeed sits between them. Always check reviews for the specific model.": "Ano. Hokejky Tacks obvykle působí při stejném flexu tužší než Ribcor. Jetspeed je mezi nimi. Vždy si přečtěte hodnocení konkrétního modelu.",
+    "How do I choose between CCM and Bauer?": "Jak vybrat mezi CCM a Bauer?",
+    "Both follow similar flex ranges. Choose based on feel, price and available patterns. Use our calculator first, then test the nearest flex in both brands.": "Obě značky používají podobné rozsahy flexu. Vybírejte podle pocitu, ceny a dostupných zahnutí. Nejprve použijte kalkulačku a potom vyzkoušejte blízký flex obou značek.",
+    "Hockey stick guide": "Průvodce hokejkami",
+    "Best Hockey Stick Flex by Weight": "Flex hokejky podle hmotnosti",
+    "Use body weight as a starting point, then adjust for height, skill and shooting style.": "Jako výchozí bod použijte tělesnou hmotnost a zohledněte také výšku, úroveň a styl střelby.",
+    "A practical weight-to-flex starting point": "Praktický výchozí flex podle hmotnosti",
+    "Player weight can provide a rough starting reference, but it should not be used as a fixed flex rule. Younger players often need a softer flex, while a strong power shooter may prefer a stiffer shaft. Age, strength, confidence and final stick length matter as much as raw weight.": "Hmotnost hráče může poskytnout orientační výchozí hodnotu, neměla by však být pevným pravidlem pro výběr flexu. Mladší hráči často potřebují měkčí flex, zatímco silový střelec může upřednostnit tužší shaft. Věk, síla, jistota a konečná délka hokejky jsou stejně důležité jako samotná hmotnost.",
+    "Use the hockey stick flex calculator →": "Vyzkoušejte kalkulačku flexu →",
+    "See the factors": "Přehled faktorů",
+    "Weight is one part of the final flex": "Hmotnost je jedním z faktorů výběru flexu",
+    "Body weight gives a starting reference. Strength, playing style and final stick length adjust the flex you should test on ice.": "Tělesná hmotnost poskytuje výchozí údaj. Síla, herní styl a konečná délka hokejky ovlivňují flex, který je vhodné vyzkoušet na ledě.",
+    "Weight-to-flex chart": "Tabulka flexu podle hmotnosti",
+    "Use these ranges as a broad starting point. The player's strength, stance and final stick length can shift the best choice.": "Tyto rozsahy berte jako orientační výchozí bod. Nejvhodnější volbu může změnit síla hráče, postoj a konečná délka hokejky.",
+    "Player group": "Skupina hráčů",
+    "Starting flex": "Výchozí flex",
+    "Common range": "Obvyklý rozsah",
+    "Junior (12–17)": "Junior (12–17 let)",
+    "Senior recreational": "Dospělý rekreační hráč",
+    "Senior competitive": "Dospělý soutěžní hráč",
+    "Senior / elite": "Dospělý / elitní hráč",
+    "Fine-tuning": "Jemné doladění",
+    "How to adjust your flex": "Jak upravit výběr flexu",
+    "quick-release players prefer a softer flex; power shooters may prefer stiffer.": "hráči s rychlou střelou obvykle volí měkčí flex; siloví střelci mohou dát přednost tužšímu.",
+    "cutting shorter makes it feel stiffer by ~5–10 per inch.": "zkrácení může zvýšit vnímanou tuhost přibližně o 5–10 bodů na palec.",
+    "Skill level:": "Herní úroveň:",
+    "younger players almost always need a softer flex than weight alone suggests.": "mladší hráči téměř vždy potřebují měkčí flex, než naznačuje samotná hmotnost.",
+    "Read the youth sizing guide →": "Přečtěte si průvodce dětskými hokejkami →",
+    "Read the skate sharpening guide →": "Přečtěte si průvodce broušením →",
+    "Compare sticks by flex": "Porovnejte hokejky podle flexu",
+    "Use your estimate to filter youth, junior and senior sticks.": "Použijte odhad k filtrování dětských, juniorských a seniorských hokejek.",
+    "Best stick flex FAQ": "Časté dotazy k výběru flexu",
+    "Is body weight a good starting point for choosing flex?": "Je tělesná hmotnost dobrým výchozím bodem pro výběr flexu?",
+    "Body weight can provide a rough starting reference, but it is not a complete rule. Youth players, quick-release shooters and players with a shorter stick often need softer flex than weight alone suggests.": "Tělesná hmotnost může být orientačním výchozím bodem, ale není úplným pravidlem. Mladí hráči, hráči s rychlou střelou a hráči s kratší hokejkou často potřebují měkčí flex, než naznačuje samotná hmotnost.",
+    "Does cutting my stick change the flex?": "Změní zkrácení hokejky její flex?",
+    "Yes. Every inch you cut makes the stick feel noticeably stiffer. Finalize your length before choosing a flex.": "Ano. Každý zkrácený palec způsobí, že hokejka bude působit znatelně tužší. Před výběrem flexu si určete konečnou délku.",
+    "Skate sharpening guide": "Průvodce broušením bruslí",
+    "Best Skate Hollow for Beginners": "Jaký žlábek bruslí zvolit pro začátečníky?",
+    "Start with a balanced hollow, then adjust one step at a time as your skating improves.": "Začněte s vyváženým žlábkem a s rozvojem bruslení upravujte nastavení vždy o jeden krok.",
+    "Why 5/8 is a useful starting point": "Proč může být 5/8 dobrým výchozím bodem",
+    "A 5/8 inch (16 mm) hollow balances grip and glide for many new and recreational players. Choose 1/2 inch for more bite or 3/4 inch for easier glide, and tell your sharpener what you felt on the ice.": "Žlábek 5/8 palce (16 mm) nabízí mnoha začínajícím a rekreačním hráčům vyvážený záběr a skluz. Pro větší záběr zvolte 1/2 palce, pro snazší skluz 3/4 palce a brusiči popište své pocity na ledě.",
+    "Find your starting hollow →": "Zjistěte výchozí žlábek →",
+    "Beginner hollow comparison": "Srovnání žlábků pro začátečníky",
+    "A guide to how each common hollow feels when you are still developing confidence and edge control.": "Přehled pocitů z běžných žlábků při získávání jistoty a ovládání hran.",
+    "Hollow": "Rádius žlábku",
+    "Grip level": "Míra záběru",
+    "Glide level": "Míra skluzu",
+    "Best for beginners?": "Vhodnost pro začátečníky",
+    "Maximum": "Maximální",
+    "Low": "Nízká",
+    "High": "Vysoká",
+    "Medium-low": "Střední až nízká",
+    "Medium": "Střední",
+    "Too aggressive; avoid unless you know you need strong bite": "Velmi agresivní; vyhněte se mu, pokud nevíte, že potřebujete silný záběr",
+    "Good if you struggle with slipping on stops": "Vhodný, pokud vám při brzdění podkluzují hrany",
+    "Best starting point for most new players": "Výchozí bod pro většinu nových hráčů",
+    "Better for confident skaters who want easier speed": "Vhodnější pro jisté bruslaře, kteří chtějí snazší skluz",
+    "Not for beginners; needs confident edge control": "Nevhodný pro začátečníky; vyžaduje jisté ovládání hran",
+    "If your skates slip during stops or turns, try a smaller hollow for more bite. If your legs feel tired, your skates feel stuck to the ice or you want easier speed, try a larger hollow for more glide. Change one variable at a time and always tell your sharpener what you felt.": "Pokud vám brusle při brzdění nebo zatáčení podkluzují, zkuste menší rádius pro větší záběr. Pokud jsou nohy unavené, brusle jako by přilnuly k ledu nebo chcete snazší skluz, vyzkoušejte větší rádius. Měňte vždy jen jednu proměnnou a brusiči popište své pocity.",
+    "Step-by-step: choosing your first hollow": "Jak postupovat při výběru prvního žlábku",
+    "Start at 5/8 inch": "Začněte na 5/8 palce",
+    "unless you know you need extra grip.": "pokud nevíte, že potřebujete větší záběr.",
+    "Skate for 10–15 minutes": "Bruslete 10–15 minut",
+    "and notice stops, turns and forward stride.": "a sledujte brzdění, zatáčení a jízdu vpřed.",
+    "If you slip:": "Pokud podkluzujete:",
+    "move to 1/2 inch for more bite.": "vyzkoušejte 1/2 palce pro větší záběr.",
+    "If it feels sticky:": "Pokud brusle příliš zabírají:",
+    "try 3/4 inch for more glide.": "vyzkoušejte 3/4 palce pro lepší skluz.",
+    "Wait for 3+ sessions": "Počkejte alespoň tři tréninky",
+    "before making another change.": "než provedete další změnu.",
+    "Compare every common hollow →": "Porovnejte běžné žlábky →",
+    "Beginner hollow FAQ": "Časté dotazy k žlábkům pro začátečníky",
+    "What hollow should a beginner use?": "Jaký žlábek má používat začátečník?",
+    "5/8 inch (16 mm) is the most common starting point for beginners because it balances grip and glide. If you struggle with slipping on stops, try 1/2 inch. If the ice feels sticky and tiring, try 3/4 inch.": "Žlábek 5/8 palce (16 mm) je běžným výchozím bodem pro začátečníky, protože vyvažuje záběr a skluz. Pokud při brzdění podkluzujete, vyzkoušejte 1/2 palce. Pokud brusle příliš zabírají a unavují vás, vyzkoušejte 3/4 palce.",
+    "Is 1/2 or 5/8 better for beginners?": "Je pro začátečníky lepší 1/2 nebo 5/8 palce?",
+    "5/8 inch is generally better for beginners because it is more forgiving. The extra glide and lower leg fatigue make it easier to focus on technique rather than fighting aggressive edges.": "Žlábek 5/8 palce bývá pro začátečníky vhodnější, protože je méně agresivní. Lepší skluz a menší únava nohou mohou usnadnit soustředění na techniku.",
+    "Can I go too shallow?": "Může být žlábek příliš mělký?",
+    "Yes. A very shallow hollow like 7/8 inch can make it hard to dig in for stops and sharp turns. Only try 3/4 or 7/8 once you are comfortable with edge control at 5/8.": "Ano. Velmi mělký žlábek, například 7/8 palce, může ztížit záběr hran při brzdění a ostrém zatáčení. Žlábky 3/4 nebo 7/8 vyzkoušejte až tehdy, když bezpečně ovládáte hrany při 5/8.",
+    "Hollow comparison": "Srovnání žlábků",
+    "5/8 vs 1/2 Skate Sharpening": "Broušení bruslí: 5/8 vs. 1/2 palce",
+    "Understand the difference between a balanced hollow and a grip-first hollow.": "Poznejte rozdíl mezi vyváženým žlábkem a žlábkem zaměřeným na záběr.",
+    "Which one has more grip?": "Který poskytuje větší záběr?",
+    "1/2 inch (13 mm) is deeper and usually gives more bite for stops and turns. 5/8 inch (16 mm) is shallower and often feels smoother with more glide. Neither is universally best.": "Žlábek 1/2 palce (13 mm) je hlubší a při brzdění a zatáčení obvykle poskytuje větší záběr. Žlábek 5/8 palce (16 mm) je mělčí a často nabízí plynulejší skluz. Ani jeden není nejlepší pro každého.",
+    "5/8 inch and 1/2 inch side by side": "5/8 a 1/2 palce vedle sebe",
+    "1/2 inch cuts a deeper groove for more edge bite. 5/8 inch leaves a shallower groove for smoother glide.": "Žlábek 1/2 palce je hlubší a poskytuje hranám větší záběr. Žlábek 5/8 palce je mělčí a umožňuje plynulejší skluz.",
+    "5/8 vs 1/2 side-by-side": "Přímé srovnání 5/8 a 1/2 palce",
+    "A direct comparison of how the two most common hollows feel on the ice.": "Přímé srovnání pocitu ze dvou běžných žlábků na ledě.",
+    "Feature": "Vlastnost",
+    "Edge bite": "Záběr hran",
+    "Glide feel": "Pocit ze skluzu",
+    "Smooth": "Plynulý",
+    "Moderate": "Střední",
+    "Stops and turns": "Brzdění a zatáčení",
+    "Stable for most": "Pro většinu hráčů stabilní",
+    "Strong": "Výrazný",
+    "Leg fatigue": "Únava nohou",
+    "Lower": "Nižší",
+    "Higher": "Vyšší",
+    "Best for": "Vhodné pro",
+    "Recreational, forwards, long shifts": "Rekreační hráče, útočníky a delší střídání",
+    "Defense, hard ice, quick cuts": "Obránce, tvrdý led a rychlé změny směru",
+    "Switched when…": "Změňte, když…",
+    "Need more bite": "Potřebujete větší záběr",
+    "Legs feel tired or sticky": "Nohy jsou unavené nebo brusle příliš zabírají",
+    "5/8 inch: the balanced option": "5/8 palce: vyvážená volba",
+    "5/8 inch sits right in the sweet spot for most players. It gives enough bite to stop and turn confidently, while providing enough glide that legs don't tire quickly. It is a good default choice for forwards and recreational players.": "Žlábek 5/8 palce může mnoha hráčům vyhovovat. Nabízí dostatečný záběr pro jisté brzdění a zatáčení i skluz, který pomáhá omezit únavu nohou. Je možným výchozím bodem pro útočníky a rekreační hráče.",
+    "1/2 inch: the grip-first option": "1/2 palce: volba pro větší záběr",
+    "1/2 inch digs deeper into the ice, giving a more aggressive bite. This is popular with defensemen who need strong edges for pivoting and with players who skate on hard, fast ice where 5/8 can feel slippery.": "Žlábek 1/2 palce poskytuje výraznější záběr hran. Oblíbený je u obránců, kteří potřebují jisté hrany při obrátkách, a u hráčů na tvrdém rychlém ledě, kde může 5/8 působit klouzavě.",
+    "When to switch between them": "Kdy mezi nimi přejít",
+    "Move from 5/8 to 1/2 if you are sliding out during stops and turns. Move from 1/2 to 5/8 if your legs feel tired or the skates feel too aggressive. Only change one variable at a time and always tell your sharpener the direction you want.": "Pokud při brzdění a zatáčení podkluzujete, přejděte z 5/8 na 1/2 palce. Pokud jsou nohy unavené nebo brusle zabírají příliš agresivně, přejděte z 1/2 na 5/8. Měňte vždy jen jednu proměnnou a brusiči řekněte, jakou změnu požadujete.",
+    "See the full sharpening guide →": "Přečtěte si průvodce broušením →",
+    "Skate care": "Péče o brusle",
+    "Check your hollow": "Zkontrolujte žlábek",
+    "Keep a honing stone and edge guards between sharpenings to maintain edge quality.": "Mezi broušeními používejte obtahovací kámen a chrániče hran k udržení jejich kvality.",
+    "5/8 vs 1/2 FAQ": "Časté dotazy k 5/8 a 1/2 palce",
+    "Which hollow stops faster?": "Který žlábek umožňuje rychleji zastavit?",
+    "1/2 inch gives more bite, so it tends to stop faster and hold an edge better in hard turns. 5/8 inch provides more glide and a smoother feel.": "Žlábek 1/2 palce poskytuje větší záběr, a může tak pomoci rychleji zastavit a lépe držet hranu v ostré zatáčce. Žlábek 5/8 nabízí větší skluz a plynulejší pocit.",
+    "Is 5/8 or 1/2 better for beginners?": "Je pro začátečníky lepší 5/8 nebo 1/2 palce?",
+    "Can I alternate between 5/8 and 1/2?": "Mohu střídat 5/8 a 1/2 palce?",
+    "Yes. Many players alternate based on ice conditions and position. Tell your sharpener exactly what you last used so the change is intentional.": "Ano. Mnoho hráčů střídá nastavení podle podmínek ledu a pozice. Řekněte brusiči, co jste používali naposledy, aby byla změna záměrná.",
+    "Stick setup guide": "Průvodce úpravou hokejky",
+    "Hockey Stick Cutting Guide": "Průvodce zkracováním hokejky",
+    "Measure carefully: shortening a stick changes both its reach and how stiff it feels.": "Měřte pečlivě: zkrácení změní dosah hokejky i pocit její tuhosti.",
+    "Cut once, measure twice": "Dvakrát měřte, jednou řežte",
+    "Put on skates, take a natural stance and mark the desired height. Make small changes because every cut increases effective flex. If unsure, test the stick uncut first or ask a coach or shop technician.": "Obujte si brusle, zaujměte přirozený postoj a označte požadovanou výšku. Zkracujte postupně, protože každý řez zvýší vnímanou tuhost. Pokud si nejste jisti, nejprve vyzkoušejte nezkrácenou hokejku nebo požádejte o radu trenéra či odborníka v prodejně.",
+    "Find your target length →": "Zjistěte délku hokejky →",
+    "How cutting changes your stick": "Jak zkrácení změní hokejku",
+    "Each inch removed has a measurable effect on feel and performance.": "Každý odebraný palec má měřitelný vliv na pocit a výkon.",
+    "Cut amount": "Zkrácení",
+    "Reach loss": "Ztráta dosahu",
+    "Flex change": "Změna flexu",
+    "Weight change": "Změna hmotnosti",
+    "1 inch (2.5 cm)": "1 palec (2,5 cm)",
+    "2 inches (5 cm)": "2 palce (5 cm)",
+    "3 inches (7.5 cm)": "3 palce (7,5 cm)",
+    "~1 inch shorter": "přibližně o 1 palec kratší",
+    "~2 inches shorter": "přibližně o 2 palce kratší",
+    "~3 inches shorter": "přibližně o 3 palce kratší",
+    "+5–10 flex points": "+5–10 bodů flexu",
+    "+10–20 flex points": "+10–20 bodů flexu",
+    "+15–30 flex points": "+15–30 bodů flexu",
+    "~1–1.5 oz lighter": "přibližně o 1–1,5 unce lehčí",
+    "~2–3 oz lighter": "přibližně o 2–3 unce lehčí",
+    "~3–4 oz lighter": "přibližně o 3–4 unce lehčí",
+    "Before you cut": "Než začnete zkracovat",
+    "Safe cutting steps": "Bezpečný postup zkracování",
+    "Cutting a hockey stick is permanent. Follow these steps to avoid mistakes:": "Zkrácení hokejky je nevratné. Abyste předešli chybám, postupujte takto:",
+    "Step-by-step cutting guide": "Postup zkracování krok za krokem",
+    "Mark in skates:": "Označte délku v bruslích:",
+    "put on skates and take a natural stance to find the right length.": "obujte si brusle a zaujměte přirozený postoj, abyste našli správnou délku.",
+    "Mark the line:": "Označte čáru:",
+    "use a marker or masking tape to mark the cut before cutting.": "před řezáním označte místo řezu fixem nebo maskovací páskou.",
+    "Measure twice:": "Dvakrát měřte:",
+    "double-check the mark against your target length.": "znovu ověřte značku podle požadované délky.",
+    "Use the right tool:": "Použijte správný nástroj:",
+    "a fine-tooth hacksaw or dedicated stick cutters works best.": "nejlépe poslouží pilka s jemnými zuby nebo speciální řezačka hokejek.",
+    "Cut straight:": "Řežte rovně:",
+    "keep the blade perpendicular to the shaft for a clean cut.": "čepel nástroje držte kolmo k shaftu, aby byl řez čistý.",
+    "Sand smooth:": "Zabruste hranu:",
+    "lightly sand the cut edge to remove burrs.": "řeznou hranu lehce zabruste a odstraňte otřepy.",
+    "Common mistakes": "Časté chyby",
+    "Cutting too much is the most common error. If unsure, test the uncut stick first. Remember: the stick will feel stiffer and shorter after cutting.": "Nejčastější chybou je přílišné zkrácení. Pokud si nejste jisti, nejprve vyzkoušejte nezkrácenou hokejku. Pamatujte, že po zkrácení bude působit tužší a kratší.",
+    "Check your flex calculator →": "Vyzkoušejte kalkulačku flexu →",
+    "How long should my stick be? →": "Zjistěte, jak dlouhou hokejku zvolit →",
+    "Cut with confidence": "Zkracujte s jistotou",
+    "Measure before you order so you know exactly what length to expect.": "Před objednáním měřte, abyste věděli, jakou délku potřebujete.",
+    "Stick cutting FAQ": "Časté dotazy ke zkracování hokejky",
+    "How much does cutting change flex?": "Jak moc zkrácení změní flex?",
+    "Each inch cut increases the effective flex by roughly 5–10 points. A 2-inch cut on an 85-flex stick can feel like a 95–105 flex.": "Každý zkrácený palec zvýší vnímaný flex přibližně o 5–10 bodů. Hokejka s flexem 85 zkrácená o 2 palce může působit jako flex 95–105.",
+    "Can I add an extension if I cut too much?": "Mohu použít nástavec, pokud hokejku příliš zkrátím?",
+    "Yes, extensions extend the stick and reduce effective stiffness, but they alter balance. It is better to replace the stick if the cut is excessive.": "Ano. Nástavec hokejku prodlouží a sníží její vnímanou tuhost, ale změní vyvážení. Při nadměrném zkrácení může být lepší hokejku vyměnit.",
+    "What tool should I use?": "Jaký nástroj mám použít?",
+    "A fine-tooth hacksaw or dedicated hockey stick cutter gives the cleanest cut. Always cut slowly to avoid splintering composite.": "Nejčistší řez vytvoří pilka s jemnými zuby nebo speciální řezačka hokejek. Řežte pomalu, aby se kompozit netřepil.",
+    "Stick length guide": "Průvodce délkou hokejky",
+    "How Long Should My Hockey Stick Be?": "Jak dlouhá má být hokejka?",
+    "Measure in a natural stance and choose a length that keeps the blade flat and your hands relaxed.": "Měřte v přirozeném postoji a zvolte délku, při které čepel leží na ledě a ruce jsou uvolněné.",
+    "Chin or nose?": "K bradě, nebo k nosu?",
+    "With skates on, many forwards start around chin height. A stick closer to the nose adds reach and leverage, which some defense players prefer. Use your stance and puck control as the final test.": "Mnoho útočníků začíná s hokejkou přibližně do výšky brady v bruslích. Hokejka blíže k nosu poskytuje větší dosah a páku, což někteří obránci upřednostňují. Konečnou volbu ověřte ve svém postoji a při práci s pukem.",
+    "Calculate the correct stick length →": "Vypočítejte délku hokejky →",
+    "Stick length by position": "Délka hokejky podle pozice",
+    "Guidelines for choosing stick length based on playing position and stance.": "Pokyny k výběru délky hokejky podle herní pozice a postoje.",
+    "Position": "Pozice",
+    "Stick top (in skates)": "Horní konec hokejky (v bruslích)",
+    "Blade flat?": "Čepel na ledě?",
+    "Why": "Důvod",
+    "Forward": "Útočník",
+    "Chin to lower face": "Od brady ke spodní části obličeje",
+    "Yes": "Ano",
+    "Better puck control and handling": "Lepší kontrola a vedení puku",
+    "Defense": "Obránce",
+    "Chin to nose": "Od brady k nosu",
+    "More reach for poke checks and passing": "Větší dosah při vypichování puku a přihrávkách",
+    "Goalie": "Brankář",
+    "Bust/sternum or shorter": "K hrudníku nebo kratší",
+    "N/A": "Nelze použít",
+    "Short stick for blocking shots": "Kratší hokejka pro blokování střel",
+    "Measuring in the right stance": "Měření ve správném postoji",
+    "Do not measure standing straight. Put on skates, bend your knees slightly, hold the stick in your natural hockey stance, and let the top land where it feels natural. For forwards, the shaft should reach roughly chin height. A player who wants more reach may prefer closer to the nose.": "Neměřte ve vzpřímeném postoji. Obujte si brusle, mírně pokrčte kolena a držte hokejku v přirozeném herním postoji. U útočníků sahá shaft obvykle přibližně k bradě. Hráč, který chce větší dosah, může upřednostnit délku blíže k nosu.",
+    "Young players grow too": "Mladí hráči také rostou",
+    "Youth sticks should not be chosen just to last through a growth spurt. A stick that is too long hurts handling, balance and flex. Let the player use a stick they can control today.": "Dětskou hokejku nevybírejte jen s ohledem na růst. Příliš dlouhá hokejka zhoršuje ovládání, rovnováhu a flex. Hráč by měl používat hokejku, kterou dokáže ovládat nyní.",
+    "Common mistakes to avoid": "Časté chyby, kterým se vyhnout",
+    "Measuring without skates:": "Měření bez bruslí:",
+    "the stick will be too long once skates are on.": "po obutí bruslí bude hokejka příliš dlouhá.",
+    "Measuring standing straight:": "Měření ve vzpřímeném postoji:",
+    "you will end up with a stick that is too long in a skating stance.": "v bruslařském postoji bude hokejka příliš dlouhá.",
+    "Ignoring the blade:": "Přehlížení čepele:",
+    "the blade should sit flat on the ice when you are in your stance.": "v herním postoji by čepel měla ležet na ledě.",
+    "Use the length calculator →": "Vyzkoušejte kalkulačku délky →",
+    "Cutting guide →": "Přečtěte si průvodce zkracováním →",
+    "Find sticks by length": "Vyhledejte hokejky podle délky",
+    "Use your target length to filter sticks before comparing flex and model line.": "Před porovnáním flexu a modelových řad filtrujte hokejky podle požadované délky.",
+    "Stick length FAQ": "Časté dotazy k délce hokejky",
+    "Should my stick reach my chin or nose?": "Má hokejka sahat k bradě, nebo k nosu?",
+    "How does cutting affect the stick?": "Jak zkrácení ovlivní hokejku?",
+    "Cutting shorter makes the stick stiffer and lighter. Finalize your desired length before committing to a flex.": "Zkrácením bude hokejka lehčí a bude působit tužší. Před konečným výběrem flexu určete požadovanou délku.",
+    "Parent and coach guide": "Průvodce pro rodiče a trenéry",
+    "Youth Hockey Stick Sizing Guide": "Jak vybrat velikost dětské hokejky",
+    "Choose a youth stick that a player can control today instead of buying far too long for growth.": "Vyberte dětskou hokejku, kterou hráč dokáže ovládat už nyní, místo příliš dlouhé hokejky, do které má teprve dorůst.",
+    "Length and flex work together": "Délka a flex spolu souvisejí",
+    "A youth stick should reach a comfortable chin-to-nose range in skates and have a flex the player can load without forcing the shot. Excessive cutting makes the shaft stiffer and harder to use.": "Dětská hokejka by měla v bruslích pohodlně sahat mezi bradu a nos a mít takový flex, aby ji hráč při střele dokázal prohnout bez nadměrného úsilí. Přílišné zkrácení způsobí, že shaft bude tužší a hůře použitelný.",
+    "Calculate youth stick length →": "Vypočítejte délku dětské hokejky →",
+    "Calculate youth flex →": "Vypočítejte flex dětské hokejky →",
+    "Youth sizing by height": "Výběr dětské hokejky podle výšky",
+    "Starting points by player height. Always prioritize the player's actual comfort over these ranges.": "Výchozí hodnoty podle výšky hráče. Skutečné pohodlí hráče má vždy přednost před tabulkou.",
+    "Height range": "Rozsah výšky",
+    "Typical length": "Obvyklá délka",
+    "Typical flex": "Obvyklý flex",
+    "Parent guide": "Průvodce pro rodiče",
+    "How to size youth sticks": "Jak vybrat velikost dětské hokejky",
+    "The biggest mistake parents make is buying a stick that is too long so it will \"last.\" A stick that is too long is hard to handle and can hurt development. Youth players almost always need a softer flex than weight rules suggest.": "Největší chybou rodičů je nákup příliš dlouhé hokejky, aby déle vydržela. Příliš dlouhá hokejka se obtížně ovládá a může bránit rozvoji. Mladí hráči téměř vždy potřebují měkčí flex, než naznačují pravidla podle hmotnosti.",
+    "Three sizing rules for youth players": "Tři pravidla pro výběr dětské hokejky",
+    "Stick to the chin:": "Hokejka k bradě:",
+    "with skates on, the top should reach chin to nose height.": "v bruslích by horní konec měl sahat mezi bradu a nos.",
+    "Lighter flex:": "Měkčí flex:",
+    "youth players need a flex they can load without forcing the shot.": "mladí hráči potřebují hokejku s takovým flexem, aby ji při střele dokázali prohnout bez nadměrného úsilí.",
+    "Control today:": "Kontrola už dnes:",
+    "the player should be able to bend and handle the stick comfortably.": "hráč by měl dokázat hokejku pohodlně prohnout a ovládat.",
+    "When to cut": "Kdy zkracovat",
+    "If the stick is only slightly too long, a small cut is fine. But cutting more than an inch changes the flex noticeably. Let the player test the uncut stick first whenever possible.": "Pokud je hokejka jen mírně dlouhá, lze ji o malý kus zkrátit. Zkrácení o více než palec však znatelně změní vnímaný flex. Pokud možno nechte hráče nejprve vyzkoušet nezkrácenou hokejku.",
+    "Youth stick comparison": "Srovnání dětských hokejek",
+    "Check length and flex before shopping for a youth stick.": "Před nákupem dětské hokejky ověřte délku a flex.",
+    "Youth stick FAQ": "Časté dotazy k dětským hokejkám",
+    "How long should a youth stick be?": "Jak dlouhá má být dětská hokejka?",
+    "With skates on, the top should reach between the chin and nose. Forwards tend toward chin height; defensemen may prefer nose height.": "V bruslích by horní konec měl sahat mezi bradu a nos. Útočníci často volí výšku brady, obránci mohou upřednostnit výšku nosu.",
+    "What flex should a youth player use?": "Jaký flex má používat mladý hráč?",
+    "Youth players should use a flex they can load without forcing the shot. Lighter players often need a flex well below their weight divided by 2.": "Mladí hráči by měli používat hokejku s takovým flexem, aby ji při střele dokázali prohnout bez nadměrného úsilí. Lehčí hráči často potřebují flex výrazně nižší, než naznačuje polovina jejich hmotnosti v librách.",
+    "Should I buy a stick to grow into?": "Mám koupit hokejku, do které dítě doroste?",
+    "No. A stick that is too long hurts handling, balance and flex. Let the player use a stick they can control today.": "Ne. Příliš dlouhá hokejka zhoršuje ovládání, rovnováhu a flex. Hráč by měl používat hokejku, kterou dokáže ovládat nyní.",
+    "Main navigation": "Hlavní navigace",
+    "Independent educational tools for hockey players worldwide.": "Nezávislé vzdělávací nástroje pro hokejisty po celém světě.",
+    "Research and editing: Martin Sjöberg. Gabriel contributes a young-player perspective. No independent professional review is claimed unless a reviewer is named.": "Rešerše a redakce: Martin Sjöberg. Gabriel přispívá pohledem mladého hráče. Nezávislou odbornou revizi neuvádíme, pokud není jmenován recenzent.",
+    "Editorial responsibility": "Redakční odpovědnost",
+    "Martin Sjöberg researches and edits Hockey Tools. Gabriel contributes a young-player perspective. Neither is presented as an independent equipment expert, and no independent professional review is claimed where a reviewer is not named.": "Martin Sjöberg provádí rešerše a rediguje Hockey Tools. Gabriel přispívá pohledem mladého hráče. Ani jeden není představován jako nezávislý odborník na výstroj a nezávislou odbornou revizi neuvádíme, pokud není jmenován recenzent.",
+    "Sources and review status": "Zdroje a stav ověření",
+    "Information and sources last reviewed 15 October 2026. No independent review by a hockey equipment fitter or skate sharpener has been completed.": "Informace a zdroje byly naposledy zkontrolovány 15. října 2026. Neproběhla nezávislá revize odborníkem na výběr hokejové výstroje ani brusičem.",
+    "Information and sources last reviewed 15 October 2026.": "Informace a zdroje byly naposledy zkontrolovány 15. října 2026.",
+    "Information and sources last reviewed 11 December 2026.": "Informace a zdroje byly naposledy zkontrolovány 11. prosince 2026.",
+    "Reference links last checked 1 December 2026. No independent professional review has been completed.": "Odkazy na zdroje byly naposledy zkontrolovány 1. prosince 2026. Neproběhla nezávislá odborná revize.",
+    "Reference links last checked 11 December 2026. No independent professional review has been completed.": "Odkazy na zdroje byly naposledy zkontrolovány 11. prosince 2026. Neproběhla nezávislá odborná revize.",
+    "This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values.": "Tento oficiální článek USA Hockey pojednává o výběru výstroje, flexu hokejky a vlivu zkrácení. Nestanovuje rozsahy kalkulaček tohoto webu ani hodnoty tabulek jednotlivých výrobců.",
+    "USA Hockey: Tips for buying equipment as an adult": "USA Hockey: Rady pro nákup výstroje pro dospělé",
+    "This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.": "Tento oborový článek obecně vysvětluje žlábek brusle, záběr hran a skluz. Nestanovuje univerzálně nejlepší žlábek a nenahrazuje individuální posouzení broušení.",
+    "Better Hockey: Hockey Skate Sharpening and Profiling Explained": "Better Hockey: Vysvětlení broušení a profilování hokejových bruslí",
+    "The 2010 skating study tested 15 volunteers in one agility course. Its results describe that test, not a universal setting for every player.": "Studie bruslení z roku 2010 testovala 15 dobrovolníků na jedné dráze obratnosti. Výsledky popisují tento test, nikoli univerzální nastavení pro každého hráče.",
+    "These are primary ProSharp sources for the company's published templates and intended uses, not independent performance tests or proof of NHL-wide adoption.": "Jde o primární zdroje ProSharp k publikovaným šablonám a jejich zamýšlenému použití, nikoli o nezávislé výkonnostní testy nebo důkaz celoplošného používání v NHL.",
+    "About HockeyTools FAQ": "Časté dotazy o HockeyTools",
+    "Who researches and edits HockeyTools?": "Kdo připravuje rešerše a rediguje HockeyTools?",
+    "Martin Sjöberg researches and edits the site. Gabriel contributes a young player's perspective. HockeyTools does not present either as an independent equipment-fitting professional.": "Martin Sjöberg připravuje rešerše a rediguje web. Gabriel přispívá pohledem mladého hráče. HockeyTools nepředstavuje ani jednoho jako nezávislého odborníka na výběr výstroje.",
+    "Are calculator results exact?": "Jsou výsledky kalkulaček přesné?",
+    "No. They are starting estimates based on simplified inputs. Check equipment in a natural stance and verify changes through practice or on ice.": "Ne. Jde o výchozí odhady založené na zjednodušených údajích. Výstroj zkontrolujte v přirozeném postoji a změny ověřte při tréninku nebo na ledě.",
+    "Does Gabbe Approved mean a product passed an independent test?": "Znamená Gabbe Approved, že výrobek prošel nezávislým testem?",
+    "No. It reflects Gabbe's personal approval from the perspective of a young hockey player. It is not an independent test or a guarantee that a product will fit everyone.": "Ne. Označení vyjadřuje Gabbeho osobní schválení z pohledu mladého hokejisty. Nejde o nezávislý test ani záruku, že výrobek bude vyhovovat každému.",
+    "How does HockeyTools check technical claims?": "Jak HockeyTools ověřuje technická tvrzení?",
+    "We prioritize manufacturer information, patents, technical documents and published research. We distinguish manufacturer claims, documented facts and interpretation, and identify uncertainty where evidence is limited.": "Upřednostňujeme informace výrobců, patenty, technické dokumenty a publikovaný výzkum. Rozlišujeme tvrzení výrobců, doložená fakta a interpretace a upozorňujeme na nejistotu při omezených důkazech.",
+    "Does advertising mean HockeyTools endorses an advertiser's products?": "Znamená reklama, že HockeyTools doporučuje výrobky inzerenta?",
+    "No. An ad placement is not an endorsement. Manufacturer claims and editorial guidance should be read with their attribution and context.": "Ne. Umístění reklamy není doporučením. Tvrzení výrobců a redakční rady je třeba číst s ohledem na jejich zdroj a kontext.",
+    "Hockey stick models FAQ": "Časté dotazy k modelům hokejek",
+    "Are the model descriptions independent product tests?": "Jsou popisy modelů nezávislými testy výrobků?",
+    "No. They summarize information published by manufacturers and link to product pages. Manufacturer performance claims are not presented as independent test results.": "Ne. Shrnutí vycházejí z informací zveřejněných výrobci a odkazují na stránky výrobků. Tvrzení výrobců o výkonu nejsou prezentována jako výsledky nezávislých testů.",
+    "Is this a complete list of available hockey sticks?": "Jde o úplný seznam dostupných hokejek?",
+    "No. The page highlights selected models from each listed brand. Product ranges, names and availability can change during a season.": "Ne. Stránka představuje vybrané modely jednotlivých značek. Nabídka, názvy a dostupnost se mohou během sezony měnit.",
+    "How are the model descriptions prepared?": "Jak vznikají popisy modelů?",
+    "Descriptions are based on the linked manufacturer information. Where a claim comes from a manufacturer, it is identified as such; this page does not claim hands-on testing of every model.": "Popisy vycházejí z odkazovaných informací výrobců. Tvrzení výrobce jsou takto označena; stránka netvrdí, že byl každý model prakticky vyzkoušen.",
+    "What does the Gabbe Approved badge mean?": "Co znamená označení Gabbe Approved?",
+    "It reflects Gabbe's personal opinion from the perspective of a young hockey player. It is not an independent product test or a guarantee that the stick will suit everyone.": "Vyjadřuje Gabbeho osobní názor z pohledu mladého hokejisty. Nejde o nezávislý test výrobku ani záruku, že hokejka bude vyhovovat každému."
   };
   const shortGuideLanguageIndexes = { sv: 0, no: 1, da: 2, fi: 3, de: 4, fr: 5 };
   const translateText = (text, code, pageOverride) => {
@@ -2894,6 +3820,7 @@
     if (!translated) {
       translated = common[code] && common[code][key];
     }
+    if (!translated && code === "cs") translated = czechGuideTranslations[key];
     
     // Try nordicPages for Nordic languages
     if (!translated && (code === "no" || code === "da" || code === "fi")) {
@@ -2913,6 +3840,7 @@
 
   const staticOptionLabels = {
     skill: {
+      cs: ["Začátečník – učí se základy", "Rekreační hráč – hraje převážně pro zábavu", "Soutěžní hráč – hraje organizovanou ligu", "Elitní hráč – soutěží na nejvyšší úrovni"],
       sv: ["Nybörjare – lär dig grunderna", "Motionär – spelar mest för nöjes skull", "Tävlingsspelare – organiserat seriespel", "Elit – tävlar på högsta nivå"],
       fr: ["Débutant – apprend les bases", "Loisir – joue surtout pour le plaisir", "Compétition – joue en ligue organisée", "Élite – compétition de haut niveau"],
       de: ["Anfänger – lernt die Grundlagen", "Freizeit – spielt überwiegend zum Spaß", "Wettkampf – spielt in einer organisierten Liga", "Elite – Leistungssport auf hohem Niveau"],
@@ -2923,6 +3851,7 @@
     },
     length: {
       skates: {
+        cs: ["V bruslích", "Bez bot a bruslí"],
         en: ["Skates on", "Shoes / skates off"],
         sv: ["Med skridskor", "Utan skor eller skridskor"],
         fr: ["Avec les patins", "Sans chaussures ni patins"],
@@ -2932,6 +3861,7 @@
         fi: ["Luistimet jalassa", "Ilman kenkiä tai luistimia"]
       },
       age: {
+        cs: ["Děti (do 12 let)", "Junioři (12–17 let)", "Senioři (18 a více let)"],
         en: ["Youth (under 12)", "Junior (12–17)", "Senior (18+)"],
         sv: ["Ungdom (under 12)", "Junior (12–17)", "Senior (18+)"],
         fr: ["Jeunes (moins de 12 ans)", "Junior (12–17 ans)", "Senior (18 ans et plus)"],
@@ -2941,6 +3871,7 @@
         fi: ["Nuoret (alle 12)", "Juniorit (12–17)", "Seniorit (18+)"]
       },
       position: {
+        cs: ["Útočník", "Obránce", "Brankář / hráč v poli"],
         en: ["Forward", "Defense", "Goalie / out player"],
         sv: ["Forward", "Back", "Målvakt / utespelare"],
         fr: ["Attaquant", "Défenseur", "Gardien / joueur de champ"],
@@ -2952,6 +3883,7 @@
     },
     sharpening: {
       level: {
+        cs: ["Začátečník – učí se základy bruslení", "Rekreační hráč – hraje hokej pro zábavu", "Soutěžní hráč – hraje organizovanou ligu", "Mladý hráč – věková skupina bez ohledu na zkušenosti"],
         en: ["Beginner – learning basic skating", "Recreational – casual hockey", "Competitive – organized league play", "Youth player – age group, any experience"],
         sv: ["Nybörjare – lär dig grunderna på skridskor", "Motionär – spelar mest för nöjes skull", "Tävlingsspelare – organiserat seriespel", "Ungdomsspelare – åldersgrupp, oavsett nivå"],
         fr: ["Débutant – apprend les bases du patinage", "Loisir – joue au hockey pour le plaisir", "Compétition – joue en ligue organisée", "Jeune joueur – catégorie d’âge, tous niveaux"],
@@ -2961,6 +3893,7 @@
         fi: ["Aloittelija – opettelee luistelun perusteita", "Harrastepelaaja – pelaa jääkiekkoa enimmäkseen huvikseen", "Kilpapelaaja – pelaa järjestetyssä sarjassa", "Nuori pelaaja – ikäryhmä, kokemuksesta riippumatta"]
       },
       ice: {
+        cs: ["Tvrdý / rychlý led", "Měkký / pomalý led", "Proměnlivý led"],
         en: ["Hard / fast ice", "Soft / slow ice", "Mixed ice"],
         sv: ["Hård / snabb is", "Mjuk / långsam is", "Blandad is"],
         fr: ["Glace dure / rapide", "Glace souple / lente", "Glace mixte"],
@@ -2970,6 +3903,7 @@
         fi: ["Kova / nopea jää", "Pehmeä / hidas jää", "Sekajää"]
       },
       preference: {
+        cs: ["Vyvážený záběr a skluz", "Větší záběr", "Lepší skluz a vyšší rychlost"],
         en: ["Balanced grip and glide", "More grip and bite", "More glide and speed"],
         sv: ["Balanserat grepp och glid", "Mer grepp och bett", "Mer glid och fart"],
         fr: ["Accroche et glisse équilibrées", "Plus d’accroche", "Plus de glisse et de vitesse"],
@@ -2993,8 +3927,8 @@
     return;
   }
 
-  const localizedRouteMatch = location.pathname.match(/^\/(sv|no|da|fi|de|fr)(?:\/|$)/);
-  const localizedRoute = Boolean(localizedRouteMatch) || document.documentElement.dataset.localizedRouting === "true";
+  const localizedRouteMatch = location.pathname.match(/^\/(sv|no|da|fi|de|fr|cs)(?:\/|$)/);
+  const localizedRoute = document.body.dataset.page !== "404" && (Boolean(localizedRouteMatch) || document.documentElement.dataset.localizedRouting === "true");
   if (document.body.dataset.page === "flex" && new URLSearchParams(location.search).get("embed") === "1") {
     document.body.classList.add("embed-mode");
   }
@@ -3003,11 +3937,15 @@
     : localizedRoute
       ? "en"
       : localStorage.getItem("hockeytools-language") || document.documentElement.dataset.sourceLanguage || "en";
+  if (localizedRouteMatch && localizedRoute) localStorage.setItem("hockeytools-language", language);
   const applyLanguage = (code) => {
     code = translations[code] ? code : "en";
     clearFormattedMeasurements(document.body);
     document.querySelectorAll("[data-swedish-content]").forEach((element) => {
       element.hidden = code !== "sv";
+    });
+    document.querySelectorAll("[data-czech-content]").forEach((element) => {
+      element.hidden = code !== "cs";
     });
     document.querySelectorAll("[data-page-locale]").forEach((element) => {
       element.hidden = element.dataset.pageLocale !== code;
@@ -3045,6 +3983,7 @@
       option.textContent = translateText(option.__htOriginal, code);
     });
     const skillLabels = {
+      cs: staticOptionLabels.skill.cs,
       sv: ["Nybörjare – lär dig grunderna", "Motionär – spelar mest för nöjes skull", "Tävlingsspelare – organiserat seriespel", "Elit – tävlar på högsta nivå"],
       fr: ["Débutant – apprend les bases", "Loisir – joue surtout pour le plaisir", "Compétition – joue en ligue organisée", "Élite – compétition de haut niveau"],
       de: ["Anfänger – lernt die Grundlagen", "Freizeit – spielt überwiegend zum Spaß", "Wettkampf – spielt in einer organisierten Liga", "Elite – Leistungssport auf hohem Niveau"],
@@ -3059,6 +3998,7 @@
     });
     const lengthOptionLabels = {
       skates: {
+        cs: staticOptionLabels.length.skates.cs,
         en: ["Skates on", "Shoes / skates off"],
         sv: ["Med skridskor", "Utan skor eller skridskor"],
         fr: ["Avec les patins", "Sans chaussures ni patins"],
@@ -3068,6 +4008,7 @@
         fi: ["Luistimet jalassa", "Ilman kenkiä tai luistimia"]
       },
       age: {
+        cs: staticOptionLabels.length.age.cs,
         en: ["Youth (under 12)", "Junior (12–17)", "Senior (18+)"],
         sv: ["Ungdom (under 12)", "Junior (12–17)", "Senior (18+)"],
         fr: ["Jeunes (moins de 12 ans)", "Junior (12–17 ans)", "Senior (18 ans et plus)"],
@@ -3077,6 +4018,7 @@
         fi: ["Nuoret (alle 12)", "Juniorit (12–17)", "Seniorit (18+)"]
       },
       position: {
+        cs: staticOptionLabels.length.position.cs,
         en: ["Forward", "Defense", "Goalie / out player"],
         sv: ["Forward", "Back", "Målvakt / utespelare"],
         fr: ["Attaquant", "Défenseur", "Gardien / joueur de champ"],
@@ -3094,6 +4036,7 @@
     });
     const skateOptionLabels = {
       level: {
+        cs: staticOptionLabels.sharpening.level.cs,
         en: ["Beginner – learning basic skating", "Recreational – casual hockey", "Competitive – organized league play", "Youth player – age group, any experience"],
         sv: ["Nybörjare – lär dig grunderna på skridskor", "Motionär – spelar mest för nöjes skull", "Tävlingsspelare – organiserat seriespel", "Ungdomsspelare – åldersgrupp, oavsett nivå"],
         fr: ["Débutant – apprend les bases du patinage", "Loisir – joue au hockey pour le plaisir", "Compétition – joue en ligue organisée", "Jeune joueur – catégorie d’âge, tous niveaux"],
@@ -3103,6 +4046,7 @@
         fi: ["Aloittelija – opettelee luistelun perusteita", "Harrastepelaaja – pelaa jääkiekkoa enimmäkseen huvikseen", "Kilpapelaaja – pelaa järjestetyssä sarjassa", "Nuori pelaaja – ikäryhmä, kokemuksesta riippumatta"]
       },
       ice: {
+        cs: staticOptionLabels.sharpening.ice.cs,
         en: ["Hard / fast ice", "Soft / slow ice", "Mixed ice"],
         sv: ["Hård / snabb is", "Mjuk / långsam is", "Blandad is"],
         fr: ["Glace dure / rapide", "Glace souple / lente", "Glace mixte"],
@@ -3112,6 +4056,7 @@
         fi: ["Kova / nopea jää", "Pehmeä / hidas jää", "Sekajää"]
       },
       preference: {
+        cs: staticOptionLabels.sharpening.preference.cs,
         en: ["Balanced grip and glide", "More grip and bite", "More glide and speed"],
         sv: ["Balanserat grepp och glid", "Mer grepp och bett", "Mer glid och fart"],
         fr: ["Accroche et glisse équilibrées", "Plus d’accroche", "Plus de glisse et de vitesse"],
@@ -3122,12 +4067,13 @@
       }
     };
     ["level", "ice", "preference"].forEach((type) => {
-      const select = $(`skate-${type}`);
+      const select = $(type === "ice" ? "ice-condition" : `skate-${type}`);
       if (select) select.querySelectorAll("option").forEach((option, index) => {
         option.textContent = skateOptionLabels[type][code][index];
       });
     });
     const sharpeningRows = {
+      cs: [["Hlubší žlábek", "Chcete výrazný záběr hran", "Větší odpor; hrany mohou působit příliš ostře", "Výrazná změna oproti běžným výchozím hodnotám"], ["Větší záběr než u většího poloměru", "Upřednostňujete záběr", "Pro mnoho bruslařů horší skluz než s mělčím žlábkem", "Porovnejte s 5/8 na stejném noži a profilu"], ["Hodnota uprostřed rozmezí", "Potřebujete praktický srovnávací bod", "Nezaručuje vyvážený pocit každému hráči", "Před změnou si zaznamenejte své dojmy"], ["Mělčí žlábek", "Upřednostňujete skluz", "Může mít menší záběr než menší poloměr", "Měňte nastavení postupně a otestujte ovládání hran"], ["Ještě mělčí", "Chcete vyzkoušet plošší žlábek", "V některých zatáčkách může působit méně jistě", "Záleží na preferencích a geometrii nože"]],
       en: [["Deeper groove", "You want a strong bite feel", "More drag; may feel grabby", "A substantial change from common starting options"], ["More bite than larger ROH", "You prefer a grip-first feel", "Less glide than a shallower hollow for many skaters", "Compare with 5/8 on the same steel and profile"], ["Middle-of-range option", "You need a practical comparison point", "Not a guaranteed balance for every player", "Record how it feels before changing"], ["Shallower groove", "You prefer a glide-first feel", "May feel like less bite than a smaller ROH", "Change gradually and test edge control"], ["Shallower still", "You want to test a flatter feel", "May feel less secure in some turns", "Preference and steel geometry matter"]],
       sv: [["Djupare spår", "Du vill ha en tydlig bettkänsla", "Mer motstånd; kan kännas huggigt", "En tydlig förändring från vanliga startalternativ"], ["Mer bett än med större ROH", "Du föredrar mer grepp", "Många åkare får mindre glid än med ett grundare spår", "Jämför med 5/8 på samma skena och profil"], ["Alternativ mitt i intervallet", "Du behöver en praktisk jämförelsepunkt", "Garanterar inte balans för alla spelare", "Anteckna känslan innan du ändrar"], ["Grundare spår", "Du föredrar mer glid", "Kan kännas mindre greppig än med mindre ROH", "Ändra gradvis och testa kantkontrollen"], ["Ännu grundare", "Du vill prova en flackare känsla", "Kan kännas mindre stabilt i vissa svängar", "Preferens och skengeometri spelar roll"]],
       fr: [["Creux plus profond", "Vous recherchez une forte accroche", "Plus de résistance ; peut sembler accrocheur", "Un changement important par rapport aux points de départ courants"], ["Plus d’accroche qu’avec un ROH supérieur", "Vous privilégiez l’accroche", "Pour beaucoup, la glisse est moindre qu’avec un creux moins profond", "Comparez avec 5/8 sur la même lame et le même profil"], ["Option intermédiaire", "Vous avez besoin d’un point de comparaison pratique", "Ne garantit pas un équilibre adapté à tous", "Notez vos sensations avant de changer"], ["Creux moins profond", "Vous privilégiez la glisse", "Peut sembler moins accrocheur qu’avec un ROH inférieur", "Changez progressivement et testez le contrôle des carres"], ["Encore moins profond", "Vous souhaitez tester une sensation plus plate", "Peut sembler moins sûr dans certains virages", "Les préférences et la géométrie de la lame comptent"]],
@@ -3141,6 +4087,7 @@
       if (cellIndex > 0) cell.textContent = sharpeningRows[code][index][cellIndex - 1];
     }));
     const comparisonRows = {
+      cs: [["Velmi vysoký", "Nižší", "Zvolte, jen pokud potřebujete silný záběr"], ["Vysoký", "Střední až nižší", "Běžná volba se zaměřením na záběr"], ["Střední", "Střední", "Jednoduchý výchozí bod pro mnoho hráčů"], ["Střední až nižší", "Vysoký", "Možnost pro vyzkoušení lepšího skluzu"], ["Nízký", "Velmi vysoký", "Zkoušejte při jistém ovládání hran"]],
       en: [["Very high", "Lower", "Use only if you know you need strong bite"], ["High", "Medium-low", "A common grip-first choice"], ["Medium", "Medium", "Easy starting point for many players"], ["Medium-low", "High", "Good glide-first test option"], ["Low", "Very high", "Best tested with confident edges"]],
       sv: [["Mycket hög", "Lägre", "Använd bara om du vet att du behöver starkt bett"], ["Hög", "Medel-lågt", "Ett vanligt grepp-först-val"], ["Medel", "Medel", "En enkel startpunkt för många spelare"], ["Medel-lågt", "Högt", "Bra alternativ för att testa mer glid"], ["Lågt", "Mycket högt", "Testa helst med säkra kanter"]],
       fr: [["Très élevée", "Faible", "À utiliser seulement si vous avez besoin de beaucoup d’accroche"], ["Élevée", "Moyenne-faible", "Un choix courant privilégiant l’accroche"], ["Moyenne", "Moyenne", "Un point de départ simple pour beaucoup de joueurs"], ["Moyenne-faible", "Élevée", "Bon choix pour tester davantage de glisse"], ["Faible", "Très élevée", "À tester avec un bon contrôle des carres"]],
@@ -3156,6 +4103,7 @@
     const lengthChart = $("length-chart");
     if (lengthChart) {
       const chart = {
+        cs: [["Děti", "3'0\"–4'4\"", "Dětská", "36–50 in"], ["Junioři", "4'0\"–5'2\"", "Juniorská", "46–57 in"], ["Intermediate", "5'0\"–5'6\"", "Intermediate", "55–60 in"], ["Senioři", "5'4\"+", "Seniorská", "58–63 in"], ["Preference obránce", "Libovolná kategorie", "Stejná kategorie", "Přidejte přibližně 1–2 palce"]],
         en: [["Youth", "3'0\"–4'4\"", "Youth", "36–50 in"], ["Junior", "4'0\"–5'2\"", "Junior", "46–57 in"], ["Intermediate", "5'0\"–5'6\"", "Intermediate", "55–60 in"], ["Senior", "5'4\"+", "Senior", "58–63 in"], ["Defense preference", "Any category", "Same class", "Add about 1–2 in"]],
         sv: [["Ungdom", "3'0\"–4'4\"", "Ungdom", "36–50 in"], ["Junior", "4'0\"–5'2\"", "Junior", "46–57 in"], ["Intermediate", "5'0\"–5'6\"", "Intermediate", "55–60 in"], ["Senior", "5'4\"+", "Senior", "58–63 in"], ["Backpreferens", "Alla kategorier", "Samma klass", "Lägg till cirka 1–2 tum"]],
         fr: [["Jeunes", "3'0\"–4'4\"", "Jeunes", "36–50 in"], ["Junior", "4'0\"–5'2\"", "Junior", "46–57 in"], ["Intermédiaire", "5'0\"–5'6\"", "Intermédiaire", "55–60 in"], ["Senior", "5'4\"+", "Senior", "58–63 in"], ["Préférence défense", "Toutes catégories", "Même catégorie", "Ajouter environ 1–2 pouces"]],
@@ -3174,6 +4122,7 @@
     document.querySelectorAll("[data-language]").forEach((select) => { select.value = code; });
     const pageTitles = {
       home: {
+        cs: "Průvodci a nástroje pro hokejovou výstroj | Hokejky a brusle",
         en: "Hockey Equipment Guides & Tools | Stick & Skate Setup",
         sv: "Hockeyguider och verktyg | Klubba och skridskor",
         fr: "Guides et outils de hockey | Crosse et patins",
@@ -3183,6 +4132,7 @@
         fi: "Jääkiekon varusteoppaat ja työkalut | Maila ja luistimet"
       },
       flex: {
+        cs: "Kalkulačka flexu hokejky | Jaký flex zvolit?",
         en: "Hockey Stick Flex Calculator | What Flex Should I Use?",
         sv: "Kalkylator för hockeyklubbans flex | Vilken flex ska jag välja?",
         fr: "Calculateur de flex de crosse | Quel flex choisir ?",
@@ -3192,6 +4142,7 @@
         fi: "Jääkiekkomailan flexlaskuri | Mitä flexiä käytän?"
       },
       length: {
+        cs: "Kalkulačka délky hokejky | Najděte správnou délku",
         en: "Hockey Stick Length Calculator | Find the Correct Stick Length",
         sv: "Kalkylator för hockeyklubbans längd | Hitta rätt klubblängd",
         fr: "Calculateur de longueur de crosse | Trouvez la bonne longueur",
@@ -3201,6 +4152,7 @@
         fi: "Jääkiekkomailan pituuslaskuri | Löydä oikea pituus"
       },
       sharpening: {
+        cs: "Průvodce broušením bruslí | Žlábek, hrany a péče",
         en: "Hockey Skate Sharpening Guide | Hollow, Edges & Care",
         sv: "Guide för skridskoslipning | Skålradie, kanter och skötsel",
         fr: "Guide d’affûtage des patins | Creux, carres et entretien",
@@ -3210,6 +4162,7 @@
         fi: "Luistinten teroitusopas | Ura, reunat ja huolto"
       },
       profiling: {
+        cs: "Průvodce profilováním bruslí | Profily a geometrie",
         en: "Hockey Skate Profiling Guide | Profiles, Rocker & Evidence",
         sv: "Guide till skridskoprofilering | Rocker, profiler och fakta",
         fr: "Guide du profilage des patins | Rocker, profils et données",
@@ -3219,6 +4172,7 @@
         fi: "Luistinten profilointiopas | Rocker, profiilit ja näyttö"
       },
       about: {
+        cs: "O webu | Hockey Tools",
         en: "About the Site | Hockey Tools",
         sv: "Om sajten | Hockey Tools",
         fr: "À propos du site | Hockey Tools",
@@ -3230,6 +4184,7 @@
     };
     const pageDescriptions = {
       home: {
+        cs: "Porovnejte flex a délku hokejek, broušení a profily bruslí. Použijte praktické kalkulačky, průvodce se zdroji a opakovatelný postup pro testování změn.",
         en: "Compare hockey stick flex and length, skate sharpening and profiles. Use practical calculators, evidence-aware guides and a repeatable method to test changes.",
         sv: "Jämför hockeyklubbans flex och längd, skridskoslipning och profiler. Använd kalkylatorer, källmedvetna guider och en metod för att testa ändringar.",
         fr: "Comparez le flex et la longueur des crosses, l’affûtage et les profils de patins. Utilisez nos calculateurs, guides sourcés et méthode de test.",
@@ -3239,6 +4194,7 @@
         fi: "Vertaa mailan flexiä ja pituutta, luistinten teroitusta ja profiileja. Käytä laskureita, lähteistettyjä oppaita ja testausmenetelmää."
       },
       flex: {
+        cs: "Odhadněte výchozí flex hokejky podle hmotnosti, výšky, věku a herního stylu. Před výběrem porovnejte blízké možnosti.",
         en: "Use our hockey stick flex calculator to find your recommended flex and range. Compare youth and senior hockey stick flex charts for your weight, height, age and style.",
         sv: "Använd vår kalkylator för hockeyklubbans flex för att hitta rekommenderad flex och intervall utifrån vikt, längd, ålder och spelstil.",
         fr: "Utilisez notre calculateur de flex de crosse pour trouver le flex et la fourchette recommandés selon votre poids, votre taille, votre âge et votre style.",
@@ -3248,6 +4204,7 @@
         fi: "Käytä jääkiekkomailan flexlaskuria löytääksesi suositellun flexin ja vaihteluvälin painosi, pituutesi, ikäsi ja pelityylisi perusteella."
       },
       length: {
+        cs: "Odhadněte délku hokejky podle výšky hráče, bruslí, věku a pozice a potom ji zkontrolujte v přirozeném bruslařském postoji.",
         en: "Use our hockey stick length calculator to find the correct stick length for your height, skates, age group and position. Includes a hockey stick sizing chart and buying guide.",
         sv: "Använd vår kalkylator för hockeyklubbans längd för att hitta rätt klubblängd utifrån längd, skridskor, åldersgrupp och position. Innehåller storlekstabell och köpguide.",
         fr: "Utilisez notre calculateur de longueur de crosse pour trouver la bonne longueur selon votre taille, vos patins, votre âge et votre position. Avec tableau des tailles et guide d’achat.",
@@ -3257,6 +4214,7 @@
         fi: "Käytä mailan pituuslaskuria löytääksesi oikean pituuden pituutesi, luistinten, ikäryhmäsi ja pelipaikkasi perusteella. Mukana kokotaulukko ja osto-opas."
       },
       sharpening: {
+        cs: "Porovnejte poloměry žlábku z hlediska záběru a skluzu a použijte kalkulačku k nalezení výchozí hodnoty.",
         en: "Use this hockey skate sharpening guide to find the best hollow for your weight, skill, ice and grip or glide preference.",
         sv: "Använd den här guiden för skridskoslipning för att hitta rätt skålradie utifrån vikt, nivå, is och preferens för grepp eller glid.",
         fr: "Utilisez ce guide d’affûtage des patins pour trouver le meilleur rayon selon votre poids, votre niveau, la glace et votre préférence d’accroche ou de glisse.",
@@ -3266,6 +4224,7 @@
         fi: "Käytä tätä luistinten teroitusopasta löytääksesi sopivan teroitusuran painosi, taitosi, jään ja pito- tai luistotoiveesi perusteella."
       },
       profiling: {
+        cs: "Porovnejte profily bruslí a seznamte se s jejich geometrií, výzkumem a postupem při testování změny.",
         en: "Compare single, Quad, Zuperior, Detroit and Ellipse skate profiles. Learn the history, geometry, research limits and how to test a profile change.",
         sv: "Jämför enkelradie, Quad, Zuperior, Detroit och Ellipse. Läs om historik, geometri, forskningsläget och hur du testar en profiländring.",
         fr: "Comparez les profils simple rayon, Quad, Zuperior, Detroit et Ellipse. Histoire, géométrie, limites des études et méthode de test.",
@@ -3275,6 +4234,7 @@
         fi: "Vertaa yksisäde-, Quad-, Zuperior-, Detroit- ja Ellipse-profiileja. Historia, geometria, tutkimusnäyttö ja muutoksen testaaminen."
       },
       about: {
+        cs: "Seznamte se s Gabbem a Martinem, kteří stojí za Hockey Tools, a s jejich přístupem k hokejové výstroji.",
         en: "Meet Gabriel and Martin behind Hockey Tools and learn about our fact-based approach to hockey sticks, hockey skates, skate profiling, sharpening and player development.",
         sv: "Lär känna Gabriel och Martin bakom Hockey Tools och upptäck hur vi arbetar faktabaserat med hockeyklubbor, flex, hockeyskridskor, skridskoprofilering och slipning.",
         fr: "Découvrez Gabriel et Martin derrière Hockey Tools et notre approche factuelle des crosses, des patins, du profilage, de l’affûtage et du développement des joueurs.",
@@ -3285,6 +4245,12 @@
       }
     };
     const currentPage = document.body.dataset.page;
+    if (currentPage === "404") {
+      const homeLink = document.querySelector("[data-home-link]");
+      if (homeLink) homeLink.href = code === "en" ? "/" : `/${code}/`;
+      const brandLink = document.querySelector(".site-header .brand");
+      if (brandLink) brandLink.href = code === "en" ? "/" : `/${code}/`;
+    }
     if (!localizedRoute && pageTitles[currentPage]) document.title = pageTitles[currentPage][code];
     const description = document.querySelector('meta[name="description"]');
     if (!localizedRoute && description && pageDescriptions[currentPage]) description.content = pageDescriptions[currentPage][code];
@@ -3325,6 +4291,7 @@
         link.textContent = navigationLabels[code][index];
       });
       const instagramLabel = {
+        cs: "Sledujte Hockey Tools na Instagramu",
         en: "Follow Hockey Tools on Instagram",
         sv: "Följ Hockey Tools på Instagram",
         no: "Følg Hockey Tools på Instagram",
@@ -3351,9 +4318,9 @@
     const resultLabel = document.querySelector(".result-label");
     if (resultLabel) {
       const resultLabels = {
-        flex: { en: "Your recommendation", sv: "Din rekommendation", fr: "Votre recommandation", de: "Deine Empfehlung", no: "Din anbefaling", da: "Din anbefaling", fi: "Suosituksesi" },
-        length: { en: "Recommended stick length", sv: "Rekommenderad klubblängd", fr: "Longueur de crosse recommandée", de: "Empfohlene Schlägerlänge", no: "Anbefalt køllelengde", da: "Anbefalet stavlængde", fi: "Suositeltu mailan pituus" },
-        sharpening: { en: "Recommended hollow radius", sv: "Rekommenderad skålradie", fr: "Rayon recommandé", de: "Empfohlener Hohlschliff", no: "Anbefalt sliperadius", da: "Anbefalet sliberadius", fi: "Suositeltu teroitussäde" }
+        flex: { en: "Your recommendation", sv: "Din rekommendation", fr: "Votre recommandation", de: "Deine Empfehlung", no: "Din anbefaling", da: "Din anbefaling", fi: "Suosituksesi", cs: "Vaše doporučení" },
+        length: { en: "Recommended stick length", sv: "Rekommenderad klubblängd", fr: "Longueur de crosse recommandée", de: "Empfohlene Schlägerlänge", no: "Anbefalt køllelengde", da: "Anbefalet stavlængde", fi: "Suositeltu mailan pituus", cs: "Doporučená délka hokejky" },
+        sharpening: { en: "Recommended hollow radius", sv: "Rekommenderad skålradie", fr: "Rayon recommandé", de: "Empfohlener Hohlschliff", no: "Anbefalt sliperadius", da: "Anbefalet sliberadius", fi: "Suositeltu teroitussäde", cs: "Doporučený poloměr žlábku" }
       };
       resultLabel.textContent = resultLabels[currentPage]?.[code] || t.recommended;
     }
@@ -3365,7 +4332,9 @@
         sharpening: ["Hockey Skate Sharpening Guide", "Guide för skridskoslipning", "Guide d’affûtage des patins", "Leitfaden zum Schlittschliff", "Guide til skøytesliping", "Guide til skøjteslibning", "Luistinten teroitusopas"],
         profiling: ["Skate Profiling", "Skridskoprofilering", "Profilage des patins", "Schlittschuhprofilierung", "Skøyteprofilering", "Skøjteprofilering", "Luistimen profilointi"]
       };
-      if (headings[document.body.dataset.page]) heading.textContent = headings[document.body.dataset.page][{ en: 0, sv: 1, fr: 2, de: 3, no: 4, da: 5, fi: 6 }[code]];
+      const czechHeadings = { flex: "Kalkulačka flexu hokejky", length: "Kalkulačka délky hokejky", sharpening: "Průvodce broušením bruslí", profiling: "Profilování bruslí" };
+      if (code === "cs" && czechHeadings[currentPage]) heading.textContent = czechHeadings[currentPage];
+      else if (headings[currentPage]) heading.textContent = headings[currentPage][{ en: 0, sv: 1, fr: 2, de: 3, no: 4, da: 5, fi: 6 }[code]];
     }
     if (heading && localizedRoute) {
       const localizedHeading = document.querySelector('meta[name="ht:heading"]');
@@ -3389,8 +4358,8 @@
     if (localizedRoute) {
       const targetPath = localizedRouteMatch
         ? select.value === "en"
-          ? location.pathname.replace(/^\/(?:sv|no|da|fi|de|fr)(?=\/|$)/, "")
-          : location.pathname.replace(/^\/(?:sv|no|da|fi|de|fr)(?=\/|$)/, `/${select.value}`)
+          ? location.pathname.replace(/^\/(?:sv|no|da|fi|de|fr|cs)(?=\/|$)/, "")
+          : location.pathname.replace(/^\/(?:sv|no|da|fi|de|fr|cs)(?=\/|$)/, `/${select.value}`)
         : select.value === "en" ? location.pathname : `/${select.value}${location.pathname}`;
       location.assign(`${targetPath}${location.search}${location.hash}`);
       return;
@@ -3405,6 +4374,7 @@
 
   const activeLanguage = () => document.querySelector("[data-language]")?.value || localStorage.getItem("hockeytools-language") || "en";
   const flexConceptAltText = {
+    cs: "Diagram porovnává ohyb hokejky při zatížení a vliv zkrácení na její tuhost",
     en: "Hockey stick flex diagram comparing shaft bending under load with the effect of cutting a stick shorter",
     sv: "Diagram som visar böjning av hockeyklubban under belastning och hur en kortare klubba känns styvare",
     no: "Diagram som viser bøying av hockeykøllen under belastning og hvordan en kortere kølle føles stivere",
@@ -3414,6 +4384,7 @@
     fr: "Diagramme de flexion du manche de crosse de hockey sous charge et effet d’une crosse plus courte"
   };
   const flexConceptTitleText = {
+    cs: "Flex hokejky a vliv zkrácení",
     en: "Hockey Stick Flex and Shaft Cutting Diagram",
     sv: "Diagram för hockeyklubbans flex och kapning",
     no: "Diagram for hockeykøllens flex og kapping",
@@ -3437,6 +4408,7 @@
   });
   const hollowConceptImage = document.querySelector("[data-hollow-concept-image]");
   const hollowAltText = {
+    cs: "Porovnání příčného řezu žlábků o poloměru 5/8 a 1/2 palce",
     en: "5/8 inch versus 1/2 inch skate sharpening hollow cross-section comparison",
     sv: "Jämförelse av 5/8 tum och 1/2 tum i tvärsnitt av skridskoslipning",
     no: "Sammenligning av 5/8 tomme og 1/2 tomme i tverrsnitt av skøytesliping",
@@ -3446,6 +4418,7 @@
     fr: "Comparaison en coupe des creux d’affûtage 5/8 pouce et 1/2 pouce"
   };
   const hollowTitleText = {
+    cs: "Porovnání žlábků 5/8 a 1/2 palce",
     en: "5/8 Inch vs 1/2 Inch Skate Sharpening Hollow",
     sv: "Jämförelse av skålradierna 5/8 tum och 1/2 tum",
     no: "Sammenligning av slipeprofilene 5/8 tomme og 1/2 tomme",
@@ -3456,6 +4429,7 @@
   };
   const weightConceptImage = document.querySelector("[data-weight-concept-image]");
   const weightAltText = {
+    cs: "Diagram úpravy flexu podle hmotnosti, síly, herního stylu a konečné délky hokejky",
     en: "Hockey stick flex adjustment diagram based on weight strength playing style and final stick length",
     sv: "Diagram som visar hur vikt, styrka, spelstil och slutlig klubblängd påverkar klubbflexen",
     no: "Diagram som viser hvordan vekt, styrke, spillestil og endelig køllelengde påvirker kølleflexen",
@@ -3465,6 +4439,7 @@
     fr: "Diagramme d’ajustement du flex selon le poids, la force, le style de jeu et la longueur finale"
   };
   const weightTitleText = {
+    cs: "Faktory pro úpravu flexu podle hmotnosti",
     en: "Hockey Stick Flex by Weight Adjustment Factors",
     sv: "Faktorer som justerar klubbflexen utifrån vikt",
     no: "Faktorer som justerer kølleflexen ut fra vekt",
@@ -3529,6 +4504,37 @@
 
   const resultMessage = (messages) => messages[activeLanguage()] || messages.en;
   const calculationCopy = {
+    cs: {
+      title: "Jak se doporučení počítá", inputs: "Použité údaje", steps: "Výpočet krok za krokem", formula: "Použitý model",
+      uncertainty: "Nejistota", sensitivity: "Citlivost", rounding: "Zaokrouhlování používá JavaScript Math.round; přesné poloviny se zaokrouhlují směrem ke kladnému nekonečnu.", limits: "Co model nezohledňuje", alternative: "Alternativní model",
+      confidence: "Spolehlivost: nízká", notProvided: "nezadáno",
+      noLengthAdjustment: "Konečná délka nebyla zadána; referenční délka je 152 cm",
+      input: { weight: "Hmotnost", height: "Výška", length: "Konečná délka hokejky", age: "Věková kategorie", skill: "Úroveň dovedností", style: "Herní styl", footwear: "Brusle", position: "Post", ice: "Led", preference: "Preference" },
+      flex: {
+        formula: "Základ = tělesná hmotnost v librách ÷ 2. Herní styl: rychlá střela −5, silová střela +5, kontrola puku −2,5; věk: děti −10, junioři −5; dovednosti: začátečník −5, soutěžní hráč +2,5, elita +5; výška: pod 62 palců −5, nad 74 palců +5. Úprava podle konečné délky = zaokrouhlit(((152 cm − délka) ÷ 2,54) × 3). Součet zaokrouhlit na nejbližší násobek 5; minimum je 5. Ostatní volby přidávají 0.",
+        row: { base: "Pravidlo podle hmotnosti (lb ÷ 2)", style: "Úprava podle herního stylu", age: "Úprava podle věkové kategorie", skill: "Úprava podle dovedností", height: "Úprava podle výšky", length: "Úprava podle délky hokejky", subtotal: "Upravený součet před zaokrouhlením", final: "Zaokrouhlení na nejbližších 5; minimum 5", baseline: "Výchozí hodnota pouze podle hmotnosti, zaokrouhlená na 5" },
+        uncertainty: "Pravidlo poloviny tělesné hmotnosti v librách i jednotlivé úpravy jsou pevná orientační pravidla, nikoli standardizovaný test flexu nebo údaje konkrétního výrobce. Rozmezí ±5 je praktické testovací rozmezí, nikoli statistický interval spolehlivosti.",
+        sensitivity: "Každá libra přidává 0,5 k nezaokrouhlenému základu; změna konečné délky hokejky o 1 cm změní její korekci přibližně o −1,18 před zaokrouhlením na celé číslo. Překročení 62 nebo 74 palců změní korekci výšky o 5 bodů; konečný výsledek se mění v krocích po 5.",
+        limits: "Model nezohledňuje značku ani model hokejky, konstrukci hole, bod ohybu, skutečné zkrácení nebo prodloužení, polohu rukou, sílu, techniku střelby ani test flexu výrobce. Tyto faktory mohou změnit vnímanou tuhost hokejky.",
+        alternative: "Použijte pouze tělesnou hmotnost v librách ÷ 2 a zaokrouhlete na nejbližší násobek 5. Věk, výška, dovednosti, herní styl a délka po zkrácení se nezohlední, výchozí hodnota se proto může lišit."
+      },
+      length: {
+        formula: "Výška v palcích = výška v cm ÷ 2,54. Odečtěte 8 palců pro děti, 9 pro juniory nebo 10 pro seniory; bez bruslí odečtěte 1,5 palce; pro obránce přičtěte 2 palce nebo pro brankáře / hráče v poli odečtěte 1 palec. Zaokrouhlete na nejbližší palec, minimálně 30 palců. Převeďte na cm; zobrazené rozmezí je ±2 palce.",
+        row: { conversion: "Převod výšky (cm ÷ 2,54)", age: "Odpočet podle věkové kategorie", footwear: "Úprava bez bruslí", position: "Úprava podle postu", subtotal: "Délka před zaokrouhlením", final: "Zaokrouhlení na nejbližší palec; minimum 30 palců", centimeters: "Převod doporučení na cm", band: "Zobrazené testovací rozmezí ±2 palce" },
+        uncertainty: "Věkové odpočty, úpravy podle obutí a postu, zaokrouhlení na palce a rozmezí ±2 palce jsou pevná orientační pravidla výběru, nikoli ověřený univerzální standard. Rozmezí není statistický interval spolehlivosti.",
+        sensitivity: "Každý 1 cm výšky přidává přibližně 0,394 palce před zaokrouhlením. Zobrazená délka se změní až při překročení hranice zaokrouhlení; volba věku, obutí a postu způsobuje pevné skokové změny.",
+        limits: "Model nezohledňuje proporce trupu, paží a nohou, úhel čepele (lie), postoj, model hokejky, osobní preference, růst ani specifickou konstrukci brankářské hokejky. Úprava pro brankáře / hráče v poli není modelem pro výběr velikosti brankářské hokejky.",
+        alternative: "Obujte brusle, postavte se přirozeně s čepelí na ledě a porovnejte konec hole s výškou mezi bradou a nosem. Jde o vizuální kontrolu, nikoli přesný rozměr."
+      },
+      sharpening: {
+        formula: "Začněte na 5/8 palce. Hmotnost: pod 120 lb +1/8 palce; nad 210 lb −1/8 palce. Preference: záběr −1/8 palce, skluz +1/8 palce. Led: tvrdý +1/8 palce, měkký −1/8 palce. Dovednosti: začátečník / mladý hráč +1/8 palce, soutěžní hráč −1/8 palce. Součet omezte na 3/8–7/8 palce.",
+        row: { base: "Výchozí žlábek", weight: "Úprava podle hmotnosti", skill: "Úprava podle dovedností", ice: "Úprava podle ledu", preference: "Úprava podle preference", subtotal: "Hodnota před omezením", final: "Omezení na 3/8–7/8 palce", band: "Navržené testovací rozmezí sousedních hodnot (±1/8 palce)" },
+        uncertainty: "Výchozí hodnota 5/8 palce, hmotnostní hranice 120/210 lb a úpravy o ±1/8 palce jsou pevná orientační pravidla, nikoli změřené optimum. Pravidlo hmotnosti vede pod 120 lb k mělčímu a nad 210 lb k hlubšímu žlábku; brusič může doporučit něco jiného. Testovací rozmezí není statistické.",
+        sensitivity: "Každá aktivní úprava změní surovou hodnotu o jeden krok 1/8 palce. Pravidlo hmotnosti se na hranicích 120/210 lb skokově mění; omezení udržuje doporučení mezi 3/8 a 7/8 palce.",
+        limits: "Model nezohledňuje šířku, výšku ani materiál nože, stav hran, brusku ani brusiče, přesnou tvrdost nebo teplotu ledu, techniku bruslení ani váš předchozí žlábek. Hmotnostní hranice navíc způsobují náhlé změny kolem 120 a 210 lb.",
+        alternative: "Začněte na 5/8 palce bez úprav podle hmotnosti, dovedností a ledu a poté měňte vždy o jeden krok 1/8 palce podle skutečného záběru a skluzu. Kvalifikovaný brusič může doporučit jiný výchozí žlábek."
+      }
+    },
     en: {
       title: "Calculation breakdown", inputs: "Inputs used", steps: "Step-by-step calculation", formula: "Model used",
       uncertainty: "Uncertainty", sensitivity: "Sensitivity", rounding: "Rounding uses JavaScript Math.round; exact half-values round toward positive infinity.", limits: "Not included", alternative: "Alternative model",
@@ -3748,6 +4754,7 @@
     }
   };
   const calculationOptions = {
+    cs: { youth: "Děti", junior: "Junioři", senior: "Senioři", beginner: "Začátečník", recreational: "Rekreační hráč", competitive: "Soutěžní hráč", elite: "Elita", quick: "Rychlá střela", power: "Silová střela", control: "Kontrola puku a přihrávky", balanced: "Vyvážený styl", on: "V bruslích", off: "Bez bruslí", forward: "Útočník", defense: "Obránce", goalie: "Brankář / hráč v poli", hard: "Tvrdý / rychlý led", soft: "Měkký / pomalý led", mixed: "Proměnlivý led", grip: "Větší záběr", glide: "Lepší skluz a vyšší rychlost" },
     en: { youth: "Youth", junior: "Junior", senior: "Senior", beginner: "Beginner", recreational: "Recreational", competitive: "Competitive", elite: "Elite", quick: "Quick release", power: "Power shooting", control: "Puck control and passing", balanced: "Balanced", on: "Skates on", off: "Skates off", forward: "Forward", defense: "Defense", goalie: "Goalie / out player", hard: "Hard / fast ice", soft: "Soft / slow ice", mixed: "Mixed ice", grip: "More grip and bite", glide: "More glide and speed" },
     sv: { youth: "Ungdom", junior: "Junior", senior: "Senior", beginner: "Nybörjare", recreational: "Motionär", competitive: "Tävlingsspelare", elite: "Elit", quick: "Snabb release", power: "Kraftfullt skott", control: "Puckkontroll och passningar", balanced: "Balanserad", on: "Med skridskor", off: "Utan skridskor", forward: "Forward", defense: "Back", goalie: "Målvakt/utespelare", hard: "Hård/snabb is", soft: "Mjuk/långsam is", mixed: "Blandad is", grip: "Mer grepp", glide: "Mer glid" },
     no: { youth: "Ungdom", junior: "Junior", senior: "Senior", beginner: "Nybegynner", recreational: "Mosjonist", competitive: "Konkurransespiller", elite: "Elite", quick: "Rask release", power: "Kraftskudd", control: "Puckkontroll og pasninger", balanced: "Balansert", on: "Med skøyter", off: "Uten skøyter", forward: "Løper", defense: "Back", goalie: "Målvakt/utespiller", hard: "Hard/rask is", soft: "Myk/langsom is", mixed: "Blandet is", grip: "Mer grep", glide: "Mer glid" },
@@ -3759,9 +4766,14 @@
   const currentLanguage = () => document.querySelector("[data-language]")?.value || activeLanguage();
   const calculationOption = (id, code = currentLanguage()) => {
     const select = $(id);
+    if (code === "cs" && (id === "skate-preference" || id === "skate-level")) {
+      const options = id === "skate-level" ? staticOptionLabels.sharpening.level.cs : staticOptionLabels.sharpening.preference.cs;
+      return options[select.selectedIndex];
+    }
     return calculationOptions[code]?.[select.value] || select.selectedOptions[0].textContent;
   };
   const calculationUnits = {
+    cs: { flex: "flex", flexPoints: "bodů flexu", inch: "palce" },
     en: { flex: "flex", flexPoints: "flex points", inch: "in" },
     sv: { flex: "flex", flexPoints: "flexenheter", inch: "tum" },
     no: { flex: "flex", flexPoints: "flexpoeng", inch: "tommer" },
@@ -3775,10 +4787,20 @@
     da: ["tomme", "tommer"], fi: ["tuuma", "tuumaa"], de: ["Zoll", "Zoll"],
     fr: ["pouce", "pouces"]
   };
-  const calculationUnit = (unit, value, code) => unit === "inch"
-    ? calculationInchForms[code]?.[Math.abs(value) === 1 ? 0 : 1] || "in"
-    : calculationUnits[code]?.[unit] || calculationUnits.en[unit];
+  const calculationUnit = (unit, value, code) => {
+    if (unit === "flexPoints" && code === "cs") {
+      const plural = new Intl.PluralRules("cs").select(Math.abs(value));
+      return `${plural === "one" ? "bod" : plural === "few" ? "body" : plural === "many" ? "bodu" : "bodů"} flexu`;
+    }
+    if (unit !== "inch") return calculationUnits[code]?.[unit] || calculationUnits.en[unit];
+    if (code === "cs") {
+      const plural = new Intl.PluralRules("cs").select(Math.abs(value));
+      return plural === "one" ? "palec" : plural === "other" ? "palců" : "palce";
+    }
+    return calculationInchForms[code]?.[Math.abs(value) === 1 ? 0 : 1] || "in";
+  };
   const calculationNumber = (value, code = currentLanguage()) => new Intl.NumberFormat(code, { maximumFractionDigits: 6 }).format(value);
+  const calculationArgumentSeparator = (code) => calculationNumber(1.1, code).includes(",") ? "; " : ", ";
   const signedValue = (value, unit, code = currentLanguage()) => {
     const localizedUnit = calculationUnit(unit, value, code);
     return value === 0 ? `0 ${localizedUnit}` : `${value > 0 ? "+" : "−"}${calculationNumber(Math.abs(value), code)} ${localizedUnit}`;
@@ -3807,6 +4829,7 @@
     report.steps.forEach(({ key, value }) => {
       const item = document.createElement("li");
       item.textContent = `${copy.row[key]}: ${typeof value === "function" ? value(code) : value}`;
+      if (kind === "length" && key === "subtotal") item.dataset.noMeasurementFormat = "";
       list.append(item);
     });
     root.append(list);
@@ -3857,22 +4880,22 @@
       const flex = roundToFive(adjustedFlex);
       const flexReport = {
         inputs: [
-          { key: "weight", getValue: () => `${enteredWeight} ${$("flex-unit").value} (${calculationNumber(weight)} lb)` },
-          { key: "height", getValue: () => `${$("flex-height-cm").value} cm (${calculationNumber(height)} in)` },
+          { key: "weight", getValue: () => `${calculationNumber(enteredWeight)} ${$("flex-unit").value} (${calculationNumber(weight)} lb)` },
+          { key: "height", getValue: () => `${calculationNumber(Number($("flex-height-cm").value))} cm (${calculationNumber(height)} ${calculationUnit("inch", height, currentLanguage())})` },
           { key: "age", getValue: () => calculationOption("flex-age") },
           { key: "skill", getValue: () => calculationOption("flex-skill") },
           { key: "style", getValue: () => calculationOption("flex-style") },
-          { key: "length", getValue: () => finalLengthCm >= 90 && finalLengthCm <= 230 ? `${finalLengthCm} cm` : calculationCopy[currentLanguage()].notProvided }
+          { key: "length", getValue: () => finalLengthCm >= 90 && finalLengthCm <= 230 ? `${calculationNumber(finalLengthCm)} cm` : calculationCopy[currentLanguage()].notProvided }
         ],
         steps: [
-          { key: "base", value: (code) => `${$("flex-unit").value === "kg" ? `${enteredWeight} kg × 2.20462 = ${calculationNumber(weight, code)} lb; ` : ""}${calculationNumber(weight, code)} lb ÷ 2 = ${calculationNumber(baseFlex, code)} flex` },
+          { key: "base", value: (code) => `${$("flex-unit").value === "kg" ? `${calculationNumber(enteredWeight, code)} kg × ${calculationNumber(2.20462, code)} = ${calculationNumber(weight, code)} lb; ` : ""}${calculationNumber(weight, code)} lb ÷ 2 = ${calculationNumber(baseFlex, code)} flex` },
           { key: "style", value: (code) => signedValue(styleAdjustment, "flexPoints", code) },
           { key: "age", value: (code) => signedValue(ageAdjustment, "flexPoints", code) },
           { key: "skill", value: (code) => signedValue(skillAdjustment, "flexPoints", code) },
-          { key: "height", value: (code) => `${$("flex-height-cm").value} cm ÷ 2.54 = ${calculationNumber(height, code)} ${calculationUnit("inch", height, code)}; ${signedValue(heightAdjustment, "flexPoints", code)}` },
-          { key: "length", value: (code) => finalLengthCm >= 90 && finalLengthCm <= 230 ? `round((152 − ${finalLengthCm}) ÷ 2.54 × 3) = ${signedValue(lengthAdjustment, "flexPoints", code)}` : `0 ${calculationUnits[code].flexPoints} (${calculationCopy[code].noLengthAdjustment})` },
+          { key: "height", value: (code) => `${calculationNumber(Number($("flex-height-cm").value), code)} cm ÷ ${calculationNumber(2.54, code)} = ${calculationNumber(height, code)} ${calculationUnit("inch", height, code)}; ${signedValue(heightAdjustment, "flexPoints", code)}` },
+          { key: "length", value: (code) => finalLengthCm >= 90 && finalLengthCm <= 230 ? `round((152 − ${calculationNumber(finalLengthCm, code)}) ÷ ${calculationNumber(2.54, code)} × 3) = ${signedValue(lengthAdjustment, "flexPoints", code)}` : `${signedValue(0, "flexPoints", code)} (${calculationCopy[code].noLengthAdjustment})` },
           { key: "subtotal", value: (code) => `${calculationNumber(baseFlex, code)} ${signedTerm(styleAdjustment, "flex", code)} ${signedTerm(ageAdjustment, "flex", code)} ${signedTerm(skillAdjustment, "flex", code)} ${signedTerm(heightAdjustment, "flex", code)} ${signedTerm(lengthAdjustment, "flex", code)} = ${calculationNumber(adjustedFlex, code)}` },
-          { key: "final", value: (code) => `max(5, round(${calculationNumber(adjustedFlex, code)} ÷ 5) × 5) = ${calculationNumber(flex, code)}; ${calculationNumber(Math.max(5, flex - 5), code)}–${calculationNumber(flex + 5, code)}` },
+          { key: "final", value: (code) => `max(5${calculationArgumentSeparator(code)}round(${calculationNumber(adjustedFlex, code)} ÷ 5) × 5) = ${calculationNumber(flex, code)}; ${calculationNumber(Math.max(5, flex - 5), code)}–${calculationNumber(flex + 5, code)}` },
           { key: "baseline", value: (code) => `${calculationNumber(baseFlex, code)} → ${calculationNumber(roundToFive(baseFlex), code)}` }
         ]
       };
@@ -3882,6 +4905,7 @@
       $("flex-range").textContent = `${Math.max(5, flex - 5)}–${flex + 5}`;
       if ($("flex-length-message")) {
         $("flex-length-message").textContent = finalLengthCm >= 90 && finalLengthCm <= 230 ? resultMessage({
+          cs: lengthAdjustment > 0 ? `Při konečné délce ${finalLengthCm} cm bude kratší hůl pravděpodobně působit tužší; odhad zahrnuje korekci přibližně ${lengthAdjustment} ${calculationUnit("flexPoints", lengthAdjustment, "cs")} za zkrácení.` : lengthAdjustment < 0 ? `Při délce ${finalLengthCm} cm je hůl delší než referenčních 152 cm, a proto je odhad upraven přibližně o ${Math.abs(lengthAdjustment)} ${calculationUnit("flexPoints", lengthAdjustment, "cs")} směrem k měkčí hokejce.` : `Délka ${finalLengthCm} cm se blíží referenčním 152 cm použitým pro výchozí odhad.`,
           en: lengthAdjustment > 0 ? `Your ${finalLengthCm} cm final length means a shorter shaft is likely to feel stiffer; the estimate includes roughly ${lengthAdjustment} flex points for cutting.` : lengthAdjustment < 0 ? `At ${finalLengthCm} cm, the final shaft is longer than the 152 cm reference, so the estimate is adjusted about ${Math.abs(lengthAdjustment)} flex points softer.` : `At ${finalLengthCm} cm, this length is close to the 152 cm reference used for the starting estimate.`,
           sv: lengthAdjustment > 0 ? `Din slutliga längd på ${finalLengthCm} cm gör att ett kortare skaft sannolikt känns styvare. Uppskattningen innehåller ungefär ${lengthAdjustment} flexenheter för kapningen.` : lengthAdjustment < 0 ? `Med ${finalLengthCm} cm är skaftet längre än referensmåttet 152 cm, så uppskattningen justeras ungefär ${Math.abs(lengthAdjustment)} flexenheter mjukare.` : `Med ${finalLengthCm} cm ligger längden nära referensmåttet 152 cm för startuppskattningen.`,
           fr: lengthAdjustment > 0 ? `Avec une longueur finale de ${finalLengthCm} cm, un manche plus court semblera probablement plus rigide. L’estimation comprend environ ${lengthAdjustment} points de flex pour la coupe.` : lengthAdjustment < 0 ? `À ${finalLengthCm} cm, la crosse est plus longue que la référence de 152 cm ; l’estimation est donc ajustée d’environ ${Math.abs(lengthAdjustment)} points de flex vers le plus souple.` : `À ${finalLengthCm} cm, cette longueur est proche de la référence de 152 cm utilisée pour l’estimation.`,
@@ -3892,6 +4916,7 @@
         }) : "";
       }
       const messages = age === "youth" ? {
+        cs: "Hokejka s flexem v tomto měkčím rozmezí by se měla rozvíjejícímu se hráči snadněji prohýbat. Upřednostněte pohodlí a čistý kontakt s pukem.",
         en: "This softer range should be easier to load for a developing player. Prioritize comfort and clean contact.",
         sv: "Det här mjukare intervallet bör vara lättare att belasta för en spelare under utveckling. Prioritera komfort och rena träffar.",
         fr: "Cette plage plus souple devrait être plus facile à charger pour un joueur en développement. Privilégiez le confort et un contact propre.",
@@ -3900,6 +4925,7 @@
         da: "Dette blødere interval bør være lettere at belaste for en spiller i udvikling. Prioritér komfort og rene træf.",
         fi: "Tämä pehmeämpi alue on helpompi ladata kehittyvälle pelaajalle. Panosta mukavuuteen ja puhtaisiin osumiin."
       } : skill === "beginner" ? {
+        cs: "Hokejka s tímto poddajnějším výchozím flexem by vám měla pomoci naučit se ji prohýbat bez násilného pohybu při střelbě.",
         en: "This forgiving starting point should help you learn to load the shaft without forcing your shot.",
         sv: "Den här förlåtande startpunkten hjälper dig att lära dig belasta skaftet utan att forcera skottet.",
         fr: "Ce point de départ tolérant aide à charger le manche sans forcer le tir.",
@@ -3908,6 +4934,7 @@
         da: "Dette tilgivende udgangspunkt hjælper dig med at belaste skaftet uden at forcere skuddet.",
         fi: "Tämä anteeksiantava lähtökohta auttaa lataamaan vartta ilman väkisin tehtyä laukausta."
       } : {
+        cs: "Tento vyvážený výchozí flex má podpořit uvolnění střely, její přesnost a cit pro puk.",
         en: "This balanced starting point is designed to support release, accuracy and puck feel.",
         sv: "Den här balanserade startpunkten är utformad för skott, precision och puckkänsla.",
         fr: "Ce point de départ équilibré favorise le déclenchement, la précision et le contrôle du palet.",
@@ -3937,19 +4964,19 @@
       const rangeMaxCm = Math.round((recommended + 2) * hockeyConversions.centimetersPerInch);
       const lengthReport = {
         inputs: [
-          { key: "height", getValue: () => `${$("height-cm").value} cm (${calculationNumber(height)} in)` },
+          { key: "height", getValue: () => `${calculationNumber(Number($("height-cm").value))} cm (${calculationNumber(height)} ${calculationUnit("inch", height, currentLanguage())})` },
           { key: "footwear", getValue: () => calculationOption("length-skates") },
           { key: "age", getValue: () => calculationOption("length-age") },
           { key: "position", getValue: () => calculationOption("length-position") }
         ],
         steps: [
-          { key: "conversion", value: (code) => `${$("height-cm").value} cm ÷ 2.54 = ${calculationNumber(height, code)} ${calculationUnit("inch", height, code)}` },
+          { key: "conversion", value: (code) => `${calculationNumber(Number($("height-cm").value), code)} cm ÷ ${calculationNumber(2.54, code)} = ${calculationNumber(height, code)} ${calculationUnit("inch", height, code)}` },
           { key: "age", value: (code) => `−${ageOffset} ${calculationUnit("inch", ageOffset, code)} (${calculationOption("length-age", code)})` },
           { key: "footwear", value: (code) => signedValue(footwearAdjustment, "inch", code) },
           { key: "position", value: (code) => signedValue(positionAdjustment, "inch", code) },
           { key: "subtotal", value: (code) => `${calculationNumber(height, code)} ${signedTerm(-ageOffset, "inch", code)} ${signedTerm(footwearAdjustment, "inch", code)} ${signedTerm(positionAdjustment, "inch", code)} = ${calculationNumber(lengthBeforeRounding, code)} ${calculationUnit("inch", lengthBeforeRounding, code)}` },
-          { key: "final", value: (code) => `max(30, round(${calculationNumber(lengthBeforeRounding, code)})) = ${calculationNumber(recommended, code)} ${calculationUnit("inch", recommended, code)}` },
-          { key: "centimeters", value: (code) => `round(${recommended} × 2.54) = ${calculationNumber(recommendedCm, code)} cm` },
+          { key: "final", value: (code) => `max(30${calculationArgumentSeparator(code)}round(${calculationNumber(lengthBeforeRounding, code)})) = ${calculationNumber(recommended, code)} ${calculationUnit("inch", recommended, code)}` },
+          { key: "centimeters", value: (code) => `round(${recommended} × ${calculationNumber(2.54, code)}) = ${calculationNumber(recommendedCm, code)} cm` },
           { key: "band", value: (code) => `${calculationNumber(rangeMinCm, code)}–${calculationNumber(rangeMaxCm, code)} cm` }
         ]
       };
@@ -3963,6 +4990,7 @@
       }
       if ($("length-flex-note")) {
         $("length-flex-note").textContent = resultMessage({
+          cs: "Konečná délka ovlivňuje flex: zkrácená hůl působí tužší, proto při výběru flexu použijte tento rozměr.",
           en: "Your final length affects flex: shortening a shaft makes it feel stiffer, so use this measurement when choosing a flex.",
           sv: "Din slutliga längd påverkar flexen: ett kortare skaft känns styvare, så använd måttet när du väljer flex.",
           fr: "Votre longueur finale influence le flex : raccourcir le manche le rend plus rigide, utilisez donc cette mesure pour choisir le flex.",
@@ -3973,6 +5001,7 @@
         });
       }
       $("length-message").textContent = resultMessage({
+        cs: position === "defense" ? "Tento o něco delší výchozí rozměr poskytuje větší dosah při vypichování puku a přihrávkách při zachování pohodlného postoje." : "Tento rozměr je určen pro přirozený bruslařský postoj. Před zkrácením ověřte, že čepel doléhá na led.",
         en: position === "defense" ? "This slightly longer starting point adds reach for poke checks and passing while keeping a comfortable stance." : "This is measured for a natural skating stance. Confirm the blade sits flat before cutting.",
         sv: position === "defense" ? "Den här något längre startpunkten ger bättre räckvidd för petningar och passningar med en bekväm hållning." : "Det här måttet är anpassat för en naturlig skridskohållning. Kontrollera att klubbans blad ligger plant mot isen före kapning.",
         fr: position === "defense" ? "Ce point de départ légèrement plus long offre plus de portée pour les poke-checks et les passes, tout en gardant une posture confortable." : "Cette mesure correspond à une posture naturelle sur les patins. Vérifiez que la lame repose à plat avant de couper.",
@@ -4004,7 +5033,7 @@
       const labels = { 0.375: '3/8"', 0.5: '1/2"', 0.625: '5/8"', 0.75: '3/4"', 0.875: '7/8"' };
       const sharpeningReport = {
         inputs: [
-          { key: "weight", getValue: () => `${enteredWeight} ${weightUnit} (${calculationNumber(weight)} lb)` },
+          { key: "weight", getValue: () => `${calculationNumber(enteredWeight)} ${weightUnit} (${calculationNumber(weight)} lb)` },
           { key: "skill", getValue: () => calculationOption("skate-level") },
           { key: "ice", getValue: () => calculationOption("ice-condition") },
           { key: "preference", getValue: () => calculationOption("skate-preference") }
@@ -4016,7 +5045,7 @@
           { key: "ice", value: (code) => signedValue(iceAdjustment, "inch", code) },
           { key: "preference", value: (code) => signedValue(preferenceAdjustment, "inch", code) },
           { key: "subtotal", value: (code) => `${calculationNumber(0.625, code)} ${calculationUnit("inch", 0.625, code)} ${signedTerm(weightAdjustment, "inch", code)} ${signedTerm(skillAdjustment, "inch", code)} ${signedTerm(iceAdjustment, "inch", code)} ${signedTerm(preferenceAdjustment, "inch", code)} = ${calculationNumber(hollowBeforeClamp, code)} ${calculationUnit("inch", hollowBeforeClamp, code)}` },
-          { key: "final", value: (code) => `min(0.875, max(0.375, ${calculationNumber(hollowBeforeClamp, code)})) = ${calculationNumber(hollow, code)} ${calculationUnit("inch", hollow, code)}` },
+          { key: "final", value: (code) => `min(${calculationNumber(0.875, code)}${calculationArgumentSeparator(code)}max(${calculationNumber(0.375, code)}${calculationArgumentSeparator(code)}${calculationNumber(hollowBeforeClamp, code)})) = ${calculationNumber(hollow, code)} ${calculationUnit("inch", hollow, code)}` },
           { key: "band", value: () => `${labels[bandMinimum]}–${labels[bandMaximum]}` }
         ]
       };
@@ -4024,6 +5053,7 @@
       renderCalculationReport("sharpening", sharpeningReport);
       $("hollow-number").textContent = labels[hollow];
       $("hollow-message").textContent = resultMessage({
+        cs: hollow <= 0.5 ? "Menší poloměr a hlubší žlábek často působí větším záběrem, ale mohou zvýšit odpor. Porovnejte jej s blízkou mělčí variantou." : hollow >= 0.75 ? "Větší poloměr a mělčí žlábek mohou usnadnit skluz, ale hrany mohou působit méně jistě. Před rozhodnutím je vyzkoušejte." : "Tuto hodnotu berte jako výchozí srovnávací bod, nikoli naměřené optimum. Při dalším kroku se řiďte kontrolou hran a pocitem na ledě.",
         en: hollow <= 0.5 ? "A smaller, deeper radius often feels like more bite, but may add drag. Compare it with a nearby shallower option." : hollow >= 0.75 ? "A larger, shallower radius may feel easier to glide on but can feel less secure on the edges. Test before deciding." : "Treat this value as a comparison starting point, not a measured optimum. Let edge checks and on-ice feel guide your next step.",
         sv: hollow <= 0.5 ? "En mindre och djupare skålradie känns ofta mer greppig men kan öka motståndet. Jämför med ett närliggande grundare alternativ." : hollow >= 0.75 ? "En större och grundare skålradie kan kännas lättare att glida på men mindre säker på kanterna. Prova innan du bestämmer dig." : "Se värdet som en jämförelsepunkt, inte ett uppmätt optimum. Låt kantkontroll och känslan på isen styra nästa steg.",
         fr: hollow <= 0.5 ? "Un rayon plus petit et plus profond donne souvent une sensation d’accroche accrue, mais peut ajouter de la résistance. Comparez avec un rayon voisin moins profond." : hollow >= 0.75 ? "Un rayon plus grand et moins profond peut faciliter la glisse, mais sembler moins sûr sur les carres. Testez avant de décider." : "Considérez cette valeur comme un point de comparaison, pas comme un optimum mesuré. Les contrôles des carres et vos sensations sur la glace guideront la suite.",

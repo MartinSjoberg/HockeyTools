@@ -10,8 +10,9 @@ The source content is generally English. The “About the site” page uses Swed
 - Finnish (`fi`)
 - German (`de`)
 - French (`fr`)
+- Czech (`cs`)
 
-Every visible source page must include all seven language options. English is the default for standard pages; “About the site” opens in Swedish.
+Every visible source page must include all eight language options. English is the default for standard pages; “About the site” opens in Swedish.
 
 ## Content workflow
 
@@ -34,7 +35,7 @@ Breadcrumbs follow the primary navigation hierarchy, not browsing history. Group
 
 The header and footer use the same primary navigation labels and routes, defined in `assets/app.js`. Keep both menus synchronized in every language; the footer also retains the Instagram link.
 
-Older brand guides and the hollow, stick-sizing, stick-length, cutting and weight-based flex guides use exact text-node translations in `shortGuideTranslations` in `assets/app.js`, ordered Swedish, Norwegian, Danish, Finnish, German and French. Inline markup can split a sentence into separate nodes; translate each part and check the rendered result. Fully translated guides are marked to prevent runtime retranslation. Keep localized SVG diagrams and their alternative text synchronized with the English diagrams.
+Older brand guides and the hollow, stick-sizing, stick-length, cutting and weight-based flex guides use exact text-node translations in `shortGuideTranslations` in `assets/app.js`, ordered Swedish, Norwegian, Danish, Finnish, German and French; Czech uses `czechGuideTranslations`. Inline markup can split a sentence into separate nodes; translate each part and check the rendered result. Fully translated guides are marked to prevent runtime retranslation. Keep localized SVG diagrams and their alternative text synchronized with the English diagrams.
 
 The profiling page's `profileText` table is shared by the browser and the static builder. Keep its values valid JSON strings and the `const profileText = { ... };` declaration immediately before `const applyProfileText`; the builder parses that layout without evaluating JavaScript and fails if it cannot find a language. Profiling locale blocks remain separate.
 
@@ -92,7 +93,7 @@ The GitHub Actions workflow builds and validates every push and pull request. It
 
 Before publication, manually verify:
 
-- All seven language selectors change both text and page language.
+- All eight language options change both text and page language.
 - No English text remains in localized articles except intentionally documented names or external references.
 - FAQ questions and answers match in meaning and structure.
 - Titles and descriptions are natural in the target language.

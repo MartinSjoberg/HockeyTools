@@ -6,7 +6,7 @@
   <title>Om sajten | Hockey Tools</title>
   <meta name="description" content="Lär känna Gabriel och Martin bakom Hockey Tools och upptäck hur vi arbetar faktabaserat med hockeyklubbor, flex, hockeyskridskor, skridskoprofilering och slipning.">
   <link rel="canonical" href="https://hockeytools.org/about-site/">
-  <link rel="stylesheet" href="../assets/styles.css?v=16">
+  <link rel="stylesheet" href="../assets/styles.css?v=18">
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
 <body data-page="about">
@@ -19,7 +19,7 @@
       <a href="../skate-profiling/">Skate Profiling</a>
       <a href="../about-site/" data-about-nav>Om sajten</a>
     </nav>
-    <label class="language-picker"><span>Language</span><select data-language aria-label="Language"><option data-language-option value="en">English</option><option data-language-option value="sv">Svenska</option><option data-language-option value="no">Norsk</option><option data-language-option value="da">Dansk</option><option data-language-option value="fi">Suomi</option><option data-language-option value="de">Deutsch</option><option data-language-option value="fr">Français</option></select></label>
+    <label class="language-picker"><span>Language</span><select data-language aria-label="Language"><option data-language-option value="en">English</option><option data-language-option value="sv">Svenska</option><option data-language-option value="no">Norsk</option><option data-language-option value="da">Dansk</option><option data-language-option value="fi">Suomi</option><option data-language-option value="de">Deutsch</option><option data-language-option value="fr">Français</option><option data-language-option value="cs">Čeština</option></select></label>
   </header>
   <main>
     <article data-page-locale="sv" lang="sv">
@@ -43,10 +43,14 @@
           <p>Gabriel – eller Gabbe – är en ung hockeyspelare vars nyfikenhet och glädje för sporten inspirerar arbetet med sajten. Träningar, matcher och vardagen runt hockeyn ger ständigt nya frågor: Hur känns en förändring av utrustningen? Vad hjälper en spelare att känna sig trygg och utvecklas?</p>
           <p>Hans utveckling och erfarenheter av att prova utrustning bidrar med perspektiv som gör innehållet mer förankrat i spelarens vardag. Fokus ligger på lärandet, gemenskapen och kärleken till hockey – inte på resultat eller löften om snabba genvägar.</p>
           <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe spelar i Stenungsunds Hockey.</a></p>
-          <a class="club-banner" href="http://www.stenungsundshockey.se/"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spelar i Stenungsunds Hockey</strong><span>Besök klubbens webbplats</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span></a>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spelar i Stenungsunds Hockey</strong><span>Besök klubbens webbplats</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Öppnas i ny flik</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Besök lagets webbplats</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Öppnas i ny flik</span></a>
+          </div>
         </section>
-        <section>
-          <h2>Om Martin Sjöberg</h2>
+        <section class="martin-profile">
+          <h2 id="om-martin">Om Martin Sjöberg</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Porträtt av Martin Sjöberg, redaktör för Hockey Tools" width="768" height="1020" loading="lazy" decoding="async">
           <p>Martin Sjöberg är hockeypappa och utrustningsnörd med ett stort intresse för hur teknik, material och vetenskap påverkar prestationen på isen. Han vill förstå varför olika lösningar fungerar olika för olika spelare, snarare än att nöja sig med ett enkelt standardsvar.</p>
           <p>Artiklarna bygger på många timmars research, jämförelser, praktiska tester och analys. Ambitionen är att granska uppgifter kritiskt, skilja dokumenterade fakta från erfarenhetsbaserade råd och göra avancerad hockeykunskap begriplig utan att förenkla bort viktiga nyanser.</p>
           <p>Jag har aldrig själv spelat ishockey. Hockey Tools växte i stället fram när jag såg ett behov av tydliga och lättbegripliga svar – och själv letade efter förklaringar på grundfrågor som vad flex är, hur lång en klubba ska vara och vad skridskoslipning innebär. När Gabbe och jag började lära oss om utrustningen gjorde vi det steg för steg, och den erfarenheten blev utgångspunkten för sajten.</p>
@@ -145,10 +149,14 @@
           <p>Gabriel, known as Gabbe, is a young hockey player whose curiosity and enjoyment of the sport inspire this site. Practices, games and everyday hockey bring new questions: How does an equipment change feel? What helps a player feel confident and keep developing?</p>
           <p>His progress and experience trying equipment add a player’s perspective to the content. The focus is on learning, community and a love of hockey—not results or promises of quick fixes.</p>
           <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe plays for Stenungsunds Hockey.</a></p>
-          <a class="club-banner" href="http://www.stenungsundshockey.se/"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe plays for Stenungsunds Hockey</strong><span>Visit the club website</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span></a>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe plays for Stenungsunds Hockey</strong><span>Visit the club website</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Opens in a new tab</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Visit the team website</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Opens in a new tab</span></a>
+          </div>
         </section>
-        <section>
-          <h2>About Martin Sjöberg</h2>
+        <section class="martin-profile">
+          <h2 id="om-martin">About Martin Sjöberg</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Portrait of Martin Sjöberg, editor of Hockey Tools" width="768" height="1020" loading="lazy" decoding="async">
           <p>Martin Sjöberg is a hockey dad and equipment enthusiast with a strong interest in how technology, materials and science affect performance on the ice. He wants to understand why different solutions work differently for different players, rather than settle for a one-size-fits-all answer.</p>
           <p>The articles reflect many hours of research, comparisons, practical testing and analysis. The aim is to examine claims critically, distinguish documented facts from experience-based guidance, and make advanced hockey knowledge understandable without removing important nuance.</p>
           <p>I have never played ice hockey myself. Hockey Tools began when I saw a need for clear, accessible answers and found myself looking for explanations of basic questions: What is flex? How long should a stick be? What does skate sharpening involve? When Gabbe and I started learning about equipment, we did it step by step. That experience became the starting point for this site.</p>
@@ -226,6 +234,112 @@
         </section>
       </div>
     </article>
+    <article data-page-locale="cs" lang="cs" hidden>
+      <header class="hero tool-hero">
+        <div>
+          <p class="eyebrow">Kdo stojí za Hockey Tools</p>
+          <h1>O webu</h1>
+          <p class="hero-copy">Nezávislý zdroj pro všechny, kdo chtějí lépe porozumět hokejové výstroji a rozhodovat se informovaně – od první hokejky po pečlivě zvolený profil bruslí.</p>
+        </div>
+        <div class="hero-number" aria-hidden="true">HT</div>
+      </header>
+      <div class="section intro-copy">
+        <section>
+          <h2>Vítejte na našem webu</h2>
+          <p>Hockey Tools vznikl s jednoduchým cílem: shromáždit jasné a užitečné odpovědi na otázky, které si hráči a jejich rodiny kladou při výběru a úpravách výstroje. Najdete zde průvodce hokejkami, flexem, zahnutím čepele, délkou hokejky, bruslemi, profilováním a broušením i praktické nástroje pro začátek.</p>
+          <p>Vysvětlujeme, jak výstroj funguje a co může být důležité na ledě. Začít můžete průvodci <a href="../flex-calculator/">flexem hokejky</a>, <a href="../stick-length-calculator/">délkou hokejky</a>, <a href="../skate-profiling/">profilováním bruslí</a> a <a href="../skate-sharpening-guide/">broušením bruslí</a>.</p>
+        </section>
+        <section class="gabbe-profile">
+          <h2 id="about-gabriel">O Gabbem</h2>
+          <img class="gabbe-portrait" src="../assets/gabbe-portrait.jpg" alt="Gabbe v hokejové výstroji" width="768" height="1025" loading="lazy" decoding="async"><p class="gabbe-badge-explanation"><img class="gabbe-about-badge" src="../assets/Gabbe-approved-badge.jpg" alt="Označení Gabbe Approved" width="96" height="96" loading="lazy" decoding="async">Označení znamená, že Gabbe výrobek schválil na základě svých zkušeností a pohledu mladého hokejisty. Jde o osobní názor, nikoli nezávislý test nebo záruku, že výrobek bude vyhovovat každému.</p>
+          <p>Gabriel, kterému říkáme Gabbe, je mladý hokejista. Jeho zvídavost a radost ze sportu inspirují vznik tohoto webu. Tréninky, zápasy a každodenní hokej přinášejí nové otázky: Jaký pocit přinese změna výstroje? Co hráči pomůže získat jistotu a dále se rozvíjet?</p>
+          <p>Jeho rozvoj a zkušenosti se zkoušením výstroje přinášejí do obsahu pohled samotného hráče. Důraz klademe na učení, společné zážitky a lásku k hokeji – nikoli na výsledky nebo sliby rychlých řešení.</p>
+          <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe hraje za Stenungsunds Hockey.</a></p>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe hraje za Stenungsunds Hockey</strong><span>Navštivte web klubu</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Otevře se v nové kartě</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Navštivte web týmu</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Otevře se v nové kartě</span></a>
+          </div>
+        </section>
+        <section class="martin-profile">
+          <h2 id="om-martin">O Martinu Sjöbergovi</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Portrét Martina Sjöberga, redaktora webu Hockey Tools" width="768" height="1020" loading="lazy" decoding="async">
+          <p>Martin Sjöberg je hokejový táta a nadšenec do výstroje, kterého zajímá, jak technologie, materiály a věda ovlivňují výkon na ledě. Chce pochopit, proč různá řešení vyhovují různým hráčům, místo aby se spokojil s jedinou univerzální odpovědí.</p>
+          <p>Články jsou výsledkem mnoha hodin rešerší, porovnávání, praktického zkoušení a analýzy. Cílem je kriticky posuzovat tvrzení, rozlišovat doložená fakta od rad založených na zkušenostech a srozumitelně vysvětlovat pokročilá témata bez vynechání důležitých souvislostí.</p>
+          <p>Sám jsem lední hokej nikdy nehrál. Hockey Tools vznikl, když jsem viděl potřebu jasných a srozumitelných odpovědí a sám hledal vysvětlení základních otázek: Co je flex? Jak dlouhá má být hokejka? Co znamená broušení bruslí? Když jsme se s Gabbem začali o výstroji učit, postupovali jsme krok za krokem. Tato zkušenost se stala výchozím bodem webu.</p>
+          <p>Nemusíte všemu rozumět hned od začátku. Některé pojmy jsou pokročilejší a důležité začnou být až po několika letech; znalosti se budují postupně. Web má pomoci hráčům a rodinám porozumět výstroji na různých úrovních a učit se vlastním tempem.</p>
+        </section>
+        <section>
+          <h2>Naše filozofie</h2>
+          <ul class="check-list">
+            <li><strong>Fakta před mýty:</strong> tvrzení musí být možné ověřit a chápat v souvislostech.</li>
+            <li><strong>Testování před marketingem:</strong> sliby o výrobku nejsou totéž co nezávislé důkazy.</li>
+            <li><strong>Praktické zkušenosti před odhady:</strong> rady mají pomáhat při skutečném rozhodování a zkušenosti označujeme jako zkušenosti.</li>
+            <li><strong>Otevřeně o nejistotě:</strong> upozorňujeme na omezené důkazy i rozdíly mezi hráči.</li>
+            <li><strong>Zdroje, pokud jsou dostupné:</strong> podle možností uvádíme výrobce, výzkum a další relevantní zdroje.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Pro koho je web určen?</h2>
+          <h3>Užitečné znalosti pro každou úroveň</h3>
+          <p>Obsah je určen hokejistům, rodičům, trenérům, kustodům, brusičům a všem, kdo chtějí výstroji důkladněji porozumět. Začátečníci zde najdou výchozí bod; ambiciózní mladí i dospělí hráči mohou průvodce využít k lepším otázkám a posouzení drobných změn. Technická vysvětlení a zdroje mohou využít také elitní hráči a zkušení brusiči.</p>
+        </section>
+        <section>
+          <h2>Náš postup</h2>
+          <h3>Jak vznikají doporučení</h3>
+          <p>Doporučení flexu vychází z hmotnosti, výšky, věkové skupiny, úrovně, herního stylu a konečné délky hokejky. Používá pevné úpravy a praktický rozsah pro vyzkoušení. Nejde o výrobcem certifikovanou zkoušku flexu a nenahrazuje střelbu ve skutečných herních podmínkách.</p>
+          <p>Doporučení délky hokejky vychází z výšky, bruslí, věkové skupiny a pozice. Výsledkem je srovnávací rozsah, který je třeba ověřit v běžném bruslařském postoji. Model podrobně nezohledňuje všechny tělesné proporce, lie čepele, růst, střelecký postoj ani osobní pohodlí.</p>
+          <p>Doporučený rádius žlábku vychází z hmotnosti, úrovně, ledu a preference záběru či skluzu. Konečnou volbu by měl provést kvalifikovaný brusič a hráč ji má ověřit na ledě. Výsledek ovlivňují nůž, ocel, stroj i brusič.</p>
+          <p>Budoucí doporučení profilování budou vycházet z měřené geometrie, podélných profilů, sklonu, pozice a zdokumentovaného testování. Budou uvedena jako rozsah nebo srovnání, nikdy jako univerzálně nejlepší volba.</p>
+        </section>
+        <section>
+          <h2>Předpoklady a nejistota</h2>
+          <p>Kalkulačka zjednodušuje realitu, aby poskytla užitečný výchozí bod. Předpokládá reprezentativní vstupní hodnoty a běžný bruslařský či střelecký postoj. Nejvhodnější volbu mohou ovlivnit síla, technika, zranění, model výstroje, led i materiály.</p>
+          <p>Výsledkem je doporučení, nikoli záruka. Žádný model nenahradí individuální vyzkoušení na ledě. Pokud možno měňte vždy jen jednu proměnnou a během několika tréninků porovnávejte kontrolu, přesnost, pohodlí a jistotu.</p>
+        </section>
+        <section>
+          <h2>Ověřování zdrojů</h2>
+          <p>Upřednostňujeme oficiální informace výrobců, patenty, publikované technické dokumenty, rozhovory s vývojáři a důvěryhodné odborné publikace. Historická tvrzení rozlišujeme na doložená fakta, zavedenou dílenskou praxi a mechanické interpretace.</p>
+          <p>Marketingové názvy a označení profilů samy o sobě nedokládají geometrii ani výkon. Není-li vynálezce nebo původ doložen, uvedeme to místo vydávání nejisté historie za fakt.</p>
+        </section>
+        <section>
+          <h2>O autorovi</h2>
+          <p>Hockey Tools rediguje Martin Sjöberg; Gabriel („Gabbe“) přispívá pohledem mladého hráče a otázkami z praktického testování. Martin vede rešerše, analýzu, ověřování zdrojů a tvorbu odborných textů. Gabriel přináší postřehy z tréninků a hokejového života.</p>
+          <p>Články mají vzdělávací charakter a nejsou lékařským posudkem ani individuálním posouzením vhodnosti výstroje. Osobní pozorování označujeme jako zkušenosti, nikoli jako vědecky prokázané výsledky.</p>
+        </section>
+        <section>
+          <h2>Ochrana soukromí</h2>
+          <p>Kalkulačky spuštěné v prohlížeči nám zadané míry automaticky neodesílají. Web může používat běžné technické protokolování, bezpečnostní služby a v budoucnu případně služby třetích stran. Nepotřebné osobní údaje by se neměly shromažďovat.</p>
+        </section>
+        <section>
+          <h2>Vyloučení odpovědnosti</h2>
+          <p>Obsah slouží ke vzdělávání a nenahrazuje individuální posouzení odborníkem na hokejovou výstroj, brusičem, lékařem ani jiným kvalifikovaným pracovníkem. Obecná doporučení nemusí být vhodná při zranění, bolesti nebo neobvyklém nastavení bruslí či bot.</p>
+        </section>
+        <section>
+          <h2>Kontakt</h2>
+          <p>Dotazy ke zdrojům, technickým tvrzením nebo chybným popisům můžete zaslat vydavateli webu. Opravy doložené dokumentem výrobce, datovanou publikací, technickým výkresem nebo jasně popsaným pozorováním vítáme.</p>
+          <p class="contact-social"><a class="social-link" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer" aria-label="Sledujte Martina Sjöberga a Hockey Tools na Instagramu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg><span>Sledujte Martina na Instagramu</span></a></p>
+        </section>
+        <section class="advertising-section">
+          <h2>Inzerce na HockeyTools</h2>
+          <p>HockeyTools nabízí vybrané reklamní příležitosti firmám a organizacím působícím v hokeji. Naši průvodci, nástroje a informační stránky oslovují hráče, rodiče, trenéry a zájemce o výstroj, kteří hledají praktické a relevantní informace.</p>
+          <p>Reklamní plochy jsou dostupné na vybraných průvodcích, nástrojích a informačních stránkách. Zvažujeme pouze inzerci subjektů s jasnou vazbou na hokej a snažíme se ji umístit tam, kde může být čtenářům užitečná. Reklama neznamená doporučení výrobku ani služby.</p>
+          <h3>Pro koho může být inzerce vhodná?</h3>
+          <ul>
+            <li>Prodejci hokejové výstroje, odborníci na výběr bruslí a specialisté na jejich broušení a profilaci</li>
+            <li>Hokejové kluby, svazy, kempy, rozvojové akademie a tréninkové programy</li>
+            <li>Soukromí hokejoví trenéři, specialisté na sílu a kondici a programy rozvoje brankářů</li>
+            <li>Tréninková centra, zimní stadiony a organizace zaměřené na scouting, rozvoj hráčů a talentů</li>
+          </ul>
+          <p>Chcete-li probrat vhodné umístění a aktuální možnosti inzerce, kontaktujte HockeyTools na Instagramu.</p>
+          <p><a class="button button-secondary" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer">Napište nám o inzerci</a></p>
+        </section>
+        <section>
+          <h2>Co chystáme dál?</h2>
+          <p>Hockey Tools se stále rozšiřuje. Plánujeme další průvodce, testy výstroje, podrobné analýzy a historické články o hokejové výstroji. Referenční materiály, nástroje a kalkulačky pomohou přejít od otázky k informovanému dalšímu kroku.</p>
+          <p>Znalosti i výrobky se mění. Naším cílem není nabídnout jednu odpověď pro všechny, ale srozumitelné informace, které každému hráči pomohou lépe se rozhodovat.</p>
+        </section>
+      </div>
+    </article>
     <article data-page-locale="no" lang="nb" hidden>
       <header class="hero tool-hero">
         <div>
@@ -247,10 +361,14 @@
           <p>Gabriel, eller Gabbe, er en ung hockeyspiller. Nysgjerrigheten og gleden hans ved sporten inspirerer arbeidet med nettstedet. Treninger, kamper og hockeyhverdagen gir stadig nye spørsmål: Hvordan kjennes en endring av utstyret? Hva kan hjelpe en spiller med å føle seg trygg og utvikle seg?</p>
           <p>Utviklingen hans og erfaringene med å prøve utstyr gir innholdet perspektiver fra spillerens hverdag. Fokuset er på læring, fellesskap og kjærligheten til hockey – ikke på resultater eller løfter om raske løsninger.</p>
           <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe spiller for Stenungsunds Hockey.</a></p>
-          <a class="club-banner" href="http://www.stenungsundshockey.se/"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spiller for Stenungsunds Hockey</strong><span>Besøk klubbens nettsted</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span></a>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spiller for Stenungsunds Hockey</strong><span>Besøk klubbens nettsted</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Åpnes i ny fane</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Besøk lagets nettsted</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Åpnes i ny fane</span></a>
+          </div>
         </section>
-        <section>
-          <h2>Om Martin Sjöberg</h2>
+        <section class="martin-profile">
+          <h2 id="om-martin">Om Martin Sjöberg</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Portrett av Martin Sjöberg, redaktør for Hockey Tools" width="768" height="1020" loading="lazy" decoding="async">
           <p>Martin Sjöberg er hockeypappa og utstyrsentusiast med stor interesse for hvordan teknologi, materialer og vitenskap påvirker prestasjonene på isen. Han vil forstå hvorfor ulike løsninger fungerer forskjellig for ulike spillere, i stedet for å nøye seg med et standardsvar.</p>
           <p>Artiklene bygger på mange timer med research, sammenligninger, praktiske tester og analyser. Ambisjonen er å undersøke påstander kritisk, skille dokumenterte fakta fra erfaringsbaserte råd og gjøre avansert hockeykunnskap forståelig uten å fjerne viktige nyanser.</p>
           <p>Jeg har aldri spilt ishockey selv. Hockey Tools ble til da jeg så et behov for tydelige og lettfattelige svar, samtidig som jeg selv lette etter forklaringer på grunnleggende spørsmål: Hva er flex? Hvor lang bør en kølle være? Hva innebærer skøytesliping? Da Gabbe og jeg begynte å lære om utstyr, tok vi det steg for steg. Den erfaringen ble starten på nettstedet.</p>
@@ -327,10 +445,14 @@
           <p>Gabriel, eller Gabbe, er en ung hockeyspiller, hvis nysgerrighed og glæde ved sporten inspirerer arbejdet med siden. Træning, kampe og hverdagen med hockey giver hele tiden nye spørgsmål: Hvordan føles en ændring af udstyret? Hvad kan hjælpe en spiller til at føle sig tryg og udvikle sig?</p>
           <p>Hans udvikling og erfaringer med at afprøve udstyr giver indholdet perspektiver fra spillerens hverdag. Fokus er på læring, fællesskab og glæden ved hockey – ikke på resultater eller løfter om hurtige løsninger.</p>
           <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe spiller for Stenungsunds Hockey.</a></p>
-          <a class="club-banner" href="http://www.stenungsundshockey.se/"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spiller for Stenungsunds Hockey</strong><span>Besøg klubbens hjemmeside</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span></a>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spiller for Stenungsunds Hockey</strong><span>Besøg klubbens hjemmeside</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Åbner i en ny fane</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Besøg holdets hjemmeside</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Åbner i en ny fane</span></a>
+          </div>
         </section>
-        <section>
-          <h2>Om Martin Sjöberg</h2>
+        <section class="martin-profile">
+          <h2 id="om-martin">Om Martin Sjöberg</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Portræt af Martin Sjöberg, redaktør for Hockey Tools" width="768" height="1020" loading="lazy" decoding="async">
           <p>Martin Sjöberg er hockeyfar og udstyrsentusiast med stor interesse for, hvordan teknologi, materialer og videnskab påvirker præstationen på isen. Han vil forstå, hvorfor forskellige løsninger fungerer forskelligt for forskellige spillere, frem for at nøjes med et standardsvar.</p>
           <p>Artiklerne bygger på mange timers research, sammenligninger, praktiske tests og analyser. Ambitionen er at undersøge påstande kritisk, skelne dokumenterede fakta fra erfaringsbaserede råd og gøre avanceret hockeyviden forståelig uden at fjerne vigtige nuancer.</p>
           <p>Jeg har aldrig selv spillet ishockey. Hockey Tools blev til, da jeg så et behov for tydelige og letforståelige svar, samtidig med at jeg selv ledte efter forklaringer på grundlæggende spørgsmål: Hvad er flex? Hvor lang skal en stav være? Hvad indebærer skøjteslibning? Da Gabbe og jeg begyndte at lære om udstyr, tog vi det trin for trin. Den erfaring blev udgangspunktet for siden.</p>
@@ -407,10 +529,14 @@
           <p>Gabriel, jota kutsutaan myös Gabbe-nimellä, on nuori jääkiekkoilija. Hänen uteliaisuutensa ja ilonsa lajista inspiroivat sivuston kehittämistä. Harjoitukset, ottelut ja jääkiekon arki herättävät jatkuvasti uusia kysymyksiä: miltä varusteen muutos tuntuu? Mikä auttaa pelaajaa tuntemaan olonsa varmaksi ja kehittymään?</p>
           <p>Hänen kehityksensä ja kokemuksensa varusteiden kokeilemisesta tuovat sisältöön pelaajan arjen näkökulman. Keskiössä ovat oppiminen, yhteisöllisyys ja rakkaus jääkiekkoon – eivät tulokset tai lupaukset nopeista oikoteistä.</p>
           <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe pelaa Stenungsunds Hockeyssa.</a></p>
-          <a class="club-banner" href="http://www.stenungsundshockey.se/"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe pelaa Stenungsunds Hockeyssa</strong><span>Tutustu seuran verkkosivustoon</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span></a>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe pelaa Stenungsunds Hockeyssa</strong><span>Tutustu seuran verkkosivustoon</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Avautuu uuteen välilehteen</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Tutustu joukkueen verkkosivustoon</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Avautuu uuteen välilehteen</span></a>
+          </div>
         </section>
-        <section>
-          <h2>Martin Sjöbergistä</h2>
+        <section class="martin-profile">
+          <h2 id="om-martin">Martin Sjöbergistä</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Hockey Toolsin toimittajan Martin Sjöbergin muotokuva" width="768" height="1020" loading="lazy" decoding="async">
           <p>Martin Sjöberg on jääkiekkoilijan isä ja varusteiden harrastaja, jota kiinnostaa erityisesti teknologian, materiaalien ja tieteen vaikutus jäällä suoriutumiseen. Hän haluaa ymmärtää, miksi eri ratkaisut sopivat eri pelaajille, eikä tyytyä yhteen kaikille annettavaan vastaukseen.</p>
           <p>Artikkelit perustuvat tuntikausien taustatyöhön, vertailuihin, käytännön kokeiluihin ja analyysiin. Tavoitteena on tarkastella väitteitä kriittisesti, erottaa dokumentoidut faktat kokemukseen perustuvista neuvoista ja tehdä vaativasta jääkiekkotiedosta ymmärrettävää tärkeät vivahteet säilyttäen.</p>
           <p>En ole itse koskaan pelannut jääkiekkoa. Hockey Tools sai alkunsa, kun huomasin selkeiden ja helposti ymmärrettävien vastausten tarpeen ja etsin itse selityksiä peruskysymyksiin: mitä mailan flex tarkoittaa, kuinka pitkä mailan pitäisi olla ja mitä luistinten teroitus tarkoittaa? Kun Gabbe ja minä aloimme perehtyä varusteisiin, opettelimme niitä vaihe vaiheelta. Siitä syntyi sivuston lähtökohta.</p>
@@ -487,10 +613,14 @@
           <p>Gabriel, genannt Gabbe, ist ein junger Eishockeyspieler, dessen Neugier und Begeisterung für den Sport die Entwicklung dieser Website inspirieren. Training, Spiele und der Hockeyalltag werfen immer neue Fragen auf: Wie fühlt sich eine Ausrüstungsänderung an? Was gibt einem Spieler Sicherheit und unterstützt seine Entwicklung?</p>
           <p>Seine Entwicklung und Erfahrungen beim Ausprobieren von Ausrüstung bringen die Perspektive des Spielers in die Inhalte ein. Im Mittelpunkt stehen Lernen, Gemeinschaft und die Freude am Hockey – nicht Ergebnisse oder Versprechen schneller Lösungen.</p>
           <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe spielt für Stenungsunds Hockey.</a></p>
-          <a class="club-banner" href="http://www.stenungsundshockey.se/"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spielt für Stenungsunds Hockey</strong><span>Zur Website des Vereins</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span></a>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe spielt für Stenungsunds Hockey</strong><span>Zur Website des Vereins</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Öffnet in einem neuen Tab</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Zur Website des Teams</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">Öffnet in einem neuen Tab</span></a>
+          </div>
         </section>
-        <section>
-          <h2>Über Martin Sjöberg</h2>
+        <section class="martin-profile">
+          <h2 id="om-martin">Über Martin Sjöberg</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Porträt von Martin Sjöberg, Redakteur von Hockey Tools" width="768" height="1020" loading="lazy" decoding="async">
           <p>Martin Sjöberg ist Vater eines jungen Eishockeyspielers und Ausrüstungsenthusiast. Ihn interessiert besonders, wie Technik, Materialien und Wissenschaft die Leistung auf dem Eis beeinflussen. Er möchte verstehen, warum verschiedene Lösungen bei unterschiedlichen Spielern verschieden wirken, statt sich mit einer pauschalen Antwort zufriedenzugeben.</p>
           <p>Die Artikel beruhen auf vielen Stunden Recherche, Vergleichen, praktischen Tests und Analysen. Ziel ist es, Aussagen kritisch zu prüfen, belegte Fakten von erfahrungsbasierten Empfehlungen zu unterscheiden und fortgeschrittenes Hockeywissen verständlich zu machen, ohne wichtige Nuancen zu verlieren.</p>
           <p>Ich selbst habe nie Eishockey gespielt. Hockey Tools entstand, als ich den Bedarf an klaren, verständlichen Antworten erkannte und selbst nach Erklärungen zu grundlegenden Fragen suchte: Was bedeutet Flex? Wie lang sollte ein Schläger sein? Was gehört zum Schleifen von Schlittschuhen? Als Gabbe und ich begannen, uns mit Ausrüstung zu beschäftigen, lernten wir Schritt für Schritt. Daraus entstand die Idee für diese Website.</p>
@@ -567,10 +697,14 @@
           <p>Gabriel, dit Gabbe, est un jeune hockeyeur dont la curiosité et le plaisir de jouer inspirent ce site. Entraînements, matchs et vie de hockey soulèvent des questions : que change un nouvel équipement ? Qu’est-ce qui aide un joueur à prendre confiance et à progresser ?</p>
           <p>Son évolution et ses essais apportent le regard du joueur. Nous privilégions l’apprentissage, le plaisir du sport et l’amour du hockey, pas les résultats ni les solutions miracles.</p>
           <p class="gabbe-team"><a href="http://www.stenungsundshockey.se/">Gabbe joue pour Stenungsunds Hockey.</a></p>
-          <a class="club-banner" href="http://www.stenungsundshockey.se/"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe joue pour Stenungsunds Hockey</strong><span>Visiter le site du club</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span></a>
+          <div class="club-banners">
+            <a class="club-banner" href="http://www.stenungsundshockey.se/" target="_blank" rel="noopener noreferrer"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><span class="club-banner-copy"><strong>Gabbe joue pour Stenungsunds Hockey</strong><span>Visiter le site du club</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">S’ouvre dans un nouvel onglet</span></a>
+            <a class="club-banner club-banner-team" href="https://www.stenungsundshockey.se/start/?ID=474352" target="_blank" rel="noopener noreferrer"><span class="club-banner-logos"><img class="club-banner-mark" src="../assets/stenungsunds-hockey-logo.png" alt="" width="208" height="192" loading="lazy" decoding="async"><img class="club-banner-mark" src="../assets/stenungsund-team-2015.svg" alt="" width="208" height="192" loading="lazy" decoding="async"></span><span class="club-banner-copy"><strong>Stenungsund Hockey Team 2015</strong><span>Visiter le site de l’équipe</span></span><span class="club-banner-arrow" aria-hidden="true">&#8250;</span><span class="club-banner-new-tab">S’ouvre dans un nouvel onglet</span></a>
+          </div>
         </section>
-        <section>
-          <h2>À propos de Martin Sjöberg</h2>
+        <section class="martin-profile">
+          <h2 id="om-martin">À propos de Martin Sjöberg</h2>
+          <img class="martin-portrait" src="../assets/martin-portrait.jpg" alt="Portrait de Martin Sjöberg, rédacteur de Hockey Tools" width="768" height="1020" loading="lazy" decoding="async">
           <p>Martin Sjöberg est le père d’un jeune hockeyeur et un passionné d’équipement. Il s’intéresse à l’effet de la technologie, des matériaux et de la science sur le jeu. Il cherche à comprendre pourquoi une solution convient à certains joueurs et pas à d’autres.</p>
           <p>Les articles s’appuient sur des heures de recherche, de comparaison, de tests et d’analyse. Nous examinons les affirmations, séparons les faits documentés des conseils issus de l’expérience et rendons les notions techniques accessibles sans en perdre les nuances.</p>
           <p>Je ne possède pas une expérience personnelle comme joueur de hockey sur glace. Hockey Tools est né du besoin de réponses claires et accessibles, ainsi que de mes recherches pour comprendre des questions de base : que signifie le flex ? Quelle longueur de crosse choisir ? Comment affûter des patins ? Quand Gabbe et moi avons commencé à découvrir le matériel, nous avons appris étape par étape. Cette démarche est à la base du site.</p>

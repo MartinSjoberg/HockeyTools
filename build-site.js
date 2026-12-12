@@ -16,7 +16,7 @@ const {
 const root = __dirname;
 const outputDirectory = path.join(root, "site-output");
 const canonicalOrigin = "https://hockeytools.org";
-const languages = ["en", "sv", "no", "da", "fi", "de", "fr"];
+const languages = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"];
 const ignoredDirectories = new Set([
   ".git",
   ".github",
@@ -32,7 +32,9 @@ const assets = [
   "assets/styles.css",
   "assets/Gabbe-approved-badge.jpg",
   "assets/gabbe-portrait.jpg",
+  "assets/martin-portrait.jpg",
   "assets/stenungsunds-hockey-logo.png",
+  "assets/stenungsund-team-2015.svg",
   socialImage,
   "assets/hockey-stick-flex-load-and-cutting.svg",
   "assets/hockey-stick-flex-load-and-cutting-sv.svg",
@@ -41,6 +43,7 @@ const assets = [
   "assets/hockey-stick-flex-load-and-cutting-fi.svg",
   "assets/hockey-stick-flex-load-and-cutting-de.svg",
   "assets/hockey-stick-flex-load-and-cutting-fr.svg",
+  "assets/hockey-stick-flex-load-and-cutting-cs.svg",
   "assets/hockey-stick-flex-weight-adjustment.svg",
   "assets/hockey-stick-flex-weight-adjustment-sv.svg",
   "assets/hockey-stick-flex-weight-adjustment-no.svg",
@@ -48,13 +51,15 @@ const assets = [
   "assets/hockey-stick-flex-weight-adjustment-fi.svg",
   "assets/hockey-stick-flex-weight-adjustment-de.svg",
   "assets/hockey-stick-flex-weight-adjustment-fr.svg",
+  "assets/hockey-stick-flex-weight-adjustment-cs.svg",
   "assets/skate-hollow-5-8-inch-vs-1-2-inch.svg",
   "assets/skate-hollow-5-8-inch-vs-1-2-inch-sv.svg",
   "assets/skate-hollow-5-8-inch-vs-1-2-inch-no.svg",
   "assets/skate-hollow-5-8-inch-vs-1-2-inch-da.svg",
   "assets/skate-hollow-5-8-inch-vs-1-2-inch-fi.svg",
   "assets/skate-hollow-5-8-inch-vs-1-2-inch-de.svg",
-  "assets/skate-hollow-5-8-inch-vs-1-2-inch-fr.svg"
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-fr.svg",
+  "assets/skate-hollow-5-8-inch-vs-1-2-inch-cs.svg"
 ];
 const aboutNavigationLabels = Object.freeze({
   en: "About the site",
@@ -63,7 +68,8 @@ const aboutNavigationLabels = Object.freeze({
   da: "Om siden",
   fi: "Tietoa sivustosta",
   de: "Über die Website",
-  fr: "À propos du site"
+  fr: "À propos du site",
+  cs: "O webu"
 });
 const breadcrumbLabels = Object.freeze({
   en: { aria: "Breadcrumb", home: "Home" },
@@ -72,7 +78,8 @@ const breadcrumbLabels = Object.freeze({
   da: { aria: "Brødkrummesti", home: "Hjem" },
   fi: { aria: "Murupolku", home: "Etusivu" },
   de: { aria: "Brotkrumennavigation", home: "Startseite" },
-  fr: { aria: "Fil d’Ariane", home: "Accueil" }
+  fr: { aria: "Fil d’Ariane", home: "Accueil" },
+  cs: { aria: "Drobečková navigace", home: "Domů" }
 });
 
 function getSiteOrigin() {
@@ -272,7 +279,7 @@ function renderContentPage(page, language, seo) {
     }).join("");
     if (offset !== page.content.links.length) throw new Error(`Invalid link groups for ${page.key}.`);
   } else {
-    const labels = { en: "Explore further", sv: "Läs vidare", no: "Les videre", da: "Læs videre", fi: "Lue lisää", de: "Weiterlesen", fr: "Pour aller plus loin" };
+    const labels = { en: "Explore further", sv: "Läs vidare", no: "Les videre", da: "Læs videre", fi: "Lue lisää", de: "Weiterlesen", fr: "Pour aller plus loin", cs: "Související průvodci a nástroje" };
     linkSections = `<section><h2>${labels[language]}</h2><ul class="content-links">${renderLinks(page.content.links)}</ul></section>`;
   }
   const template = fs.readFileSync(path.join(root, "flex-calculator", "index.html"), "utf8");
@@ -280,6 +287,85 @@ function renderContentPage(page, language, seo) {
   return template
     .replace(/data-page="flex"/, 'data-page="content"')
     .replace(/<main>[\s\S]*?<\/main>/i, `<main>${article}</main>`);
+}
+
+function addCzechContextualLinks(html, page) {
+  const link = (slug, text) => `<a href="${escapeHtml(getPagePath("cs", slug))}">${escapeHtml(text)}</a>`;
+  const links = {
+    "5-8-vs-1-2-skate-sharpening": [
+      ["Ani jeden není nejlepší pro každého.", `Při prvním výběru vám může pomoci také ${link("best-skate-hollow-for-beginners", "žlábek pro začátečníky")}.`]
+    ],
+    "advanced-hockey-players": [
+      ["Zaznamenejte současný model, délku, flex, nože, profil a rádius žlábku.", `Podrobněji si můžete prostudovat ${link("skate-profiling", "profil bruslí")}.`]
+    ],
+    "bauer-stick-flex-chart": [
+      ["Hmotnost, výška a konečná délka po zkrácení jsou důležitější než samotná značka.", `Zjistěte, jak spolu souvisejí ${link("hockey-stick-cutting-guide", "zkrácení hokejky a flex")}.`]
+    ],
+    "best-skate-hollow-for-beginners": [
+      ["Pro větší záběr zvolte 1/2", `Podrobnější ${link("5-8-vs-1-2-skate-sharpening", "srovnání žlábků 5/8 a 1/2")} pomůže při vyzkoušení obou možností.`]
+    ],
+    "best-stick-flex-by-weight": [
+      ["Věk, síla, jistota a konečná délka hokejky jsou stejně důležité", `Podívejte se také, ${link("hockey-stick-cutting-guide", "jak zkrácení ovlivní flex")}.`]
+    ],
+    "ccm-stick-flex-chart": [
+      ["Hmotnost a délka jsou nejspolehlivějšími vodítky, ale důležitý je i vlastní pocit.", `Přečtěte si, jak spolu souvisejí ${link("hockey-stick-cutting-guide", "zkrácení hokejky a flex")}.`]
+    ],
+    "flex-calculator": [
+      ["Flex označuje tvrdost hokejky", `Další srovnání nabízí ${link("best-stick-flex-by-weight", "flex hokejky podle hmotnosti")}.`],
+      ["Při porovnávání dětských, juniorských a seniorských hokejek", `Rodičům může pomoci i ${link("youth-hockey-stick-sizing-guide", "výběr dětské hokejky")}.`]
+    ],
+    "hockey-beginners": [
+      ["Nejdříve zkontrolujte, jak sedí brusle a jakou délku má hokejka.", `Orientačně můžete ověřit také ${link("stick-length-calculator", "délku hokejky")}.`]
+    ],
+    "hockey-parents": [
+      ["Před zkrácením zkontrolujte hokejku v hráčském postoji", `Podrobnější rady nabízí ${link("youth-hockey-stick-sizing-guide", "výběr dětské hokejky")}.`]
+    ],
+    "how-long-should-my-hockey-stick-be": [
+      ["Dětskou hokejku nevybírejte jen s ohledem na růst.", `Další informace najdete v průvodci ${link("youth-hockey-stick-sizing-guide", "velikostí dětské hokejky")}.`]
+    ],
+    "klubbor": [
+      ["Na této stránce najdete pět nejnovějších hráčských hokejek", `Před výběrem modelu porovnejte také ${link("flex-calculator", "flex")} a ${link("stick-length-calculator", "délku hokejky")}.`]
+    ],
+    "skate-care": [
+      ["Hrany ověřujte kontrolní měrkou nebo požádejte brusiče", `Více o ${link("skate-sharpening-guide", "kontrole hran a broušení bruslí")} najdete v průvodci broušením.`]
+    ],
+    "skate-fit": [
+      ["Při přetrvávající bolesti, znecitlivění nebo tlaku požádejte o pomoc odborníka", `Pokud vybíráte brusle pro dítě, přečtěte si také ${link("hockey-parents", "průvodce hokejovou výstrojí pro rodiče")}.`]
+    ],
+    "skate-profiling": [
+      ["Přesné poloměry, přechodové zóny, držák a délku nože ověřte u specialisty.", `Před výměnou ověřte také kompatibilitu ${link("skate-steel", "nožů hokejových bruslí")}.`]
+    ],
+    "skate-sharpening-guide": [
+      ["Někteří bruslaři u 1/2", `Podrobnější ${link("5-8-vs-1-2-skate-sharpening", "srovnání žlábků 5/8 a 1/2")} rozebírá obě možnosti.`],
+      ["Pokud brusle opakovaně podkluzují při zastavení nebo zatáčení", `Další rady nabízí průvodce ${link("best-skate-hollow-for-beginners", "žlábkem pro začátečníky")}.`]
+    ],
+    "skate-steel": [
+      ["nový nůž může vyžadovat profilaci nebo nabroušení.", `Více o ${link("skate-profiling", "profilaci nožů")} najdete v samostatném průvodci.`]
+    ],
+    "stick-blade-patterns": [
+      ["Lie označuje úhel mezi shaftem a čepelí", `Zkontrolujte také ${link("stick-length-calculator", "délku hokejky")} ve svém postoji.`]
+    ],
+    "stick-kick-point": [
+      ["Pokud možno porovnávejte hokejky s podobným flexem a délkou", `K orientačnímu výběru může pomoci ${link("flex-calculator", "kalkulačka flexu hokejky")}.`]
+    ],
+    "stick-length-calculator": [
+      ["Tato tabulka velikostí dětských hokejek", `Pro rodiče je připraven také průvodce ${link("youth-hockey-stick-sizing-guide", "velikostí dětské hokejky")}.`],
+      ["Správná délka hokejky pomáhá bruslit", `Před úpravou si přečtěte, ${link("hockey-stick-cutting-guide", "jak zkrátit hokejku")}.`]
+    ],
+    "youth-hockey-stick-sizing-guide": [
+      ["Dětská hokejka by měla v bruslích pohodlně sahat", `Více o měření najdete v průvodci ${link("how-long-should-my-hockey-stick-be", "délkou hokejky v bruslích")}.`]
+    ]
+  };
+  for (const [context, addition] of links[page.key] || []) {
+    let matches = 0;
+    html = html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, (main) => main.replace(/<p\b[^>]*>[\s\S]*?<\/p>/gi, (paragraph) => {
+      if (!paragraph.includes(context)) return paragraph;
+      matches += 1;
+      return paragraph.replace(/<\/p>$/i, ` ${addition}</p>`);
+    }));
+    if (matches !== 1) throw new Error(`Expected one Czech link context for ${page.key}: ${context}; found ${matches}.`);
+  }
+  return html;
 }
 
 function addHomeNavigation(html, language) {
@@ -382,7 +468,7 @@ function localizeStaticMarkup(html, language, pageCategory, overrides) {
 function getProfileTranslations(html, language) {
   const match = html.match(/const profileText = (\{[\s\S]*?\n      \});\s*\n\s*const applyProfileText/);
   if (!match) throw new Error("Could not read the skate profiling translation table.");
-  const json = match[1].replace(/^(\s*)(en|sv|no|da|fi|de|fr):\s*\{/gm, '$1"$2": {');
+  const json = match[1].replace(/^(\s*)(en|sv|no|da|fi|de|fr|cs):\s*\{/gm, '$1"$2": {');
   const translations = JSON.parse(json);
   if (!translations[language]) throw new Error(`Missing skate profiling translations for ${language}.`);
   return translations[language];
@@ -395,7 +481,7 @@ function setLocalizedOptions(html, language) {
     ["length-age", staticOptionLabels.length.age[language]],
     ["length-position", staticOptionLabels.length.position[language]],
     ["skate-level", staticOptionLabels.sharpening.level[language]],
-    ["skate-ice", staticOptionLabels.sharpening.ice[language]],
+    ["ice-condition", staticOptionLabels.sharpening.ice[language]],
     ["skate-preference", staticOptionLabels.sharpening.preference[language]]
   ];
   for (const [id, labels] of optionSets) {
@@ -436,7 +522,8 @@ function addFooterLinks(html, language) {
     da: "Følg Hockey Tools på Instagram",
     fi: "Seuraa Hockey Toolsia Instagramissa",
     de: "Hockey Tools auf Instagram folgen",
-    fr: "Suivre Hockey Tools sur Instagram"
+    fr: "Suivre Hockey Tools sur Instagram",
+    cs: "Sledujte Hockey Tools na Instagramu"
   };
   const links = primaryNavigationSlugs.map((slug, index) =>
     `<a href="${getPagePath(language, slug)}">${escapeHtml(navigationLabels[language][index])}</a>`
@@ -539,7 +626,11 @@ function addEditorialByline(html, page, language) {
   );
   const aboutLabel = aboutNavigationLabels[language];
   const languagePath = language === "en" ? "" : `/${language}`;
-  const byline = `<p class="page-editorial-byline">${escapeHtml(copy)} <a href="${languagePath}/about-site/">${escapeHtml(aboutLabel)}</a>.</p>`;
+  const authorName = "Martin Sjöberg";
+  const parts = copy.split(authorName);
+  if (parts.length !== 2) throw new Error(`Expected one author name in editorial byline (${language}).`);
+  const authorLink = `<a href="${languagePath}/about-site/#om-martin">${escapeHtml(authorName)}</a>`;
+  const byline = `<p class="page-editorial-byline">${escapeHtml(parts[0])}${authorLink}${escapeHtml(parts[1])} <a href="${languagePath}/about-site/">${escapeHtml(aboutLabel)}</a>.</p>`;
 
   return replaceRequired(html, /<\/main>/i, `${byline}\n</main>`, `editorial byline in ${page.key}`);
 }
@@ -582,7 +673,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   const metaKey = page.category === "home" ? "home" : page.category;
   const content = page.content?.languages[language];
   const title = content ? `${content.title} | Hockey Tools` : languageData?.titles?.[page.key];
-  const description = content ? content.intro : languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
+  const description = content ? content.description || content.intro : languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
 
   if (!title) throw new Error(`Missing localized title for ${page.key} (${language}).`);
   if (!description) throw new Error(`Missing localized description for ${metaKey} (${language}).`);
@@ -598,11 +689,14 @@ function buildLocalizedPage(page, language, origin, seo) {
 
   const profileTranslations = page.key === "skate-profiling" ? getProfileTranslations(html, language) : null;
   html = localizeLanguageBlocks(html, language, page.source || page.key);
+  html = html.replace(/<section\b(?=[^>]*\bdata-czech-content\b)[^>]*>[\s\S]*?<\/section>/gi,
+    (section) => language === "cs" ? section.replace(/\s+hidden(?=[\s>])/i, "") : "");
   if (page.key === "about-site") {
     html = replaceRequired(html, /<section class="advertising-section"(?: id="advertising")?>/i,
       '<section class="advertising-section" id="advertising">', `advertising section in ${language}`);
   }
   html = localizeStaticMarkup(html, language, page.category, profileTranslations);
+  if (language === "cs") html = addCzechContextualLinks(html, page);
   if (!page.slug) {
     html = replaceRequired(html, /<p class="source-note">(?=(?:(?!<\/p>)[\s\S])*?<a href="https:\/\/www\.latimes\.com\/archives\/la-xpm-2003-may-19-fi-sticks19-story\.html")/i,
       '<p class="source-note" data-no-translate>', "historical source note");
@@ -636,7 +730,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=16", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=18", `stylesheet in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
@@ -698,13 +792,13 @@ function buildLocalizedPage(page, language, origin, seo) {
     `  <meta property="og:title" content="${safeTitle}">`,
     `  <meta property="og:description" content="${safeDescription}">`,
     `  <meta property="og:url" content="${url}">`,
-    `  <meta property="og:image" content="${origin}/${socialImage}">`,
+    `  <meta property="og:image" content="${origin}/${socialImage}?v=2">`,
     '  <meta property="og:image:width" content="1200">',
     '  <meta property="og:image:height" content="630">',
     `  <meta property="og:image:alt" content="${escapeHtml(languageData.socialImageAlt)}">`,
     `  <meta property="og:locale" content="${languageData.ogLocale}">`,
     '  <meta name="twitter:card" content="summary_large_image">',
-    `  <meta name="twitter:image" content="${origin}/${socialImage}">`,
+    `  <meta name="twitter:image" content="${origin}/${socialImage}?v=2">`,
     `  <meta name="twitter:title" content="${safeTitle}">`,
     `  <meta name="twitter:description" content="${safeDescription}">`
   ];
@@ -736,8 +830,8 @@ function buildLocalizedPage(page, language, origin, seo) {
     {
       "@type": "WebPage",
       "@id": `${url}#webpage`,
-      name: title,
-      description,
+      name: language === "cs" ? localizedTitle : title,
+      description: language === "cs" ? localizedDescription : description,
       inLanguage: languageData.htmlLang,
       url,
       isPartOf: { "@id": websiteId },
@@ -791,7 +885,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     ? path.join(outputDirectory, localizedSlug)
     : path.join(outputDirectory, language, localizedSlug);
   fs.mkdirSync(localizedRoot, { recursive: true });
-  fs.writeFileSync(path.join(localizedRoot, "index.html"), html, "utf8");
+  fs.writeFileSync(path.join(localizedRoot, "index.html"), html.replace(/^[ \t]+(?=\r?$)/gm, ""), "utf8");
 }
 
 function copyStaticFiles(origin, pages) {

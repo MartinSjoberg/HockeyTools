@@ -46,6 +46,52 @@
         "youth-hockey-stick-sizing-guide": "Youth Hockey Stick Sizing Guide | Length & Flex"
       }
     },
+    "cs": {
+      "htmlLang": "cs",
+      "ogLocale": "cs_CZ",
+      "socialImageAlt": "Hockey Tools: průvodci hokejovou výstrojí a kalkulačky",
+      "home": {"title": "Hokejová výstroj: hokejky, brusle a kalkulačky | Hockey Tools", "description": "Vyberte flex a délku hokejky, seznamte se s broušením a profilací bruslí a vyzkoušejte kalkulačky a praktické průvodce.", "faq": [
+        {"question": "Jak vybrat flex hokejky?", "answer": "Hmotnost použijte jako jeden z výchozích údajů a zohledněte také sílu, věk, styl střelby a konečnou délku hokejky. Pokud možno vyzkoušejte i blízký měkčí nebo tužší flex."},
+        {"question": "Jak dlouhá má být hokejka?", "answer": "Neexistuje jediná správná délka pro každého hráče. Před zkrácením zkontrolujte hokejku ve svém bruslařském postoji a zvažte kontakt čepele s ledem, pozici a pohodlí."},
+        {"question": "Jaký je rozdíl mezi broušením a profilováním bruslí?", "answer": "Broušení vytváří žlábek mezi hranami nože; profilování upravuje podélné zakřivení a kontaktní plochu nože. Ovlivňují různé aspekty pocitu při bruslení."}
+      ]},
+      "about": {"description": "Seznamte se s Gabbem a Martinem, kteří stojí za Hockey Tools, a zjistěte více o našem přístupu k hokejkám, bruslím, profilování, broušení a rozvoji hráčů."},
+      "flex": {"description": "Odhadněte výchozí flex hokejky podle hmotnosti, výšky, věku a herního stylu. Před výběrem porovnejte blízké možnosti."},
+      "length": {"description": "Odhadněte délku hokejky podle výšky hráče, bruslí, věku a pozice a potom ji zkontrolujte v přirozeném bruslařském postoji."},
+      "sharpening": {"description": "Seznamte se s rádiusem žlábku v milimetrech, porovnejte broušení 5/8 a 1/2 palce z hlediska záběru a skluzu a použijte kalkulačku k nalezení výchozí hodnoty."},
+      "profiling": {"description": "Profilace hokejových bruslí: poznejte profil nože, Quad, Zuperior a Ellipse, geometrii, omezení důkazů a postup testování."},
+      "pageDescriptions": {
+        "klubbor": "Prohlédněte si pět nejnovějších hráčských hokejek značek TRUE, CCM, Bauer a Warrior a stručné vysvětlení rozdílů mezi modely.",
+        "flex-calculator": "Odhadněte výchozí flex hokejky podle hmotnosti, výšky, věku a herního stylu a před výběrem porovnejte blízké možnosti.",
+        "best-stick-flex-by-weight": "Porovnejte rozsahy flexu podle hmotnosti hráče a upravte výběr podle síly, věku a konečné délky hokejky.",
+        "bauer-stick-flex-chart": "Porovnejte orientační kategorie flexu hokejek Bauer pro děti, juniory, intermediate a seniory. Zohledněte délku, hmotnost a sílu hráče.",
+        "ccm-stick-flex-chart": "Porovnejte kategorie flexu hokejek CCM a zvažte hmotnost, věk, délku hokejky a herní styl před výběrem modelu.",
+        "hockey-stick-cutting-guide": "Zjistěte, jak zkrácení ovlivní délku, vnímaný flex a pocit z hokejky, a přečtěte si praktické rady ke zkracování.",
+        "youth-hockey-stick-sizing-guide": "Jak vybrat velikost dětské hokejky? Zvažte výšku, hmotnost, délku a flex a ověřte, že ji mladý hráč pohodlně ovládá.",
+        "skate-sharpening-guide": "Poznejte broušení bruslí a žlábek neboli dutinu nože. Porovnejte poloměry, záběr a skluz a vyzkoušejte kalkulačku.",
+        "best-skate-hollow-for-beginners": "Zjistěte, jak vybrat první žlábek při broušení bruslí, porovnat záběr a skluz a nastavení postupně vyzkoušet.",
+        "5-8-vs-1-2-skate-sharpening": "Porovnejte žlábky 5/8 palce (16 mm) a 1/2 palce (13 mm): záběr, skluz i brzdění. Zjistěte, jak je vyzkoušet na stejném noži.",
+        "stick-length-calculator": "Odhadněte délku hokejky podle výšky, věku a pozice a zkontrolujte kontakt čepele v bruslích nebo botách.",
+        "how-long-should-my-hockey-stick-be": "Zjistěte, jak měřit délku hokejky v bruslích i botách a jak výběr ovlivňují postoj, pozice a pohodlí."
+      },
+      "titles": {
+        "klubbor": "Nejnovější hokejky | TRUE, CCM, Bauer a Warrior",
+        "index": "Hokejová výstroj: hokejky, brusle a kalkulačky | Hockey Tools",
+        "about-site": "O webu | Hockey Tools",
+        "flex-calculator": "Kalkulačka flexu hokejky | Jaký flex zvolit?",
+        "stick-length-calculator": "Kalkulačka délky hokejky | Výběr podle výšky",
+        "skate-sharpening-guide": "Broušení bruslí | Žlábek, hrany a kalkulačka",
+        "skate-profiling": "Profilace bruslí | Profily nožů Quad, Zuperior a Ellipse",
+        "5-8-vs-1-2-skate-sharpening": "Broušení bruslí: 5/8 vs. 1/2 | Srovnání žlábků",
+        "bauer-stick-flex-chart": "Flex hokejek Bauer | Tabulka pro děti, juniory a seniory",
+        "best-skate-hollow-for-beginners": "Broušení bruslí pro začátečníky | Jaký žlábek vybrat?",
+        "best-stick-flex-by-weight": "Flex hokejky podle hmotnosti | Tabulka flexu",
+        "ccm-stick-flex-chart": "Flex hokejek CCM | Tabulka a výběr podle hráče",
+        "hockey-stick-cutting-guide": "Zkrácení hokejky | Jak ovlivní délku a flex?",
+        "how-long-should-my-hockey-stick-be": "Jak dlouhá má být hokejka? | Průvodce výběrem délky",
+        "youth-hockey-stick-sizing-guide": "Velikost dětské hokejky | Délka a flex pro děti"
+      }
+    },
     "sv": {
       "htmlLang": "sv",
       "ogLocale": "sv_SE",

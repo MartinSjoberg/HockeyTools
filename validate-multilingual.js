@@ -4,7 +4,7 @@ const { translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
 
 const root = __dirname;
-const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr"];
+const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"];
 const placeholderPattern = /\b(todo|tbd|lorem ipsum|translation needed|not translated)\b|{{[^}]+}}|\[[^\]]*(placeholder|översättning)[^\]]*\]/i;
 const retailerBannerPattern = /<a\b(?=[^>]*\bclass="[^"]*\bretailer-placeholder\b)[^>]*>([^<]+)<\/a>/gi;
 const excludedDirectories = new Set(["node_modules", "site-output", ".git", ".wrangler"]);
@@ -122,7 +122,7 @@ if (fs.existsSync(buildRoot)) {
     if (!/<meta name="description" content="[^"]+">/i.test(html)) errors.push(`site-output/${page}: missing meta description`);
     if (!/<link rel="canonical" href="https:\/\/[^"]+\/[^"]*">/i.test(html)) errors.push(`site-output/${page}: missing HTTPS canonical`);
     if (!/<meta property="og:locale" content="[a-z]{2}_[A-Z]{2}">/i.test(html)) errors.push(`site-output/${page}: missing og:locale`);
-    if (!/<meta property="og:image" content="https:\/\/[^"]+\/assets\/hockey-tools-social\.png">/i.test(html)) errors.push(`site-output/${page}: missing absolute Open Graph image`);
+    if (!/<meta property="og:image" content="https:\/\/[^"]+\/assets\/hockey-tools-social\.png\?v=2">/i.test(html)) errors.push(`site-output/${page}: missing absolute Open Graph image`);
     if (!/<meta name="twitter:card" content="summary_large_image">/i.test(html)) errors.push(`site-output/${page}: missing large-image Twitter card`);
     if (/hockeymonkey\.com|rel=["'][^"']*\bsponsored\b/i.test(html)) {
       errors.push(`site-output/${page}: contains an affiliate link instead of the retailer placeholder`);
