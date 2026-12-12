@@ -7,6 +7,22 @@ const { formatHockeyMeasurementsAsText, staticOptionLabels, translateText, trans
 const contentPages = require("./content-pages.js");
 
 const root = path.join(__dirname, "site-output");
+const gabbeReviewCopy = {
+  en: "Glitch is my favourite",
+  sv: "Jag tycker bäst om Glitch, för jag får bra puckkontroll och kan få iväg snabba skott.",
+  no: "Jeg liker Glitch best",
+  da: "Jeg kan bedst lide Glitch",
+  fi: "Pidän Glitchistä eniten",
+  de: "Der Glitch gefällt mir am besten",
+  fr: "Je préfère la Glitch",
+  cs: "Nejraději mám Glitch"
+};
+const gabbeReviewFacts = {
+  en: ["Gabbe owns", "left-handed"], sv: ["Gabbe äger", "vänster"],
+  no: ["Gabbe eier", "venstre"], da: ["Gabbe ejer", "venstre"],
+  fi: ["Gabbe omistaa", "vasen"], de: ["Gabbe besitzt", "links"],
+  fr: ["Gabbe possède", "gaucher"], cs: ["Gabbe vlastní", "levé držení"]
+};
 const copy = {
   sv: ["Flexintervall", "Känns CCM-klubbor olika beroende på modell?", "Använder Bauer samma flex för alla modeller?"],
   no: ["Flexområde", "Føles CCM-køller ulike fra modell til modell?", "Bruker Bauer samme flex på alle modeller?"],
@@ -261,6 +277,80 @@ const server = http.createServer((request, response) => {
     assert.equal(await reducedMotionLink.evaluate((node) => getComputedStyle(node, "::before").animationName), "none",
       "calculator navigation respects reduced motion");
     await page.emulateMedia({ reducedMotion: "no-preference" });
+    for (const [language, firstSentence] of Object.entries(gabbeReviewCopy)) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      const route = `${prefix}/${translations[language].sticksSlug}/`;
+      for (const testPage of [page, noJsPage]) {
+        await testPage.goto(`${origin}${route}`);
+        const review = testPage.locator(".gabbe-review");
+        assert.equal(await review.count(), 1, `${language}: one review`);
+        assert.equal(await review.isVisible(), true, `${language}: review visible`);
+        assert.ok((await review.locator("blockquote p").first().innerText()).includes(firstSentence),
+          `${language}: localized review`);
+        assert.equal(await review.locator("blockquote p").count(), 3, `${language}: complete review`);
+        assert.equal(await review.locator(".gabbe-review-byline strong").innerText(), "Gabbe Sjöberg");
+        assert.equal(await review.locator("time").getAttribute("datetime"), "2026-12-12");
+        const facts = review.locator(".gabbe-review-facts");
+        assert.equal(await facts.locator("h3").innerText(), gabbeReviewFacts[language][0]);
+        assert.deepEqual(await facts.locator("li").allTextContents(), [
+          `1 × TRUE Project X GLITCHFlex 40 · ${gabbeReviewFacts[language][1]} · P92`,
+          `1 × TRUE HZRDUS SMOKEFlex 30 · ${gabbeReviewFacts[language][1]} · P92`
+        ], `${language}: owned stick specifications`);
+        const badge = review.locator(".gabbe-review-mark");
+        const productBadge = testPage.locator(".gabbe-owned .gabbe-approved-link").first();
+        assert.equal(await badge.getAttribute("aria-label"), await productBadge.getAttribute("aria-label"), `${language}: badge label`);
+        assert.equal(await badge.locator(".gabbe-approved-link-label").innerText(),
+          await productBadge.locator(".gabbe-approved-link-label").innerText(), `${language}: badge caption`);
+        assert.equal(await badge.evaluate((node) => new URL(node.href).pathname + new URL(node.href).hash),
+          `${prefix}/about-site/#about-gabriel`, `${language}: badge link`);
+        await badge.scrollIntoViewIfNeeded();
+        await testPage.waitForFunction(() => {
+          const image = document.querySelector(".gabbe-review .gabbe-approved-stamp");
+          return image && image.complete && image.naturalWidth > 0;
+        });
+        assert.equal(await badge.locator("img").getAttribute("src"),
+          await productBadge.locator("img").getAttribute("src"), `${language}: existing badge image`);
+        assert.equal(await review.locator("h2").innerText(), "Gabbe Approved");
+      }
+    }
+    await page.goto(`${origin}/sv/${translations.sv.sticksSlug}/`);
+    assert.deepEqual(await page.locator(".gabbe-review blockquote p").allTextContents(), [
+      "Jag tycker bäst om Glitch, för jag får bra puckkontroll och kan få iväg snabba skott.",
+      "Min andra favorit är Smoke, och det är av samma anledning. Jag gillar den för att jag får bra puckkontroll och snabba skott med den också.",
+      "Jag tror att det är för att båda är low kick-klubbor och att de passar mig och mitt sätt att spela."
+    ]);
+    for (const width of [320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      const layout = await page.locator(".gabbe-review-card").evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
+      });
+      assert.ok(layout.left >= 0 && layout.right <= width && layout.scrollWidth <= layout.clientWidth,
+        `${width}px: review fits the viewport`);
+      const badgeStyles = await page.locator(".gabbe-approved-link").evaluateAll((links) => links.map((link) => {
+        const image = link.querySelector("img").getBoundingClientRect();
+        const label = getComputedStyle(link.querySelector(".gabbe-approved-link-label"));
+        return {
+          width: image.width, height: image.height, color: label.color,
+          fontSize: label.fontSize, fontWeight: label.fontWeight, lineHeight: label.lineHeight,
+          textDecoration: label.textDecorationLine, textAlign: label.textAlign
+        };
+      }));
+      assert.ok(badgeStyles.length > 1, `${width}px: multiple badges`);
+      assert.ok(badgeStyles.every((style) => JSON.stringify(style) === JSON.stringify(badgeStyles[0])),
+        `${width}px: badges and captions look the same`);
+      assert.equal(badgeStyles[0].width, 96, `${width}px: badge width`);
+      assert.equal(badgeStyles[0].height, 96, `${width}px: badge height`);
+    }
+    await page.goto(`${origin}/sv/about-site/`);
+    for (const width of [320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      const size = await page.locator(".gabbe-about-badge").evaluate((image) => {
+        const rect = image.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      });
+      assert.deepEqual(size, { width: 96, height: 96 }, `${width}px: about-page badge size`);
+    }
     for (const language of ["sv", "de", "fr", "cs"]) {
       for (const width of [320, 375, 721, 768]) {
         await page.setViewportSize({ width, height: 812 });

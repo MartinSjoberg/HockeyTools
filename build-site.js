@@ -737,7 +737,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=26", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=30", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
     "assets/app.js?v=46", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
@@ -922,7 +922,7 @@ function copyStaticFiles(origin, pages) {
     let content = fs.readFileSync(path.join(root, file), "utf8");
     if (file === "404.html") {
       content = addConsentScript(addFooterLinks(content, "en"))
-        .replace("assets/styles.css?v=22", "assets/styles.css?v=26");
+        .replace("assets/styles.css?v=22", "assets/styles.css?v=30");
     }
     content = content
       .replaceAll("{{SITE_ORIGIN}}", origin)
