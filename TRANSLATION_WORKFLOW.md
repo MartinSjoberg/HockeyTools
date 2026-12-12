@@ -33,7 +33,7 @@ The topic and audience pages are defined in `content-pages.js`. Each entry suppl
 
 Breadcrumbs follow the primary navigation hierarchy, not browsing history. Grouped links use the group's stable `id` as an anchor on the parent page, and the same translated breadcrumb trail is included in structured data. Keep group IDs stable when editing their labels or links.
 
-The header and footer use the same primary navigation labels and routes, defined in `assets/app.js`. Keep both menus synchronized in every language; the footer also retains the Instagram link.
+The header and footer use the same primary navigation labels and routes, defined in `assets/app.js`. Keep both menus synchronized in every language; the calculators link points to the homepage's `#calculators` section, and the footer also retains the Instagram link.
 
 Older brand guides and the hollow, stick-sizing, stick-length, cutting and weight-based flex guides use exact text-node translations in `shortGuideTranslations` in `assets/app.js`, ordered Swedish, Norwegian, Danish, Finnish, German and French; Czech uses `czechGuideTranslations`. Inline markup can split a sentence into separate nodes; translate each part and check the rendered result. Fully translated guides are marked to prevent runtime retranslation. Keep localized SVG diagrams and their alternative text synchronized with the English diagrams.
 

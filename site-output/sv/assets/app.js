@@ -181,16 +181,20 @@
     fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", sticks: "Mailat", sticksSlug: "jaakiekkomailat", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
   };
   const navigationLabels = {
-    cs: ["Hokejky", "Brusle", "Pro koho?", "O webu"],
-    en: ["Sticks", "Skates", "For whom?", "About the site"],
-    sv: ["Klubbor", "Skridskor", "För vem?", "Om sajten"],
-    no: ["Køller", "Skøyter", "For hvem?", "Om nettstedet"],
-    da: ["Stave", "Skøjter", "For hvem?", "Om siden"],
-    fi: ["Mailat", "Luistimet", "Kenelle?", "Tietoa sivustosta"],
-    de: ["Schläger", "Schlittschuhe", "Für wen?", "Über die Website"],
-    fr: ["Crosses", "Patins", "Pour qui ?", "À propos du site"]
+    cs: ["Kalkulačky", "Hokejky", "Brusle", "Pro koho?", "O webu"],
+    en: ["Calculators", "Sticks", "Skates", "For whom?", "About the site"],
+    sv: ["Kalkylatorer", "Klubbor", "Skridskor", "För vem?", "Om sajten"],
+    no: ["Kalkulatorer", "Køller", "Skøyter", "For hvem?", "Om nettstedet"],
+    da: ["Beregnere", "Stave", "Skøjter", "For hvem?", "Om siden"],
+    fi: ["Laskurit", "Mailat", "Luistimet", "Kenelle?", "Tietoa sivustosta"],
+    de: ["Rechner", "Schläger", "Schlittschuhe", "Für wen?", "Über die Website"],
+    fr: ["Calculateurs", "Crosses", "Patins", "Pour qui ?", "À propos du site"]
   };
-  const primaryNavigationSlugs = ["stick-guides", "skate-guides", "for-players", "about-site"];
+  const primaryNavigationSlugs = ["calculators", "stick-guides", "skate-guides", "for-players", "about-site"];
+  const primaryNavigationPath = (language, slug) => {
+    const prefix = language === "en" ? "" : `/${language}`;
+    return slug === "calculators" ? `${prefix}/#calculators` : `${prefix}/${slug}/`;
+  };
   const sharpeningBandLabels = {
     cs: "Navržené testovací rozmezí (±1/8 palce; nejde o interval spolehlivosti):",
     en: "Suggested test band (±1/8 in; not a confidence interval):",
@@ -2494,6 +2498,7 @@
     const activePageKey = pageKey(pageOverride);
     let translated = null;
     const addedCopy = {
+      "Find the right stick length": { cs: "Najděte správnou délku hokejky", sv: "Hitta rätt klubblängd", no: "Finn riktig køllelengde", da: "Find den rette stavlængde", fi: "Löydä sopiva mailan pituus", de: "Die richtige Schlägerlänge finden", fr: "Trouver la bonne longueur de crosse" },
       "Final stick length (optional)": { no: "Endelig køllelengde (valgfritt)", da: "Endelig stavlængde (valgfrit)", fi: "Mailan lopullinen pituus (valinnainen)" },
       "quick-release players usually test softer; power shooters may test stiffer.": { no: "spillere med rask skuddavvikling tester vanligvis mykere flex; kraftskyttere kan teste stivere.", da: "spillere med hurtig skudafvikling tester normalt blødere flex; kraftskytter kan teste stivere.", fi: "nopeasti laukaisevat kokeilevat yleensä pehmeämpää flexiä; voimalla laukovat voivat kokeilla jäykempää." },
       "Youth players generally need a softer flex they can bend without forcing the shot. Weight, height and confidence should guide the final choice.": { no: "Unge spillere trenger vanligvis en mykere flex de kan bøye uten å tvinge frem skuddet. Vekt, høyde og trygghet bør styre det endelige valget.", da: "Unge spillere har normalt brug for en blødere flex, de kan bøje uden at forcere skuddet. Vægt, højde og sikkerhed bør styre det endelige valg.", fi: "Nuoret tarvitsevat yleensä pehmeämmän flexin, jonka he saavat taipumaan pakottamatta laukausta. Painon, pituuden ja varmuuden tulisi ohjata lopullista valintaa." },
@@ -3919,6 +3924,7 @@
     module.exports = {
       formatHockeyMeasurementsAsText,
       navigationLabels,
+      primaryNavigationPath,
       primaryNavigationSlugs,
       staticOptionLabels,
       translateText,
@@ -4256,8 +4262,7 @@
     if (!localizedRoute && description && pageDescriptions[currentPage]) description.content = pageDescriptions[currentPage][code];
     document.querySelectorAll(".site-header nav a").forEach((link, index) => {
       if (currentPage === "404" && index < primaryNavigationSlugs.length) {
-        const languagePrefix = code === "en" ? "" : `/${code}`;
-        link.href = `${languagePrefix}/${primaryNavigationSlugs[index]}/`;
+        link.href = primaryNavigationPath(code, primaryNavigationSlugs[index]);
         link.textContent = navigationLabels[code][index];
         return;
       }
@@ -4267,6 +4272,7 @@
       if (href.includes("sharpening")) link.textContent = t.skates;
       if (href.includes("profiling")) link.textContent = t.profiling;
       if (link.hasAttribute("data-sticks-nav")) link.textContent = t.sticks;
+      if (link.hasAttribute("data-calculators-nav")) link.textContent = navigationLabels[code][primaryNavigationSlugs.indexOf("calculators")];
       if (href.includes("about-site")) link.textContent = t.about;
     });
     document.querySelectorAll(".site-footer").forEach((footer) => {
@@ -4284,10 +4290,9 @@
       }
       const menuLinks = footerNav.querySelectorAll("a");
       if (menuLinks.length !== primaryNavigationSlugs.length) throw new Error("Footer navigation has an invalid number of links.");
-      const languagePrefix = code === "en" ? "" : `/${code}`;
       footerNav.setAttribute("aria-label", translateText("Main navigation", code));
       menuLinks.forEach((link, index) => {
-        link.href = `${languagePrefix}/${primaryNavigationSlugs[index]}/`;
+        link.href = primaryNavigationPath(code, primaryNavigationSlugs[index]);
         link.textContent = navigationLabels[code][index];
       });
       const instagramLabel = {

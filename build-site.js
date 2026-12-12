@@ -7,6 +7,7 @@ const contentPages = require("./content-pages.js");
 const {
   formatHockeyMeasurementsAsText,
   navigationLabels,
+  primaryNavigationPath,
   primaryNavigationSlugs,
   staticOptionLabels,
   translateText,
@@ -220,7 +221,7 @@ function addPrimaryNavigation(html, page, language) {
   const links = primaryNavigationSlugs.map((slug, index) => {
     const current = page.slug === slug ? ' aria-current="page" class="active"'
       : activeSection === slug ? ' class="active"' : "";
-    return `<a href="${getPagePath(language, slug)}"${current}>${escapeHtml(navigationLabels[language][index])}</a>`;
+    return `<a href="${primaryNavigationPath(language, slug)}"${current}>${escapeHtml(navigationLabels[language][index])}</a>`;
   }).join("");
   return replaceRequired(html, /<nav\b[^>]*>[\s\S]*?<\/nav>/i,
     `<nav aria-label="${escapeHtml(translateText("Main navigation", language, page.category))}">${links}</nav>`,
@@ -526,7 +527,7 @@ function addFooterLinks(html, language) {
     cs: "Sledujte Hockey Tools na Instagramu"
   };
   const links = primaryNavigationSlugs.map((slug, index) =>
-    `<a href="${getPagePath(language, slug)}">${escapeHtml(navigationLabels[language][index])}</a>`
+    `<a href="${primaryNavigationPath(language, slug)}">${escapeHtml(navigationLabels[language][index])}</a>`
   ).join("");
   const nav = `<nav class="footer-navigation" data-footer-nav data-no-translate aria-label="${escapeHtml(translateText("Main navigation", language, "home"))}">${links}</nav>`;
   const instagram = `<a class="social-link" data-instagram-link="true" href="https://www.instagram.com/msjoberg1/" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(instagramLabels[language])}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.25" cy="6.75" r="1.25" fill="currentColor"/></svg><span>Instagram</span></a>`;
@@ -730,7 +731,9 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=18", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=22", `stylesheet in ${page.key}`);
+  html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
+    "assets/app.js?v=46", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);

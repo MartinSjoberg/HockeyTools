@@ -112,6 +112,20 @@ const aboutLabels = {
   en: "About the site", sv: "Om sajten", no: "Om nettstedet", da: "Om siden",
   fi: "Tietoa sivustosta", de: "Über die Website", fr: "À propos du site"
 };
+const calculatorLabels = {
+  en: "Calculators", sv: "Kalkylatorer", no: "Kalkulatorer", da: "Beregnere",
+  fi: "Laskurit", de: "Rechner", fr: "Calculateurs", cs: "Kalkulačky"
+};
+const lengthHeroLabels = {
+  en: "Find the right stick length", sv: "Hitta rätt klubblängd", no: "Finn riktig køllelengde",
+  da: "Find den rette stavlængde", fi: "Löydä sopiva mailan pituus",
+  de: "Die richtige Schlägerlänge finden", fr: "Trouver la bonne longueur de crosse",
+  cs: "Najděte správnou délku hokejky"
+};
+const menuRoutes = (prefix) => [
+  `${prefix}/#calculators`, `${prefix}/stick-guides/`, `${prefix}/skate-guides/`,
+  `${prefix}/for-players/`, `${prefix}/about-site/`
+];
 const gabbeHeadings = {
   en: "About Gabbe", sv: "Om Gabbe", no: "Om Gabbe", da: "Om Gabbe",
   fi: "Gabbesta", de: "Über Gabbe", fr: "À propos de Gabbe"
@@ -182,6 +196,63 @@ const server = http.createServer((request, response) => {
     browser = await chromium.launch();
     const page = await browser.newPage();
     const noJsPage = await browser.newPage({ javaScriptEnabled: false });
+    for (const language of Object.keys(lengthHeroLabels)) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      for (const testPage of [page, noJsPage]) {
+        await testPage.goto(`${origin}${prefix}/skate-profiling/`);
+        const calculatorNav = testPage.locator(".site-header nav a").getByText(calculatorLabels[language], { exact: true });
+        assert.equal(await calculatorNav.evaluate((node) => getComputedStyle(node, "::before").animationName),
+          "calculator-highlight", `${language}: highlighted calculator navigation`);
+        await calculatorNav.click();
+        assert.equal(new URL(testPage.url()).pathname + new URL(testPage.url()).hash, `${prefix}/#calculators`);
+        const section = testPage.locator("#calculators");
+        assert.ok(await section.isVisible(), `${language}: calculator section visible`);
+        const sectionPaths = await section.locator("a").evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname));
+        for (const slug of ["flex-calculator", "stick-length-calculator", "skate-profiling"]) {
+          assert.ok(sectionPaths.includes(`${prefix}/${slug}/`), `${language}: ${slug} link`);
+        }
+        const heroLink = testPage.locator(".hero-home .button-secondary");
+        assert.equal((await heroLink.innerText()).trim(), `${lengthHeroLabels[language]} →`, `${language}: length CTA`);
+        assert.equal(await heroLink.evaluate((node) => new URL(node.href).pathname), `${prefix}/stick-length-calculator/`, `${language}: length CTA destination`);
+      }
+    }
+    await page.mouse.move(0, 0);
+    await page.goto(`${origin}/sv/`);
+    const animatedLink = page.locator('.site-header nav a[href$="#calculators"]');
+    const frames = await animatedLink.evaluate((node) => {
+      const animations = node.getAnimations({ subtree: true });
+      animations.forEach((animation) => animation.pause());
+      return [0, 3000, 3500, 4000, 5000, 5500, 6000].map((time) => {
+        animations.forEach((animation) => { animation.currentTime = time; });
+        return {
+          color: getComputedStyle(node).color,
+          opacity: Number(getComputedStyle(node, "::after").opacity)
+        };
+      });
+    });
+    assert.deepEqual(frames.map((frame) => Math.round(frame.opacity * 10) / 10),
+      [0, 0, 0.5, 1, 1, 0.5, 0], "calculator highlight follows the six-second loop");
+    assert.equal(frames[0].color, frames[1].color, "original color holds for three seconds");
+    assert.notEqual(frames[0].color, frames[3].color, "highlight changes the text color");
+    assert.equal(frames[3].color, frames[4].color, "highlighted color holds for one second");
+    assert.equal(frames[0].color, frames[6].color, "original color returns at the loop boundary");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${origin}/sv/`);
+    const reducedMotionLink = page.locator('.site-header nav a[href$="#calculators"]');
+    assert.equal(await reducedMotionLink.evaluate((node) => getComputedStyle(node, "::before").animationName), "none",
+      "calculator navigation respects reduced motion");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    for (const language of ["sv", "de", "fr", "cs"]) {
+      for (const width of [320, 375, 721, 768]) {
+        await page.setViewportSize({ width, height: 812 });
+        await page.goto(`${origin}/${language}/`);
+        assert.ok(await page.locator(".site-header").evaluate((header) => header.scrollWidth <= header.clientWidth),
+          `${language}: navigation fits at ${width}px`);
+        assert.ok(await page.locator('.site-header nav a[href$="#calculators"]').evaluate((link) =>
+          link.getBoundingClientRect().left >= 19), `${language}: highlight stays inside the viewport at ${width}px`);
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
     const assertAuthorLink = async (testPage, language) => {
       const prefix = language === "en" ? "" : `/${language}`;
       const author = testPage.locator(".page-editorial-byline a").filter({ hasText: "Martin Sjöberg" });
@@ -389,10 +460,10 @@ const server = http.createServer((request, response) => {
         assert.equal(await testPage.locator("html").getAttribute("lang"), "cs", `Czech ${route}: html language`);
         assert.equal(await testPage.locator("[data-language]").inputValue(), "cs", `Czech ${route}: selected language`);
         assert.deepEqual(await testPage.locator(".site-header nav a").allTextContents(),
-          ["Hokejky", "Brusle", "Pro koho?", "O webu"], `Czech ${route}: navigation`);
+          ["Kalkulačky", "Hokejky", "Brusle", "Pro koho?", "O webu"], `Czech ${route}: navigation`);
         assert.deepEqual(await testPage.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) =>
-          nodes.map((node) => new URL(node.href).pathname)),
-        ["stick-guides", "skate-guides", "for-players", "about-site"].map((item) => `/cs/${item}/`), `Czech ${route}: footer routes`);
+          nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)),
+        menuRoutes("/cs"), `Czech ${route}: footer routes`);
         assert.equal(await testPage.locator('link[rel="alternate"][hreflang="cs"]').count(), 1, `Czech ${route}: hreflang`);
         assert.equal(await testPage.locator('link[rel="canonical"]').getAttribute("href"),
           `https://hockeytools.org${route}`, `Czech ${route}: canonical`);
@@ -464,7 +535,7 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator("html").getAttribute("lang"), "cs", "404 remembers Czech");
     assert.equal(await page.locator("main h1").textContent(), "Stránka nebyla nalezena");
     assert.equal(await page.locator("[data-home-link]").getAttribute("href"), "/cs/");
-    assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), ["Hokejky", "Brusle", "Pro koho?", "O webu"]);
+    assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), ["Kalkulačky", "Hokejky", "Brusle", "Pro koho?", "O webu"]);
     await page.setViewportSize({ width: 375, height: 812 });
     for (const slug of ["", "flex-calculator/", "skate-profiling/", "about-site/"]) {
       await page.goto(`${origin}/cs/${slug}`);
@@ -476,8 +547,8 @@ const server = http.createServer((request, response) => {
     for (const language of ["en", ...Object.keys(copy)]) {
       const prefix = language === "en" ? "" : `/${language}`;
       const labels = breadcrumbs[language];
-      const menuLabels = [...labels.slice(1, 4), aboutLabels[language]];
-      const menuPaths = ["stick-guides", "skate-guides", "for-players", "about-site"].map((slug) => `${prefix}/${slug}/`);
+      const menuLabels = [calculatorLabels[language], ...labels.slice(1, 4), aboutLabels[language]];
+      const menuPaths = menuRoutes(prefix);
       let bannerCount = 0;
       for (const slug of pageSlugs) {
         const localizedSlug = slug === "klubbor" ? translations[language].sticksSlug : slug;
@@ -492,9 +563,9 @@ const server = http.createServer((request, response) => {
         }
         const footerLinks = page.locator(".site-footer [data-footer-nav] a");
         assert.deepEqual(await footerLinks.allTextContents(), menuLabels, `${language}/${slug}: footer labels`);
-        assert.deepEqual(await footerLinks.evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname)), menuPaths, `${language}/${slug}: footer links`);
+        assert.deepEqual(await footerLinks.evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)), menuPaths, `${language}/${slug}: footer links`);
         assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), menuLabels, `${language}/${slug}: header labels`);
-        assert.equal(await page.locator(".site-footer a").count(), 5, `${language}/${slug}: footer contains only the menu and Instagram`);
+        assert.equal(await page.locator(".site-footer a").count(), 6, `${language}/${slug}: footer contains only the menu and Instagram`);
         assert.equal(await page.locator('.site-footer [data-instagram-link]').getAttribute("href"), "https://www.instagram.com/msjoberg1/");
       }
       assert.ok(bannerCount > 0, `${language}: advertising banners found`);
@@ -761,11 +832,11 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => localStorage.setItem("hockeytools-language", "fi"));
     await page.goto(`${origin}/404.html`);
     assert.deepEqual(await page.locator(".site-footer [data-footer-nav] a").allTextContents(),
-      [...breadcrumbs.fi.slice(1, 4), aboutLabels.fi], "404 footer uses the selected language");
+      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 4), aboutLabels.fi], "404 footer uses the selected language");
     assert.deepEqual(await page.locator(".site-header nav a").allTextContents(),
-      [...breadcrumbs.fi.slice(1, 4), aboutLabels.fi], "404 header matches the footer");
-    assert.deepEqual(await page.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname)),
-      ["stick-guides", "skate-guides", "for-players", "about-site"].map((slug) => `/fi/${slug}/`), "404 footer keeps the selected language");
+      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 4), aboutLabels.fi], "404 header matches the footer");
+    assert.deepEqual(await page.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)),
+      menuRoutes("/fi"), "404 footer keeps the selected language");
     await page.goto(`${origin}/__source/flex-calculator/`);
     await page.locator("[data-language]").selectOption("fr");
     await page.locator("a.retailer-placeholder").click();

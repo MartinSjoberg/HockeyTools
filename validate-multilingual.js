@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { translateText, translations } = require("./assets/app.js");
+const { primaryNavigationSlugs, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
 
 const root = __dirname;
@@ -155,7 +155,7 @@ if (fs.existsSync(buildRoot)) {
     const navLinks = (nav) => [...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]+)<\/a>/gi)].map(([, href, text]) => [href, text]);
     const headerLinks = navLinks(headerNav);
     const footerLinks = navLinks(footerNav);
-    if (headerLinks.length !== 4 || JSON.stringify(footerLinks) !== JSON.stringify(headerLinks)) {
+    if (headerLinks.length !== primaryNavigationSlugs.length || JSON.stringify(footerLinks) !== JSON.stringify(headerLinks)) {
       errors.push(`site-output/${page}: footer navigation does not match the main navigation`);
     }
     if (!/data-instagram-link="true"/i.test(footer)) {
@@ -251,15 +251,16 @@ if (fs.existsSync(buildRoot)) {
       const nav = html.match(/<header\b[^>]*class="[^"]*\bsite-header\b[^"]*"[^>]*>[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
       const paths = [...nav.matchAll(/\bhref="([^"]+)"/g)].map(([, href]) => {
         try {
-          return new URL(href, "https://hockeytools.org").pathname;
+          const url = new URL(href, "https://hockeytools.org");
+          return url.pathname + url.hash;
         } catch {
           return "";
         }
       });
       const prefix = language === "en" ? "" : `/${language}`;
-      const expected = ["stick-guides", "skate-guides", "for-players", "about-site"].map((slug) => `${prefix}/${slug}/`);
+      const expected = [`${prefix}/#calculators`, `${prefix}/stick-guides/`, `${prefix}/skate-guides/`, `${prefix}/for-players/`, `${prefix}/about-site/`];
       if (paths.length !== expected.length || paths.some((value, index) => value !== expected[index])) {
-        errors.push(`${language}: main navigation does not contain the four localized routes`);
+        errors.push(`${language}: main navigation does not contain the expected localized routes`);
       }
     }
   }
