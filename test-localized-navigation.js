@@ -227,6 +227,13 @@ const server = http.createServer((request, response) => {
   assert.equal(formatHockeyMeasurementsAsText("1/2 palce", "cs", "sharpening"), "1/2 palce (13 mm)");
   assert.equal(formatHockeyMeasurementsAsText("1–2 palce", "cs", "length"), "1–2 palce (2,5–5,1 cm)");
   assert.equal(formatHockeyMeasurementsAsText("6-9 stop", "cs", "profiling"), "6-9 stop (1,83–2,74 m)");
+  assert.equal(formatHockeyMeasurementsAsText("120–170 lb", "sv", "flex"), "54–77 kg (120–170 lb)");
+  assert.equal(formatHockeyMeasurementsAsText("200+ lb", "sv", "flex"), "91+ kg (200+ lb)");
+  assert.equal(formatHockeyMeasurementsAsText("40–90 lb (18–41 kg)", "sv", "flex"), "18–41 kg (40–90 lb)");
+  assert.equal(formatHockeyMeasurementsAsText("18–41 kg (40–90 lb)", "sv", "flex"), "18–41 kg (40–90 lb)");
+  assert.equal(formatHockeyMeasurementsAsText("under 120 lb och över 210 lb", "sv", "sharpening"), "under 54,43 kg (120 lb) och över 95,25 kg (210 lb)");
+  assert.equal(formatHockeyMeasurementsAsText("120/210 lb:n", "fi", "sharpening"), "54,43/95,25 kg:n (120/210 lb)");
+  assert.equal(formatHockeyMeasurementsAsText("75 kg", "en", "flex"), "75 kg (165.35 lb)");
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
   let browser;
@@ -270,8 +277,34 @@ const server = http.createServer((request, response) => {
           assert.ok(await banner.evaluate((node) => node.scrollWidth <= node.clientWidth), `${language} ${width}px: banner content fits`);
         }
         await testPage.setViewportSize({ width: 1280, height: 720 });
+        for (const [slug, weights] of Object.entries({
+          "bauer-stick-flex-chart": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "54–77 kg (120–170 lb)", "68–91 kg (150–200 lb)", "91+ kg (200+ lb)"],
+          "ccm-stick-flex-chart": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "54–77 kg (120–170 lb)", "68–95 kg (150–210 lb)", "91+ kg (200+ lb)"],
+          "best-stick-flex-by-weight": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "59–86 kg (130–190 lb)", "77–104 kg (170–230 lb)", "90+ kg (200+ lb)"],
+          "flex-calculator": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "59–86 kg (130–190 lb)", "77–104 kg (170–230 lb)", "91+ kg (200+ lb)"]
+        })) {
+          await testPage.goto(`${origin}${prefix}/${slug}/`);
+          const actual = await testPage.locator(".table-section tbody tr td:nth-child(2)").allTextContents();
+          assert.deepEqual(actual.map((text) => text.trim()), weights, `${language}/${slug}: metric-first weights`);
+        }
       }
     }
+    await page.goto(`${origin}/sv/flex-calculator/`);
+    await page.locator("#flex-weight").fill("75");
+    await page.locator("#flex-form button[type=submit]").click();
+    assert.match(await page.locator("#flex-calculation-breakdown").innerText(), /75 kg \(165,35 lb\)/);
+    assert.match(await page.locator("#flex-calculation-breakdown ol li").first().innerText(), /75 kg \(165,3465 lb ÷ 2 = 82,67325 flex\)/);
+    await page.locator("#flex-unit").selectOption("lb");
+    await page.locator("#flex-weight").fill("150");
+    await page.locator("#flex-form button[type=submit]").click();
+    assert.match(await page.locator("#flex-calculation-breakdown").innerText(), /68,04 kg \(150 lb\)/);
+    assert.match(await page.locator("#flex-calculation-breakdown ol li").first().innerText(), /68,04 kg \(150 lb ÷ 2 = 75 flex\)/);
+    await page.goto(`${origin}/sv/skate-sharpening-guide/`);
+    await page.locator("#skate-unit").selectOption("lb");
+    await page.locator("#skate-weight").fill("150");
+    await page.locator("#sharpening-form button[type=submit]").click();
+    assert.match(await page.locator("#sharpening-calculation-breakdown").innerText(), /68,04 kg \(150 lb\)/);
+    assert.match(await page.locator("#sharpening-calculation-breakdown").innerText(), /under 54,43 kg \(120 lb\).*över 95,25 kg \(210 lb\)/);
     const imageResponse = await page.request.get(`${origin}/assets/swedehockey-elite-2027.png`);
     assert.equal(imageResponse.status(), 200, "original invitation is available");
     assert.deepEqual(await imageResponse.body(), fs.readFileSync(path.join(__dirname, "assets", "swedehockey-elite-2027.png")), "served invitation is unchanged");

@@ -741,7 +741,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
     "assets/styles.css?v=33", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=47", `script in ${page.key}`);
+    "assets/app.js?v=48", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);

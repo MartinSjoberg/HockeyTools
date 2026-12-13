@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id);
   const roundToFive = (value) => Math.max(5, Math.round(value / 5) * 5);
   const measurementMarker = "\uE000";
-  const hockeyConversions = Object.freeze({ millimetersPerInch: 25.4, centimetersPerInch: 2.54, metersPerFoot: 0.3048 });
+  const hockeyConversions = Object.freeze({ millimetersPerInch: 25.4, centimetersPerInch: 2.54, metersPerFoot: 0.3048, poundsPerKilogram: 2.20462 });
   const hollowMillimeters = Object.freeze({
     "1/8": 3.2, "3/8": 9.5, "7/16": 11.1, "1/2": 12.7, "9/16": 14.3,
     "5/8": 15.9, "11/16": 17.5, "3/4": 19.1, "7/8": 22.2, "1": 25.4
@@ -52,6 +52,23 @@
     const groups = args[args.length - 1];
     return `${groups.imperial}${measurementMarker}${getMetric(groups.imperial)}${measurementMarker}`;
   });
+  const weightValues = String.raw`\d+(?:[.,]\d+)?(?:\s*(?:[–−/-]|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo)\s*\d+(?:[.,]\d+)?)*\+?`;
+  const weightPattern = new RegExp(
+    String.raw`(?<![\p{L}\p{N}.,])(?<first>${weightValues})\s*(?<firstUnit>kg|lbs?|pounds?)\b(?<suffix>:[a-z]+)?(?:\s*\(\s*(?<second>${weightValues})\s*(?<secondUnit>kg|lbs?|pounds?)\s*\))?`,
+    "giu"
+  );
+  const formatWeightMeasurements = (text, code) => text.replace(weightPattern, (match, ...args) => {
+    const { first, firstUnit, suffix = "", second, secondUnit } = args[args.length - 1];
+    const firstIsMetric = firstUnit.toLowerCase() === "kg";
+    if (second && (secondUnit.toLowerCase() === "kg") === firstIsMetric) return match;
+    const convert = (values, factor) => {
+      const digits = /[–−-]|\+/.test(values) ? 0 : 2;
+      return values.replace(/\d+(?:[.,]\d+)?/g, (value) => metricNumber(measurementValue(value) * factor, digits, code));
+    };
+    const kg = firstIsMetric ? first : second || convert(first, 1 / hockeyConversions.poundsPerKilogram);
+    const lb = firstIsMetric ? second || convert(first, hockeyConversions.poundsPerKilogram) : first;
+    return `${kg} kg${suffix}${measurementMarker}${lb} lb${measurementMarker}`;
+  });
   const formatHockeyMeasurements = (text, code, page) => {
     const suffix = String.raw`(?<existing>${metricSuffix})`;
     const footRange = new RegExp(
@@ -79,7 +96,8 @@
       "gi"
     );
 
-    let formatted = replaceMeasurements(text, footRange, (value) => formatFootMetric(value, code));
+    let formatted = formatWeightMeasurements(text, code);
+    formatted = replaceMeasurements(formatted, footRange, (value) => formatFootMetric(value, code));
     formatted = replaceMeasurements(formatted, footList, (value) => formatFootMetric(value, code));
     formatted = replaceMeasurements(formatted, footInch, (value) => {
       const [, feetValue, inchesValue] = value.match(/(\d+)\s*['′’]\s*(\d+(?:[.,]\d+)?)/) || [];
@@ -506,11 +524,6 @@
       ,"Senior recreational": ["Motionsspelare", "Joueur loisir", "Freizeitspieler"]
       ,"Senior competitive": ["Tävlingsspelare", "Joueur compétitif", "Wettkampfspieler"]
       ,"Senior / elite": ["Elitspelare", "Joueur élite", "Elite-Spieler"]
-      ,"40–90 lb": ["18–41 kg", "18–41 kg", "18–41 kg"]
-      ,"80–130 lb": ["36–59 kg", "36–59 kg", "36–59 kg"]
-      ,"130–190 lb": ["59–86 kg", "59–86 kg", "59–86 kg"]
-      ,"170–230 lb": ["77–104 kg", "77–104 kg", "77–104 kg"]
-      ,"200+ lb": ["91+ kg", "91+ kg", "91+ kg"]
       ,"Does cutting a stick change flex?": ["Förändras flexen om jag kapar klubban?", "Couper la crosse modifie-t-il le flex ?", "Verändert das Kürzen des Schlägers den Flex?"]
       ,"How do I use a senior hockey stick flex chart?": ["Hur använder jag ett flexdiagram för seniorklubbor?", "Comment utiliser un tableau de flex senior ?", "Wie verwende ich eine Flex-Tabelle für Seniorenschläger?"]
       ,"Start near half your body weight in pounds, then adjust for age, height, skill and style. Test a small range rather than treating one number as exact.": ["Använd vikt och klubblängd som grova referenser och justera sedan efter ålder, längd, styrka, nivå och spelstil. Testa ett mindre intervall i stället för att se ett tal som exakt.", "Utilisez le poids et la longueur finale comme références approximatives, puis ajustez selon l’âge, la taille, la force, le niveau et le style. Testez une petite plage plutôt que de considérer un seul chiffre comme exact.", "Nutze Gewicht und endgültige Schlägerlänge als grobe Orientierung und passe Alter, Größe, Kraft, Niveau und Spielstil an. Teste einen kleinen Bereich statt eine Zahl als exakt zu betrachten."]
@@ -4829,6 +4842,8 @@
     return calculationInchForms[code]?.[Math.abs(value) === 1 ? 0 : 1] || "in";
   };
   const calculationNumber = (value, code = currentLanguage()) => new Intl.NumberFormat(code, { maximumFractionDigits: 6 }).format(value);
+  const calculationWeight = (kilograms, pounds, code = currentLanguage()) =>
+    `${metricNumber(kilograms, 2, code)} kg (${metricNumber(pounds, 2, code)} lb)`;
   const calculationArgumentSeparator = (code) => calculationNumber(1.1, code).includes(",") ? "; " : ", ";
   const signedValue = (value, unit, code = currentLanguage()) => {
     const localizedUnit = calculationUnit(unit, value, code);
@@ -4858,7 +4873,7 @@
     report.steps.forEach(({ key, value }) => {
       const item = document.createElement("li");
       item.textContent = `${copy.row[key]}: ${typeof value === "function" ? value(code) : value}`;
-      if (kind === "length" && key === "subtotal") item.dataset.noMeasurementFormat = "";
+      if ((kind === "length" && key === "subtotal") || (kind === "flex" && key === "base")) item.dataset.noMeasurementFormat = "";
       list.append(item);
     });
     root.append(list);
@@ -4889,8 +4904,9 @@
     $("flex-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const enteredWeight = Number($("flex-weight").value);
-      let weight = enteredWeight;
-      if ($("flex-unit").value === "kg") weight *= 2.20462;
+      const weightUnit = $("flex-unit").value;
+      const weightKg = weightUnit === "kg" ? enteredWeight : enteredWeight / hockeyConversions.poundsPerKilogram;
+      const weight = weightUnit === "kg" ? enteredWeight * hockeyConversions.poundsPerKilogram : enteredWeight;
       const baseFlex = weight / 2;
       const height = Number($("flex-height-cm").value) / hockeyConversions.centimetersPerInch;
       const finalLengthCm = Number($("flex-length-cm").value);
@@ -4910,7 +4926,7 @@
       const flex = roundToFive(adjustedFlex);
       const flexReport = {
         inputs: [
-          { key: "weight", getValue: () => `${calculationNumber(enteredWeight)} ${$("flex-unit").value} (${calculationNumber(weight)} lb)` },
+          { key: "weight", getValue: () => calculationWeight(weightKg, weight) },
           { key: "height", getValue: () => `${calculationNumber(Number($("flex-height-cm").value))} cm (${calculationNumber(height)} ${calculationUnit("inch", height, currentLanguage())})` },
           { key: "age", getValue: () => calculationOption("flex-age") },
           { key: "skill", getValue: () => calculationOption("flex-skill") },
@@ -4918,7 +4934,7 @@
           { key: "length", getValue: () => finalLengthCm >= 90 && finalLengthCm <= 230 ? `${calculationNumber(finalLengthCm)} cm` : calculationCopy[currentLanguage()].notProvided }
         ],
         steps: [
-          { key: "base", value: (code) => `${$("flex-unit").value === "kg" ? `${calculationNumber(enteredWeight, code)} kg × ${calculationNumber(2.20462, code)} = ${calculationNumber(weight, code)} lb; ` : ""}${calculationNumber(weight, code)} lb ÷ 2 = ${calculationNumber(baseFlex, code)} flex` },
+          { key: "base", value: (code) => `${metricNumber(weightKg, 2, code)} kg (${calculationNumber(weight, code)} lb ÷ 2 = ${calculationNumber(baseFlex, code)} flex)` },
           { key: "style", value: (code) => signedValue(styleAdjustment, "flexPoints", code) },
           { key: "age", value: (code) => signedValue(ageAdjustment, "flexPoints", code) },
           { key: "skill", value: (code) => signedValue(skillAdjustment, "flexPoints", code) },
@@ -5048,7 +5064,8 @@
       event.preventDefault();
       const enteredWeight = Number($("skate-weight").value);
       const weightUnit = $("skate-unit").value;
-      const weight = weightUnit === "kg" ? enteredWeight * 2.20462 : enteredWeight;
+      const weightKg = weightUnit === "kg" ? enteredWeight : enteredWeight / hockeyConversions.poundsPerKilogram;
+      const weight = weightUnit === "kg" ? enteredWeight * hockeyConversions.poundsPerKilogram : enteredWeight;
       const level = $("skate-level").value;
       const ice = $("ice-condition").value;
       const preference = $("skate-preference").value;
@@ -5063,14 +5080,14 @@
       const labels = { 0.375: '3/8"', 0.5: '1/2"', 0.625: '5/8"', 0.75: '3/4"', 0.875: '7/8"' };
       const sharpeningReport = {
         inputs: [
-          { key: "weight", getValue: () => `${calculationNumber(enteredWeight)} ${weightUnit} (${calculationNumber(weight)} lb)` },
+          { key: "weight", getValue: () => calculationWeight(weightKg, weight) },
           { key: "skill", getValue: () => calculationOption("skate-level") },
           { key: "ice", getValue: () => calculationOption("ice-condition") },
           { key: "preference", getValue: () => calculationOption("skate-preference") }
         ],
         steps: [
           { key: "base", value: (code) => `5/8 ${calculationUnit("inch", 0.625, code)} = ${calculationNumber(0.625, code)} ${calculationUnit("inch", 0.625, code)}` },
-          { key: "weight", value: (code) => `${calculationNumber(weight, code)} lb: ${signedValue(weightAdjustment, "inch", code)}` },
+          { key: "weight", value: (code) => `${calculationWeight(weightKg, weight, code)}: ${signedValue(weightAdjustment, "inch", code)}` },
           { key: "skill", value: (code) => signedValue(skillAdjustment, "inch", code) },
           { key: "ice", value: (code) => signedValue(iceAdjustment, "inch", code) },
           { key: "preference", value: (code) => signedValue(preferenceAdjustment, "inch", code) },
