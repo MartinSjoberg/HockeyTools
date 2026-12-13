@@ -37,6 +37,7 @@ const assets = [
   "assets/martin-portrait.jpg",
   "assets/stenungsunds-hockey-logo.png",
   "assets/stenungsund-team-2015.svg",
+  "assets/swedehockey-elite-2027.png",
   socialImage,
   "assets/hockey-stick-flex-load-and-cutting.svg",
   "assets/hockey-stick-flex-load-and-cutting-sv.svg",
@@ -376,7 +377,7 @@ function addHomeNavigation(html, language) {
     const content = contentPages.find((page) => page.slug === slug).languages[language];
     return `<a class="tool-card" href="${getPagePath(language, slug)}"><h3>${escapeHtml(content.title)}</h3><p>${escapeHtml(content.intro)}</p></a>`;
   }).join("");
-  return replaceRequired(html, /(<section\b[^>]*class="[^"]*\bhero-home\b[^"]*"[^>]*>[\s\S]*?<\/section>)/i,
+  return replaceRequired(html, /(<section\b[^>]*class="[^"]*\bhome-training-banner\b[^"]*"[^>]*>[\s\S]*?<\/section>)/i,
     `$1<section class="section"><div class="tool-grid">${cards}</div></section>`,
     "home navigation cards");
 }
@@ -737,9 +738,9 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=30", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=33", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=46", `script in ${page.key}`);
+    "assets/app.js?v=47", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
@@ -922,7 +923,7 @@ function copyStaticFiles(origin, pages) {
     let content = fs.readFileSync(path.join(root, file), "utf8");
     if (file === "404.html") {
       content = addConsentScript(addFooterLinks(content, "en"))
-        .replace("assets/styles.css?v=22", "assets/styles.css?v=30");
+        .replace("assets/styles.css?v=22", "assets/styles.css?v=32");
     }
     content = content
       .replaceAll("{{SITE_ORIGIN}}", origin)

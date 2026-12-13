@@ -7,6 +7,16 @@ const { formatHockeyMeasurementsAsText, staticOptionLabels, translateText, trans
 const contentPages = require("./content-pages.js");
 
 const root = path.join(__dirname, "site-output");
+const trainingBannerCopy = {
+  en: ["Players born in 2017", "Click here"],
+  sv: ["Spelare födda 2017", "Klicka här"],
+  no: ["Spillere født i 2017", "Klikk her"],
+  da: ["Spillere født i 2017", "Klik her"],
+  fi: ["Vuonna 2017 syntyneille pelaajille", "Klikkaa tästä"],
+  de: ["Für Jahrgang 2017", "Hier klicken"],
+  fr: ["Joueurs nés en 2017", "Cliquez ici"],
+  cs: ["Pro hráče narozené v roce 2017", "Klikněte zde"]
+};
 const gabbeReviewCopy = {
   en: "Glitch is my favourite",
   sv: "Jag tycker bäst om Glitch, för jag får bra puckkontroll och kan få iväg snabba skott.",
@@ -22,6 +32,11 @@ const gabbeReviewFacts = {
   no: ["Gabbe eier", "venstre"], da: ["Gabbe ejer", "venstre"],
   fi: ["Gabbe omistaa", "vasen"], de: ["Gabbe besitzt", "links"],
   fr: ["Gabbe possède", "gaucher"], cs: ["Gabbe vlastní", "levé držení"]
+};
+const gabbeReviewComments = {
+  en: "Dad Martin's comment", sv: "Pappa Martins kommentar", no: "Pappa Martins kommentar",
+  da: "Far Martins kommentar", fi: "Isä Martinin kommentti", de: "Papa Martins Kommentar",
+  fr: "Le commentaire de papa Martin", cs: "Komentář táty Martina"
 };
 const copy = {
   sv: ["Flexintervall", "Känns CCM-klubbor olika beroende på modell?", "Använder Bauer samma flex för alla modeller?"],
@@ -186,7 +201,7 @@ const server = http.createServer((request, response) => {
       response.writeHead(404).end();
       return;
     }
-    const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" }[path.extname(file)] || "application/octet-stream";
+    const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png" }[path.extname(file)] || "application/octet-stream";
     response.writeHead(200, { "Content-Type": type }).end(content);
   });
 });
@@ -230,8 +245,39 @@ const server = http.createServer((request, response) => {
         const heroLink = testPage.locator(".hero-home .button-secondary");
         assert.equal((await heroLink.innerText()).trim(), `${lengthHeroLabels[language]} →`, `${language}: length CTA`);
         assert.equal(await heroLink.evaluate((node) => new URL(node.href).pathname), `${prefix}/stick-length-calculator/`, `${language}: length CTA destination`);
+        const banner = testPage.locator(".home-training-banner .training-banner");
+        assert.equal(await banner.count(), 1, `${language}: one training banner`);
+        assert.ok(await banner.isVisible(), `${language}: training banner visible`);
+        assert.ok(await banner.locator(".club-banner-copy").innerText().then((text) => text.includes(trainingBannerCopy[language][0])), `${language}: localized training details`);
+        assert.ok(await banner.locator(".training-banner-cta").innerText().then((text) => text.includes(trainingBannerCopy[language][1])), `${language}: localized banner CTA`);
+        assert.equal(await banner.getAttribute("href"), "/assets/swedehockey-elite-2027.png");
+        assert.equal(await banner.getAttribute("target"), "_blank");
+        assert.equal(await banner.getAttribute("rel"), "noopener noreferrer");
+        assert.ok((await banner.locator(".club-banner-new-tab").textContent()).trim(), `${language}: new-tab notice`);
+        assert.ok(await banner.evaluate((node) => node.closest("section").previousElementSibling.matches(".hero-home")), `${language}: banner follows hero`);
+        for (const width of [320, 390, 1280]) {
+          await testPage.setViewportSize({ width, height: 900 });
+          const box = await banner.boundingBox();
+          assert.ok(Math.abs(box.width - (width === 1280 ? 802 : width - 36)) < 1, `${language} ${width}px: banner matches club banner width`);
+          assert.ok(box.x >= 0 && box.x + box.width <= width, `${language} ${width}px: banner fits viewport`);
+          assert.ok(await banner.evaluate((node) => node.scrollWidth <= node.clientWidth), `${language} ${width}px: banner content fits`);
+        }
+        await testPage.setViewportSize({ width: 1280, height: 720 });
       }
     }
+    const imageResponse = await page.request.get(`${origin}/assets/swedehockey-elite-2027.png`);
+    assert.equal(imageResponse.status(), 200, "original invitation is available");
+    assert.deepEqual(await imageResponse.body(), fs.readFileSync(path.join(__dirname, "assets", "swedehockey-elite-2027.png")), "served invitation is unchanged");
+    await page.goto(`${origin}/sv/`);
+    const [invitation] = await Promise.all([
+      page.waitForEvent("popup"),
+      page.locator(".training-banner").click()
+    ]);
+    await invitation.waitForLoadState();
+    assert.equal(new URL(invitation.url()).pathname, "/assets/swedehockey-elite-2027.png", "banner opens the original invitation");
+    await invitation.locator("img").waitFor();
+    assert.deepEqual(await invitation.locator("img").evaluate((image) => [image.naturalWidth, image.naturalHeight]), [744, 1053], "full original image is displayed");
+    await invitation.close();
     await page.mouse.move(0, 0);
     await page.goto(`${origin}/sv/`);
     const animatedLink = page.locator('.site-header nav a[href$="#calculators"]');
@@ -294,8 +340,18 @@ const server = http.createServer((request, response) => {
         assert.equal(await facts.locator("h3").innerText(), gabbeReviewFacts[language][0]);
         assert.deepEqual(await facts.locator("li").allTextContents(), [
           `1 × TRUE Project X GLITCHFlex 40 · ${gabbeReviewFacts[language][1]} · P92`,
-          `1 × TRUE HZRDUS SMOKEFlex 30 · ${gabbeReviewFacts[language][1]} · P92`
+          `1 × TRUE HZRDUS SMOKEFlex 30 · ${gabbeReviewFacts[language][1]} · P92`,
+          `1 × TRUE Catalyst NITROFlex 40 · ${gabbeReviewFacts[language][1]} · P92`,
+          `1 × TRUE Project X STORMFlex 30 · ${gabbeReviewFacts[language][1]} · P92`,
+          `1 × TRUE Project X STORMFlex 50 · ${gabbeReviewFacts[language][1]} · P92`
         ], `${language}: owned stick specifications`);
+        const comment = review.locator(".gabbe-review-comment");
+        assert.equal(await comment.locator("h3").innerText(), gabbeReviewComments[language]);
+        assert.equal(await comment.locator("p").count(), 3);
+        assert.match(await comment.locator("p").first().innerText(), /Nitro.*Storm/);
+        assert.equal(await comment.locator("a").count(), 1);
+        assert.equal(await comment.locator("a").evaluate((node) => new URL(node.href).pathname),
+          `${prefix}/flex-calculator/`, `${language}: comment calculator link`);
         const badge = review.locator(".gabbe-review-mark");
         const productBadge = testPage.locator(".gabbe-owned .gabbe-approved-link").first();
         assert.equal(await badge.getAttribute("aria-label"), await productBadge.getAttribute("aria-label"), `${language}: badge label`);
@@ -319,6 +375,12 @@ const server = http.createServer((request, response) => {
       "Min andra favorit är Smoke, och det är av samma anledning. Jag gillar den för att jag får bra puckkontroll och snabba skott med den också.",
       "Jag tror att det är för att båda är low kick-klubbor och att de passar mig och mitt sätt att spela."
     ]);
+    assert.deepEqual(await page.locator(".gabbe-review-comment p").allTextContents(), [
+      "Jag upplever att Nitro och Storm har lite mer avancerade flexprofiler, och Gabbe har inte riktigt blivit kompis med dem än.",
+      "Klubban med flex 50 var ett felköp från tiden innan jag hade fått kläm på vad flex innebär – och långt innan jag skapade flexkalkylatorn. Gör inte samma misstag – använd flexkalkylatorn!",
+      "Jag tror att det också handlar om att vi fortfarande lär oss hur de olika klubborna fungerar och vad som passar Gabbes sätt att spela."
+    ]);
+    assert.equal(await page.locator(".gabbe-review-comment a").innerText(), "flexkalkylatorn");
     for (const width of [320, 768, 1280]) {
       await page.setViewportSize({ width, height: 812 });
       const layout = await page.locator(".gabbe-review-card").evaluate((node) => {

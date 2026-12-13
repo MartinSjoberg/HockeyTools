@@ -1265,6 +1265,9 @@
     return result;
   };
   const shortGuideTranslations = {
+    "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": ["Spelare födda 2017 · Munkedal · våren 2027 · 21 timmar på is", "Spillere født i 2017 · Munkedal, Sverige · våren 2027 · 21 timer på is", "Spillere født i 2017 · Munkedal, Sverige · foråret 2027 · 21 timer på is", "Vuonna 2017 syntyneille pelaajille · Munkedal, Ruotsi · kevät 2027 · 21 tuntia jäällä", "Für Jahrgang 2017 · Munkedal, Schweden · Frühjahr 2027 · 21 Stunden auf dem Eis", "Joueurs nés en 2017 · Munkedal, Suède · printemps 2027 · 21 heures sur glace"],
+    "Click here": ["Klicka här", "Klikk her", "Klik her", "Klikkaa tästä", "Hier klicken", "Cliquez ici"],
+    "(opens in a new tab)": ["(öppnas i en ny flik)", "(åpnes i en ny fane)", "(åbner i en ny fane)", "(avautuu uuteen välilehteen)", "(öffnet sich in einem neuen Tab)", "(s’ouvre dans un nouvel onglet)"],
     "Height in centimetres": ["Längd i centimeter", "Høyde i centimeter", "Højde i centimeter", "Pituus senttimetreinä", "Körpergröße in Zentimetern", "Taille en centimètres"],
     "Final stick length in centimetres": ["Slutlig klubblängd i centimeter", "Endelig køllelengde i centimeter", "Endelig stavlængde i centimeter", "Mailan lopullinen pituus senttimetreinä", "Endgültige Schlägerlänge in Zentimetern", "Longueur finale de crosse en centimètres"],
     "Weight unit": ["Viktenhet", "Vektenhet", "Vægtenhed", "Painoyksikkö", "Gewichtseinheit", "Unité de poids"],
@@ -1569,6 +1572,9 @@
     "If you cannot load the stick for snapshots without excessive effort, try a softer flex. A well-loaded stick should bend easily under your hands.": ["Om du inte kan ladda klubban vid snabba skott utan stor ansträngning kan du prova en mjukare flex. Klubban ska gå att böja bekvämt under händerna.", "Hvis du ikke klarer å belaste køllen ved raske skudd uten stor anstrengelse, prøv en mykere flex. Køllen bør kunne bøyes komfortabelt under hendene.", "Hvis du ikke kan belaste staven ved hurtige skud uden stor anstrengelse, så prøv en blødere flex. Staven bør kunne bøjes behageligt under hænderne.", "Jos et saa mailaa taipumaan nopeissa laukauksissa ilman suurta ponnistelua, kokeile pehmeämpää flexiä. Mailan pitäisi taipua käsien alla mukavasti.", "Wenn du den Schläger bei schnellen Schüssen nur mit großer Anstrengung laden kannst, probiere einen weicheren Flex. Der Schaft sollte sich unter deinen Händen angenehm biegen lassen.", "Si vous ne pouvez pas charger la crosse pour un tir rapide sans effort excessif, essayez un flex plus souple. Le manche doit pouvoir se courber confortablement sous vos mains."]
   };
   const czechGuideTranslations = {
+    "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": "Pro hráče narozené v roce 2017 · Munkedal, Švédsko · jaro 2027 · 21 hodin na ledě",
+    "Click here": "Klikněte zde",
+    "(opens in a new tab)": "(otevře se na nové kartě)",
     "Four-step process for stick flex, stick length, skate sharpening and skate profiling": "Čtyři kroky: flex a délka hokejky, broušení a profilování bruslí",
     "Stick length check with skates on and the blade flat on the ice": "Kontrola délky hokejky v bruslích s čepelí položenou na ledě",
     "Three stick length checkpoints for control, stance and reach": "Tři hlediska při kontrole délky hokejky: ovládání, postoj a dosah",
