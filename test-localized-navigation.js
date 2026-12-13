@@ -5,6 +5,7 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 const { formatHockeyMeasurementsAsText, staticOptionLabels, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
+const { findEnglishTextLeaks } = require("./translation-validation.js");
 
 const root = path.join(__dirname, "site-output");
 const trainingBannerCopy = {
@@ -207,6 +208,12 @@ const server = http.createServer((request, response) => {
 });
 
 (async () => {
+  const swedishOnly = "Rekommendationer för spelare som vill utveckla sin teknik på isen.";
+  const englishCopy = "This English sentence should be translated for every supported language.";
+  const englishHtml = `<section data-swedish-content hidden><div><p>${swedishOnly}</p></div></section><section data-czech-content hidden><p>${swedishOnly}</p></section><p hidden>${englishCopy}</p>`;
+  assert.deepEqual(findEnglishTextLeaks(englishHtml, `<p>${swedishOnly}</p>`), [], "language-specific blocks are not English reference text");
+  assert.deepEqual(findEnglishTextLeaks(englishHtml, `<section data-swedish-content><p>${englishCopy}</p></section>`), [englishCopy], "English leaks in localized blocks remain detectable");
+  assert.deepEqual(findEnglishTextLeaks(englishHtml, `<p hidden>${englishCopy}</p>`), [englishCopy], "initially hidden interactive text remains checked");
   const czechQuestion = "Does cutting my stick change the flex?";
   const czechAnswer = "Yes. Every inch you cut makes the stick feel noticeably stiffer. Finalize your length before choosing a flex.";
   assert.equal(translateText(czechQuestion, "cs", "flex"), "Změní zkrácení hokejky její flex?");

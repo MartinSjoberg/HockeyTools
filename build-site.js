@@ -595,7 +595,8 @@ function addEditorialNote(html, page, language) {
     const updatedReview = [
       `<p>${review(page.key === "skate-sharpening-guide" ? "Information and sources last reviewed 11 December 2026." : "Information and sources last reviewed 15 October 2026.")}</p>`,
       `<p>${review(page.key === "skate-sharpening-guide" ? "Reference links last checked 11 December 2026. No independent professional review has been completed." : "Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p>`,
-      `<p>${review(sourceScope)}</p>`
+      `<p>${review(sourceScope)}</p>`,
+      ...(stickPages.has(page.key) ? [`<p>${review("Calculator recommendations and house ranges are Hockey Tools rules of thumb. Linked manufacturer guidance or research provides context; it does not validate our formulas or every chart value.")}</p>`] : [])
     ].join("");
     const updatedSection = section
       .replace(legacyReview, updatedReview)
@@ -611,7 +612,7 @@ function addEditorialNote(html, page, language) {
   let note = "";
 
   if (stickPages.has(page.key)) {
-    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values.")}</p><ul><li><a href="https://www.usahockey.com/news_article/show/971864" rel="noopener noreferrer" target="_blank">${review("USA Hockey: Tips for buying equipment as an adult")}</a></li></ul></section>`;
+    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values.")}</p><p>${review("Calculator recommendations and house ranges are Hockey Tools rules of thumb. Linked manufacturer guidance or research provides context; it does not validate our formulas or every chart value.")}</p><ul><li><a href="https://www.usahockey.com/news_article/show/971864" rel="noopener noreferrer" target="_blank">${review("USA Hockey: Tips for buying equipment as an adult")}</a></li></ul></section>`;
   } else if (skatePages.has(page.key)) {
     note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.")}</p><ul><li><a href="https://www.betterhockey.com/blogs/hockey-training/hockey-skate-sharpening-guide" rel="noopener noreferrer" target="_blank">${review("Better Hockey: Hockey Skate Sharpening and Profiling Explained")}</a></li></ul></section>`;
   } else if (page.key === "skate-profiling") {

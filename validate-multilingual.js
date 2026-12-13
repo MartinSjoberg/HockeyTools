@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { primaryNavigationSlugs, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
+const { findEnglishTextLeaks } = require("./translation-validation.js");
 
 const root = __dirname;
 const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"];
@@ -33,6 +34,11 @@ const validateRetailerBanners = (html, page) => {
   }
   return banners;
 };
+
+const getFaqStructure = (html) => [...html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/gi)].map(([, details]) => ({
+  question: details.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "",
+  answer: details.replace(/<summary\b[^>]*>[\s\S]*?<\/summary>/i, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+}));
 
 for (const page of contentPages) {
   for (const language of supportedLanguages) {
@@ -272,6 +278,53 @@ if (fs.existsSync(buildRoot)) {
     const localizedHeading = translateText("Make informed choices about hockey equipment.", language, "home");
     if (!html.includes(`<h1>${localizedHeading}</h1>`)) {
       errors.push(`site-output/${language}/index.html: home heading is not statically localized`);
+    }
+  }
+
+  const pageIdentities = [
+    ...sourcePages.map((file) => ({
+      slug: path.relative(root, path.dirname(file)).replace(/\\/g, "/") === "."
+        ? ""
+        : path.relative(root, path.dirname(file)).replace(/\\/g, "/"),
+      label: relativePage(file)
+    })),
+    ...contentPages.map((page) => ({ slug: page.slug, label: page.slug }))
+  ];
+  for (const page of pageIdentities) {
+    const englishSlug = page.slug;
+    const englishFile = path.join(buildRoot, englishSlug, "index.html");
+    if (!fs.existsSync(englishFile)) continue;
+    const englishHtml = fs.readFileSync(englishFile, "utf8");
+    const englishFaq = getFaqStructure(englishHtml);
+
+    for (const [index, item] of englishFaq.entries()) {
+      if (!item.question || !item.answer) {
+        errors.push(`${page.label}: English FAQ item ${index + 1} is missing a question or answer`);
+      }
+    }
+
+    for (const language of supportedLanguages.filter((code) => code !== "en")) {
+      const localizedSlug = page.slug === "klubbor" ? translations[language].sticksSlug : page.slug;
+      const localizedFile = path.join(buildRoot, language, localizedSlug, "index.html");
+      if (!fs.existsSync(localizedFile)) continue;
+      const localizedHtml = fs.readFileSync(localizedFile, "utf8");
+      const localizedFaq = getFaqStructure(localizedHtml);
+      if (localizedFaq.length !== englishFaq.length) {
+        errors.push(`${language}/${page.label}: FAQ count differs from English (${localizedFaq.length} vs ${englishFaq.length})`);
+      }
+      for (const [index, item] of localizedFaq.entries()) {
+        if (!item.question || !item.answer) {
+          errors.push(`${language}/${page.label}: FAQ item ${index + 1} is missing a question or answer`);
+        }
+      }
+
+      const leaks = findEnglishTextLeaks(englishHtml, localizedHtml);
+      for (const leak of leaks.slice(0, 3)) {
+        errors.push(`${language}/${page.label}: possible untranslated English text: "${leak.slice(0, 120)}${leak.length > 120 ? "…" : ""}"`);
+      }
+      if (leaks.length > 3) {
+        errors.push(`${language}/${page.label}: ${leaks.length - 3} additional possible untranslated English text nodes`);
+      }
     }
   }
 
