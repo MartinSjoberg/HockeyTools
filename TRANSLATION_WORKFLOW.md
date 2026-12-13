@@ -37,7 +37,7 @@ The header and footer use the same primary navigation labels and routes, defined
 
 Older brand guides and the hollow, stick-sizing, stick-length, cutting and weight-based flex guides use exact text-node translations in `shortGuideTranslations` in `assets/app.js`, ordered Swedish, Norwegian, Danish, Finnish, German and French; Czech uses `czechGuideTranslations`. Inline markup can split a sentence into separate nodes; translate each part and check the rendered result. Fully translated guides are marked to prevent runtime retranslation. Keep localized SVG diagrams and their alternative text synchronized with the English diagrams.
 
-Weight measurements display kilograms first, with pounds in parentheses. The shared measurement formatter handles both source units and existing pairs; calculator formulas continue to use their original units internally.
+Measurements display metric units first, with imperial equivalents in parentheses. The shared formatter handles source measurements and existing pairs; calculator formulas retain their original precision and units internally.
 
 The profiling page's `profileText` table is shared by the browser and the static builder. Keep its values valid JSON strings and the `const profileText = { ... };` declaration immediately before `const applyProfileText`; the builder parses that layout without evaluating JavaScript and fails if it cannot find a language. Profiling locale blocks remain separate.
 

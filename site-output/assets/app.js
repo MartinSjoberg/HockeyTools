@@ -28,29 +28,29 @@
   };
   const formatHollowMetric = (value, code) => {
     const metric = hollowMillimeters[value] ?? measurementValue(value) * hockeyConversions.millimetersPerInch;
-    return `${metricNumber(metric, 0, code, true)} mm`;
+    return `${metricNumber(metric, 1, code)} mm`;
   };
   const formatInchRangeMetric = (imperial, code) => {
     const values = imperial.match(new RegExp(inchNumber, "g")) || [];
     const millimeters = values.every((value) => measurementValue(value) <= 1);
-    const converted = values.map((value) => {
+    const converted = imperial.replace(new RegExp(inchNumber, "g"), (value) => {
       const inches = measurementValue(value);
       return millimeters
-        ? metricNumber(inches * hockeyConversions.millimetersPerInch, 0, code, true)
+        ? metricNumber(inches * hockeyConversions.millimetersPerInch, 1, code)
         : metricNumber(inches * hockeyConversions.centimetersPerInch, 1, code);
-    });
-    const separator = /[–−-]/.test(imperial) ? "–" : ", ";
-    return `${converted.join(separator)} ${millimeters ? "mm" : "cm"}`;
+    }).replace(new RegExp(String.raw`\s*${inchUnit}$`, "i"), "").trim();
+    return `${converted} ${millimeters ? "mm" : "cm"}`;
   };
   const formatFootMetric = (imperial, code) => {
-    const values = imperial.match(/\d+(?:[.,]\d+)?/g) || [];
-    const converted = values.map((value) => metricNumber(measurementValue(value) * hockeyConversions.metersPerFoot, 2, code, true));
-    const separator = /[–−-]/.test(imperial) ? "–" : ", ";
-    return `${converted.join(separator)} m`;
+    let converted = imperial.replace(/\d+(?:[.,]\d+)?/g, (value) =>
+      metricNumber(measurementValue(value) * hockeyConversions.metersPerFoot, 2, code, true))
+      .replace(/\s*(?:ft|feet|foot|stop(?:a|y)?)$/i, "").replace(/(?<=\d)-(?=\d)/g, "–").trim();
+    if (metricNumber(1.1, 1, code).includes(",")) converted = converted.replace(/,\s+/g, "; ");
+    return `${converted} m`;
   };
   const replaceMeasurements = (text, pattern, getMetric) => text.replace(pattern, (match, ...args) => {
     const groups = args[args.length - 1];
-    return `${groups.imperial}${measurementMarker}${getMetric(groups.imperial)}${measurementMarker}`;
+    return `${getMetric(groups.imperial)}${measurementMarker}${groups.imperial}${measurementMarker}`;
   });
   const weightValues = String.raw`\d+(?:[.,]\d+)?(?:\s*(?:[–−/-]|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo)\s*\d+(?:[.,]\d+)?)*\+?`;
   const weightPattern = new RegExp(
@@ -71,12 +71,12 @@
   });
   const formatHockeyMeasurements = (text, code, page) => {
     const suffix = String.raw`(?<existing>${metricSuffix})`;
-    const footRange = new RegExp(
-      String.raw`(?<imperial>\d+(?:\s*[-–]\s*\d+)+\s*(?:ft|feet|foot|stop(?:a|y)?)\b)(?!\uE000)${suffix}`,
+    const metricFirst = new RegExp(
+      String.raw`(?<metric>(?<![\w/])[+−±-]?\d+(?:[.,]\d+)?(?:\s*[–−-]\s*\d+(?:[.,]\d+)?)?\s*(?:mm|cm|m))\s*\(\s*(?<imperial>(?=[^()]*\d)(?=[^()]*(?:${inchUnit}(?![\p{L}])|(?:ft|feet|foot|stop(?:a|y)?)\b|['′’]))[^()]+?)\s*\)`,
       "gi"
     );
-    const footList = new RegExp(
-      String.raw`(?<imperial>\d+(?:\s*,\s*\d+)*(?:\s*(?:and|og|et|und|a)\s*\d+)?\s*(?:ft|feet|foot|stop(?:a|y)?)\b)(?!\uE000)${suffix}`,
+    const footSeries = new RegExp(
+      String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?(?:\s*(?:[-–/,]|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo|à|bis)\s*\d+(?:[.,]\d+)?)+\s*(?:ft|feet|foot|stop(?:a|y)?)\b)(?!\uE000)${suffix}`,
       "gi"
     );
     const footInch = new RegExp(
@@ -88,37 +88,56 @@
       "gi"
     );
     const inchRange = new RegExp(
-      String.raw`(?<imperial>(?<![\w/])${inchNumber}(?:\s*[–−-]\s*${inchNumber})+\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
+      String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}(?:\s*[–−-]\s*${inchNumber})+\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
+      "gi"
+    );
+    const inchList = new RegExp(
+      String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}(?:\s*(?:,|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo)\s*${inchNumber})+\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
       "gi"
     );
     const inches = new RegExp(
-      String.raw`(?<imperial>(?<![\w/])${inchNumber}\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
+      String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
       "gi"
     );
 
     let formatted = formatWeightMeasurements(text, code);
-    formatted = replaceMeasurements(formatted, footRange, (value) => formatFootMetric(value, code));
-    formatted = replaceMeasurements(formatted, footList, (value) => formatFootMetric(value, code));
-    formatted = replaceMeasurements(formatted, footInch, (value) => {
+    const applyUnmarked = (transform) => {
+      formatted = formatted.split(measurementMarker).map((part, index) => index % 2 ? part : transform(part)).join(measurementMarker);
+    };
+    applyUnmarked((part) => part.replace(metricFirst, (_match, ...args) => {
+      const { metric, imperial } = args[args.length - 1];
+      return `${metric}${measurementMarker}${imperial.trim()}${measurementMarker}`;
+    }));
+    applyUnmarked((part) => replaceMeasurements(part, footSeries, (value) => formatFootMetric(value, code)));
+    applyUnmarked((part) => replaceMeasurements(part, footInch, (value) => {
       const [, feetValue, inchesValue] = value.match(/(\d+)\s*['′’]\s*(\d+(?:[.,]\d+)?)/) || [];
       return `${metricNumber((Number(feetValue) * 12 + Number(inchesValue.replace(",", "."))) * hockeyConversions.centimetersPerInch, 1, code, true)} cm`;
-    });
-    formatted = replaceMeasurements(formatted, feet, (value) => formatFootMetric(value, code));
-    formatted = replaceMeasurements(formatted, inchRange, (value) => formatInchRangeMetric(value, code));
-    formatted = replaceMeasurements(formatted, inches, (value) => {
+    }));
+    applyUnmarked((part) => replaceMeasurements(part, feet, (value) => formatFootMetric(value, code)));
+    applyUnmarked((part) => replaceMeasurements(part, inchRange, (value) => formatInchRangeMetric(value, code)));
+    applyUnmarked((part) => replaceMeasurements(part, inchList, (value) => formatInchRangeMetric(value, code)));
+    applyUnmarked((part) => replaceMeasurements(part, inches, (value) => {
       const measurement = value.match(new RegExp(inchNumber))[0];
-      return measurement.includes("/") || measurementValue(measurement) <= 1
+      const sign = value.match(/^[+−±-]/)?.[0] || "";
+      return sign + (measurement.includes("/") || measurementValue(measurement) <= 1
         ? formatHollowMetric(measurement, code)
-        : `${metricNumber(measurementValue(measurement) * hockeyConversions.centimetersPerInch, 1, code)} cm`;
-    });
+        : `${metricNumber(measurementValue(measurement) * hockeyConversions.centimetersPerInch, 1, code)} cm`);
+    }));
 
     if (page === "sharpening") {
-      const unmarkedHollows = new RegExp(
-        String.raw`(?<imperial>(?<![\w/])(?:1\/8|3\/8|7\/16|1\/2|9\/16|5\/8|11\/16|3\/4|7\/8)(?![\d/]))(?!\uE000)(?!\s*[–−-]\s*\d+\/\d+)(?!\s*(?:${inchUnit}))(?!\s*["″])${suffix}`,
+      const unmarkedRange = new RegExp(
+        String.raw`(?<imperial>(?<![\w/])(?:1\/8|3\/8|7\/16|1\/2|9\/16|5\/8|11\/16|3\/4|7\/8)\s*[–−-]\s*(?:1\/8|3\/8|7\/16|1\/2|9\/16|5\/8|11\/16|3\/4|7\/8))(?![\d/])(?!\s*(?:${inchUnit}))${suffix}`,
         "gi"
       );
-      formatted = replaceMeasurements(formatted, unmarkedHollows, (value) => formatHollowMetric(value.trim(), code))
-        .replace(/(?<imperial>[\d/]+)\uE000/g, '$1"\uE000');
+      const unmarkedHollows = new RegExp(
+        String.raw`(?<imperial>(?<![\w/"″])[+−±-]?(?:1\/8|3\/8|7\/16|1\/2|9\/16|5\/8|11\/16|3\/4|7\/8)(?![\d/]))(?!\uE000)(?!\s*[–−-]\s*\d+\/\d+)(?!\s*(?:${inchUnit}))(?!\s*["″])${suffix}`,
+        "gi"
+      );
+      applyUnmarked((part) => replaceMeasurements(part, unmarkedRange, (value) => formatInchRangeMetric(value, code))
+        .replace(new RegExp(`${measurementMarker}([^${measurementMarker}]+)${measurementMarker}`, "g"), `${measurementMarker}$1"${measurementMarker}`));
+      applyUnmarked((part) => replaceMeasurements(part, unmarkedHollows, (value) =>
+        `${value.match(/^[+−±-]/)?.[0] || ""}${formatHollowMetric(value.match(new RegExp(inchNumber))[0], code)}`)
+        .replace(new RegExp(`${measurementMarker}([^${measurementMarker}]+)${measurementMarker}`, "g"), `${measurementMarker}$1"${measurementMarker}`));
     }
 
     return formatted;
@@ -4494,7 +4513,7 @@
     const code = activeLanguage();
     if (hollowConceptImage) {
       const suffix = code === "en" ? "" : `-${code}`;
-      hollowConceptImage.src = `../assets/skate-hollow-5-8-inch-vs-1-2-inch${suffix}.svg`;
+      hollowConceptImage.src = `../assets/skate-hollow-5-8-inch-vs-1-2-inch${suffix}.svg?v=2`;
       hollowConceptImage.alt = hollowAltText[code] || hollowAltText.en;
       hollowConceptImage.title = hollowTitleText[code] || hollowTitleText.en;
     }
@@ -4561,7 +4580,7 @@
         alternative: "Použijte pouze tělesnou hmotnost v librách ÷ 2 a zaokrouhlete na nejbližší násobek 5. Věk, výška, dovednosti, herní styl a délka po zkrácení se nezohlední, výchozí hodnota se proto může lišit."
       },
       length: {
-        formula: "Výška v palcích = výška v cm ÷ 2,54. Odečtěte 8 palců pro děti, 9 pro juniory nebo 10 pro seniory; bez bruslí odečtěte 1,5 palce; pro obránce přičtěte 2 palce nebo pro brankáře / hráče v poli odečtěte 1 palec. Zaokrouhlete na nejbližší palec, minimálně 30 palců. Převeďte na cm; zobrazené rozmezí je ±2 palce.",
+        formula: "Výška v palcích = výška v cm ÷ 2,54. Odečtěte 8 palců pro děti, 9 palců pro juniory nebo 10 palců pro seniory; bez bruslí odečtěte 1,5 palce; pro obránce přičtěte 2 palce nebo pro brankáře / hráče v poli odečtěte 1 palec. Zaokrouhlete na nejbližší palec, minimálně 30 palců. Převeďte na cm; zobrazené rozmezí je ±2 palce.",
         row: { conversion: "Převod výšky (cm ÷ 2,54)", age: "Odpočet podle věkové kategorie", footwear: "Úprava bez bruslí", position: "Úprava podle postu", subtotal: "Délka před zaokrouhlením", final: "Zaokrouhlení na nejbližší palec; minimum 30 palců", centimeters: "Převod doporučení na cm", band: "Zobrazené testovací rozmezí ±2 palce" },
         uncertainty: "Věkové odpočty, úpravy podle obutí a postu, zaokrouhlení na palce a rozmezí ±2 palce jsou pevná orientační pravidla výběru, nikoli ověřený univerzální standard. Rozmezí není statistický interval spolehlivosti.",
         sensitivity: "Každý 1 cm výšky přidává přibližně 0,394 palce před zaokrouhlením. Zobrazená délka se změní až při překročení hranice zaokrouhlení; volba věku, obutí a postu způsobuje pevné skokové změny.",
@@ -4623,7 +4642,7 @@
         alternative: "Använd enbart kroppsvikt i pund ÷ 2 och avrunda till närmaste 5. Ålder, längd, färdighet, spelstil och kapning bortses då från, så startvärdet kan bli ett annat."
       },
       length: {
-        formula: "Längd i tum = längd i cm ÷ 2,54. Dra av 8 tum för ungdom, 9 för junior eller 10 för senior; dra av 1,5 tum utan skridskor; lägg till 2 tum för back eller dra av 1 tum för målvakt/utespelare. Avrunda till närmaste tum, minst 30 tum. Omvandla till cm; visat intervall är ±2 tum.",
+        formula: "Längd i tum = längd i cm ÷ 2,54. Dra av 8 tum för ungdom, 9 tum för junior eller 10 tum för senior; dra av 1,5 tum utan skridskor; lägg till 2 tum för back eller dra av 1 tum för målvakt/utespelare. Avrunda till närmaste tum, minst 30 tum. Omvandla till cm; visat intervall är ±2 tum.",
         row: { conversion: "Längdomräkning (cm ÷ 2,54)", age: "Åldersgruppens avdrag", footwear: "Justering utan skridskor", position: "Positionsjustering", subtotal: "Längd före avrundning", final: "Avrunda till närmaste tum; minst 30 tum", centimeters: "Omräkning av rekommendationen till cm", band: "Visat testintervall: ±2 tum" },
         uncertainty: "Åldersavdrag, justeringar för skor/position, avrundning till tum och intervallet ±2 tum är fasta utprovningsregler, inte en allmängiltig standard. Intervallet är inte statistiskt.",
         sensitivity: "Varje cm längd ändrar det oavrundade resultatet med cirka 0,394 tum. Det visade måttet ändras först när en avrundningsgräns passeras; ålder, skridskor och position ger fasta steg.",
@@ -4654,7 +4673,7 @@
         alternative: "Bruk bare kroppsvekt i pund ÷ 2, avrundet til nærmeste 5. Alder, høyde, ferdighet, spillestil og kapping ignoreres, så startverdien kan bli annerledes."
       },
       length: {
-        formula: "Høyde i tommer = høyde i cm ÷ 2,54. Trekk fra 8 tommer for ungdom, 9 for junior eller 10 for senior; trekk fra 1,5 tommer uten skøyter; legg til 2 tommer for back eller trekk fra 1 tomme for målvakt/utespiller. Avrund til nærmeste tomme, minst 30 tommer. Konverter til cm; vist intervall er ±2 tommer.",
+        formula: "Høyde i tommer = høyde i cm ÷ 2,54. Trekk fra 8 tommer for ungdom, 9 tommer for junior eller 10 tommer for senior; trekk fra 1,5 tommer uten skøyter; legg til 2 tommer for back eller trekk fra 1 tomme for målvakt/utespiller. Avrund til nærmeste tomme, minst 30 tommer. Konverter til cm; vist intervall er ±2 tommer.",
         row: { conversion: "Høydeomregning (cm ÷ 2,54)", age: "Fratrekk for aldersgruppe", footwear: "Justering uten skøyter", position: "Posisjonsjustering", subtotal: "Lengde før avrunding", final: "Avrund til nærmeste tomme; minst 30 tommer", centimeters: "Anbefalingen omregnet til cm", band: "Vist testområde: ±2 tommer" },
         uncertainty: "Aldersfratrekk, justeringer for fottøy/posisjon, avrunding til tommer og intervallet ±2 tommer er faste tilpasningsregler, ikke en validert universell standard. Intervallet er ikke statistisk.",
         sensitivity: "Hver cm høyde endrer den uavrundede lengden med omtrent 0,394 tommer. Den viste lengden endres først når en avrundingsgrense passeres; alder, skøyter og posisjon gir faste sprang.",
@@ -4685,7 +4704,7 @@
         alternative: "Brug kun kropsvægt i pund ÷ 2, afrundet til nærmeste 5. Alder, højde, færdighed, spillestil og afkortning ignoreres, så startværdien kan blive anderledes."
       },
       length: {
-        formula: "Højde i tommer = højde i cm ÷ 2,54. Træk 8 tommer fra for ungdom, 9 for junior eller 10 for senior; træk 1,5 tomme fra uden skøjter; læg 2 tommer til for forsvarer eller træk 1 tomme fra for målmand/markspiller. Afrund til nærmeste tomme, mindst 30 tommer. Omregn til cm; vist interval er ±2 tommer.",
+        formula: "Højde i tommer = højde i cm ÷ 2,54. Træk 8 tommer fra for ungdom, 9 tommer for junior eller 10 tommer for senior; træk 1,5 tomme fra uden skøjter; læg 2 tommer til for forsvarer eller træk 1 tomme fra for målmand/markspiller. Afrund til nærmeste tomme, mindst 30 tommer. Omregn til cm; vist interval er ±2 tommer.",
         row: { conversion: "Højdeomregning (cm ÷ 2,54)", age: "Fradrag for aldersgruppe", footwear: "Justering uden skøjter", position: "Positionsjustering", subtotal: "Længde før afrunding", final: "Afrund til nærmeste tomme; mindst 30 tommer", centimeters: "Anbefalingen omregnet til cm", band: "Vist testinterval: ±2 tommer" },
         uncertainty: "Aldersfradrag, justeringer for fodtøj/position, afrunding til tommer og intervallet ±2 tommer er faste tilpasningsregler, ikke en valideret universel standard. Intervallet er ikke statistisk.",
         sensitivity: "Hver cm højde ændrer den uafrundede længde med cirka 0,394 tomme. Den viste længde ændres først, når en afrundingsgrænse krydses; alder, skøjter og position giver faste spring.",
@@ -4716,7 +4735,7 @@
         alternative: "Käytä vain painoa paunoina ÷ 2 ja pyöristä lähimpään 5:een. Ikä, pituus, taitotaso, pelityyli ja lyhennys jätetään huomiotta, joten lähtöarvo voi poiketa."
       },
       length: {
-        formula: "Pituus tuumina = pituus senttimetreinä ÷ 2,54. Vähennä nuorilla 8 tuumaa, junioreilla 9 tai senioreilla 10; vähennä ilman luistimia 1,5 tuumaa; lisää puolustajille 2 tuumaa tai vähennä maalivahdeilta/kenttäpelaajilta 1 tuuma. Pyöristä lähimpään tuumaan, vähintään 30 tuumaa. Muunna senttimetreiksi; näytetty väli on ±2 tuumaa.",
+        formula: "Pituus tuumina = pituus senttimetreinä ÷ 2,54. Vähennä nuorilla 8 tuumaa, junioreilla 9 tuumaa tai senioreilla 10 tuumaa; vähennä ilman luistimia 1,5 tuumaa; lisää puolustajille 2 tuumaa tai vähennä maalivahdeilta/kenttäpelaajilta 1 tuuma. Pyöristä lähimpään tuumaan, vähintään 30 tuumaa. Muunna senttimetreiksi; näytetty väli on ±2 tuumaa.",
         row: { conversion: "Pituuden muunnos (cm ÷ 2,54)", age: "Ikäryhmän vähennys", footwear: "Luistimeton säätö", position: "Pelipaikan säätö", subtotal: "Pituus ennen pyöristystä", final: "Pyöristys lähimpään tuumaan; vähintään 30 tuumaa", centimeters: "Suosituksen muunnos senttimetreiksi", band: "Näytetty ±2 tuuman testiväli" },
         uncertainty: "Ikävähennykset, jalkine-/pelipaikkasäädöt, tuumapyöristys ja ±2 tuuman väli ovat kiinteitä sovitusnyrkkisääntöjä, eivät validoitu yleisstandardi. Väli ei ole tilastollinen luottamusväli.",
         sensitivity: "Jokainen senttimetri muuttaa pyöristämätöntä pituutta noin 0,394 tuumaa. Näytetty pituus muuttuu vasta pyöristysrajan ylittyessä; ikä, luistimet ja pelipaikka aiheuttavat kiinteitä hyppyjä.",
@@ -4778,7 +4797,7 @@
         alternative: "Utiliser uniquement le poids en livres ÷ 2, arrondi au multiple de 5 le plus proche. L’âge, la taille, le niveau, le style et la coupe sont ignorés ; le résultat peut donc différer."
       },
       length: {
-        formula: "Taille en pouces = taille en cm ÷ 2,54. Soustraire 8 pouces pour les jeunes, 9 pour les juniors ou 10 pour les seniors ; soustraire 1,5 pouce sans patins ; ajouter 2 pouces pour un défenseur ou soustraire 1 pouce pour un gardien/joueur de champ. Arrondir au pouce le plus proche, minimum 30 pouces. Convertir en cm ; la plage affichée est de ±2 pouces.",
+        formula: "Taille en pouces = taille en cm ÷ 2,54. Soustraire 8 pouces pour les jeunes, 9 pouces pour les juniors ou 10 pouces pour les seniors ; soustraire 1,5 pouce sans patins ; ajouter 2 pouces pour un défenseur ou soustraire 1 pouce pour un gardien/joueur de champ. Arrondir au pouce le plus proche, minimum 30 pouces. Convertir en cm ; la plage affichée est de ±2 pouces.",
         row: { conversion: "Conversion de la taille (cm ÷ 2,54)", age: "Correction liée à l’âge", footwear: "Correction sans patins", position: "Correction de position", subtotal: "Longueur avant arrondi", final: "Arrondi au pouce le plus proche ; minimum 30 pouces", centimeters: "Conversion de la recommandation en cm", band: "Plage d’essai affichée : ±2 pouces" },
         uncertainty: "Les corrections d’âge, de chaussures/position, l’arrondi au pouce et la plage ±2 pouces sont des heuristiques fixes, pas une norme universelle validée. La plage n’est pas statistique.",
         sensitivity: "Chaque cm de taille modifie la longueur non arrondie d’environ 0,394 pouce. La valeur affichée ne change qu’au franchissement d’un seuil d’arrondi ; l’âge, les patins et la position créent des sauts fixes.",
@@ -4850,6 +4869,8 @@
     return value === 0 ? `0 ${localizedUnit}` : `${value > 0 ? "+" : "−"}${calculationNumber(Math.abs(value), code)} ${localizedUnit}`;
   };
   const signedTerm = (value, unit, code) => `${value < 0 ? "−" : "+"}${calculationNumber(Math.abs(value), code)} ${calculationUnit(unit, value, code)}`;
+  const signedCentimeterTerm = (inches, code) =>
+    `${inches < 0 ? "−" : "+"}${metricNumber(Math.abs(inches) * hockeyConversions.centimetersPerInch, 2, code)} cm`;
   const renderCalculationReport = (kind, report) => {
     const code = currentLanguage();
     const languageCopy = calculationCopy[code] || calculationCopy.en;
@@ -4872,8 +4893,11 @@
     const list = document.createElement("ol");
     report.steps.forEach(({ key, value }) => {
       const item = document.createElement("li");
-      item.textContent = `${copy.row[key]}: ${typeof value === "function" ? value(code) : value}`;
-      if ((kind === "length" && key === "subtotal") || (kind === "flex" && key === "base")) item.dataset.noMeasurementFormat = "";
+      const noMeasurementFormat = (kind === "length" && ["subtotal", "final", "centimeters"].includes(key)) ||
+        (kind === "flex" && key === "base") || (kind === "sharpening" && key === "final");
+      const label = noMeasurementFormat ? formatHockeyMeasurementsAsText(copy.row[key], code, document.body.dataset.page) : copy.row[key];
+      item.textContent = `${label}: ${typeof value === "function" ? value(code) : value}`;
+      if (noMeasurementFormat) item.dataset.noMeasurementFormat = "";
       list.append(item);
     });
     root.append(list);
@@ -4938,7 +4962,7 @@
           { key: "style", value: (code) => signedValue(styleAdjustment, "flexPoints", code) },
           { key: "age", value: (code) => signedValue(ageAdjustment, "flexPoints", code) },
           { key: "skill", value: (code) => signedValue(skillAdjustment, "flexPoints", code) },
-          { key: "height", value: (code) => `${calculationNumber(Number($("flex-height-cm").value), code)} cm ÷ ${calculationNumber(2.54, code)} = ${calculationNumber(height, code)} ${calculationUnit("inch", height, code)}; ${signedValue(heightAdjustment, "flexPoints", code)}` },
+          { key: "height", value: (code) => `${calculationNumber(Number($("flex-height-cm").value), code)} cm (${calculationNumber(height, code)} ${calculationUnit("inch", height, code)}); ${signedValue(heightAdjustment, "flexPoints", code)}` },
           { key: "length", value: (code) => finalLengthCm >= 90 && finalLengthCm <= 230 ? `round((152 − ${calculationNumber(finalLengthCm, code)}) ÷ ${calculationNumber(2.54, code)} × 3) = ${signedValue(lengthAdjustment, "flexPoints", code)}` : `${signedValue(0, "flexPoints", code)} (${calculationCopy[code].noLengthAdjustment})` },
           { key: "subtotal", value: (code) => `${calculationNumber(baseFlex, code)} ${signedTerm(styleAdjustment, "flex", code)} ${signedTerm(ageAdjustment, "flex", code)} ${signedTerm(skillAdjustment, "flex", code)} ${signedTerm(heightAdjustment, "flex", code)} ${signedTerm(lengthAdjustment, "flex", code)} = ${calculationNumber(adjustedFlex, code)}` },
           { key: "final", value: (code) => `max(5${calculationArgumentSeparator(code)}round(${calculationNumber(adjustedFlex, code)} ÷ 5) × 5) = ${calculationNumber(flex, code)}; ${calculationNumber(Math.max(5, flex - 5), code)}–${calculationNumber(flex + 5, code)}` },
@@ -5016,13 +5040,13 @@
           { key: "position", getValue: () => calculationOption("length-position") }
         ],
         steps: [
-          { key: "conversion", value: (code) => `${calculationNumber(Number($("height-cm").value), code)} cm ÷ ${calculationNumber(2.54, code)} = ${calculationNumber(height, code)} ${calculationUnit("inch", height, code)}` },
+          { key: "conversion", value: (code) => `${calculationNumber(Number($("height-cm").value), code)} cm (${calculationNumber(height, code)} ${calculationUnit("inch", height, code)})` },
           { key: "age", value: (code) => `−${ageOffset} ${calculationUnit("inch", ageOffset, code)} (${calculationOption("length-age", code)})` },
           { key: "footwear", value: (code) => signedValue(footwearAdjustment, "inch", code) },
           { key: "position", value: (code) => signedValue(positionAdjustment, "inch", code) },
-          { key: "subtotal", value: (code) => `${calculationNumber(height, code)} ${signedTerm(-ageOffset, "inch", code)} ${signedTerm(footwearAdjustment, "inch", code)} ${signedTerm(positionAdjustment, "inch", code)} = ${calculationNumber(lengthBeforeRounding, code)} ${calculationUnit("inch", lengthBeforeRounding, code)}` },
-          { key: "final", value: (code) => `max(30${calculationArgumentSeparator(code)}round(${calculationNumber(lengthBeforeRounding, code)})) = ${calculationNumber(recommended, code)} ${calculationUnit("inch", recommended, code)}` },
-          { key: "centimeters", value: (code) => `round(${recommended} × ${calculationNumber(2.54, code)}) = ${calculationNumber(recommendedCm, code)} cm` },
+          { key: "subtotal", value: (code) => `${calculationNumber(Number($("height-cm").value), code)} cm ${signedCentimeterTerm(-ageOffset, code)} ${signedCentimeterTerm(footwearAdjustment, code)} ${signedCentimeterTerm(positionAdjustment, code)} = ${metricNumber(lengthBeforeRounding * hockeyConversions.centimetersPerInch, 2, code)} cm (${calculationNumber(height, code)} ${signedTerm(-ageOffset, "inch", code)} ${signedTerm(footwearAdjustment, "inch", code)} ${signedTerm(positionAdjustment, "inch", code)} = ${calculationNumber(lengthBeforeRounding, code)} ${calculationUnit("inch", lengthBeforeRounding, code)})` },
+          { key: "final", value: (code) => `${metricNumber(recommended * hockeyConversions.centimetersPerInch, 2, code)} cm (max(30${calculationArgumentSeparator(code)}round(${calculationNumber(lengthBeforeRounding, code)})) = ${calculationNumber(recommended, code)} ${calculationUnit("inch", recommended, code)})` },
+          { key: "centimeters", value: (code) => `${calculationNumber(recommendedCm, code)} cm (${calculationNumber(recommended, code)} ${calculationUnit("inch", recommended, code)} = ${metricNumber(recommended * hockeyConversions.centimetersPerInch, 2, code)} cm)` },
           { key: "band", value: (code) => `${calculationNumber(rangeMinCm, code)}–${calculationNumber(rangeMaxCm, code)} cm` }
         ]
       };
@@ -5092,7 +5116,7 @@
           { key: "ice", value: (code) => signedValue(iceAdjustment, "inch", code) },
           { key: "preference", value: (code) => signedValue(preferenceAdjustment, "inch", code) },
           { key: "subtotal", value: (code) => `${calculationNumber(0.625, code)} ${calculationUnit("inch", 0.625, code)} ${signedTerm(weightAdjustment, "inch", code)} ${signedTerm(skillAdjustment, "inch", code)} ${signedTerm(iceAdjustment, "inch", code)} ${signedTerm(preferenceAdjustment, "inch", code)} = ${calculationNumber(hollowBeforeClamp, code)} ${calculationUnit("inch", hollowBeforeClamp, code)}` },
-          { key: "final", value: (code) => `min(${calculationNumber(0.875, code)}${calculationArgumentSeparator(code)}max(${calculationNumber(0.375, code)}${calculationArgumentSeparator(code)}${calculationNumber(hollowBeforeClamp, code)})) = ${calculationNumber(hollow, code)} ${calculationUnit("inch", hollow, code)}` },
+          { key: "final", value: (code) => `${formatHollowMetric(String(hollow), code)} (min(${calculationNumber(0.875, code)}${calculationArgumentSeparator(code)}max(${calculationNumber(0.375, code)}${calculationArgumentSeparator(code)}${calculationNumber(hollowBeforeClamp, code)})) = ${calculationNumber(hollow, code)} ${calculationUnit("inch", hollow, code)})` },
           { key: "band", value: () => `${labels[bandMinimum]}–${labels[bandMaximum]}` }
         ]
       };

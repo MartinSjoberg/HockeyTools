@@ -293,7 +293,7 @@ function renderContentPage(page, language, seo) {
 }
 
 function addCzechContextualLinks(html, page) {
-  const link = (slug, text) => `<a href="${escapeHtml(getPagePath("cs", slug))}">${escapeHtml(text)}</a>`;
+  const link = (slug, text) => `<a href="${escapeHtml(getPagePath("cs", slug))}">${escapeHtml(formatHockeyMeasurementsAsText(text, "cs", page.category))}</a>`;
   const links = {
     "5-8-vs-1-2-skate-sharpening": [
       ["Ani jeden není nejlepší pro každého.", `Při prvním výběru vám může pomoci také ${link("best-skate-hollow-for-beginners", "žlábek pro začátečníky")}.`]
@@ -305,7 +305,7 @@ function addCzechContextualLinks(html, page) {
       ["Hmotnost, výška a konečná délka po zkrácení jsou důležitější než samotná značka.", `Zjistěte, jak spolu souvisejí ${link("hockey-stick-cutting-guide", "zkrácení hokejky a flex")}.`]
     ],
     "best-skate-hollow-for-beginners": [
-      ["Pro větší záběr zvolte 1/2", `Podrobnější ${link("5-8-vs-1-2-skate-sharpening", "srovnání žlábků 5/8 a 1/2")} pomůže při vyzkoušení obou možností.`]
+      ["Pro větší záběr zvolte ", `Podrobnější ${link("5-8-vs-1-2-skate-sharpening", "srovnání žlábků 5/8 a 1/2")} pomůže při vyzkoušení obou možností.`]
     ],
     "best-stick-flex-by-weight": [
       ["Věk, síla, jistota a konečná délka hokejky jsou stejně důležité", `Podívejte se také, ${link("hockey-stick-cutting-guide", "jak zkrácení ovlivní flex")}.`]
@@ -339,7 +339,7 @@ function addCzechContextualLinks(html, page) {
       ["Přesné poloměry, přechodové zóny, držák a délku nože ověřte u specialisty.", `Před výměnou ověřte také kompatibilitu ${link("skate-steel", "nožů hokejových bruslí")}.`]
     ],
     "skate-sharpening-guide": [
-      ["Někteří bruslaři u 1/2", `Podrobnější ${link("5-8-vs-1-2-skate-sharpening", "srovnání žlábků 5/8 a 1/2")} rozebírá obě možnosti.`],
+      ["Někteří bruslaři u ", `Podrobnější ${link("5-8-vs-1-2-skate-sharpening", "srovnání žlábků 5/8 a 1/2")} rozebírá obě možnosti.`],
       ["Pokud brusle opakovaně podkluzují při zastavení nebo zatáčení", `Další rady nabízí průvodce ${link("best-skate-hollow-for-beginners", "žlábkem pro začátečníky")}.`]
     ],
     "skate-steel": [
@@ -442,7 +442,11 @@ function localizeStaticMarkup(html, language, pageCategory, overrides) {
   const preservedBlocks = [];
   const preserve = (match) => {
     const token = `\uE100${preservedBlocks.length}\uE101`;
-    preservedBlocks.push([token, match]);
+    const formatted = /\bdata-profile-locale=/i.test(match)
+      ? match.replace(/(<[^>]+>)|([^<]+)/g, (_part, tag, text) =>
+        tag || escapeHtml(formatHockeyMeasurementsAsText(decodeHtmlEntities(text), language, pageCategory)))
+      : match;
+    preservedBlocks.push([token, formatted]);
     return token;
   };
   const maskedHtml = html.replace(
@@ -717,7 +721,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   if (page.key === "5-8-vs-1-2-skate-sharpening") {
     html = replaceRequired(html, /<img\b(?=[^>]*\bdata-hollow-concept-image\b)[^>]*>/i, (tag) => {
       const suffix = language === "en" ? "" : `-${language}`;
-      return tag.replace("skate-hollow-5-8-inch-vs-1-2-inch.svg", `skate-hollow-5-8-inch-vs-1-2-inch${suffix}.svg`)
+      return tag.replace("skate-hollow-5-8-inch-vs-1-2-inch.svg", `skate-hollow-5-8-inch-vs-1-2-inch${suffix}.svg?v=2`)
         .replace(/(\balt=")([^"]*)(")/i, (_match, start, value, end) =>
           `${start}${escapeHtml(translateText(decodeHtmlEntities(value), language, page.category))}${end}`);
     }, `hollow diagram in ${page.key}`);
@@ -741,7 +745,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
     "assets/styles.css?v=33", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=48", `script in ${page.key}`);
+    "assets/app.js?v=49", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);

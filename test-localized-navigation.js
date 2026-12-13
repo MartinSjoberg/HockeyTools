@@ -48,12 +48,12 @@ const copy = {
   fr: ["Plage de flex", "Les crosses CCM donnent-elles des sensations différentes selon le modèle ?", "Bauer utilise-t-il le même flex pour tous les modèles ?"]
 };
 const beginnerGuideCopy = {
-  sv: ["Börja med en balanserad skålradie", "Greppnivå", "Börja med 5/8 tum (16 mm)", "Vilken skålradie ska en nybörjare använda?", "5/8 tum (16 mm) är den vanligaste startpunkten", "Kan skålradien bli för grund?"],
-  no: ["Start med en balansert hulning", "Grepnivå", "Start med 5/8 tomme (16 mm)", "Hvilken hulning bør en nybegynner bruke?", "5/8 tomme (16 mm) er det vanligste startpunktet", "Kan hulningen bli for grunn?"],
-  da: ["Begynd med en afbalanceret sliberadius", "Grebsniveau", "Begynd med 5/8 tomme (16 mm)", "Hvilken sliberadius bør en begynder bruge?", "5/8 tomme (16 mm) er det mest almindelige udgangspunkt", "Kan slibningen blive for flad?"],
-  fi: ["Aloita tasapainoisesta teroitusurasta", "Pidon määrä", "Aloita arvosta 5/8 tuumaa (16 mm)", "Mitä teroitusuraa aloittelijan kannattaa käyttää?", "5/8 tuumaa (16 mm) on yleisin lähtökohta", "eteenpäin luistelua"],
-  de: ["Beginne mit einem ausgewogenen Hohlschliff", "Gripniveau", "Beginne mit 5/8 Zoll (16 mm)", "Welchen Hohlschliff sollte ein Anfänger wählen?", "5/8 Zoll (16 mm) ist der häufigste Ausgangspunkt", "Kann der Hohlschliff zu flach sein?"],
-  fr: ["Commencez par un creux équilibré", "Niveau d’accroche", "Commencez à 5/8 pouce (16 mm)", "Quel creux un débutant devrait-il utiliser ?", "5/8 pouce (16 mm) est le point de départ le plus courant", "Le creux peut-il être trop peu profond ?"]
+  sv: ["Börja med en balanserad skålradie", "Greppnivå", "Börja med 15,9 mm (5/8 tum)", "Vilken skålradie ska en nybörjare använda?", "15,9 mm (5/8 tum) är den vanligaste startpunkten", "Kan skålradien bli för grund?"],
+  no: ["Start med en balansert hulning", "Grepnivå", "Start med 15,9 mm (5/8 tomme)", "Hvilken hulning bør en nybegynner bruke?", "15,9 mm (5/8 tomme) er det vanligste startpunktet", "Kan hulningen bli for grunn?"],
+  da: ["Begynd med en afbalanceret sliberadius", "Grebsniveau", "Begynd med 15,9 mm (5/8 tomme)", "Hvilken sliberadius bør en begynder bruge?", "15,9 mm (5/8 tomme) er det mest almindelige udgangspunkt", "Kan slibningen blive for flad?"],
+  fi: ["Aloita tasapainoisesta teroitusurasta", "Pidon määrä", "Aloita arvosta 15,9 mm (5/8 tuumaa)", "Mitä teroitusuraa aloittelijan kannattaa käyttää?", "15,9 mm (5/8 tuumaa) on yleisin lähtökohta", "eteenpäin luistelua"],
+  de: ["Beginne mit einem ausgewogenen Hohlschliff", "Gripniveau", "Beginne mit 15,9 mm (5/8 Zoll)", "Welchen Hohlschliff sollte ein Anfänger wählen?", "15,9 mm (5/8 Zoll) ist der häufigste Ausgangspunkt", "Kann der Hohlschliff zu flach sein?"],
+  fr: ["Commencez par un creux équilibré", "Niveau d’accroche", "Commencez à 15,9 mm (5/8 pouce)", "Quel creux un débutant devrait-il utiliser ?", "15,9 mm (5/8 pouce) est le point de départ le plus courant", "Le creux peut-il être trop peu profond ?"]
 };
 const weightGuideCopy = {
   en: ["Use body weight as a starting point", "Starting flex", "Fine-tuning", "Does cutting my stick change the flex?", "Body weight"],
@@ -224,9 +224,18 @@ const server = http.createServer((request, response) => {
   assert.equal(translateText("What hollow should I use?", "cs", "sharpening"), "Jaký žlábek mám zvolit?");
   assert.equal(translateText("Pitch is a separate adjustment", "cs", "profiling"), "Náklon je samostatná úprava");
   assert.equal(staticOptionLabels.sharpening.ice.cs.length, staticOptionLabels.sharpening.ice.en.length);
-  assert.equal(formatHockeyMeasurementsAsText("1/2 palce", "cs", "sharpening"), "1/2 palce (13 mm)");
-  assert.equal(formatHockeyMeasurementsAsText("1–2 palce", "cs", "length"), "1–2 palce (2,5–5,1 cm)");
-  assert.equal(formatHockeyMeasurementsAsText("6-9 stop", "cs", "profiling"), "6-9 stop (1,83–2,74 m)");
+  assert.equal(formatHockeyMeasurementsAsText("1/2 palce", "cs", "sharpening"), "12,7 mm (1/2 palce)");
+  assert.equal(formatHockeyMeasurementsAsText("1–2 palce", "cs", "length"), "2,5–5,1 cm (1–2 palce)");
+  assert.equal(formatHockeyMeasurementsAsText("6-9 stop", "cs", "profiling"), "1,83–2,74 m (6-9 stop)");
+  assert.equal(formatHockeyMeasurementsAsText("1/2 tum (13 mm)", "sv", "sharpening"), "12,7 mm (1/2 tum)");
+  assert.equal(formatHockeyMeasurementsAsText("12,7 mm (1/2 tum)", "sv", "sharpening"), "12,7 mm (1/2 tum)");
+  assert.equal(formatHockeyMeasurementsAsText("−1,5 palce", "cs", "length"), "−3,8 cm (−1,5 palce)");
+  assert.equal(formatHockeyMeasurementsAsText("±1/8 in", "sv", "sharpening"), "±3,2 mm (±1/8 in)");
+  assert.equal(formatHockeyMeasurementsAsText("5/8–7/8", "sv", "sharpening"), "15,9–22,2 mm (5/8–7/8\")");
+  assert.equal(formatHockeyMeasurementsAsText("6–9–12 / 7–10–13 ft", "sv", "profiling"), "1,83–2,74–3,66 / 2,13–3,05–3,96 m (6–9–12 / 7–10–13 ft)");
+  assert.equal(formatHockeyMeasurementsAsText("7, 8 och 9 ft", "sv", "profiling"), "2,13; 2,44 och 2,74 m (7, 8 och 9 ft)");
+  const profileSeries = formatHockeyMeasurementsAsText("6–9–12 / 7–10–13 ft", "sv", "profiling");
+  assert.equal(formatHockeyMeasurementsAsText(profileSeries, "sv", "profiling"), profileSeries);
   assert.equal(formatHockeyMeasurementsAsText("120–170 lb", "sv", "flex"), "54–77 kg (120–170 lb)");
   assert.equal(formatHockeyMeasurementsAsText("200+ lb", "sv", "flex"), "91+ kg (200+ lb)");
   assert.equal(formatHockeyMeasurementsAsText("40–90 lb (18–41 kg)", "sv", "flex"), "18–41 kg (40–90 lb)");
@@ -244,6 +253,15 @@ const server = http.createServer((request, response) => {
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       for (const testPage of [page, noJsPage]) {
+        await testPage.goto(`${origin}${prefix}/skate-profiling/`);
+        const decimal = language === "en" ? "." : ",";
+        const profileSeriesText = [1.83, 2.74, 3.66, 4.57].map((value) => value.toFixed(2).replace(".", decimal)).join("–");
+        assert.ok((await testPage.locator(`.profile-directory[data-profile-locale="${language}"]`).innerText())
+          .includes(`${profileSeriesText} m (6–9–12–15 ft)`), `${language}: metric profile series`);
+        await testPage.goto(`${origin}${prefix}/5-8-vs-1-2-skate-sharpening/`);
+        const hollowTitle = await testPage.title();
+        assert.ok(hollowTitle.includes(`15${decimal}9 mm (5/8"`) && hollowTitle.includes(`12${decimal}7 mm (1/2"`),
+          `${language}: metric-first hollow metadata`);
         await testPage.goto(`${origin}${prefix}/skate-profiling/`);
         const calculatorNav = testPage.locator(".site-header nav a").getByText(calculatorLabels[language], { exact: true });
         assert.equal(await calculatorNav.evaluate((node) => getComputedStyle(node, "::before").animationName),
@@ -288,6 +306,30 @@ const server = http.createServer((request, response) => {
           assert.deepEqual(actual.map((text) => text.trim()), weights, `${language}/${slug}: metric-first weights`);
         }
       }
+      const svgName = `skate-hollow-5-8-inch-vs-1-2-inch${language === "en" ? "" : `-${language}`}.svg`;
+      const svgResponse = await page.request.get(`${origin}/assets/${svgName}?v=2`);
+      assert.equal(svgResponse.status(), 200, `${language}: hollow diagram`);
+      const svgIssues = await page.evaluate((source) => {
+        const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
+        svg.setAttribute("style", "position:absolute;visibility:hidden;width:960px;height:520px");
+        document.body.append(svg);
+        const boxes = [...svg.querySelectorAll("text")].map((text) => {
+          const box = text.getBBox();
+          return { text: text.textContent, x: box.x, y: box.y, right: box.x + box.width, bottom: box.y + box.height };
+        });
+        svg.remove();
+        return boxes.flatMap((box, index) => {
+          const issues = [];
+          if (box.x < 0 || box.y < 0 || box.right > 960 || box.bottom > 520) issues.push(`outside: ${box.text}`);
+          for (const other of boxes.slice(0, index)) {
+            if (box.x < other.right && other.x < box.right && box.y < other.bottom && other.y < box.bottom) {
+              issues.push(`overlap: ${other.text} / ${box.text}`);
+            }
+          }
+          return issues;
+        });
+      }, await svgResponse.text());
+      assert.deepEqual(svgIssues, [], `${language}: hollow diagram labels fit`);
     }
     await page.goto(`${origin}/sv/flex-calculator/`);
     await page.locator("#flex-weight").fill("75");
@@ -583,7 +625,8 @@ const server = http.createServer((request, response) => {
       const readResults = async (language) => {
         await page.evaluate((code) => { document.querySelector("[data-language]").value = code; }, language);
         await page.locator(`#${kind}-form button[type=submit]`).click();
-        return Promise.all(resultIds.map((id) => page.locator(`#${id}`).innerText()));
+        return (await Promise.all(resultIds.map((id) => page.locator(`#${id}`).innerText())))
+          .map((result) => result.replace(/(\d),(\d)/g, "$1.$2"));
       };
       assert.deepEqual(await readResults("cs"), await readResults("en"), `${kind}: Czech calculation matches English`);
     };
@@ -624,15 +667,15 @@ const server = http.createServer((request, response) => {
     assert.match(await page.locator("#length-flex-note").innerText(), /Konečná délka ovlivňuje flex/);
     czechReport = await assertCzechBreakdown("length");
     assert.match(czechReport, /Post: Obránce/);
-    assert.match(czechReport, /Úprava bez bruslí: −1,5 palce/);
-    assert.match(czechReport, /Úprava podle postu: \+2 palce/);
+    assert.match(czechReport, /Úprava bez bruslí: −3,8 cm \(−1,5 palce\)/);
+    assert.match(czechReport, /Úprava podle postu: \+5,1 cm \(\+2 palce\)/);
     assert.doesNotMatch(czechReport, /178–25,4 cm/);
     await assertSameCalculation("length", ["length-number", "length-range"]);
     await page.evaluate(() => { document.querySelector("[data-language]").value = "cs"; });
     await page.locator("#length-position").selectOption("goalie");
     await page.locator("#length-form button[type=submit]").click();
     assert.match(await page.locator("#length-message").innerText(), /přirozený bruslařský postoj/);
-    assert.match(await page.locator("#length-calculation-breakdown").innerText(), /Úprava podle postu: −1 palec/);
+    assert.match(await page.locator("#length-calculation-breakdown").innerText(), /Úprava podle postu: −25,4 mm \(−1 palec\)/);
 
     await prepareCzechCalculator("skate-sharpening-guide");
     await page.locator("#skate-weight").fill("90");
@@ -644,7 +687,7 @@ const server = http.createServer((request, response) => {
     assert.match(await page.locator("#hollow-message").innerText(), /hlubší žlábek/);
     czechReport = await assertCzechBreakdown("sharpening");
     assert.match(czechReport, /Led: Měkký \/ pomalý led/);
-    assert.match(czechReport, /Omezení na 3\/8–7\/8 palce/);
+    assert.match(czechReport, /Omezení na 9,5–22,2 mm \(3\/8–7\/8 palce\)/);
     assert.match(czechReport, /min\(0,875; max\(0,375;/);
     await page.locator("#skate-level").selectOption("recreational");
     await page.locator("#ice-condition").selectOption("mixed");
@@ -862,7 +905,7 @@ const server = http.createServer((request, response) => {
       }
       const hollowImage = page.locator("[data-hollow-concept-image]");
       const hollowSrc = await hollowImage.getAttribute("src");
-      assert.ok(hollowSrc.endsWith(`skate-hollow-5-8-inch-vs-1-2-inch${language === "en" ? "" : `-${language}`}.svg`), `${language}: hollow diagram source`);
+      assert.ok(hollowSrc.endsWith(`skate-hollow-5-8-inch-vs-1-2-inch${language === "en" ? "" : `-${language}`}.svg?v=2`), `${language}: hollow diagram source`);
       await hollowImage.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector("[data-hollow-concept-image]").naturalWidth > 0);
       const hollowSvg = await page.request.get(new URL(hollowSrc, page.url()).href);
