@@ -97,6 +97,8 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 .equipment-flow-step svg{display:block;height:130px;margin:8px auto;width:100%}
 .equipment-flow-step h3{font-size:1.05rem;line-height:1.2;margin:8px 0}
 .equipment-flow-step p{color:var(--muted);font-size:.88rem;margin:0}
+.gabbe-hockey-sequence{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #09274c12;margin:28px auto 0;max-width:min(100%,360px);overflow:hidden}
+.gabbe-hockey-sequence img{display:block;height:min(70vh,540px);object-fit:contain;width:100%}
 .length-visuals{background:#fff;margin:0 24px;border-radius:16px}
 .length-visual-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);margin-top:30px}
 .length-visual-card{border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -145,8 +147,8 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 .gabbe-review-comment h3{color:var(--navy);font-size:1rem;line-height:1.3;margin:0 0 8px}
 .gabbe-review-copy .gabbe-review-comment p{color:#283f58;margin:0 0 12px}
 .gabbe-review-copy .gabbe-review-comment p:last-child{margin-bottom:0}
-.gabbe-review-comment a{color:var(--blue);font-weight:750;text-decoration:underline;text-underline-offset:2px}
-.gabbe-review-comment a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.gabbe-review-comment a,article .intro-copy p a{color:var(--blue);font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.gabbe-review-comment a:focus-visible,article .intro-copy p a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .gabbe-review .gabbe-review-mark{float:none;justify-self:center;margin:0}
 @media(max-width:600px){.gabbe-review{padding-bottom:36px}.gabbe-review-card{gap:20px;grid-template-columns:1fr}.gabbe-review-facts ul{grid-template-columns:1fr}.gabbe-review .gabbe-review-mark{justify-self:start}}
 .comparison-grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0}.comparison-card{background:var(--ice);border:1px solid var(--line);border-radius:14px;padding:22px}.comparison-card h3{margin:0 0 10px}.comparison-card p{color:var(--muted);margin:0}.comparison-card a,.technical-guide a,.comparison-section a{color:var(--blue);font-weight:750}.callout{background:#fff7f2;border-left:4px solid var(--orange);border-radius:0 12px 12px 0;margin-top:26px;padding:20px 24px}.callout h3{margin:0 0 10px}.callout p{color:var(--muted)}.callout code{background:#fff;border:1px solid var(--line);border-radius:6px;display:inline-block;font-size:1.05rem;padding:8px 12px}.technical-guide,.science-section,.history-section,.maintenance-section,.elite-guide{max-width:980px;margin:0 auto}.technical-guide>p:not(.eyebrow),.comparison-section>p:not(.eyebrow),.science-section>p:not(.eyebrow),.history-section>p:not(.eyebrow),.maintenance-section>p:not(.eyebrow),.elite-guide>p:not(.eyebrow){color:var(--muted)}.comparison-section{background:var(--ice);margin:0 24px;border-radius:16px}.comparison-section table{min-width:780px}.source-note{color:var(--muted);display:block;font-size:.88rem;margin-top:16px}.science-section{border-top:1px solid var(--line)}.history-section{border-left:3px solid var(--orange);padding-left:30px}.elite-guide ol{counter-reset:steps;list-style:none;padding-left:0}.elite-guide ol li{counter-increment:steps;margin:16px 0;padding-left:42px;position:relative}.elite-guide ol li:before{align-items:center;background:var(--ice);border-radius:50%;color:var(--blue);content:counter(steps);display:inline-flex;font-weight:800;height:28px;justify-content:center;left:0;position:absolute;top:0;width:28px}.maintenance-section{background:var(--ice);border-radius:16px}.maintenance-section .check-list{margin-top:22px}

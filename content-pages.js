@@ -179,5 +179,671 @@ module.exports = [
       de: { title: "Pflege von Eishockeyschlittschuhen", intro: "Trocknen, Aufbewahrung und sichere Kantenkontrolle schützen deine Schlittschuhe zwischen den Einheiten.", body: "Trockne die Kufen nach dem Eislaufen und lüfte die Schuhe. Nutze harte Schoner zum Gehen außerhalb des Eises und trockene weiche Schoner zur Aufbewahrung; bewahre nassen Stahl nicht in Schonern auf. Prüfe Rost und Schäden und nutze einen Kantenprüfer oder frage einen Schleifer, statt mit bloßem Finger an der Kante entlangzufahren." },
       fr: { title: "Entretien des patins de hockey", intro: "Séchage, rangement et contrôle sûr des carres protègent vos patins entre les séances.", body: "Séchez les lames après le patinage et laissez les bottines s’aérer. Utilisez des protège-lames rigides pour marcher hors glace et des housses souples sèches pour le rangement ; ne rangez pas l’acier mouillé dans les protections. Vérifiez la rouille et les dommages avec un contrôleur de carres ou un affûteur, sans faire glisser un doigt nu le long d’une carre." }
     }
+  },
+  {
+    slug: "hockey-equipment",
+    links: ["hockey-beginners", "hockey-parents"],
+    sections: [
+      {
+        "heading": {
+          "en": "Base layer and pelvic protection",
+          "sv": "Underställ och underlivsskydd",
+          "no": "Undertøy og underlivsbeskyttelse",
+          "da": "Undertøj og skridtsbeskyttelse",
+          "fi": "Alusasu ja alasuojat",
+          "de": "Baselayer und Tiefschutz",
+          "fr": "Sous-vêtement et protection pelvienne",
+          "cs": "Spodní vrstva a suspenzor"
+        },
+        "text": {
+          "en": "Think of the base layer as the first part of the fit, not just something to keep warm. Choose breathable, close-fitting clothing that does not bunch under pads; long underwear, compression shorts or a hockey girdle can all work.\n\nWear a hockey pelvic protector every time you play: a jockstrap with a cup, a jill-style protector, or compression shorts with a built-in cup. Some girdles have a pocket for one. Make sure it stays in place and covers the right area when you skate, bend and sit. Hockey Canada lists pelvic protection as required; rules vary elsewhere. CEN/TS 15256:2005 includes test requirements for some player protectors, but it is not a universal league certification. Check the rules for your age group and competition with your federation.",
+          "sv": "Se understället som en del av passformen, inte bara som ett extra värmelager. Välj plagg som andas och sitter nära kroppen utan att korva sig under skydden. Långkalsonger, kompressionsshorts eller hockeygördel kan fungera bra.\n\nAnvänd alltid ett hockeyanpassat underlivsskydd: suspensoar med skyddskopp, jill-modell eller kompressionsshorts med inbyggd kopp. Vissa gördelshorts har en ficka för koppen. Skyddet ska ligga kvar och täcka rätt även när du åker, böjer dig och sätter dig. Hockey Canada listar underlivsskydd som obligatoriskt; reglerna varierar mellan andra förbund och tävlingar. CEN/TS 15256:2005 innehåller provningskrav för vissa utespelarskydd, men är ingen certifiering som alla ligor kräver. Kontrollera reglerna för spelarens ålder och tävling.",
+          "no": "Bruk alltid en hockeytilpasset bekkenbeskytter når du spiller. Det kan være en susp med beskyttelseskopp eller en bekkenbeskytter som er formet for kroppen din. Målvakter kan velge en modell med ekstra dekning. Beskyttelsen kan brukes separat eller være integrert i kompresjonsshorts; noen hockeygirdler har lomme til beskyttelseskoppen. Du kan for eksempel bruke langt undertøy sammen med en separat susp, eller velge shorts med innebygd beskyttelse under hockeybuksen. Beskyttelsen skal sitte godt, dekke riktig område og verken klemme eller hindre skøytebevegelsene. Prøv den sammen med hockeybuksen og resten av utstyret.\n\nReglene varierer mellom ligaer og aldersklasser. Hockey Canada fører jock, jill eller kopp opp som påkrevd utstyr. USA Hockey nevner beskyttelseskopp i utstyrsrådene sine, men opplyser at kravene varierer mellom klassene. I Europa inneholder den tekniske spesifikasjonen CEN/TS 15256:2005 testkrav for flere typer spillerbeskyttelse, også underlivsbeskyttelse, men den er ikke et krav i alle ligaer. Det finnes ingen felles sertifisering for disse produktene som gjelder overalt. Spilleren og foreldrene har selv ansvar for å sjekke gjeldende regler i landet, hos forbundet, ligaen og organisasjonen.\n\nPrøv beskyttelsen sammen med buksen; den skal holde seg på plass også når du bøyer deg. Sjekk alders- og konkurransereglene med forbundet.",
+          "da": "Brug altid en skridtbeskytter, der er beregnet til ishockey. Det kan være en suspensor med beskyttelseskop eller en bækkenbeskytter, der passer til spillerens krop. Målmænd kan vælge en model med ekstra dækning. Beskyttelsen kan bruges separat eller være indbygget i kompressionsshorts; nogle hockeygirdler har en lomme til beskyttelseskoppen. Du kan for eksempel bruge lange underbukser sammen med en separat suspensor eller vælge shorts med indbygget beskyttelse under hockeybukserne. Beskyttelsen skal blive siddende, dække det rigtige område og hverken klemme eller hæmme skøjteløbet. Prøv den sammen med hockeybukserne og resten af udstyret.\n\nReglerne varierer mellem ligaer og aldersklasser. Hockey Canada angiver jock, jill eller beskyttelseskop som påkrævet udstyr. USA Hockey nævner beskyttelseskop i sine udstyrsråd, men gør opmærksom på, at kravene varierer mellem klasser. I Europa indeholder den tekniske specifikation CEN/TS 15256:2005 testkrav til flere typer spillerbeskyttelse, herunder skridtbeskyttelse, men den er ikke et krav i alle ligaer. Der findes ingen fælles certificering for disse produkter, som gælder overalt. Spilleren og forældrene har selv ansvar for at kontrollere de gældende regler i landet, hos forbundet, ligaen og organisationen.\n\nPrøv beskyttelsen sammen med bukserne; den skal blive på plads, når spilleren bøjer sig. Kontrollér reglerne for alder og turnering hos forbundet.",
+          "fi": "Käytä pelatessasi aina jääkiekkoon tarkoitettua alasuojaa. Se voi olla suspensorium ja suojakuppi tai keholle muotoiltu lantionsuoja. Maalivahti voi valita laajemmin suojaavan mallin. Suoja voi olla erillinen tai sisäänrakennettu kompressioshortseihin; joissakin jääkiekkogirdleissä on tasku suojakupille. Voit esimerkiksi pukea pitkän alusasun ja erillisen suspensoriumin tai käyttää kompressioshortseja, joissa suoja on valmiina, jääkiekkohousujen alla. Suojan tulee pysyä paikallaan, peittää oikea alue ja tuntua napakalta puristamatta tai rajoittamatta luistelua. Sovita se yhdessä jääkiekkohousujen ja muiden varusteiden kanssa.\n\nSäännöt vaihtelevat sarjoittain ja ikäluokittain. Hockey Canada listaa jock-, jill- tai kuppisuojan pakolliseksi varusteeksi. USA Hockey mainitsee suojakupin varusteohjeissaan ja muistuttaa, että vaatimukset vaihtelevat luokittain. Euroopassa tekninen eritelmä CEN/TS 15256:2005 sisältää useiden pelaajansuojien, myös alasuojien, testivaatimuksia, mutta kaikki sarjat eivät edellytä sitä. Näille tuotteille ei ole yhtä kaikkialla pätevää sertifiointia. Pelaaja ja vanhemmat vastaavat itse voimassa olevien sääntöjen tarkistamisesta omassa maassaan, liitossaan, sarjassaan ja organisaatiossaan.\n\nSovita suoja housujen kanssa; sen tulee pysyä paikallaan myös kumartuessa. Tarkista ikäluokan ja sarjan säännöt liitolta.",
+          "de": "Trage beim Hockey immer einen passenden Tiefschutz. Das kann ein Suspensorium mit Schutzbecher oder ein anatomisch geformter Beckenschutz sein. Torhüter können ein Modell mit zusätzlicher Abdeckung wählen. Der Schutz lässt sich separat tragen oder ist in Kompressionsshorts integriert; manche Hockey-Girdles haben eine Tasche für den Becher. Du kannst zum Beispiel lange Unterwäsche mit einem separaten Suspensorium kombinieren oder Kompressionsshorts mit integriertem Schutz unter der Hockeyhose tragen. Der Schutz sollte sicher sitzen, den richtigen Bereich abdecken und weder drücken noch die Bewegung auf dem Eis einschränken. Probiere ihn mit Hockeyhose und weiterer Ausrüstung an.\n\nDie Regeln unterscheiden sich je nach Liga und Altersklasse. Hockey Canada führt Jock, Jill oder Schutzbecher als vorgeschriebene Ausrüstung auf. USA Hockey nennt einen Schutzbecher in seinen Ausrüstungshinweisen und weist darauf hin, dass die Anforderungen je nach Klasse variieren. In Europa enthält die technische Spezifikation CEN/TS 15256:2005 Prüfanforderungen für verschiedene Schutzteile von Feldspielern, darunter Tiefschutz; sie wird jedoch nicht von jeder Liga vorgeschrieben. Eine einheitliche Zertifizierung, die überall gilt, gibt es für diese Produkte nicht. Spieler und Eltern müssen die aktuellen Regeln im jeweiligen Land sowie beim Verband, in der Liga und Organisation selbst prüfen.\n\nProbiere den Schutz mit der Hose an; er muss auch beim Beugen sitzen bleiben. Prüfe die Regeln deiner Altersklasse und deines Wettbewerbs beim Verband.",
+          "fr": "Portez toujours une protection pelvienne adaptée au hockey. Il peut s’agir d’un suspensoir avec coquille ou d’une protection conçue pour votre morphologie. Les gardiens peuvent choisir un modèle offrant une couverture supplémentaire. La protection peut se porter séparément ou être intégrée à un short de compression ; certains girdles de hockey ont une poche pour la coquille. Vous pouvez, par exemple, porter un sous-vêtement long avec un suspensoir séparé ou choisir un short de compression avec protection intégrée sous le pantalon de hockey. La protection doit rester en place, couvrir la zone voulue et être bien ajustée sans comprimer ni gêner le patinage. Essayez-la avec le pantalon et le reste de l’équipement.\n\nLes règles varient selon les ligues et les catégories d’âge. Hockey Canada cite le jock, le jill ou la coquille parmi les équipements obligatoires. USA Hockey mentionne la coquille dans ses conseils d’équipement et précise que les exigences varient selon les catégories. En Europe, la spécification technique CEN/TS 15256:2005 définit des exigences d’essai pour plusieurs protections des joueurs de champ, dont les protections génitales, mais toutes les ligues ne l’imposent pas. Il n’existe pas de certification unique valable partout pour ces produits. Le joueur et ses parents doivent vérifier eux-mêmes les règles en vigueur dans leur pays, auprès de leur fédération, de leur ligue et de leur organisation.\n\nEssayez la protection avec le pantalon : elle doit rester en place en se penchant. Vérifiez les règles de la catégorie d’âge et de la compétition auprès de la fédération.",
+          "cs": "Při hokeji vždy používejte vhodný chránič rozkroku. Může jít o suspenzor s ochranným košíčkem nebo o pánevní chránič přizpůsobený tělu hráče. Brankáři mohou zvolit model s větším krytím. Chránič lze nosit samostatně nebo jej mít zabudovaný v kompresních kraťasech; některé hokejové girdly mají kapsu na košíček. Příkladem je dlouhé spodní prádlo se samostatným suspenzorem nebo kompresní kraťasy s integrovanou ochranou pod hokejovými kalhotami. Chránič má pevně držet, krýt správné místo a nesmí tlačit ani omezovat bruslení. Vyzkoušejte jej spolu s hokejovými kalhotami a ostatní výstrojí.\n\nPravidla se liší podle ligy a věkové kategorie. Hockey Canada uvádí jock, jill nebo ochranný košíček jako povinnou výstroj. USA Hockey zmiňuje ochranný košíček ve svých doporučeních k výstroji a upozorňuje, že požadavky se liší podle kategorie. V Evropě obsahuje technická specifikace CEN/TS 15256:2005 zkušební požadavky pro několik druhů ochrany hráčů v poli včetně chráničů rozkroku, ale nevyžadují ji všechny ligy. Pro tyto výrobky neexistuje jednotná certifikace platná všude. Hráč a rodiče sami odpovídají za ověření platných pravidel ve své zemi, u svého svazu, ligy a organizace.\n\nVyzkoušejte ochranu s kalhotami; musí zůstat na místě i při předklonu. U svazu ověřte pravidla pro věk a soutěž."
+        }
+      },
+      {
+        "heading": {
+          "en": "Shin guards",
+          "sv": "Benskydd",
+          "no": "Leggskinn",
+          "da": "Benskinner",
+          "fi": "Säärisuojat",
+          "de": "Schienbeinschoner",
+          "fr": "Jambières",
+          "cs": "Holenní chrániče"
+        },
+        "text": {
+          "en": "The kneecap belongs in the center of the guard’s cup. The lower edge should meet the skate tongue without pinching the ankle, and the guard should stay under the hockey sock. Try it on in your skates and bend deeply: gaps are easier to spot before puck drop.\n\nCEN/TS 15256:2005 includes test requirements for player leg protectors, but does not create one certification required by every league. Check straps, cracks and loose padding regularly; replace a guard that no longer stays put or has damaged hard-shell protection.",
+          "sv": "Knäskålen ska hamna mitt i benskyddets knäkåpa. Nederkanten ska möta skridskons plös utan att klämma fotleden, och skyddet ska rymmas under hockeystrumpan. Prova med skridskorna på och gå ner i djup knäböj – glipor syns bättre före nedsläpp.\n\nCEN/TS 15256:2005 innehåller provningskrav för utespelares benskydd, men innebär inte att alla ligor kräver en viss certifiering. Kontrollera remmar, sprickor och lös vaddering regelbundet. Byt skydd om det inte längre sitter stadigt eller hårdskalet är skadat.",
+          "no": "Kneet skal ligge i koppen; beskyttelsen skal møte skøytetungen uten å hindre ankelen. CEN/TS 15256:2005 omfatter testkrav for leggskinn, men er ingen sertifisering alle ligaer krever.\n\nSe etter sprekker og løse stropper; beskyttelsen skal dekke kneet og sitte inni strømpen.\n\nKontroller at kneet ligger midt i koppen og at beskyttelsen ikke klemmer ankelen. Bytt sprukne eller løse beskyttere.",
+          "da": "Knæet skal sidde i skålen; beskyttelsen skal møde skøjtens pløs uden at hæmme anklen.\n\nCEN/TS 15256:2005 indeholder testkrav til benskinner, men er ikke en certificering, alle ligaer kræver. Kontrollér revner og stropper; skinnen skal dække knæet og blive under strømpen.\n\nKontrollér, at knæet sidder midt i skålen, og at skinnen ikke klemmer anklen. Udskift revnede eller løse beskyttere.",
+          "fi": "Polven tulee asettua kuppiin; suojan tulee ulottua luistimen kielekkeeseen estämättä nilkan liikettä.\n\nCEN/TS 15256:2005 sisältää säärisuojien testivaatimuksia, mutta se ei ole kaikkien sarjojen vaatima sertifiointi. Tarkista halkeamat ja hihnat; suojan tulee peittää polvi ja pysyä sukan alla.\n\nVarmista, että polvi asettuu kupin keskelle eikä suoja purista nilkkaa. Vaihda haljenneet tai löystyneet suojat.",
+          "de": "Das Knie soll in der Schale sitzen; der Schoner soll an die Schlittschuhzunge reichen, ohne den Knöchel zu blockieren.\n\nCEN/TS 15256:2005 enthält Prüfanforderungen für Schienbeinschoner, ist aber keine von allen Ligen verlangte Zertifizierung. Prüfe Schale und Riemen; der Schoner soll das Knie bedecken und unter dem Stutzen sitzen.\n\nDie Kniescheibe sollte mittig in der Schale sitzen, ohne dass der Schoner den Knöchel drückt. Rissige oder lockere Schoner ersetzen.",
+          "fr": "Le genou doit être dans la coque ; la jambière rejoint la languette sans bloquer la cheville. CEN/TS 15256:2005 prévoit des essais pour les jambières, sans certification exigée par toutes les ligues.\n\nVérifiez fissures et sangles ; la protection doit couvrir le genou et rester sous la chaussette.\n\nLe genou doit être centré dans la coque, sans pression sur la cheville. Remplacez les jambières fissurées ou qui bougent.",
+          "cs": "Koleno má sedět v misce; chránič dosahuje k jazyku brusle a neomezuje kotník.\n\nCEN/TS 15256:2005 obsahuje zkušební požadavky na holenní chrániče, ale certifikaci nevyžadují všechny ligy. Zkontrolujte praskliny a pásky; chránič má krýt koleno a držet pod štulpnou.\n\nKoleno má být uprostřed misky a chránič nesmí tlačit na kotník. Prasklé nebo uvolněné chrániče vyměňte."
+        }
+      },
+      {
+        "heading": {
+          "en": "Hockey socks",
+          "sv": "Hockeystrumpor",
+          "no": "Hockeysokker",
+          "da": "Hockeystrømper",
+          "fi": "Jääkiekkosukat",
+          "de": "Hockeysocken",
+          "fr": "Chaussettes de hockey",
+          "cs": "Hokejové štulpny"
+        },
+        "text": {
+          "en": "Hockey socks cover the shin guards and help keep them in place. They should stay up without bunching inside the skate; use the intended tabs or tape, but do not wrap tape so tightly that it restricts circulation.\n\nOrdinary socks do not have one universal hockey certification. The IIHF strongly recommends cut-resistant socks, sleeves or undergarments. If a product claims cut resistance, check which garment area and test standard the claim covers—marketing shorthand can be slippery.",
+          "sv": "Hockeystrumporna täcker benskydden och hjälper till att hålla dem på plats. De ska sitta uppe utan att korva sig i skridskon. Använd avsedda fästen eller tejp, men tejpa inte så hårt att blodcirkulationen påverkas.\n\nVanliga hockeystrumpor har ingen gemensam certifiering. IIHF rekommenderar starkt skärskyddande strumpor, ärmar eller underställ. Om en produkt uppges vara skärskyddande, kontrollera vilken del av plagget och vilken provningsstandard märkningen gäller – en snygg etikett säger inte alltid hela historien.",
+          "no": "De dekker leggskinnene og skal sitte oppe uten å krølle seg i skøyten. Vanlige hockeystrømper har ingen felles sertifisering.\n\nIIHF anbefaler sterkt skjærebestandige strømper, ermer eller undertøy; sjekk hvilket produkt og hvilken test en merking gjelder.\n\nTeip uten å stramme så mye at blodsirkulasjonen påvirkes. Se etter hvilken del av plagget en skjæremotstandsmerking faktisk gjelder.",
+          "da": "De dækker benskinnerne og skal blive oppe uden at folde i skøjten. Almindelige hockeystrømper har ingen fælles certificering.\n\nIIHF anbefaler skærehæmmende strømper, ærmer eller undertøj; kontrollér hvilket produkt og hvilken test en mærkning dækker.\n\nTape ikke så stramt, at blodcirkulationen påvirkes. Undersøg, hvilken del af tøjet en skærehæmmende mærkning faktisk dækker.",
+          "fi": "Ne peittävät säärisuojat ja pysyvät ylhäällä rypistymättä luistimen sisällä. Tavallisille jääkiekkosukille ei ole yhteistä sertifiointia.\n\nIIHF suosittelee viiltosuojattuja sukkia, hihoja tai alusvaatteita; tarkista, mitä tuotetta ja testiä merkintä koskee.\n\nÄlä teippaa niin tiukasti, että verenkierto häiriintyy. Tarkista, mitä vaatteen osaa viiltosuojausmerkintä koskee.",
+          "de": "Sie bedecken die Schienbeinschoner und sollten halten, ohne sich im Schlittschuh zu falten. Für normale Hockeystrümpfe gibt es keine einheitliche Zertifizierung.\n\nDie IIHF empfiehlt schnitthemmende Strümpfe, Ärmel oder Unterwäsche; prüfe, welches Produkt und welche Prüfung das Zeichen abdeckt.\n\nKlebe das Tape nicht so fest, dass es die Durchblutung einschränkt. Prüfe, welchen Bereich eine Schnittschutzangabe tatsächlich abdeckt.",
+          "fr": "Elles couvrent les jambières et doivent tenir sans faire de plis dans le patin. Il n’existe pas de certification unique pour les chaussettes ordinaires.\n\nL’IIHF recommande les chaussettes, manches ou sous-vêtements anti-coupure ; vérifiez le produit et l’essai associés au marquage.\n\nNe serrez pas le ruban au point de gêner la circulation. Vérifiez quelle partie du vêtement est couverte par une allégation anti-coupure.",
+          "cs": "Zakrývají holenní chrániče a mají držet bez krčení v brusli. Běžné hokejové štulpny nemají jednotnou certifikaci.\n\nIIHF doporučuje ponožky, návleky či spodní prádlo odolné proti proříznutí; ověřte, jaký výrobek a zkoušku značka označuje.\n\nPásku neutahujte tak, aby omezovala krevní oběh. Ověřte, na kterou část oděvu se vztahuje tvrzení o odolnosti proti proříznutí."
+        }
+      },
+      {
+        "heading": {
+          "en": "Hockey pants",
+          "sv": "Hockeybyxor",
+          "no": "Hockeybukse",
+          "da": "Hockeybukser",
+          "fi": "Jääkiekkohousut",
+          "de": "Hockeyhose",
+          "fr": "Pantalon de hockey",
+          "cs": "Hokejové kalhoty"
+        },
+        "text": {
+          "en": "Hockey pants protect the hips, tailbone and thighs. The waistband should stay put when the player bends, and the pants should overlap the top of the shin guards without leaving a gap. Try the full set together; gear is a team sport, even in the equipment bag.\n\nCEN/TS 15256:2005 includes test requirements for non-goalkeeper body protectors, but it is not a universal certification rule. Check that closures and padding are intact, and do not add padding or alter the pants for a league with equipment limits.",
+          "sv": "Hockeybyxorna skyddar höfter, svanskota och lår. Midjan ska sitta kvar när spelaren böjer sig, och byxorna ska överlappa benskydden utan att lämna en glipa. Prova hela utrustningen tillsammans – även skydden behöver spela i samma kedja.\n\nCEN/TS 15256:2005 innehåller provningskrav för utespelares kroppsskydd, men är ingen certifiering som alla ligor kräver. Kontrollera att knäppning och vaddering är hela. Lägg inte till skydd eller ändra byxorna utan att kontrollera tävlingsreglerna.",
+          "no": "Sjekk at de dekker hofter og lår og overlapper leggskinnene når spilleren bøyer seg.\n\nCEN/TS 15256:2005 inneholder testkrav for kroppsbeskyttelse for utespillere, blant annet hockeybukser, men er ingen sertifisering alle ligaer krever.\n\nPrøv buksene med leggskinnene og sjekk at de overlapper når spilleren bøyer seg. Ikke legg til polstring uten å kontrollere reglene.",
+          "da": "Kontrollér, at de dækker hofter og lår og overlapper benskinnerne, når spilleren bøjer sig. Hockeybukser indgår i testkrav til kropsbeskyttelse, bl.a.\n\nCEN/TS 15256:2005, men der gælder ikke én fælles certificeringsregel. De skal dække hofter og lår og overlappe benskinnerne, når spilleren bøjer sig.\n\nPrøv bukserne med benskinnerne, og kontrollér overlap, når spilleren bøjer sig. Tilføj ikke polstring uden at tjekke reglerne.",
+          "fi": "Varmista, että housut suojaavat lantiota ja reisiä ja menevät säärisuojien päälle kumartuessa.\n\nCEN/TS 15256:2005 sisältää kenttäpelaajien vartalosuojien, kuten housujen, testivaatimuksia, mutta kyse ei ole kaikkialla vaadittavasta sertifioinnista.\n\nSovita housut säärisuojien kanssa ja tarkista niiden päällekkäisyys kumartuessa. Älä lisää pehmusteita tarkistamatta sääntöjä.",
+          "de": "Sie sollen Hüften und Oberschenkel abdecken und beim Beugen die Schienbeinschoner überlappen.\n\nCEN/TS 15256:2005 enthält Prüfanforderungen für Körperschutz von Feldspielern, etwa Hockeyhosen, ist aber keine überall vorgeschriebene Zertifizierung.\n\nProbiere die Hose mit den Schienbeinschonern an und prüfe die Überlappung beim Beugen. Keine Polster ergänzen, ohne die Regeln zu prüfen.",
+          "fr": "Ils doivent couvrir les hanches et les cuisses et recouvrir les jambières quand le joueur se penche.\n\nCEN/TS 15256:2005 prévoit des essais pour les protections corporelles des joueurs de champ, notamment les pantalons, sans certification unique exigée partout.\n\nEssayez le pantalon avec les jambières et vérifiez le chevauchement en position fléchie. N’ajoutez pas de rembourrage sans vérifier le règlement.",
+          "cs": "Mají chránit boky a stehna a při předklonu překrývat holenní chrániče.\n\nCEN/TS 15256:2005 obsahuje zkušební požadavky na chrániče těla hráčů v poli včetně kalhot, nejde však o certifikaci vyžadovanou všude.\n\nKalhoty vyzkoušejte s holenními chrániči a ověřte překrytí při předklonu. Polstrování nepřidávejte bez kontroly pravidel."
+        }
+      },
+      {
+        "heading": {
+          "en": "Shoulder and chest pads",
+          "sv": "Axel- och bröstskydd",
+          "no": "Skulder- og brystbeskytter",
+          "da": "Skulder- og brystbeskyttere",
+          "fi": "Olka- ja rintasuojat",
+          "de": "Schulter- und Brustschutz",
+          "fr": "Épaulières et plastron",
+          "cs": "Ramenní a hrudní chrániče"
+        },
+        "text": {
+          "en": "Shoulder caps should sit over the shoulders, with the chest and ribs covered when the player reaches, turns and crouches. Raise both arms and take a few skating strides: protection that slides up or restricts breathing needs a better fit.\n\nCEN/TS 15256:2005 includes test requirements for non-goalkeeper body protectors; whether a label is accepted depends on the competition. Check seams and straps too, especially after a hard season or a growth spurt.",
+          "sv": "Axelkåporna ska ligga över axlarna, och bröst och revben ska vara täckta när spelaren sträcker sig, vrider sig och går ner i låg position. Lyft båda armarna och ta några skridskoskär: glider skyddet upp eller hindrar andningen behöver passformen ses över.\n\nCEN/TS 15256:2005 innehåller provningskrav för utespelares kroppsskydd; om en märkning godtas beror på tävlingen. Kontrollera även sömmar och remmar, särskilt efter en lång säsong eller när spelaren vuxit ur utrustningen.",
+          "no": "Skulderkoppene skal ligge over skuldrene; beskyttelsen skal ikke gli opp eller hemme bevegelsen.\n\nCEN/TS 15256:2005 har testkrav for kroppsbeskyttelse til utespillere, men godkjent merking avhenger av konkurransen. Sjekk dekningen av skuldre, brystbein og ribbein, og at pust og armbevegelser ikke hindres.\n\nLøft armene og gå ned i hockeystilling; beskyttelsen skal dekke uten å gli opp eller hemme pusten.",
+          "da": "Skulderkapperne skal ligge over skuldrene; beskytteren må ikke glide op eller hæmme bevægelsen. CEN/TS 15256:2005 indeholder testkrav til markspilleres kropsbeskyttelse, men godkendt mærkning afhænger af turneringen.\n\nKontrollér dækningen af skuldre, brystben og ribben, og at vejrtrækning og armbevægelser ikke hæmmes.\n\nLøft armene og gå ned i hockeystilling; beskytteren skal dække uden at glide op eller hæmme vejrtrækningen.",
+          "fi": "Olkakuppien tulee asettua hartioille; suojan ei pidä nousta tai rajoittaa liikkumista. CEN/TS 15256:2005 sisältää kenttäpelaajien vartalosuojien testivaatimuksia, mutta hyväksytty merkintä riippuu kilpailusta.\n\nTarkista olkapäiden, rintalastan ja kylkien suojaus sekä se, etteivät hengitys tai käsien liike rajoitu.\n\nNosta kädet ja laskeudu peliasentoon; suojan tulee peittää eikä nousta tai haitata hengitystä.",
+          "de": "Die Schulterkappen sollen auf den Schultern sitzen; der Schutz darf nicht hochrutschen oder die Bewegung einschränken.\n\nCEN/TS 15256:2005 enthält Prüfanforderungen für Körperschutz von Feldspielern; akzeptierte Kennzeichnungen hängen vom Wettbewerb ab. Prüfe die Abdeckung von Schultern, Brustbein und Rippen und achte darauf, dass Atmung und Armbewegung frei bleiben.\n\nHebe die Arme und gehe in die Hockeyhaltung: Der Schutz soll alles abdecken, ohne hochzurutschen oder das Atmen zu erschweren.",
+          "fr": "Les coques doivent couvrir les épaules ; la protection ne doit pas remonter ni gêner les mouvements. CEN/TS 15256:2005 prévoit des essais pour les protections corporelles des joueurs de champ, mais le marquage accepté dépend de la compétition.\n\nVérifiez la couverture des épaules, du sternum et des côtes, sans gêner la respiration ni les mouvements des bras.\n\nLevez les bras puis fléchissez les jambes : la protection doit rester en place sans gêner la respiration.",
+          "cs": "Ramenní misky mají sedět na ramenou; chránič nesmí vyjíždět ani omezovat pohyb.\n\nCEN/TS 15256:2005 obsahuje zkušební požadavky na chrániče hráčů v poli; uznávané označení závisí na soutěži. Ověřte krytí ramen, hrudní kosti a žeber a volné dýchání i pohyb paží.\n\nZvedněte ruce a přejděte do hokejového postoje: chránič má krýt, ale nesmí vyjíždět ani omezovat dýchání."
+        }
+      },
+      {
+        "heading": {
+          "en": "Elbow pads",
+          "sv": "Armbågsskydd",
+          "no": "Albuebeskyttere",
+          "da": "Albuebeskyttere",
+          "fi": "Kyynärsuojat",
+          "de": "Ellbogenschützer",
+          "fr": "Coudières",
+          "cs": "Loketní chrániče"
+        },
+        "text": {
+          "en": "Try elbow pads on with the gloves. They should cover the point of the elbow and stay centered when the arm bends; the glove cuff should meet the pad without exposing the wrist.\n\nCEN/TS 15256:2005 covers player protectors but is not a universal league certification. IIHF rules require a soft outer covering at least 1.5 cm thick. Check the current rulebook for your competition, and replace padding that has split or gone hard.",
+          "sv": "Prova armbågsskydden tillsammans med handskarna. Skyddet ska täcka armbågsspetsen och ligga kvar när armen böjs. Handskens mudd ska möta skyddet utan att lämna handleden bar.\n\nCEN/TS 15256:2005 omfattar utespelares skydd men är ingen certifiering som alla ligor kräver. IIHF-reglerna kräver ett mjukt ytterlager på minst 1,5 cm. Kontrollera regelboken för den egna tävlingen och byt vaddering som spruckit eller blivit hård.",
+          "no": "Prøv dem med hanskene på; de skal dekke albuen og bli sittende når armen bøyes.\n\nCEN/TS 15256:2005 omfatter beskyttelse for utespillere, men er ingen sertifisering alle ligaer krever. IIHF krever et mykt ytterlag på minst 1,5 cm.\n\nPrøv med hanskene på og sjekk at det ikke blir en bar glipe ved håndleddet. IIHF krever et mykt ytterlag på minst 1,5 cm.",
+          "da": "Prøv dem med handskerne på; de skal dække albuen og blive siddende, når armen bøjes.\n\nCEN/TS 15256:2005 omfatter beskyttelse til markspillere, men er ingen certificering, alle ligaer kræver. IIHF kræver et blødt yderlag på mindst 1,5 cm.\n\nPrøv med handskerne på, og kontrollér, at håndleddet ikke bliver blotlagt. IIHF kræver et blødt yderlag på mindst 1,5 cm.",
+          "fi": "Sovita hanskat kädessä; kyynärpään tulee peittyä ja suojan pysyä koukistaessa.\n\nCEN/TS 15256:2005 sisältää kenttäpelaajien suojia koskevia vaatimuksia, mutta kaikki sarjat eivät edellytä sitä. IIHF vaatii vähintään 1,5 cm:n pehmeän ulkopinnan;\n\nSovita kyynärsuojat hanskojen kanssa ja varmista, ettei ranteeseen jää aukkoa. IIHF vaatii vähintään 1,5 cm:n pehmeän ulkopinnan.",
+          "de": "Mit Handschuhen anprobieren; der Ellbogen soll bedeckt bleiben, wenn der Arm gebeugt wird.\n\nCEN/TS 15256:2005 enthält Anforderungen für Protektoren von Feldspielern, ist aber keine überall vorgeschriebene Zertifizierung. Die IIHF verlangt eine weiche Außenabdeckung von mindestens 1,5 cm.\n\nMit Handschuhen anprobieren und prüfen, ob das Handgelenk bedeckt bleibt. Die IIHF verlangt eine weiche Außenabdeckung von mindestens 1,5 cm.",
+          "fr": "Essayez-les avec les gants ; le coude doit rester couvert lorsque le bras se plie.\n\nCEN/TS 15256:2005 prévoit des essais pour les protections des joueurs de champ, sans être une certification exigée partout. L’IIHF impose une couche extérieure souple d’au moins 1,5 cm.\n\nEssayez-les avec les gants et vérifiez que le poignet reste couvert. L’IIHF impose une couche extérieure souple d’au moins 1,5 cm.",
+          "cs": "Zkoušejte je s rukavicemi; loket má zůstat zakrytý i při ohnutí paže.\n\nCEN/TS 15256:2005 obsahuje požadavky na chrániče hráčů v poli, ale nejde o certifikaci vyžadovanou všemi ligami. IIHF vyžaduje měkkou vnější vrstvu alespoň 1,5 cm.\n\nZkoušejte s rukavicemi a ověřte, že zápěstí zůstává zakryté. IIHF vyžaduje měkký vnější povrch alespoň 1,5 cm."
+        }
+      },
+      {
+        "heading": {
+          "en": "Jersey",
+          "sv": "Matchtröja",
+          "no": "Spillerdrakt",
+          "da": "Spilletrøje",
+          "fi": "Pelipaita",
+          "de": "Trikot",
+          "fr": "Maillot",
+          "cs": "Dres"
+        },
+        "text": {
+          "en": "The jersey goes over the pads, but it should not act like a loose sail. Check that it does not pull shoulder or elbow protection out of place, catch on the gloves, or restrict arm movement.\n\nA jersey is not protective equipment and has no hockey safety certification. Competition rules may set fit or attachment requirements, so avoid alterations that shift or interfere with the pads.",
+          "sv": "Matchtröjan ska bäras utanpå skydden, men den ska inte fladdra som ett segel. Kontrollera att den inte drar axel- eller armbågsskydd ur läge, fastnar i handskarna eller begränsar armrörelserna.\n\nTröjan är inget skydd och har ingen hockeycertifiering för säkerhet. Tävlingar kan ha regler om passform och fästen. Ändra den inte på ett sätt som flyttar eller stör skydden.",
+          "no": "Drakten brukes utenpå beskytterne. Sjekk at den ikke trekker dem ut av stilling eller hindrer armene. Drakten er ikke beskyttelsesutstyr og har ingen hockeysertifisering for sikkerhet.\n\nRegler kan stille krav til passform og feste; ikke endre den slik at beskyttelsen forskyves eller hindres.\n\nDrakten skal dekke beskyttelsen uten å flytte den. Følg turneringsreglene før du gjør endringer på drakten.",
+          "da": "Trøjen bæres uden på beskytterne. Kontrollér, at den ikke trækker dem ud af position eller hæmmer armene.\n\nTrøjen er ikke beskyttelsesudstyr og har ingen sikkerhedscertificering til hockey. Regler kan fastsætte pasform og fastgørelse; ændr den ikke, så beskytterne flyttes eller generes.\n\nTrøjen skal dække beskytterne uden at flytte dem. Følg turneringsreglerne, før du ændrer trøjen.",
+          "fi": "Paita puetaan suojien päälle. Varmista, ettei se siirrä suojia tai rajoita käsien liikettä. Pelipaita ei ole suojavaruste eikä sillä ole jääkiekon turvallisuussertifiointia.\n\nSäännöt voivat määrittää istuvuuden ja kiinnityksen; älä muokkaa paitaa niin, että suojat siirtyvät tai häiriintyvät.\n\nPelipaidan tulee peittää suojat siirtämättä niitä. Tarkista kilpailusäännöt ennen paidan muokkaamista.",
+          "de": "Das Trikot wird über den Protektoren getragen. Es darf sie nicht verschieben oder die Arme einschränken. Ein Trikot ist keine Schutzausrüstung und hat keine hockeyspezifische Sicherheitszertifizierung.\n\nRegeln können Sitz und Befestigung bestimmen; ändere es nicht so, dass Protektoren verrutschen oder beeinträchtigt werden.\n\nDas Trikot soll die Protektoren bedecken, ohne sie zu verschieben. Prüfe die Wettbewerbsregeln, bevor du es änderst.",
+          "fr": "Le maillot se porte par-dessus les protections. Il ne doit pas les déplacer ni gêner les bras. Le maillot n’est pas un équipement de protection et n’a pas de certification de sécurité propre au hockey.\n\nLes règles peuvent encadrer coupe et attaches ; ne le modifiez pas au point de déplacer les protections ou d’en gêner l’usage.\n\nLe maillot doit couvrir les protections sans les déplacer. Vérifiez le règlement de la compétition avant de le modifier.",
+          "cs": "Dres se nosí přes chrániče. Neměl by je posouvat ani omezovat pohyb paží. Dres není ochranná výstroj a nemá hokejovou bezpečnostní certifikaci.\n\nPravidla mohou určovat střih a uchycení; neupravujte jej tak, aby se chrániče posouvaly nebo překážely.\n\nDres má chrániče zakrývat, aniž by je posouval. Před úpravou dresu ověřte pravidla soutěže."
+        }
+      },
+      {
+        "heading": {
+          "en": "Helmet and face protection",
+          "sv": "Hjälm och ansiktsskydd",
+          "no": "Hjelm og ansiktsbeskyttelse",
+          "da": "Hjelm og ansigtsbeskyttelse",
+          "fi": "Kypärä ja kasvosuojus",
+          "de": "Helm und Gesichtsschutz",
+          "fr": "Casque et protection du visage",
+          "cs": "Helma a ochrana obličeje"
+        },
+        "text": {
+          "en": "The helmet, cage or visor and chin strap work as a system: check that the exact models are compatible and accepted for the player’s age group and competition. A certified sticker is useful only when it is current and the helmet still fits. Fasten the chin strap as instructed.\n\nUSA Hockey requires HECC-certified helmets in non-Adult classifications, and the HECC label has an expiry date. Hockey Canada requires a CSA-certified helmet (CAN/CSA Z262.1); the year on that label is the manufacture year. In Europe, CE marking does not by itself mean a hockey federation approves the helmet for play. Inspect after impacts and follow the maker’s replacement advice. No helmet prevents every concussion or injury.",
+          "sv": "Hjälm, galler eller visir och hakrem fungerar som ett system: kontrollera att modellerna passar ihop och godtas för spelarens åldersklass och tävling. En certifieringsetikett hjälper bara om märkningen fortfarande gäller och hjälmen fortfarande passar. Spänn hakremmen enligt tillverkarens instruktioner.\n\nUSA Hockey kräver HECC-certifierad hjälm i klasser utom vuxenklassen; HECC-märkningen har ett slutdatum. Hockey Canada kräver CSA-certifierad hjälm (CAN/CSA Z262.1); årtalet på märkningen anger tillverkningsår. I Europa betyder CE-märkning inte i sig att ett hockeyförbund godkänner hjälmen för spel. Kontrollera hjälmen efter slag och följ tillverkarens råd om byte. Ingen hjälm kan förhindra alla hjärnskakningar eller skador.",
+          "no": "Velg en hockeyhjelm som passer, og kontroller at den nøyaktige modellen og ansiktsbeskyttelsen godtas sammen av forbundet, ligaen og aldersgruppen din. I USA krever kamper godkjent av USA Hockey en HECC-sertifisert hjelm i alle aldersklasser unntatt voksenklassen; HECC-merket har en utløpsdato. I Canada krever Hockey Canada en CSA-sertifisert hjelm (CAN/CSA Z262.1); årstallet på CSA-merket er produksjonsåret, ikke en utløpsdato.\n\nI Europa gjelder CE-merking relevante produktregler og betyr ikke i seg selv at et ishockeyforbund eller en liga godkjenner hjelmen for spill. Foreldre og spillere er selv ansvarlige for å kontrollere gjeldende krav hos nasjonalt eller lokalt forbund, liga og organisasjon før bruk. Fest hakestroppen og følg produsentens råd om vedlikehold og utskifting. Sertifisering og passform hindrer ikke alle skader.\n\nFest hakestroppen og kontroller hjelm, gitter og visir som én kombinasjon. Ingen hjelm kan forhindre alle hjernerystelser.",
+          "da": "Vælg en hockeyhjelm, der passer, og kontrollér, at den præcise model og ansigtsbeskyttelse accepteres sammen af forbund, liga og aldersgruppe. I USA kræver kampe godkendt af USA Hockey en HECC-certificeret hjelm i alle aldersklasser undtagen voksenklassen; HECC-mærket har en udløbsdato. I Canada kræver Hockey Canada en CSA-certificeret hjelm (CAN/CSA Z262.1); årstallet på CSA-mærket er produktionsåret, ikke en udløbsdato.\n\nI Europa vedrører CE-mærkningen de relevante produktregler og betyder ikke i sig selv, at et ishockeyforbund eller en liga godkender hjelmen til spil. Forældre og spillere er selv ansvarlige for at kontrollere de gældende krav hos deres nationale eller lokale forbund, liga og organisation før brug. Spænd hageremmen, og følg producentens anvisninger om vedligeholdelse og udskiftning. Certificering og pasform forhindrer ikke alle skader.\n\nSpænd hageremmen, og kontrollér hjelm, gitter og visir som én kombination. Ingen hjelm kan forhindre alle hjernerystelser.",
+          "fi": "Valitse hyvin istuva jääkiekkokypärä ja varmista, että lajiliittosi, sarjasi ja ikäryhmäsi hyväksyvät juuri kyseisen mallin ja kasvosuojan yhdessä. Yhdysvalloissa USA Hockeyn alaisissa otteluissa vaaditaan HECC-sertifioitu kypärä kaikissa muissa kuin aikuisten ikäluokissa; HECC-merkinnässä on viimeinen voimassaolopäivä. Kanadassa Hockey Canada edellyttää CSA-sertifioitua kypärää (CAN/CSA Z262.1); CSA-merkinnän vuosiluku kertoo valmistusvuoden, ei viimeistä käyttöpäivää.\n\nEuroopassa CE-merkintä liittyy sovellettaviin tuotesääntöihin eikä yksin tarkoita, että jääkiekkoliitto tai sarja hyväksyy kypärän pelikäyttöön. Vanhemmat ja pelaajat vastaavat itse voimassa olevien vaatimusten tarkistamisesta kansalliselta tai paikalliselta liitolta, sarjalta ja organisaatiolta ennen käyttöä. Kiinnitä leukahihna ja noudata valmistajan hoito- ja vaihto-ohjeita. Sertifiointi ja hyvä istuvuus eivät estä kaikkia vammoja.\n\nKiinnitä leukahihna ja tarkista kypärä, ristikko ja visiiri yhtenä kokonaisuutena. Mikään kypärä ei estä kaikkia aivotärähdyksiä.",
+          "de": "Wähle einen passenden Hockeyhelm und prüfe, ob genau dieses Modell und der Gesichtsschutz zusammen bei deinem Verband, in deiner Liga und Altersgruppe zugelassen sind. In den USA ist bei von USA Hockey sanktionierten Spielen in allen Altersklassen außer der Erwachsenenklasse ein HECC-zertifizierter Helm vorgeschrieben; das HECC-Zeichen hat ein Ablaufdatum. In Kanada verlangt Hockey Canada einen CSA-zertifizierten Helm (CAN/CSA Z262.1); die Jahreszahl auf dem CSA-Zeichen bezeichnet das Herstellungsjahr, kein Ablaufdatum.\n\nIn Europa bezieht sich die CE-Kennzeichnung auf die geltenden Produktvorschriften und bedeutet für sich genommen nicht, dass ein Eishockeyverband oder eine Liga den Helm zum Spielen zulässt. Eltern und Spieler sind selbst dafür verantwortlich, vor der Nutzung die aktuellen Anforderungen beim nationalen oder örtlichen Verband, der Liga und Organisation zu prüfen. Schließe den Kinnriemen und beachte die Pflege- und Austauschhinweise des Herstellers. Zertifizierung und Passform verhindern nicht alle Verletzungen.\n\nKinnriemen schließen und Helm, Gitter und Visier als Kombination prüfen. Kein Helm kann jede Gehirnerschütterung verhindern.",
+          "fr": "Choisissez un casque bien ajusté et vérifiez que le modèle exact et la protection faciale sont acceptés ensemble par votre fédération, votre ligue et la catégorie d’âge du joueur. Aux États-Unis, les matchs sanctionnés par USA Hockey exigent un casque certifié HECC dans toutes les catégories sauf adultes ; l’étiquette HECC comporte une date d’expiration. Au Canada, Hockey Canada exige un casque certifié CSA (CAN/CSA Z262.1) ; l’année inscrite sur l’étiquette CSA est l’année de fabrication, pas une date d’expiration.\n\nEn Europe, le marquage CE concerne les règles applicables aux produits et ne signifie pas à lui seul qu’une fédération ou une ligue de hockey autorise le casque en jeu. Les parents et les joueurs sont eux-mêmes responsables de vérifier les exigences en vigueur auprès de leur fédération nationale ou locale, de leur ligue et de l’organisation avant toute utilisation. Attachez la jugulaire et suivez les consignes d’entretien et de remplacement du fabricant. La certification et l’ajustement ne préviennent pas toutes les blessures.\n\nAttachez la jugulaire et vérifiez le casque, la grille et la visière ensemble. Aucun casque ne prévient toutes les commotions.",
+          "cs": "Vyberte dobře padnoucí hokejovou helmu a ověřte, že váš svaz, liga a věková kategorie přijímají přesný model i ochranu obličeje společně. V USA se při zápasech pod záštitou USA Hockey vyžaduje helma s certifikací HECC ve všech kategoriích kromě dospělých; označení HECC obsahuje datum platnosti. V Kanadě Hockey Canada vyžaduje helmu s certifikací CSA (CAN/CSA Z262.1); rok na označení CSA je rokem výroby, nikoli datem konce platnosti.\n\nV Evropě označení CE souvisí s příslušnými pravidly pro výrobky a samo o sobě neznamená, že hokejový svaz či liga helmu schvaluje pro hru. Rodiče a hráči sami odpovídají za ověření aktuálních požadavků u příslušného národního či místního svazu, ligy a organizace před použitím. Zapněte pásek a řiďte se pokyny výrobce k údržbě a výměně. Certifikace ani správné usazení nezabrání všem zraněním.\n\nZapněte podbradní pásek a kontrolujte helmu, mřížku i visor společně. Žádná helma nezabrání všem otřesům mozku."
+        }
+      },
+      {
+        "heading": {
+          "en": "Neck guard",
+          "sv": "Halsskydd",
+          "no": "Halsbeskytter",
+          "da": "Halsbeskytter",
+          "fi": "Kaulasuoja",
+          "de": "Halsschutz",
+          "fr": "Protège-cou",
+          "cs": "Chránič krku"
+        },
+        "text": {
+          "en": "A neck guard should sit flat and cover the vulnerable front and sides of the neck without restricting breathing or movement. Wear it as designed and check that it has not stretched, torn or been cut.\n\nHECC, BNQ 9415-370 and ISO 10256-5 are relevant certification or performance references, but accepted marks vary by competition. Note that ISO 10256-5:2026 tests resistance to laceration; it does not assess protection from puck or stick impact. Check your federation’s current rules and the label’s scope.",
+          "sv": "Halsskyddet ska ligga slätt och täcka halsens utsatta fram- och sidor utan att hindra andning eller rörelse. Använd det som det är konstruerat och kontrollera att det inte töjts, rivits eller klippts.\n\nHECC, BNQ 9415-370 och ISO 10256-5 är relevanta certifieringar eller provningsstandarder, men vilken märkning som godtas beror på tävlingen. ISO 10256-5:2026 provar skärskydd mot skärskador – inte skydd mot puck- eller klubbskaftsträffar. Kontrollera de aktuella förbundsreglerna och vad märkningen faktiskt omfattar.",
+          "no": "Halsskjermer er obligatoriske i alle IIHF-konkurranser. I USA krever USA Hockey en HECC-sertifisert skjærebeskyttelse for halsen i alle aldersklasser unntatt voksenklassen; en BNQ-sertifisert beskyttelse godtas til og med sesongen 2026–27. I Canada krever Hockey Canada en BNQ-sertifisert halsbeskyttelse i ungdoms- og kvinnehockey.\n\nVanlige sertifiseringer og standarder er HECC, BNQ 9415-370 og ISO 10256-5, men hvilken merking som godtas, avhenger av konkurransen. Dette er forbundsregler, ikke én regel som gjelder alle spillere i et land. Foreldre og spillere er selv ansvarlige for å kontrollere gjeldende krav hos nasjonalt eller lokalt forbund, liga og organisasjon før deltakelse. Bruk beskyttelsen som tiltenkt, og ikke klipp eller endre den. Ingen beskytter fjerner all risiko.\n\nBeskyttelsen skal sitte flatt og dekke halsen uten å hemme pusten. Ikke klipp eller endre den; ISO 10256-5 gjelder skjæremotstand, ikke støtbeskyttelse.",
+          "da": "Halsskjold er obligatoriske i alle IIHF-konkurrencer. I USA kræver USA Hockey en HECC-certificeret skærehalsbeskytter i alle aldersklasser undtagen voksenklassen; en BNQ-certificeret beskytter accepteres til og med sæsonen 2026–27. I Canada kræver Hockey Canada en BNQ-certificeret halsbeskytter i ungdoms- og kvindehockey. Almindelige certificeringer og standarder omfatter HECC, BNQ 9415-370 og ISO 10256-5, men den accepterede mærkning afhænger af turneringen.\n\nDet er forbundsregler, ikke én fælles regel for alle spillere i et land. Forældre og spillere er selv ansvarlige for at kontrollere de gældende krav hos deres nationale eller lokale forbund, liga og organisation før deltagelse. Brug beskytteren som tiltænkt, og klip eller ændr den ikke. Ingen beskytter fjerner alle risici.\n\nBeskyttelsen skal ligge fladt og dække halsen uden at hæmme vejrtrækningen. Klip eller ændr den ikke; ISO 10256-5 måler skærebeskyttelse, ikke slagbeskyttelse.",
+          "fi": "Kaulasuojat ovat pakollisia kaikissa IIHF:n kilpailuissa. Yhdysvalloissa USA Hockey edellyttää HECC-sertifioitua viiltosuojaa kaikissa muissa kuin aikuisten ikäluokissa; BNQ-sertifioitu suoja hyväksytään kauden 2026–27 loppuun asti. Kanadassa Hockey Canada edellyttää BNQ-sertifioitua kaulasuojaa juniori- ja naiskiekossa. Yleisiä sertifiointeja ja standardeja ovat HECC, BNQ 9415-370 ja ISO 10256-5, mutta hyväksytty merkintä riippuu kilpailusta.\n\nNämä ovat lajiliittojen sääntöjä, eivät kaikkia maan pelaajia koskeva yhteinen sääntö. Vanhemmat ja pelaajat vastaavat itse voimassa olevien vaatimusten tarkistamisesta kansalliselta tai paikalliselta liitolta, sarjalta ja organisaatiolta ennen osallistumista. Käytä suojaa ohjeiden mukaan äläkä leikkaa tai muokkaa sitä. Mikään suoja ei poista kaikkia riskejä.\n\nSuojan tulee peittää kaula litteästi ja haittaamatta hengitystä. Älä leikkaa tai muokkaa sitä; ISO 10256-5 koskee viiltosuojausta, ei iskuja.",
+          "de": "Halsschutz ist bei allen IIHF-Wettbewerben vorgeschrieben. In den USA verlangt USA Hockey einen HECC-zertifizierten Schnittschutz für den Hals in allen Altersklassen außer der Erwachsenenklasse; ein BNQ-zertifizierter Schutz wird bis einschließlich der Saison 2026/27 akzeptiert. In Kanada verlangt Hockey Canada einen BNQ-zertifizierten Halsschutz im Jugend- und Frauenhockey.\n\nGängige Zertifizierungen und Normen sind HECC, BNQ 9415-370 und ISO 10256-5; welche Kennzeichnung akzeptiert wird, hängt jedoch vom Wettbewerb ab. Dies sind Verbandsregeln und keine einheitliche Regel für alle Spieler eines Landes. Eltern und Spieler sind selbst dafür verantwortlich, vor der Teilnahme die aktuellen Anforderungen beim nationalen oder örtlichen Verband, der Liga und Organisation zu prüfen. Trage den Schutz bestimmungsgemäß und schneide oder verändere ihn nicht. Kein Schutz beseitigt alle Risiken.\n\nDer Schutz soll flach sitzen und den Hals bedecken, ohne die Atmung zu behindern. Nicht schneiden oder verändern; ISO 10256-5 prüft Schnittschutz, keinen Aufprallschutz.",
+          "fr": "Le protège-cou est obligatoire dans toutes les compétitions de l’IIHF. Aux États-Unis, USA Hockey exige une protection anti-coupure du cou certifiée HECC dans toutes les catégories sauf adultes ; une protection certifiée BNQ est acceptée jusqu’à la fin de la saison 2026-2027. Au Canada, Hockey Canada exige une protection du cou certifiée BNQ en hockey mineur et féminin. Les certifications et normes courantes comprennent HECC, BNQ 9415-370 et ISO 10256-5, mais le marquage accepté dépend de la compétition.\n\nIl s’agit de règles des fédérations, et non d’une règle unique pour tous les joueurs d’un pays. Les parents et les joueurs sont eux-mêmes responsables de vérifier les exigences en vigueur auprès de leur fédération nationale ou locale, de leur ligue et de l’organisation avant de participer. Portez la protection comme prévu et ne la coupez ni ne la modifiez. Aucune protection n’élimine tous les risques.\n\nLa protection doit couvrir le cou à plat sans gêner la respiration. Ne la coupez pas ; ISO 10256-5 porte sur les coupures, pas les impacts.",
+          "cs": "Chránič krku je povinný ve všech soutěžích IIHF. V USA vyžaduje USA Hockey chránič proti pořezání krku s certifikací HECC ve všech kategoriích kromě dospělých; chránič s certifikací BNQ se uznává do konce sezony 2026–27. V Kanadě vyžaduje Hockey Canada chránič krku s certifikací BNQ v mládežnickém a ženském hokeji. Mezi běžné certifikace a normy patří HECC, BNQ 9415-370 a ISO 10256-5, ale přijímané označení závisí na soutěži.\n\nJde o pravidla svazů, nikoli o jednotné pravidlo pro všechny hráče v dané zemi. Rodiče a hráči sami odpovídají za ověření aktuálních požadavků u příslušného národního či místního svazu, ligy a organizace před účastí. Používejte chránič podle pokynů a nestříhejte ani neupravujte jej. Žádný chránič neodstraní všechna rizika.\n\nChránič má přiléhat ke krku a neomezovat dýchání. Nestříhejte jej ani neupravujte; ISO 10256-5 zkoumá ochranu proti pořezání, ne nárazům."
+        }
+      },
+      {
+        "heading": {
+          "en": "Gloves",
+          "sv": "Handskar",
+          "no": "Hansker",
+          "da": "Handsker",
+          "fi": "Hanskat",
+          "de": "Handschuhe",
+          "fr": "Gants",
+          "cs": "Rukavice"
+        },
+        "text": {
+          "en": "Gloves should protect the fingers, hands and wrists while letting the player grip the stick and feel the puck. Try them with elbow pads; the cuffs should overlap without leaving a gap or blocking wrist movement.\n\nCEN/TS 15256:2005 includes test requirements for player hand protectors, but there is no universal label required everywhere. IIHF rules prohibit gloves with the palm cut away. Check palms, seams and padding: when the palm wears through, the glove’s game is over.",
+          "sv": "Handskarna ska skydda fingrar, händer och handleder men ändå låta spelaren greppa klubban och känna pucken. Prova med armbågsskydden; muddarna ska överlappa utan glipa och utan att låsa handleden.\n\nCEN/TS 15256:2005 innehåller provningskrav för utespelares handskydd, men ingen märkning krävs överallt. IIHF-reglerna förbjuder handskar där handflatan skurits bort. Kontrollera handflata, sömmar och vaddering – när handflatan går igenom har handsken gjort sitt.",
+          "no": "Prøv hanskene med albuebeskytterne. De skal beskytte hender og håndledd og samtidig gi godt grep og fingerbevegelse. Tekniske spesifikasjoner som CEN/TS 15256:2005 har tester for håndbeskyttelse, men ingen merking kreves overalt.\n\nHåndflaten skal være hel; bytt skadet polstring og sørg for at mansjetten dekker albuebeskytteren uten å blottlegge håndleddet.\n\nKontroller håndflate, sømmer og polstring. IIHF-reglene forbyr hansker der håndflaten er skåret bort.",
+          "da": "Prøv handskerne med albuebeskytterne. De skal beskytte hænder og håndled og samtidig give godt greb og fingerbevægelse. Tekniske specifikationer som CEN/TS 15256:2005 omfatter test af håndbeskyttelse, men ingen mærkning kræves overalt.\n\nHåndfladen skal være hel; udskift beskadiget polstring, og lad manchetten dække albuebeskytteren uden at blotte håndleddet.\n\nKontrollér håndflade, sømme og polstring. IIHF-reglerne forbyder handsker, hvor håndfladen er skåret væk.",
+          "fi": "Sovita hanskat kyynärsuojien kanssa. Niiden tulee suojata käsiä ja ranteita, mutta sallia ote ja sormien liike. CEN/TS 15256:2005:n kaltaiset eritelmät sisältävät käsisuojien testejä, mutta mitään merkintää ei vaadita kaikkialla.\n\nKämmenosan tulee olla ehjä; vaihda rikkinäinen pehmuste ja varmista, että hanskan varsi peittää kyynärsuojan jättämättä rannetta paljaaksi.\n\nTarkista kämmen, saumat ja pehmusteet. IIHF kieltää hanskat, joiden kämmen on leikattu pois.",
+          "de": "Probiere Handschuhe mit Ellbogenschützern an. Sie sollen Hände und Handgelenke schützen und zugleich Griff und Fingerbewegung ermöglichen. Technische Spezifikationen wie CEN/TS 15256:2005 enthalten Prüfungen für Handschutz, aber kein Zeichen ist überall vorgeschrieben.\n\nDie Handfläche muss intakt sein; beschädigte Polster ersetzen und darauf achten, dass die Stulpe den Ellbogenschützer überlappt, ohne das Handgelenk freizulassen.\n\nHandfläche, Nähte und Polster prüfen. Die IIHF verbietet Handschuhe, deren Handfläche entfernt wurde.",
+          "fr": "Essayez les gants avec les coudières. Ils doivent protéger mains et poignets tout en permettant une bonne prise et le mouvement des doigts.\n\nDes spécifications comme CEN/TS 15256:2005 prévoient des essais pour les protections des mains, sans marquage exigé partout. Gardez la paume intacte, remplacez le rembourrage abîmé et vérifiez que le gant recouvre la coudière sans laisser le poignet exposé.\n\nVérifiez la paume, les coutures et le rembourrage. L’IIHF interdit les gants dont la paume a été retirée.",
+          "cs": "Rukavice zkoušejte s loketními chrániči. Mají chránit ruce a zápěstí a umožnit pevný úchop i pohyb prstů. Technické specifikace jako CEN/TS 15256:2005 zahrnují zkoušky ochrany rukou, ale označení není vyžadováno všude.\n\nDlaň má zůstat celá; poškozené polstrování vyměňte a manžeta má překrývat loketní chránič bez odkrytého zápěstí.\n\nKontrolujte dlaň, švy a polstrování. Pravidla IIHF zakazují rukavice s odstraněnou dlaní."
+        }
+      },
+      {
+        "heading": {
+          "en": "Mouthguard",
+          "sv": "Tandskydd",
+          "no": "Tannbeskytter",
+          "da": "Tandbeskytter",
+          "fi": "Hammassuoja",
+          "de": "Mundschutz",
+          "fr": "Protège-dents",
+          "cs": "Chránič zubů"
+        },
+        "text": {
+          "en": "A mouthguard should stay in place without constant biting and allow comfortable breathing and speech. Follow the fitting instructions; a guard that is loose, cracked or chewed flat belongs in the replacement pile.\n\nThere is no single ice-hockey certification required everywhere. Some competitions make mouthguards mandatory for particular age groups or visor categories. Check local rules and ask a dentist about fit concerns, especially for braces or a changing set of teeth.",
+          "sv": "Ett tandskydd ska sitta kvar utan att spelaren måste bita fast det hela tiden och ska tillåta bekväm andning och tal. Följ instruktionerna för utprovning. Ett löst, sprucket eller söndertuggat skydd hör hemma i byteshögen.\n\nDet finns ingen gemensam ishockeycertifiering som krävs överallt. Vissa tävlingar kräver tandskydd för särskilda åldersklasser eller spelare med visir. Kontrollera lokala regler och fråga tandvården om passformen, särskilt vid tandställning eller växlande tänder.",
+          "no": "Sjekk om tannbeskytter kreves for spillerens aldersgruppe og konkurranse. Følg produsentens anvisninger for tilpasning og vedlikehold. Tannbeskyttere har ingen felles hockeysertifisering.\n\nKrav varierer med alder og konkurranse; Hockey Canada kan for eksempel kreve tannbeskytter i klasser der halvt visir er tillatt. Sjekk ligareglene og bytt en skadet beskytter som sitter dårlig.\n\nSjekk at tannbeskytteren sitter uten at spilleren må bite den fast hele tiden. Spør tannlege om passformen ved tannregulering.",
+          "da": "Kontrollér, om tandbeskytter kræves for spillerens aldersgruppe og turnering. Følg producentens anvisninger om tilpasning og pleje. Tandbeskyttere har ingen fælles hockeycertificering.\n\nKrav varierer efter alder og turnering; Hockey Canada kan f.eks. kræve tandbeskytter i klasser, hvor halvt visir er tilladt. Kontrollér ligareglerne, og udskift en beskadiget eller dårligt siddende beskytter.\n\nTjek, at tandbeskytteren bliver siddende uden konstant sammenbid. Spørg tandlægen om pasformen ved tandbøjle.",
+          "fi": "Tarkista pelaajan ikäryhmän ja kilpailun säännöistä, vaaditaanko hammassuojaa. Noudata valmistajan sovitus- ja huolto-ohjeita. Hammassuojille ei ole yhteistä jääkiekkosertifiointia.\n\nVaatimukset riippuvat iästä ja kilpailusta; Hockey Canada voi esimerkiksi edellyttää hammassuojaa sarjoissa, joissa puolivisiiri on sallittu. Tarkista sarjan säännöt ja vaihda vaurioitunut tai huonosti istuva suoja.\n\nSuojan tulee pysyä suussa ilman jatkuvaa puremista. Kysy hammaslääkäriltä istuvuudesta, jos käytössä on oikomiskoje.",
+          "de": "Prüfe, ob ein Mundschutz in der Altersgruppe und im Wettbewerb vorgeschrieben ist. Befolge die Anpassungs- und Pflegehinweise des Herstellers. Für Mundschützer gibt es keine einheitliche Eishockey-Zertifizierung.\n\nDie Regeln hängen von Alter und Wettbewerb ab; Hockey Canada kann sie etwa in Klassen verlangen, in denen ein Halbvisier erlaubt ist. Prüfe die Ligaregeln und ersetze beschädigte oder schlecht sitzende Schützer.\n\nDer Mundschutz soll halten, ohne dass man ständig zubeißen muss. Bei Zahnspangen die Passform mit einer Zahnärztin oder einem Zahnarzt klären.",
+          "fr": "Vérifiez si le protège-dents est obligatoire dans la catégorie d’âge et la compétition du joueur. Suivez les instructions du fabricant. Il n’existe pas de certification unique du protège-dents en hockey.\n\nLes règles varient selon l’âge et la compétition ; Hockey Canada peut l’exiger dans les catégories où la demi-visière est autorisée. Vérifiez le règlement de votre ligue et remplacez un protège-dents abîmé ou mal ajusté.\n\nLa protection doit tenir sans devoir serrer les dents en permanence. Demandez conseil au dentiste en cas d’appareil orthodontique.",
+          "cs": "Ověřte, zda je chránič zubů povinný v dané věkové kategorii a soutěži. Dodržujte pokyny výrobce k úpravě a údržbě. Pro chrániče zubů neexistuje jednotná hokejová certifikace.\n\nPožadavky se liší podle věku a soutěže; Hockey Canada je může vyžadovat například v kategoriích, kde je povoleno poloviční hledí. Ověřte pravidla ligy a poškozený či špatně padnoucí chránič vyměňte.\n\nChránič zubů má držet bez neustálého skousnutí. Při rovnátkách se na padnutí zeptejte zubního lékaře."
+        }
+      },
+      {
+        "heading": {
+          "en": "Goalkeeper equipment",
+          "sv": "Målvaktsutrustning",
+          "no": "Målvaktsutstyr",
+          "da": "Målmandsudstyr",
+          "fi": "Maalivahdin varusteet",
+          "de": "Torwartausrüstung",
+          "fr": "Équipement du gardien",
+          "cs": "Brankářská výstroj"
+        },
+        "text": {
+          "en": "Goalies use a different set of protective equipment from skaters. The mask, chest-and-arm protector, pants, leg pads, blocker and catching glove are designed for the goalie’s position and follow different fit and competition rules. Some items, such as a neck guard or pelvic protection, are shared categories but may need a goalie-specific model. Do not assume a skater version is interchangeable; check fit and local rules for the goalie’s age group.",
+          "sv": "Målvakter använder en annan typ av skyddsutrustning än utespelare. Mask, bröst- och armskydd, målvaktsbyxor, benskydd, blocker och plockhandske är utformade för målvaktsrollen och omfattas av särskilda krav på passform och tävlingsregler. Vissa skydd, som halsskydd och underlivsskydd, finns för båda rollerna men kan behöva vara särskilt utformade för målvakter. Utgå inte från att en utespelarmodell passar – kontrollera passform och regler för målvaktens åldersklass.",
+          "no": "Målvakter bruker et annet sett med beskyttelsesutstyr enn utespillere. Maske, bryst- og armbeskytter, målvaktsbukse, leggbeskyttere, blokkering og fangsthanske er laget for målvaktsrollen og følger egne krav til passform og konkurranseregler. Noe utstyr, som hals- og underlivsbeskyttelse, finnes for begge roller, men kan måtte være en egen målvaktsmodell. Ikke anta at en spillerutgave kan brukes om hverandre; sjekk passform og regler for målvaktens aldersklasse.",
+          "da": "Målmænd bruger et andet sæt beskyttelsesudstyr end markspillere. Maske, bryst- og armbeskytter, målmandsbukser, benskinner, blokhandske og gribehandske er udviklet til målmandsrollen og følger særlige krav til pasform og turneringsregler. Noget udstyr, som hals- og skridtbeskyttelse, findes til begge roller, men kan kræve en særlig målmandsmodel. Gå ikke ud fra, at en spillerudgave kan bruges i stedet; kontrollér pasform og regler for målmandens aldersklasse.",
+          "fi": "Maalivahdeilla on erilainen suojavarustesetti kuin kenttäpelaajilla. Maski, rinta- ja käsisuoja, maalivahdin housut, patjat, blocker ja räpylä on suunniteltu maalivahdin rooliin, ja niihin sovelletaan omia istuvuus- ja kilpailusääntöjä. Osa varusteista, kuten kaula- ja alasuojat, on yhteisiä tuoteryhmiä, mutta maalivahti voi tarvita niistä oman mallin. Älä oleta pelaajamallin sopivan; tarkista istuvuus ja oman ikäluokan säännöt.",
+          "de": "Torhüter tragen eine andere Schutzausrüstung als Feldspieler. Maske, Brust- und Armschutz, Torwarthose, Beinschoner, Stockhand und Fanghand sind für die Torwartposition entwickelt und unterliegen eigenen Passform- und Wettbewerbsregeln. Manche Ausrüstung, etwa Hals- und Tiefschutz, gibt es für beide Positionen, doch Torhüter benötigen möglicherweise eine eigene Ausführung. Gehe nicht davon aus, dass ein Spielermodell austauschbar ist; prüfe Passform und Regeln der Altersklasse.",
+          "fr": "Les gardiens utilisent un équipement de protection différent de celui des joueurs de champ. Masque, plastron et protections des bras, pantalon, jambières, bloqueur et mitaine sont conçus pour le poste et soumis à des règles spécifiques d’ajustement et de compétition. Certaines protections, comme le protège-cou ou la protection pelvienne, existent pour les deux postes, mais un modèle adapté au gardien peut être nécessaire. Ne supposez pas qu’un modèle joueur convient aussi au gardien ; vérifiez l’ajustement et le règlement de sa catégorie d’âge.",
+          "cs": "Brankáři používají jiný typ ochranné výstroje než hráči v poli. Maska, chránič hrudi a paží, kalhoty, betony, vyrážečka a lapačka jsou navrženy pro brankářskou pozici a podléhají zvláštním požadavkům na velikost a soutěžním pravidlům. Některé chrániče, například krku a rozkroku, se používají u obou rolí, ale brankář může potřebovat speciální model. Nepředpokládejte, že lze zaměnit výstroj pro hráče a brankáře; ověřte velikost a pravidla věkové kategorie."
+        }
+      },
+      {
+        "heading": {
+          "en": "Goalkeeper mask",
+          "sv": "Målvaktsmask",
+          "no": "Målvaktsmaske",
+          "da": "Målmandsmaske",
+          "fi": "Maalivahdin maski",
+          "de": "Torwartmaske",
+          "fr": "Masque de gardien",
+          "cs": "Maska brankáře"
+        },
+        "text": {
+          "en": "A goalie mask must be designed for ice hockey and sized for the goaltender. The shell, cage, screws, straps and padding need to work together; check for cracks, loose hardware and corrosion before play. Never drill, bend or modify a damaged mask.\n\nASTM F1587 is used in HECC certification, and ISO 10256-4:2024 sets performance requirements and tests for goalie head and face protectors. Hockey Canada requires CSA-certified goalie head/face protection; USA Hockey requires HECC certification in youth play. Confirm that the exact mask and cage combination is accepted, and replace it as the maker directs.",
+          "sv": "Målvaktsmasken ska vara avsedd för ishockey och rätt storlek för målvakten. Skal, galler, skruvar, remmar och vaddering måste fungera tillsammans. Kontrollera sprickor, lösa fästen och rost före spel. Borra, böj eller modifiera aldrig en skadad mask.\n\nASTM F1587 används inom HECC-certifiering, och ISO 10256-4:2024 anger provningskrav för målvakters huvud- och ansiktsskydd. Hockey Canada kräver CSA-certifierat huvud- och ansiktsskydd för målvakter; USA Hockey kräver HECC-certifiering i ungdomsspel. Kontrollera att exakt mask och galler godtas tillsammans och byt enligt tillverkarens råd.",
+          "no": "Masken skal være laget for hockey og målvakten. Sjekk passform, gitter, stropper og skall jevnlig; følg produsentens råd om utskifting. For målvaktsmasker finnes ASTM F1587 for HECC-sertifisering og ISO 10256-4:2024 som internasjonal standard.\n\nHockey Canada krever CSA-sertifisert hode- og ansiktsbeskyttelse; USA Hockey krever HECC-sertifisering i ungdomshockey. Sjekk maske og gitter sammen. Ikke endre masken eller bruk den hvis den er skadet.\n\nKontroller skall, gitter, skruer og stropper før spill. Ikke bor, bøy eller reparer en skadet maske selv.",
+          "da": "Masken skal være beregnet til hockey og målmanden. Kontrollér pasform, gitter, stropper og skal jævnligt; følg producentens råd om udskiftning. Til målmandsmasker findes ASTM F1587 for HECC-certificering og ISO 10256-4:2024 som international standard.\n\nHockey Canada kræver CSA-certificeret hoved- og ansigtsbeskyttelse; USA Hockey kræver HECC-certificering i ungdomshockey. Kontrollér maske og gitter sammen. Masken må ikke ændres eller bruges, hvis den er beskadiget.\n\nKontrollér skal, gitter, skruer og remme før spil. Bor, bøj eller reparér ikke selv en beskadiget maske.",
+          "fi": "Maskin tulee olla jääkiekkoon ja maalivahdille tarkoitettu. Tarkista istuvuus, ristikko, hihnat ja kuori säännöllisesti; noudata valmistajan vaihto-ohjeita.\n\nMaalivahdin maskeille on HECC-sertifioinnissa ASTM F1587 ja kansainvälisenä standardina ISO 10256-4:2024. Hockey Canada edellyttää CSA-sertifioitua pää- ja kasvosuojaa; USA Hockey vaatii nuorten peleissä HECC-sertifioinnin. Tarkista maski ja ristikko yhdessä. Älä muokkaa vaurioitunutta maskia tai käytä sitä.\n\nTarkista kuori, ristikko, ruuvit ja hihnat ennen peliä. Älä poraa, taivuta tai korjaa vaurioitunutta maskia itse.",
+          "de": "Die Maske muss für Hockey und den Torhüter bestimmt sein. Prüfe Sitz, Gitter, Riemen und Schale regelmäßig und beachte die Austauschhinweise des Herstellers. Für Torwartmasken gelten ASTM F1587 für die HECC-Zertifizierung und ISO 10256-4:2024 als internationale Norm.\n\nHockey Canada verlangt CSA-zertifizierten Kopf- und Gesichtsschutz; USA Hockey fordert bei Jugendspielen HECC-Zertifizierung. Prüfe Maske und Gitter gemeinsam. Nicht verändern und beschädigt nicht weiterverwenden.\n\nSchale, Gitter, Schrauben und Riemen vor dem Spiel prüfen. Eine beschädigte Maske nicht selbst bohren, biegen oder reparieren.",
+          "fr": "Le masque doit être conçu pour le hockey et le gardien. Vérifiez régulièrement l’ajustement, la grille, les sangles et la coque ; suivez les consignes de remplacement du fabricant. Les masques de gardien relèvent notamment d’ASTM F1587 pour la certification HECC et d’ISO 10256-4:2024 comme norme internationale.\n\nHockey Canada exige une protection tête-visage CSA ; USA Hockey exige HECC en hockey jeunesse. Vérifiez le masque et la grille ensemble. Ne modifiez jamais un masque et n’utilisez pas un modèle endommagé.\n\nAvant le jeu, vérifiez la coque, la grille, les vis et les sangles. Ne percez, ne pliez et ne réparez pas vous-même un masque endommagé.",
+          "cs": "Maska musí být určena pro hokej a brankáře. Pravidelně kontrolujte usazení, mřížku, pásky a skořepinu; řiďte se pokyny výrobce k výměně.\n\nPro brankářské masky platí ASTM F1587 pro certifikaci HECC a mezinárodní norma ISO 10256-4:2024. Hockey Canada vyžaduje ochranu hlavy a obličeje s certifikací CSA; USA Hockey vyžaduje HECC v mládežnickém hokeji. Kontrolujte masku a mřížku dohromady. Masku neupravujte ani nepoužívejte po poškození.\n\nPřed hrou zkontrolujte skořepinu, mřížku, šrouby a pásky. Poškozenou masku sami nevrtejte, neohýbejte ani neopravujte."
+        }
+      },
+      {
+        "heading": {
+          "en": "Goalkeeper chest and arm protector",
+          "sv": "Målvaktens bröst- och armskydd",
+          "no": "Målvaktens bryst- og armbeskytter",
+          "da": "Målmandens bryst- og armbeskytter",
+          "fi": "Maalivahdin rinta- ja käsisuoja",
+          "de": "Brust- und Armschutz des Torwarts",
+          "fr": "Plastron et protections des bras du gardien",
+          "cs": "Chránič hrudi a paží brankáře"
+        },
+        "text": {
+          "en": "The chest-and-arm protector should cover the torso, shoulders and arms while allowing a full butterfly, a reach overhead and a comfortable stance. Try it with the goalie pants and jersey; watch that the shoulder caps stay in place when crouching.\n\nISO 10256-1:2024 sets general requirements for hockey protectors, not a universal certification for goalie chest pads. IIHF rules require a proportional, size-specific fit and limit certain shapes and added padding. Avoid home-made add-ons; fit and competition compliance matter more than looking extra bulky.",
+          "sv": "Bröst- och armskyddet ska täcka bål, axlar och armar men ändå tillåta butterfly, höga räddningar och en bekväm grundposition. Prova tillsammans med målvaktsbyxor och tröja. Kontrollera att axelkåporna ligger kvar när målvakten går ner i låg position.\n\nISO 10256-1:2024 anger allmänna krav för hockeyskydd, men är ingen universell certifiering av målvaktens bröstskydd. IIHF-reglerna kräver proportionerlig passform efter målvaktens kropp och begränsar vissa former och extra vaddering. Undvik hemmabyggda tillägg – rätt passform och tävlingsregler slår extra bulk.",
+          "no": "Sjekk at beskyttelsen dekker overkropp og armer og lar målvakten løfte og strekke armene komfortabelt. ISO 10256-1:2024 angir generelle testkrav for hockeybeskyttelse, men er ingen målvaktssertifisering alle ligaer krever.\n\nIIHF krever proporsjonal passform og at skulderkoppene ikke glir over skuldrene i lav stilling. Sjekk dekning og armbevegelse.\n\nTest full bevegelse i lav stilling og med armene over hodet. Skulderkoppene skal ikke skyves over skuldrene.",
+          "da": "Kontrollér, at beskytteren dækker overkrop og arme og lader målmanden løfte og strække armene frit. ISO 10256-1:2024 fastsætter generelle testkrav til hockeybeskyttelse, men er ingen målmandscertificering, alle ligaer kræver.\n\nIIHF kræver proportional pasform og at skulderkapperne ikke glider over skuldrene i lav position. Kontrollér dækning og bevægelighed.\n\nAfprøv fuld bevægelighed i lav position og med armene over hovedet. Skulderkapperne må ikke skubbes over skuldrene.",
+          "fi": "Varmista, että suoja peittää vartalon ja kädet ja sallii käsien nostamisen ja ojentamisen. ISO 10256-1:2024 sisältää jääkiekkosuojien yleisiä testivaatimuksia, mutta se ei ole kaikkien sarjojen vaatima maalivahdin suojan sertifiointi.\n\nIIHF edellyttää sopivaa kokoa ja ettei olkasuoja nouse olkapään yli kyykistyessä. Tarkista peittävyys ja käsien liikkuvuus.\n\nKokeile liikeradat torjunta-asennossa ja kädet ylhäällä. Olkasuojat eivät saa nousta olkapäiden yläpuolelle.",
+          "de": "Der Schutz soll Rumpf und Arme abdecken und bequemes Heben und Strecken der Arme ermöglichen. ISO 10256-1:2024 enthält allgemeine Prüfanforderungen für Hockeyschützer, ist aber keine von allen Ligen verlangte Torwart-Zertifizierung.\n\nDie IIHF verlangt eine proportionale Passform; Schulterkappen dürfen in der Hocke nicht über die Schulter rutschen. Prüfe Abdeckung und Beweglichkeit.\n\nBewegungen in tiefer Haltung und mit erhobenen Armen testen. Schulterkappen dürfen nicht über die Schultern rutschen.",
+          "fr": "La protection doit couvrir le torse et les bras tout en permettant de les lever et de les étendre confortablement. ISO 10256-1:2024 définit des essais généraux pour les protections de hockey, mais ne constitue pas une certification de plastron exigée partout.\n\nL’IIHF impose un ajustement proportionné ; les épaulières ne doivent pas remonter au-dessus des épaules en position accroupie. Vérifiez couverture et mobilité.\n\nTestez les mouvements en position basse et les bras levés. Les épaulières ne doivent pas remonter au-dessus des épaules.",
+          "cs": "Chránič má krýt trup a paže a umožnit pohodlné zvedání a natažení rukou. ISO 10256-1:2024 stanovuje obecné zkoušky hokejových chráničů, není však certifikací brankářského chrániče vyžadovanou všemi ligami.\n\nIIHF požaduje přiměřenou velikost; ramenní chrániče nesmí při dřepu vyjíždět přes ramena. Ověřte krytí a pohyblivost.\n\nVyzkoušejte pohyb v nízkém postoji i se zvednutými pažemi. Ramenní chrániče nesmí vyjíždět nad ramena."
+        }
+      },
+      {
+        "heading": {
+          "en": "Goalkeeper pants",
+          "sv": "Målvaktsbyxor",
+          "no": "Målvaktsbukse",
+          "da": "Målmandsbukser",
+          "fi": "Maalivahdin housut",
+          "de": "Torwarthose",
+          "fr": "Pantalon de gardien",
+          "cs": "Kalhoty brankáře"
+        },
+        "text": {
+          "en": "Goalie pants have different padding and cut from player pants. Check waist, hip, tailbone and thigh coverage while the goalie moves through a butterfly and gets back up. They should work with the chest protector and leg pads, not trap them or leave gaps.\n\nThere is no single certification required across leagues. IIHF rules require size-specific, proportional pants and restrict added or altered padding. Check your competition’s rules before modifying anything, and replace damaged closures or compressed padding.",
+          "sv": "Målvaktsbyxor har annan skärning och vaddering än utespelarbyxor. Kontrollera skyddet över midja, höfter, svanskota och lår när målvakten går ner i butterfly och reser sig igen. Byxorna ska fungera med bröstskydd och benskydd utan att klämma eller lämna glipor.\n\nDet finns ingen certifiering som krävs i alla ligor. IIHF-reglerna kräver proportionerlig storlek och begränsar extra eller ändrad vaddering. Kontrollera tävlingsreglerna innan något ändras och byt trasiga fästen eller hoptryckt vaddering.",
+          "no": "Målvaktsbukser har annen polstring og passform enn spillerbukser. Sjekk dekningen ved midje, hofter og lår sammen med resten av målvaktsutstyret. Målvaktsbukser har ingen sertifisering som kreves i alle ligaer.\n\nIIHF krever riktig størrelse og begrenser ekstra eller endret polstring. Buksen skal dekke hofter og lår uten å hindre leggskinn eller målvaktsstilling.\n\nKontroller beskyttelsen når målvakten går ned i butterfly og reiser seg. Ikke legg til eller endre polstring uten godkjenning.",
+          "da": "Målmandsbukser har anden polstring og pasform end spillerbukser. Kontrollér dækningen ved talje, hofter og lår med resten af målmandsudstyret. Målmandsbukser har ingen certificering, der kræves i alle ligaer.\n\nIIHF kræver korrekt størrelse og begrænser ekstra eller ændret polstring. Bukserne skal dække hofter og lår uden at genere benskinner eller målmandsstilling.\n\nKontrollér dækningen, når målmanden går ned i butterfly og rejser sig. Tilføj eller ændr ikke polstring uden godkendelse.",
+          "fi": "Maalivahdin housujen pehmusteet ja leikkaus eroavat pelaajan housuista. Tarkista vyötärön, lantion ja reisien suojaus muun varustuksen kanssa. Maalivahdin housuille ei ole kaikissa sarjoissa vaadittavaa sertifiointia.\n\nIIHF edellyttää oikeaa kokoa ja rajoittaa lisättyä tai muutettua pehmustusta. Housujen tulee peittää lantio ja reidet haittaamatta patjoja tai torjunta-asentoa.\n\nTarkista peittävyys butterfly-asennossa ja ylös noustessa. Älä lisää tai muuta pehmusteita ilman hyväksyntää.",
+          "de": "Torwarthosen sind anders gepolstert und geschnitten als Spielerhosen. Prüfe die Abdeckung von Taille, Hüften und Oberschenkeln mit der übrigen Ausrüstung. Für Torwarthosen gibt es keine ligaübergreifend vorgeschriebene Zertifizierung.\n\nDie IIHF verlangt eine passende Größe und begrenzt zusätzliche oder veränderte Polster. Die Hose soll Hüften und Oberschenkel schützen, ohne Beinschoner oder Haltung zu behindern.\n\nAbdeckung beim Butterfly und beim Aufstehen prüfen. Polster nicht ohne Genehmigung ergänzen oder verändern.",
+          "fr": "Le pantalon du gardien a une coupe et un rembourrage différents. Vérifiez la couverture de la taille, des hanches et des cuisses avec le reste de l’équipement. Aucune certification des pantalons de gardien n’est exigée dans toutes les ligues.\n\nL’IIHF impose une taille adaptée et limite les rembourrages ajoutés ou modifiés. Le pantalon doit couvrir hanches et cuisses sans gêner les jambières ni la position du gardien.\n\nVérifiez la couverture en butterfly puis en se relevant. N’ajoutez ni ne modifiez de rembourrage sans autorisation.",
+          "cs": "Kalhoty brankáře mají jiné vycpávky i střih než kalhoty hráče. Ověřte krytí pasu, boků a stehen s ostatní výstrojí. Pro brankářské kalhoty neexistuje certifikace vyžadovaná všemi ligami.\n\nIIHF vyžaduje správnou velikost a omezuje přidané či upravené polstrování. Kalhoty mají krýt boky a stehna a nepřekážet betonům ani postoji brankáře.\n\nOvěřte krytí při butterfly i při vstávání. Bez schválení polstrování nepřidávejte ani neupravujte."
+        }
+      },
+      {
+        "heading": {
+          "en": "Goalkeeper leg pads",
+          "sv": "Målvaktsbenskydd",
+          "no": "Målvaktsleggbeskyttere",
+          "da": "Målmandsbenskinner",
+          "fi": "Maalivahdin patjat",
+          "de": "Torwart-Beinschoner",
+          "fr": "Jambières de gardien",
+          "cs": "Betony brankáře"
+        },
+        "text": {
+          "en": "Choose pads for the goalie’s height, leg shape and competition. They should stay aligned through a butterfly and recovery, with straps secure but not so tight that they restrict movement. Try them with the goalie pants and skates; the whole setup should move as one.\n\nGoalie pads are regulated mainly by competition measurements, not one universal certification. IIHF rules set a 28 cm maximum width when worn and restrict changes or add-ons. Other leagues may differ, so check the current rulebook before altering a pad.",
+          "sv": "Välj benskydd efter målvaktens längd, benform och tävling. De ska ligga rätt genom butterfly och återgång, med remmarna fästa men inte så hårt att rörelsen hindras. Prova med målvaktsbyxor och skridskor – hela paketet ska röra sig tillsammans.\n\nMålvaktsbenskydd regleras främst med tävlingsspecifika mått, inte en gemensam certifiering. IIHF-reglerna anger högst 28 cm bredd när skyddet bärs och begränsar ändringar och tillägg. Andra ligor kan ha andra gränser; kontrollera aktuell regelbok innan skyddet byggs om.",
+          "no": "Velg størrelse etter målvakt og konkurranse. Beskytterne skal sitte på plass under bevegelse og la målvakten gå ned i posisjon og reise seg.\n\nMålvaktsleggskinn reguleres av konkurransemål, ikke én felles sertifisering. IIHF setter maksbredden til 28 cm når skinnen bæres. Sjekk ligaens grenser, fest stroppene godt og ikke bygg om beskyttelsen.\n\nSjekk at stroppene holder beskytterne på plass uten å begrense bevegelsen. IIHF-reglene begrenser bredden til 28 cm.",
+          "da": "Vælg størrelse efter målmand og turnering. Benskinnerne skal blive på plads under bevægelse og tillade målmanden at gå ned i position og rejse sig.\n\nMålmandsbenskinner reguleres med turneringsmål, ikke én fælles certificering. IIHF sætter maksimalbredden til 28 cm, når skinnen bæres. Kontrollér ligaens grænser, fastgør stropperne, og byg ikke om beskytteren.\n\nKontrollér, at remmene holder skinnerne på plads uden at begrænse bevægelsen. IIHF-reglerne begrænser bredden til 28 cm.",
+          "fi": "Valitse koko maalivahdin ja kilpailun mukaan. Patjojen tulee pysyä paikoillaan ja sallia torjunta-asento sekä siitä palautuminen.\n\nMaalivahdin patjoja koskevat kilpailukohtaiset mitat, ei yhteinen sertifiointi. IIHF:n enimmäisleveys on 28 cm käytössä. Tarkista oman sarjasi rajat, kiinnitä hihnat hyvin äläkä lisää tai muuta osia.\n\nVarmista, että hihnat pitävät patjat paikallaan rajoittamatta liikettä. IIHF rajoittaa leveyden 28 senttimetriin.",
+          "de": "Wähle die Größe passend zum Torhüter und Wettbewerb. Die Schoner sollen bei Bewegung sitzen bleiben und das Absenken und Aufrichten ermöglichen.\n\nTorwart-Beinschoner unterliegen Wettbewerbsmaßen, keiner allgemeinen Zertifizierung. Die IIHF begrenzt die Breite am getragenen Schoner auf 28 cm. Prüfe die Ligavorgaben, sichere die Riemen und verändere keine Teile.\n\nDie Riemen sollen die Beinschoner sichern, ohne die Bewegung einzuschränken. Die IIHF begrenzt die Breite auf 28 cm.",
+          "fr": "Choisissez une taille adaptée au gardien et à la compétition. Les jambières doivent rester en place et permettre de s’accroupir puis de se relever.\n\nLes jambières de gardien sont régies par les dimensions de chaque compétition, pas par une certification unique. L’IIHF limite leur largeur à 28 cm une fois portées. Vérifiez votre règlement, fixez bien les sangles et ne les modifiez pas.\n\nLes sangles doivent maintenir les jambières sans limiter les mouvements. L’IIHF limite leur largeur à 28 cm.",
+          "cs": "Zvolte velikost podle brankáře a soutěže. Betony mají držet na místě a umožnit přejít do zákroku i se z něj zvednout. Brankářské betony se řídí soutěžními rozměry, nikoli jednotnou certifikací.\n\nIIHF stanovuje maximální šířku 28 cm při nasazení. Ověřte limity ligy, upevněte pásky a součásti nepřidávejte ani neupravujte.\n\nPásky mají betony držet, ale nesmí omezovat pohyb. IIHF omezuje šířku na 28 cm."
+        }
+      },
+      {
+        "heading": {
+          "en": "Goalkeeper blocker",
+          "sv": "Målvaktens stöt",
+          "no": "Målvaktens blokkering",
+          "da": "Målmandens blokhandske",
+          "fi": "Maalivahdin kilpikäs",
+          "de": "Stockhand des Torwarts",
+          "fr": "Bloqueur du gardien",
+          "cs": "Vyrážečka brankáře"
+        },
+        "text": {
+          "en": "The blocker should protect the hand and wrist while letting the goalie hold and control the stick. Check that the hand cannot slide inside and that the thumb and wrist are covered through the full range of motion.\n\nThere is no universal blocker certification; competitions set construction and size limits. IIHF rules specify dimensions and require protective flaps to be secured. Keep fasteners and padding in good repair, and do not add material to gain extra coverage.",
+          "sv": "Blockern ska skydda hand och handled men låta målvakten hålla och styra klubban. Kontrollera att handen inte glider inuti och att tumme och handled är täckta genom hela rörelsen.\n\nDet finns ingen gemensam blocker-certifiering; tävlingarna anger konstruktion och mått. IIHF-reglerna har måttgränser och kräver att skyddsklaffar sitter fast. Håll fästen och vaddering hela och lägg inte till material för att få extra täckning.",
+          "no": "Sjekk at hånden sitter trygt og er beskyttet, og at målvakten kan holde og styre målvaktkøllen. Blockeren har konkurransespesifikke krav til konstruksjon og mål, men ingen felles sertifisering.\n\nIIHF krever at klaffen over tommel og håndledd er festet og begrenser polstringen. Sjekk feste og passform så hånden ikke glir.\n\nHånden skal ikke gli inne i blockeren, og tommel og håndledd må være dekket. Ikke legg til ekstra polstring.",
+          "da": "Kontrollér, at hånden sidder sikkert og er beskyttet, og at målmanden kan holde og styre målmandsstaven. Blokkerhandsken har turneringsspecifikke krav til konstruktion og mål, men ingen fælles certificering.\n\nIIHF kræver fastgjort tommel-/håndledsflap og begrænser polstringen. Kontrollér fastgørelse og pasform, så hånden ikke glider.\n\nHånden må ikke glide inde i blokhandsken, og tommel og håndled skal være dækket. Tilføj ikke ekstra polstring.",
+          "fi": "Varmista, että käsi on suojattu ja pysyy tukevasti ja että mailan hallinta onnistuu. Blockeria koskevat kilpailukohtaiset rakenne- ja mittavaatimukset, ei yhteinen sertifiointi.\n\nIIHF edellyttää peukalo-/rannekläpän kiinnitystä ja rajoittaa pehmusteen kokoa. Tarkista kiinnitys ja istuvuus, jotta käsi ei liu’u.\n\nKäden ei pidä liukua blockerissa, ja peukalon sekä ranteen on oltava suojassa. Älä lisää pehmusteita.",
+          "de": "Prüfe, ob die Hand sicher geschützt ist und der Torhüter den Torwartschläger halten und führen kann. Für den Blocker gelten wettbewerbsspezifische Bau- und Maßregeln, aber keine allgemeine Zertifizierung.\n\nDie IIHF verlangt eine befestigte Daumen-/Handgelenkklappe und begrenzt die Polstermaße. Prüfe Halt und Sitz, damit die Hand nicht verrutscht.\n\nDie Hand darf im Blocker nicht verrutschen; Daumen und Handgelenk müssen geschützt sein. Keine zusätzliche Polsterung anbringen.",
+          "fr": "Vérifiez que la main est protégée et bien maintenue, et que le gardien peut tenir et manier sa crosse. Le bloqueur est soumis aux règles de construction et de dimensions de chaque compétition, sans certification universelle.\n\nL’IIHF exige le rabat pouce-poignet fixé et limite le rembourrage. Vérifiez les attaches et l’ajustement pour éviter que la main ne glisse.\n\nLa main ne doit pas glisser dans le bloqueur ; pouce et poignet doivent rester couverts. N’ajoutez pas de rembourrage.",
+          "cs": "Ověřte, že ruka je chráněná a pevně usazená a brankář může držet a ovládat hokejku. Blokér podléhá soutěžním pravidlům pro konstrukci a rozměry, nemá však jednotnou certifikaci.\n\nIIHF vyžaduje upevněnou klapku palce a zápěstí a omezuje polstrování. Zkontrolujte uchycení a usazení, aby ruka neklouzala.\n\nRuka se ve vyrážečce nesmí posouvat; palec a zápěstí musí být zakryté. Polstrování nepřidávejte."
+        }
+      },
+      {
+        "heading": {
+          "en": "Goalkeeper catching glove",
+          "sv": "Målvaktens plockhandske",
+          "no": "Målvaktens fangsthanske",
+          "da": "Målmandens gribehandske",
+          "fi": "Maalivahdin räpylä",
+          "de": "Fanghand des Torwarts",
+          "fr": "Mitaine du gardien",
+          "cs": "Lapačka brankáře"
+        },
+        "text": {
+          "en": "The catching glove should fit the fingers and wrist securely, close smoothly and open without a struggle. Test the closure repeatedly with the glove on; a sticky pocket is frustrating in practice and less useful in a game.\n\nThere is no universal certification, but leagues set size and pocket limits. IIHF rules cap the glove perimeter and pocket measurements. Check your competition’s limits, inspect laces and seams, and do not alter the pocket beyond the rules.",
+          "sv": "Plockhandsken ska sitta säkert runt fingrar och handled, stängas smidigt och gå att öppna utan kamp. Prova stängningen flera gånger med handsken på; en trög ficka är frustrerande på träning och mindre hjälpsam i match.\n\nDet finns ingen gemensam certifiering, men ligor har gränser för mått och ficka. IIHF-reglerna begränsar handskens omkrets och fickmått. Kontrollera tävlingens gränser, se över snörning och sömmar och ändra inte fickan utanför reglerna.",
+          "no": "Sjekk at fingre og håndledd sitter trygt og at lukkingen fungerer. Målvakten skal kunne åpne og lukke hansken komfortabelt.\n\nPlukkhansken har konkurransespesifikke målgrenser, ikke én felles sertifisering. IIHF begrenser omkrets og lommestørrelse. Sjekk at hansken lukker godt, og at fingre og håndledd sitter trygt.\n\nPrøv åpning og lukking flere ganger og sjekk snøring og sømmer. Konkurranser kan ha grenser for størrelse og lomme.",
+          "da": "Kontrollér, at fingre og håndled sidder sikkert, og at lukningen virker. Målmanden skal kunne åbne og lukke handsken bekvemt.\n\nGribehandsken har turneringsspecifikke målgrænser, ikke én fælles certificering. IIHF begrænser omkreds og lomme. Kontrollér, at den lukker ordentligt, og at fingre og håndled sidder sikkert.\n\nPrøv at åbne og lukke handsken flere gange, og kontrollér snøring og sømme. Turneringer kan have målgrænser for handske og lomme.",
+          "fi": "Tarkista sormien ja ranteen istuvuus sekä kiinnityksen toiminta. Räpylän tulee avautua ja sulkeutua mukavasti. Kiinniottoräpylää koskevat kilpailukohtaiset mittarajat, ei yhteinen sertifiointi.\n\nIIHF rajoittaa ympärysmittaa ja taskua. Varmista, että räpylä sulkeutuu luotettavasti ja sormet sekä ranne istuvat tukevasti.\n\nKokeile avata ja sulkea räpylä useasti ja tarkista nauhat sekä saumat. Sarjoilla voi olla mittarajoja.",
+          "de": "Prüfe Sitz an Fingern und Handgelenk sowie den Verschluss. Der Torhüter sollte den Fanghandschuh bequem öffnen und schließen können.\n\nFür den Fanghandschuh gelten wettbewerbsspezifische Maßgrenzen statt einer allgemeinen Zertifizierung. Die IIHF begrenzt Umfang und Fangtasche. Prüfe, ob er zuverlässig schließt und Finger sowie Handgelenk sicher sitzen.\n\nHandschuh mehrfach öffnen und schließen und Schnürung und Nähte prüfen. Wettbewerbe können Maße für Umfang und Fangtasche festlegen.",
+          "fr": "Vérifiez l’ajustement des doigts et du poignet ainsi que la fermeture. Le gardien doit pouvoir ouvrir et fermer la mitaine confortablement.\n\nLa mitaine est soumise aux limites de dimensions de chaque compétition, sans certification universelle. L’IIHF limite le périmètre et la poche. Vérifiez qu’elle se ferme correctement et que doigts et poignet sont bien maintenus.\n\nOuvrez et fermez la mitaine plusieurs fois et vérifiez lacets et coutures. Les compétitions peuvent imposer des dimensions maximales.",
+          "cs": "Zkontrolujte usazení prstů a zápěstí i zapínání. Brankář má být schopen lapačku pohodlně otevřít a zavřít.\n\nLapačku omezují soutěžní rozměry, nikoli jednotná certifikace. IIHF stanovuje limity obvodu a kapsy. Ověřte, že se spolehlivě zavírá a prsty i zápěstí bezpečně sedí.\n\nLapačku několikrát otevřete a zavřete a zkontrolujte šněrování i švy. Soutěže mohou omezovat rozměry a kapsu."
+        }
+      },
+      {
+        "heading": {
+          "en": "Certifications and local rules",
+          "sv": "Certifieringar och lokala regler",
+          "no": "Sertifiseringer og lokale regler",
+          "da": "Certificeringer og lokale regler",
+          "fi": "Sertifioinnit ja paikalliset säännöt",
+          "de": "Zertifizierungen und örtliche Regeln",
+          "fr": "Certifications et règles locales",
+          "cs": "Certifikace a místní pravidla"
+        },
+        "text": {
+          "en": "A standard describes how equipment is tested; a certification or approval shows that a particular product has passed a defined program. Neither guarantees that every league accepts it. HECC and ASTM marks are common in the United States; CSA standards are used in Canada; ISO and European standards may inform products elsewhere. The exact product, age group, competition and current label all matter.\n\nFor body protectors, CEN/TS 15256:2005 includes test requirements, while ISO 10256-1:2024 sets general requirements and test methods. Neither is automatically a league approval. Parents and players must check current rules with their federation, league and organization before buying or playing. A quick check now beats an awkward equipment inspection later.",
+          "sv": "En standard beskriver hur utrustning provas. En certifiering eller ett godkännande visar att en viss produkt har klarat ett definierat program. Ingetdera garanterar att alla ligor godtar produkten. HECC- och ASTM-märkningar är vanliga i USA, CSA-standarder används i Kanada och ISO- och europeiska standarder kan ligga till grund för produkter på andra håll. Exakt produkt, åldersklass, tävling och aktuell märkning spelar roll.\n\nFör kroppsskydd innehåller CEN/TS 15256:2005 provningskrav, medan ISO 10256-1:2024 anger allmänna krav och provningsmetoder. Ingen av dem innebär automatiskt att en liga godkänner produkten. Spelare och föräldrar ansvarar för att före köp och spel kontrollera aktuella regler hos förbund, liga och organisation. En snabb kontroll nu är trevligare än en överraskning vid utrustningskontrollen.",
+          "no": "Sertifisering gjelder bestemte produkter, og hvilken merking som godtas, avhenger av reglene. HECC sertifiserer ansiktsbeskyttelse for spillere etter ASTM F513 og hodebeskyttelse for målvakter etter ASTM F1587. I kamper godkjent av USA Hockey i USA kreves HECC-sertifisert ansiktsbeskyttelse i alle aldersklasser unntatt voksenklassen; en ungdomsmålvakts hjelm/maske må også være HECC-sertifisert. I Canada krever Hockey Canada CSA-sertifisert hjelm og kompatibel CSA-sertifisert ansiktsbeskyttelse, også sertifisert hode- og ansiktsbeskyttelse for målvakter. CSA-standardene omfatter Z262.1 for hockeyhjelmer og målvakters hode-/ansiktsbeskyttelse, og Z262.2 for ansiktsbeskyttelse. Påkrevd type avhenger av alder og posisjon.\n\nFor skulder-/brystbeskyttelse, albuebeskyttere, leggskinn, bukser, hansker og annen kroppsbeskyttelse angir regelbøkene vanligvis krav til passform, dekning, konstruksjon eller mål i stedet for én felles sertifisering. Dette er forbundsregler, ikke én regel for alle spillere i et land. Foreldre og spillere er selv ansvarlige for å kontrollere gjeldende krav hos nasjonalt eller lokalt forbund, liga og organisasjon før kjøp eller bruk. For utespilleres kroppsbeskyttelse angir CEN/TS 15256:2005 testkrav, og ISO 10256-1:2024 gir generelle krav til hockeybeskyttelse. En standard eller testmetode er ikke i seg selv en liga-godkjenning eller sertifiseringsmerking som kreves overalt.\n\nEn teststandard er ikke automatisk en godkjenning for spill. Sjekk alltid gjeldende regler for alder, liga og konkurranse.",
+          "da": "Certificering gælder bestemte produkter, og hvilken mærkning der accepteres, afhænger af reglerne. HECC certificerer ansigtsbeskyttelse til spillere efter ASTM F513 og hovedbeskyttelse til målmænd efter ASTM F1587. I kampe godkendt af USA Hockey i USA kræves HECC-certificeret ansigtsbeskyttelse i alle aldersklasser undtagen voksenklassen; en ungdomsmålmands hjelm/maske skal også være HECC-certificeret. I Canada kræver Hockey Canada CSA-certificeret hjelm og kompatibel CSA-certificeret ansigtsbeskyttelse, også certificeret hoved- og ansigtsbeskyttelse til målmænd. CSA-standarderne omfatter Z262.1 for hockeyhjelme og målmænds hoved-/ansigtsbeskyttelse samt Z262.2 for ansigtsbeskyttelse. Den krævede type afhænger af alder og position.\n\nFor skulder-/brystbeskyttere, albuebeskyttere, benskinner, bukser, handsker og anden kropsbeskyttelse fastsætter regelsættene normalt krav til pasform, dækning, konstruktion eller mål frem for én fælles certificering. Det er forbundsregler, ikke én fælles regel for alle spillere i et land. Forældre og spillere er selv ansvarlige for at kontrollere de gældende krav hos deres nationale eller lokale forbund, liga og organisation før køb eller brug. For markspilleres kropsbeskyttelse fastsætter CEN/TS 15256:2005 testkrav, og ISO 10256-1:2024 indeholder generelle krav til hockeybeskyttelse. En standard eller testmetode er ikke i sig selv en liga-godkendelse eller certificeringsmærkning, der kræves overalt.\n\nEn teststandard er ikke automatisk en godkendelse til spil. Kontrollér altid de gældende regler for alder, liga og turnering.",
+          "fi": "Sertifiointi koskee tiettyjä tuotteita, ja hyväksytty merkintä riippuu säännöistä. HECC sertifioi pelaajien kasvosuojia standardin ASTM F513 ja maalivahtien päänsuojia standardin ASTM F1587 mukaan. Yhdysvalloissa USA Hockeyn alaisissa otteluissa vaaditaan HECC-sertifioitu kasvosuoja kaikissa muissa kuin aikuisten ikäluokissa; myös nuoren maalivahdin kypärä/maski on sertifioitava HECC:n mukaan. Kanadassa Hockey Canada edellyttää CSA-sertifioitua kypärää ja siihen sopivaa CSA-sertifioitua kasvosuojaa, myös maalivahdin sertifioitua pää- ja kasvosuojaa. CSA-standardeihin kuuluvat Z262.1 jääkiekkokypärille ja maalivahdin pää-/kasvosuojille sekä Z262.2 kasvosuojille. Vaadittu tyyppi riippuu iästä ja pelipaikasta.\n\nOlka-/rintasuojiin, kyynärsuojuksiin, säärisuojiin, housuihin, hanskoihin ja muihin vartalosuojiin sääntökirjat asettavat yleensä istuvuutta, peittävyyttä, rakennetta tai mittoja koskevia vaatimuksia yhden yleisen sertifioinnin sijaan. Nämä ovat lajiliittojen sääntöjä, eivät kaikkia maan pelaajia koskeva yhteinen sääntö. Vanhemmat ja pelaajat vastaavat itse voimassa olevien vaatimusten tarkistamisesta kansalliselta tai paikalliselta liitolta, sarjalta ja organisaatiolta ennen ostoa tai käyttöä. Kenttäpelaajien vartalosuojille CEN/TS 15256:2005 määrittää testivaatimuksia, ja ISO 10256-1:2024 sisältää jääkiekkosuojien yleisiä vaatimuksia. Standardi tai testimenetelmä ei itsessään tarkoita sarjan hyväksyntää tai kaikkialla vaadittavaa sertifiointimerkintää.\n\nTestistandardi ei automaattisesti tarkoita pelihyväksyntää. Tarkista aina oman ikäluokan, sarjan ja kilpailun säännöt.",
+          "de": "Zertifizierungen gelten für bestimmte Produkte; welche Kennzeichnung akzeptiert wird, hängt von den Regeln ab. HECC zertifiziert Gesichtsschutz für Spieler nach ASTM F513 und Kopfschutz für Torhüter nach ASTM F1587. Bei von USA Hockey sanktionierten Spielen in den USA ist HECC-zertifizierter Gesichtsschutz in allen Altersklassen außer der Erwachsenenklasse vorgeschrieben; auch der Helm/die Maske eines Jugendtorhüters muss HECC-zertifiziert sein. In Kanada verlangt Hockey Canada CSA-zertifizierte Helme und dazu passenden CSA-zertifizierten Gesichtsschutz, einschließlich zertifiziertem Kopf- und Gesichtsschutz für Torhüter. Zu den CSA-Normen gehören Z262.1 für Hockeyhelme und Kopf-/Gesichtsschutz für Torhüter sowie Z262.2 für Gesichtsschutz. Der vorgeschriebene Typ hängt von Alter und Position ab.\n\nFür Schulter-/Brustschutz, Ellbogenschützer, Schienbeinschoner, Hosen, Handschuhe und sonstige Polster legen Regelwerke in der Regel Anforderungen an Passform, Abdeckung, Bauweise oder Maße fest, aber keine allgemeine Zertifizierung. Dies sind Verbandsregeln und keine einheitliche Regel für alle Spieler eines Landes. Eltern und Spieler sind selbst dafür verantwortlich, vor dem Kauf oder der Nutzung die aktuellen Anforderungen beim nationalen oder örtlichen Verband, der Liga und Organisation zu prüfen. Für Körperschutz von Feldspielern legt CEN/TS 15256:2005 Prüfanforderungen fest; ISO 10256-1:2024 enthält allgemeine Anforderungen an Eishockey-Protektoren. Eine Norm oder Prüfmethode ist nicht automatisch eine Liga-Zulassung oder ein überall vorgeschriebenes Zertifizierungszeichen.\n\nEine Prüfnorm ist keine automatische Spielzulassung. Prüfe stets die aktuellen Regeln für Alter, Liga und Wettbewerb.",
+          "fr": "La certification concerne des produits précis et le marquage accepté dépend du règlement. HECC certifie les protections faciales des joueurs selon ASTM F513 et les protections de tête des gardiens selon ASTM F1587. Aux États-Unis, les matchs sanctionnés par USA Hockey exigent une protection faciale certifiée HECC dans toutes les catégories sauf adultes ; le casque/masque d’un gardien jeune doit également être certifié HECC. Au Canada, Hockey Canada exige un casque certifié CSA et une protection faciale CSA compatible, y compris une protection de tête et de visage certifiée pour les gardiens. Les normes CSA comprennent Z262.1 pour les casques de hockey et les protections de tête/visage des gardiens, et Z262.2 pour les protections faciales. Le type requis dépend de l’âge et du poste.\n\nPour les épaulières/plastrons, coudières, jambières, pantalons, gants et autres rembourrages, les règlements fixent généralement des exigences d’ajustement, de couverture, de construction ou de dimensions plutôt qu’une certification unique. Ce sont des règles de fédérations, pas une règle commune à tous les joueurs d’un pays. Les parents et les joueurs sont eux-mêmes responsables de vérifier les exigences en vigueur auprès de leur fédération nationale ou locale, de leur ligue et de l’organisation avant l’achat ou l’utilisation. Pour les protections corporelles des joueurs de champ, CEN/TS 15256:2005 définit des exigences d’essai et ISO 10256-1:2024 des exigences générales pour les protections de hockey. Une norme ou méthode d’essai ne vaut pas homologation par une ligue ni certification exigée partout.\n\nUne norme d’essai n’équivaut pas à une autorisation de jouer. Vérifiez toujours les règles actuelles de l’âge, de la ligue et de la compétition.",
+          "cs": "Certifikace se vztahuje na konkrétní výrobky a přijímané označení závisí na pravidlech. HECC certifikuje ochranu obličeje hráčů podle ASTM F513 a ochranu hlavy brankářů podle ASTM F1587. V USA se při zápasech pod záštitou USA Hockey vyžaduje ochrana obličeje s certifikací HECC ve všech kategoriích kromě dospělých; také helma/maska mladého brankáře musí mít certifikaci HECC. V Kanadě Hockey Canada vyžaduje helmy s certifikací CSA a kompatibilní ochranu obličeje CSA, včetně certifikované ochrany hlavy a obličeje brankářů. Mezi normy CSA patří Z262.1 pro hokejové helmy a ochranu hlavy/obličeje brankářů a Z262.2 pro ochranu obličeje. Požadovaný typ závisí na věku a pozici.\n\nU chráničů ramen/hrudníku, loktů, holení, kalhot, rukavic a dalšího polstrování stanovují pravidla obvykle požadavky na padnutí, krytí, konstrukci nebo rozměry, nikoli jednotnou certifikaci. Jde o pravidla svazů, nikoli o jednotné pravidlo pro všechny hráče v dané zemi. Rodiče a hráči sami odpovídají za ověření aktuálních požadavků u příslušného národního či místního svazu, ligy a organizace před nákupem nebo použitím. Pro chrániče těla hráčů v poli stanovuje CEN/TS 15256:2005 zkušební požadavky a ISO 10256-1:2024 obecné požadavky na hokejové chrániče. Norma či zkušební metoda sama o sobě neznamená schválení ligou ani certifikační označení vyžadované všude.\n\nZkušební norma není automatické schválení pro hru. Vždy ověřte aktuální pravidla věkové kategorie, ligy a soutěže."
+        },
+        "sources": [
+          {
+            "href": "https://swehockey.se/spelare/spelare-aktiva/utrustning/",
+            "labels": {
+              "en": "Swedish Ice Hockey Association — Equipment rules (Swedish)",
+              "sv": "Svenska Ishockeyförbundet – utrustningsregler",
+              "no": "Sveriges Ishockeyforbund – utstyrsregler (svensk)",
+              "da": "Sveriges Ishockeyforbund – udstyrsregler (svensk)",
+              "fi": "Ruotsin jääkiekkoliitto – varustesäännöt (ruotsiksi)",
+              "de": "Schwedischer Eishockeyverband – Ausrüstungsregeln (Schwedisch)",
+              "fr": "Fédération suédoise de hockey – règles sur l’équipement (suédois)",
+              "cs": "Švédský hokejový svaz – pravidla pro výstroj (švédsky)"
+            }
+          },
+          {
+            "href": "https://www.hockey.no/isbjornmodellen/klubb/klubbdrift/lover-regler-og-bestemmelser/spilleregler/",
+            "labels": {
+              "en": "Norwegian Ice Hockey Association — Rules (Norwegian)",
+              "sv": "Norges Ishockeyforbund – regler (norska)",
+              "no": "Norges Ishockeyforbund – spilleregler",
+              "da": "Norges Ishockeyforbund – spilleregler",
+              "fi": "Norjan jääkiekkoliitto – säännöt (norjaksi)",
+              "de": "Norwegischer Eishockeyverband – Spielregeln (Norwegisch)",
+              "fr": "Fédération norvégienne de hockey – règles (norvégien)",
+              "cs": "Norský hokejový svaz – pravidla (norsky)"
+            }
+          },
+          {
+            "href": "https://www.finhockey.fi/tuomarille/saannot-ja-tulkinnat/saantokirja",
+            "labels": {
+              "en": "Finnish Ice Hockey Association — Rulebook 2026–27 (Finnish)",
+              "sv": "Suomen Jääkiekkoliitto – sääntökirja 2026–27 (finska)",
+              "no": "Finlands Ishockeyforbund – regelbok 2026–27 (finsk)",
+              "da": "Finlands Ishockeyforbund – regelbog 2026–27 (finsk)",
+              "fi": "Suomen Jääkiekkoliitto – sääntökirja 2026–27",
+              "de": "Finnischer Eishockeyverband – Regelbuch 2026–27 (Finnisch)",
+              "fr": "Fédération finlandaise de hockey – règlement 2026–27 (finnois)",
+              "cs": "Finský hokejový svaz – pravidla 2026–27 (finsky)"
+            }
+          },
+          {
+            "href": "https://www.deb-online.de/download/416/offizielles-regelbuch-der-iihf/48288/iihf-rulebook-2026_2027.pdf",
+            "labels": {
+              "en": "German Ice Hockey Federation — 2026–27 rule updates (German)",
+              "sv": "Deutscher Eishockey-Bund – regeländringar 2026–27 (tyska)",
+              "no": "Deutscher Eishockey-Bund – regelendringer 2026–27 (tysk)",
+              "da": "Deutscher Eishockey-Bund – regelændringer 2026–27 (tysk)",
+              "fi": "Saksan jääkiekkoliitto – sääntömuutokset 2026–27 (saksaksi)",
+              "de": "Deutscher Eishockey-Bund – Regeländerungen 2026–27",
+              "fr": "Fédération allemande de hockey – mises à jour des règles 2026–27 (allemand)",
+              "cs": "Německý hokejový svaz – změny pravidel 2026–27 (německy)"
+            }
+          },
+          {
+            "href": "https://www.hockeyfrance.com/wp-content/uploads/2026/05/06-Reglement-AS-2026.27_VF.pdf#page=19",
+            "labels": {
+              "en": "French Ice Hockey Federation — 2026–27 regulations (French)",
+              "sv": "Franska ishockeyförbundet – tävlingsregler 2026–27 (franska)",
+              "no": "Det franske ishockeyforbundet – konkurranseregler 2026–27 (fransk)",
+              "da": "Det franske ishockeyforbund – turneringsregler 2026–27 (fransk)",
+              "fi": "Ranskan jääkiekkoliitto – kilpailusäännöt 2026–27 (ranskaksi)",
+              "de": "Französischer Eishockeyverband – Wettbewerbsregeln 2026–27 (Französisch)",
+              "fr": "Fédération française de hockey sur glace – règlement des activités sportives 2026–27",
+              "cs": "Francouzský hokejový svaz – soutěžní řád 2026–27 (francouzsky)"
+            }
+          },
+          {
+            "href": "https://ceskyhokej.cz/data/document/20260909/105552_0f15_Pravidla-2026-27.pdf",
+            "labels": {
+              "en": "Czech Ice Hockey Association — 2026–27 rulebook (Czech)",
+              "sv": "Český hokej – pravidla 2026–27 (tjeckiska)",
+              "no": "Český hokej – regler 2026–27 (tsjekkisk)",
+              "da": "Český hokej – regler 2026–27 (tjekkisk)",
+              "fi": "Tšekin jääkiekkoliitto – sääntökirja 2026–27 (tšekiksi)",
+              "de": "Tschechischer Eishockeyverband – Regelbuch 2026–27 (Tschechisch)",
+              "fr": "Fédération tchèque de hockey – règlement 2026–27 (tchèque)",
+              "cs": "Český hokej – pravidla 2026–27"
+            }
+          },
+          {
+            "href": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf",
+            "labels": {
+              "en": "IIHF Official Rulebook 2026–27 (English)",
+              "sv": "IIHF:s officiella regelbok 2026–27 (engelska)",
+              "no": "IIHFs offisielle regelbok 2026–27 (engelsk)",
+              "da": "IIHF’s officielle regelbog 2026–27 (engelsk)",
+              "fi": "IIHF:n virallinen sääntökirja 2026–27 (englanniksi)",
+              "de": "Offizielles IIHF-Regelbuch 2026–27 (Englisch)",
+              "fr": "Règlement officiel de l’IIHF 2026–27 (anglais)",
+              "cs": "Oficiální pravidla IIHF 2026–27 (anglicky)"
+            }
+          },
+          {
+            "href": "https://www.usahockey.com/rulesandresources",
+            "labels": {
+              "en": "USA Hockey — current rules and rulebooks",
+              "sv": "USA Hockey – aktuella regler och regelböcker",
+              "no": "USA Hockey – gjeldende regler og regelbøker",
+              "da": "USA Hockey – gældende regler og regelbøger",
+              "fi": "USA Hockey – voimassa olevat säännöt ja sääntökirjat",
+              "de": "USA Hockey – aktuelle Regeln und Regelbücher",
+              "fr": "USA Hockey – règles et règlements en vigueur",
+              "cs": "USA Hockey – aktuální pravidla a pravidlové příručky"
+            }
+          },
+          {
+            "href": "https://video.hockeycanada.ca/en-ca/hockey-programs/officiating/downloads",
+            "labels": {
+              "en": "Hockey Canada — current rules and rulebooks",
+              "sv": "Hockey Canada – aktuella regler och regelböcker",
+              "no": "Hockey Canada – gjeldende regler og regelbøker",
+              "da": "Hockey Canada – gældende regler og regelbøger",
+              "fi": "Hockey Canada – voimassa olevat säännöt ja sääntökirjat",
+              "de": "Hockey Canada – aktuelle Regeln und Regelbücher",
+              "fr": "Hockey Canada – règles et règlements en vigueur",
+              "cs": "Hockey Canada – aktuální pravidla a pravidlové příručky"
+            }
+          },
+          {
+            "href": "https://hecc.org/for-consumers/certification-program-for-neck-laceration-protectors/",
+            "labels": {
+              "en": "HECC — neck laceration protector certification",
+              "sv": "HECC – certifiering av skärskydd för halsen",
+              "no": "HECC – sertifisering av skjærebeskyttelse for halsen",
+              "da": "HECC – certificering af skærehalsbeskyttere",
+              "fi": "HECC – kaulan viiltosuojien sertifiointi",
+              "de": "HECC – Zertifizierung von Schnittschutz für den Hals",
+              "fr": "HECC – certification des protections anti-coupure du cou",
+              "cs": "HECC – certifikace chráničů proti pořezání krku"
+            }
+          },
+          {
+            "href": "https://www.hockeycanada.ca/en-ca/hockey-programs/players/essentials/equipment-fitting",
+            "labels": {
+              "en": "Hockey Canada — equipment fitting guide",
+              "sv": "Hockey Canada – guide för utprovning av utrustning",
+              "no": "Hockey Canada – veiledning for tilpasning av utstyr",
+              "da": "Hockey Canada – vejledning i tilpasning af udstyr",
+              "fi": "Hockey Canada – varusteiden sovitusopas",
+              "de": "Hockey Canada – Leitfaden zur Ausrüstungsanpassung",
+              "fr": "Hockey Canada – guide d’ajustement de l’équipement",
+              "cs": "Hockey Canada – průvodce správným padnutím výstroje"
+            }
+          },
+          {
+            "href": "https://www.hockeycanada.ca/en-ca/hockey-programs/parents/faq",
+            "labels": {
+              "en": "Hockey Canada — required player equipment",
+              "sv": "Hockey Canada – obligatorisk spelarutrustning",
+              "no": "Hockey Canada – obligatorisk spillerutstyr",
+              "da": "Hockey Canada – påkrævet spillerudstyr",
+              "fi": "Hockey Canada – pelaajilta vaadittavat varusteet",
+              "de": "Hockey Canada – vorgeschriebene Spielerausrüstung",
+              "fr": "Hockey Canada – équipement obligatoire des joueurs",
+              "cs": "Hockey Canada – povinná výstroj hráčů"
+            }
+          },
+          {
+            "href": "https://www.iso.org/standard/81482.html",
+            "labels": {
+              "en": "ISO 10256-1:2024 — general requirements for ice-hockey protectors",
+              "sv": "ISO 10256-1:2024 – allmänna krav för hockeyskydd",
+              "no": "ISO 10256-1:2024 – generelle krav til hockeybeskyttelse",
+              "da": "ISO 10256-1:2024 – generelle krav til hockeybeskyttelse",
+              "fi": "ISO 10256-1:2024 – jääkiekkosuojien yleiset vaatimukset",
+              "de": "ISO 10256-1:2024 – allgemeine Anforderungen an Eishockey-Protektoren",
+              "fr": "ISO 10256-1:2024 – exigences générales pour les protections de hockey",
+              "cs": "ISO 10256-1:2024 – obecné požadavky na hokejové chrániče"
+            }
+          },
+          {
+            "href": "https://www.cencenelec.eu/news-events/news/2026/brief-news/2026-02-17/",
+            "labels": {
+              "en": "CEN/CENELEC — standards for ice-hockey equipment",
+              "sv": "CEN/CENELEC – standarder för ishockeyutrustning",
+              "no": "CEN/CENELEC – standarder for ishockeyutstyr",
+              "da": "CEN/CENELEC – standarder for ishockeyudstyr",
+              "fi": "CEN/CENELEC – jääkiekkovarusteiden standardit",
+              "de": "CEN/CENELEC – Normen für Eishockeyausrüstung",
+              "fr": "CEN/CENELEC – normes pour l’équipement de hockey sur glace",
+              "cs": "CEN/CENELEC – normy pro hokejovou výstroj"
+            }
+          },
+          {
+            "href": "https://hecc.org/product-certification/certified-equipment/",
+            "labels": {
+              "en": "HECC — certified equipment list",
+              "sv": "HECC – lista över certifierad utrustning",
+              "no": "HECC – liste over sertifisert utstyr",
+              "da": "HECC – liste over certificeret udstyr",
+              "fi": "HECC – luettelo sertifioiduista varusteista",
+              "de": "HECC – Liste zertifizierter Ausrüstung",
+              "fr": "HECC – liste des équipements certifiés",
+              "cs": "HECC – seznam certifikované výstroje"
+            }
+          },
+          {
+            "href": "https://www.cdc.gov/heads-up/safety/",
+            "labels": {
+              "en": "CDC HEADS UP — helmet fit and concussion safety",
+              "sv": "CDC HEADS UP – hjälmpassform och säkerhet vid hjärnskakning",
+              "no": "CDC HEADS UP – hjelmtilpasning og sikkerhet ved hjernerystelse",
+              "da": "CDC HEADS UP – hjelmtilpasning og sikkerhed ved hjernerystelse",
+              "fi": "CDC HEADS UP – kypärän istuvuus ja aivotärähdysturvallisuus",
+              "de": "CDC HEADS UP – Helmpassform und Sicherheit bei Gehirnerschütterungen",
+              "fr": "CDC HEADS UP – ajustement du casque et prévention des commotions",
+              "cs": "CDC HEADS UP – správné nasazení helmy a bezpečnost při otřesu mozku"
+            }
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Disclaimer",
+          "sv": "Ansvarsfriskrivning",
+          "no": "Ansvarsfraskrivelse",
+          "da": "Ansvarsfraskrivelse",
+          "fi": "Vastuuvapauslauseke",
+          "de": "Haftungshinweis",
+          "fr": "Avis de non-responsabilité",
+          "cs": "Vyloučení odpovědnosti"
+        },
+        "text": {
+          "en": "Hockey Tools provides general educational information, not medical or fitting advice. We do not certify or inspect equipment and cannot determine which rules apply to you.\n\nPlayers and parents are responsible for checking local requirements and for selecting, fitting, using and maintaining equipment. Follow the maker’s instructions and seek qualified help when fit or damage is uncertain. To the extent permitted by law, Hockey Tools accepts no responsibility for equipment choices, rule compliance or injuries connected with using this information or equipment.",
+          "sv": "Hockey Tools ger allmän information för utbildningssyfte, inte medicinska råd eller personlig utprovning. Vi certifierar eller kontrollerar inte utrustning och kan inte avgöra vilka regler som gäller för dig.\n\nSpelare och föräldrar ansvarar för att kontrollera lokala krav samt välja, prova ut, använda och underhålla utrustningen. Följ tillverkarens instruktioner och ta hjälp av kunnig personal om passform eller skador är osäkra. I den utsträckning lagen tillåter tar Hockey Tools inget ansvar för utrustningsval, regelefterlevnad eller skador med koppling till användningen av informationen eller utrustningen.",
+          "no": "Hockey Tools gir kun generell opplæringsinformasjon. Vi sertifiserer, kontrollerer eller tilpasser ikke utstyr, gir ikke medisinske råd og avgjør ikke hvilke regler som gjelder for deg.\n\nDu er ansvarlig for å kontrollere gjeldende lokale krav og for å velge, tilpasse, bruke og vedlikeholde utstyret. Så langt loven tillater det, påtar Hockey Tools seg ikke ansvar for utstyrsvalg, regeloverholdelse eller skader knyttet til bruk av informasjonen eller utstyret.\n\nSpillere og foreldre må selv sjekke lokale krav og sørge for riktig valg, tilpasning og vedlikehold av utstyret.",
+          "da": "Hockey Tools leverer kun generel oplysning. Vi certificerer, kontrollerer eller tilpasser ikke udstyr, giver ikke medicinsk rådgivning og afgør ikke, hvilke regler der gælder for dig.\n\nDu er ansvarlig for at kontrollere de gældende lokale krav og for valg, pasform, brug og vedligeholdelse af dit udstyr. I det omfang loven tillader det, påtager Hockey Tools sig intet ansvar for udstyrsvalg, overholdelse af regler eller skader forbundet med brugen af oplysningerne eller udstyret.\n\nSpillere og forældre skal selv kontrollere lokale krav og sørge for korrekt valg, pasform og vedligeholdelse af udstyret.",
+          "fi": "Hockey Tools tarjoaa vain yleistä opetuksellista tietoa. Emme sertifioi, tarkasta tai sovita varusteita, anna lääketieteellisiä neuvoja tai määritä sinuun sovellettavia sääntöjä.\n\nVastaat itse voimassa olevien paikallisten vaatimusten tarkistamisesta sekä varusteiden valinnasta, sovituksesta, käytöstä ja huollosta. Lain sallimissa rajoissa Hockey Tools ei vastaa varustevalinnoista, sääntöjen noudattamisesta tai tietojen tai varusteiden käyttöön liittyvistä vammoista.\n\nPelaajat ja vanhemmat vastaavat itse paikallisten vaatimusten tarkistamisesta sekä varusteiden valinnasta, sovituksesta ja huollosta.",
+          "de": "Hockey Tools bietet ausschließlich allgemeine Bildungsinformationen. Wir zertifizieren, prüfen oder passen keine Ausrüstung an, geben keine medizinische Beratung und bestimmen nicht, welche Regeln für dich gelten. Du bist dafür verantwortlich, die aktuellen örtlichen Anforderungen zu prüfen und deine Ausrüstung auszuwählen, anzupassen, zu verwenden und zu pflegen.\n\nSoweit gesetzlich zulässig, übernimmt Hockey Tools keine Verantwortung für Ausrüstungsentscheidungen, die Einhaltung von Regeln oder Verletzungen im Zusammenhang mit der Nutzung dieser Informationen oder Ausrüstung.\n\nSpieler und Eltern müssen örtliche Vorgaben selbst prüfen und Ausrüstung passend auswählen, anpassen und pflegen.",
+          "fr": "Hockey Tools fournit uniquement des informations générales à visée éducative. Nous ne certifions, n’inspectons ni n’ajustons l’équipement, ne donnons pas de conseils médicaux et ne déterminons pas les règles qui vous sont applicables.\n\nIl vous appartient de vérifier les exigences locales en vigueur et de choisir, ajuster, utiliser et entretenir votre équipement. Dans la mesure permise par la loi, Hockey Tools décline toute responsabilité concernant les choix d’équipement, le respect des règles ou les blessures liées à l’utilisation de ces informations ou de cet équipement.\n\nJoueurs et parents doivent vérifier les exigences locales et choisir, ajuster et entretenir eux-mêmes l’équipement.",
+          "cs": "Hockey Tools poskytuje pouze obecné vzdělávací informace. Výstroj necertifikujeme, nekontrolujeme ani neupravujeme, neposkytujeme lékařské poradenství a neurčujeme, která pravidla se na vás vztahují.\n\nOdpovídáte za ověření aktuálních místních požadavků i za výběr, přizpůsobení, používání a údržbu vybavení. V rozsahu povoleném zákonem Hockey Tools nenese odpovědnost za výběr vybavení, dodržení pravidel ani zranění související s používáním těchto informací či vybavení.\n\nHráči a rodiče sami odpovídají za ověření místních požadavků, výběr, nastavení i údržbu výstroje."
+        }
+      }
+    ],
+    languages: {
+      en: { title: "Hockey equipment", intro: "A practical guide to protective gear and clothing worn by hockey players, from helmets and face protection to gloves and base layers.", body: "This guide covers player equipment other than sticks and skates. Fit, coverage and current league rules matter more than choosing a particular brand. Try protective pieces together and check how they move with you." },
+      sv: { title: "Hockeyutrustning", intro: "En praktisk guide till skydd och kläder för hockeyspelare, från hjälm och ansiktsskydd till handskar och underställ.", body: "Guiden handlar om spelarutrustning utöver klubbor och skridskor. Passform, täckning och aktuella regler är viktigare än ett visst märke. Prova skydden tillsammans och kontrollera att de följer kroppens rörelser." },
+      no: { title: "Hockeyutstyr", intro: "En praktisk guide til beskyttelse og klær for hockeyspillere, fra hjelm og ansiktsbeskyttelse til hansker og undertøy.", body: "Guiden dekker spillerutstyr utenom køller og skøyter. Passform, dekning og gjeldende regler er viktigere enn et bestemt merke. Prøv beskyttelsen samlet og sjekk at den følger kroppens bevegelser." },
+      da: { title: "Hockeyudstyr", intro: "En praktisk guide til beskyttelse og beklædning til hockeyspillere, fra hjelm og ansigtsbeskyttelse til handsker og undertøj.", body: "Guiden handler om spillerudstyr ud over stave og skøjter. Pasform, dækning og gældende regler er vigtigere end et bestemt mærke. Prøv beskytterne samlet, og kontrollér, at de følger kroppens bevægelser." },
+      fi: { title: "Jääkiekkovarusteet", intro: "Käytännön opas jääkiekkoilijan suojiin ja vaatetukseen kypärästä ja kasvosuojuksesta hanskoihin ja aluskerrokseen.", body: "Tämä opas käsittelee pelaajan varusteita mailojen ja luistinten lisäksi. Istuvuus, suojaavuus ja voimassa olevat säännöt ovat tärkeämpiä kuin tietty tuotemerkki. Kokeile suojia yhdessä ja tarkista, että ne liikkuvat mukana." },
+      de: { title: "Hockeyausrüstung", intro: "Ein praktischer Ratgeber zu Schutzkleidung für Hockeyspieler: von Helm und Gesichtsschutz bis zu Handschuhen und Basisschichten.", body: "Dieser Ratgeber behandelt Spielerausrüstung außer Schlägern und Schlittschuhen. Passform, Abdeckung und aktuelle Regeln sind wichtiger als eine bestimmte Marke. Probiere die Protektoren zusammen an und prüfe ihre Beweglichkeit." },
+      fr: { title: "Équipement de hockey", intro: "Un guide pratique des protections et vêtements des joueurs, du casque et de la protection du visage aux gants et couches de base.", body: "Ce guide couvre l’équipement du joueur à l’exception des crosses et des patins. L’ajustement, la couverture et le règlement en vigueur comptent plus qu’une marque particulière. Essayez les protections ensemble et vérifiez qu’elles accompagnent vos mouvements." },
+      cs: { title: "Hokejová výstroj", intro: "Praktický průvodce ochrannou výstrojí a oblečením hokejistů od helmy a ochrany obličeje po rukavice a první vrstvu.", body: "Průvodce se věnuje hráčské výstroji kromě hokejek a bruslí. Důležitější než konkrétní značka je správné usazení, krytí a dodržení aktuálních pravidel. Vyzkoušejte chrániče společně a ověřte, jak se pohybují s tělem." }
+    }
   }
 ];

@@ -34,6 +34,10 @@ const assets = [
   "assets/styles.css",
   "assets/Gabbe-approved-badge.jpg",
   "assets/gabbe-portrait.jpg",
+  "assets/gabbe-hockey-front-relaxed.png",
+  "assets/gabbe-hockey-side.png",
+  "assets/gabbe-hockey-back-view.png",
+  "assets/gabbe-hockey-hands-raised.png",
   "assets/martin-portrait.jpg",
   "assets/stenungsunds-hockey-logo.png",
   "assets/stenungsund-team-2015.svg",
@@ -215,7 +219,7 @@ function discoverPages() {
 
 function getNavigationSection(page) {
   return primaryNavigationSlugs.includes(page.slug) ? page.slug
-    : primaryNavigationSlugs.find((slug) => contentPages.find((item) => item.slug === slug)?.links.includes(page.slug));
+    : primaryNavigationSlugs.find((slug) => contentPages.find((item) => item.slug === slug)?.links?.includes(page.slug));
 }
 
 function addPrimaryNavigation(html, page, language) {
@@ -266,7 +270,23 @@ function renderContentPage(page, language, seo) {
     if (!title) throw new Error(`Missing link title for ${slug} (${language}).`);
     return `<li><a href="${getPagePath(language, slug)}">${escapeHtml(title.split("|")[0].trim())}</a></li>`;
   }).join("");
-  let linkSections;
+  let linkSections = "";
+  if (page.content.sections) {
+    linkSections += page.content.sections.map((section) => {
+      const sources = [...(section.sources || []), ...(section.source ? [section.source] : [])];
+      if (!section.heading[language] || !section.text[language] || sources.some((source) => !source.labels[language])) {
+        throw new Error(`Missing section content for ${page.key} (${language}).`);
+      }
+      const source = sources.length
+        ? `<ul class="content-links">${sources.map((item) => `<li><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.labels[language])}</a></li>`).join("")}</ul>`
+        : "";
+      const paragraphs = section.text[language]
+        .split(/\n\s*\n/)
+        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+        .join("");
+      return `<section><h2>${escapeHtml(section.heading[language])}</h2>${paragraphs}${source}</section>`;
+    }).join("");
+  }
   if (page.content.groups) {
     let offset = 0;
     const groupIds = new Set();
@@ -281,12 +301,15 @@ function renderContentPage(page, language, seo) {
       return `<section id="${group.id}"><h2>${escapeHtml(group.labels[language])}</h2><ul class="content-links">${renderLinks(links)}</ul></section>`;
     }).join("");
     if (offset !== page.content.links.length) throw new Error(`Invalid link groups for ${page.key}.`);
-  } else {
+  } else if (page.content.links?.length) {
     const labels = { en: "Explore further", sv: "Läs vidare", no: "Les videre", da: "Læs videre", fi: "Lue lisää", de: "Weiterlesen", fr: "Pour aller plus loin", cs: "Související průvodci a nástroje" };
-    linkSections = `<section><h2>${labels[language]}</h2><ul class="content-links">${renderLinks(page.content.links)}</ul></section>`;
+    linkSections += `<section><h2>${labels[language]}</h2><ul class="content-links">${renderLinks(page.content.links)}</ul></section>`;
   }
   const template = fs.readFileSync(path.join(root, "flex-calculator", "index.html"), "utf8");
-  const article = `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}"><header class="hero tool-hero"><div><h1>${escapeHtml(content.title)}</h1><p class="hero-copy">${escapeHtml(content.intro)}</p></div></header><div class="section intro-copy"><p>${escapeHtml(content.body)}</p>${linkSections}</div></article>`;
+  const gabbeSequence = page.slug === "hockey-equipment"
+    ? '<figure class="gabbe-hockey-sequence" data-gabbe-hockey-sequence><img src="../assets/gabbe-hockey-front-relaxed.png" alt="" aria-hidden="true" decoding="async"></figure>'
+    : "";
+  const article = `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}"><header class="hero tool-hero"><div><h1>${escapeHtml(content.title)}</h1><p class="hero-copy">${escapeHtml(content.intro)}</p></div></header><div class="section intro-copy"><p>${escapeHtml(content.body)}</p>${gabbeSequence}${linkSections}</div></article>`;
   return template
     .replace(/data-page="flex"/, 'data-page="content"')
     .replace(/<main>[\s\S]*?<\/main>/i, `<main>${article}</main>`);
@@ -372,7 +395,7 @@ function addCzechContextualLinks(html, page) {
 }
 
 function addHomeNavigation(html, language) {
-  const slugs = ["stick-guides", "skate-guides", "for-players"];
+  const slugs = ["stick-guides", "skate-guides", "hockey-equipment", "for-players"];
   const cards = slugs.map((slug) => {
     const content = contentPages.find((page) => page.slug === slug).languages[language];
     return `<a class="tool-card" href="${getPagePath(language, slug)}"><h3>${escapeHtml(content.title)}</h3><p>${escapeHtml(content.intro)}</p></a>`;
@@ -743,9 +766,9 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=33", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=35", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=49", `script in ${page.key}`);
+    "assets/app.js?v=50", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);

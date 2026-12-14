@@ -253,6 +253,66 @@ const server = http.createServer((request, response) => {
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       for (const testPage of [page, noJsPage]) {
+        await testPage.goto(`${origin}${prefix}/hockey-equipment/`);
+        const equipmentSections = contentPages.find((item) => item.slug === "hockey-equipment").sections;
+        const equipmentHeadings = await testPage.locator("main article section h2").allTextContents();
+        for (const section of equipmentSections) {
+          assert.ok(equipmentHeadings.includes(section.heading[language]), `${language}: equipment section ${section.heading[language]}`);
+        }
+        const gabbeImage = testPage.locator("[data-gabbe-hockey-sequence] img");
+        assert.equal(await gabbeImage.count(), 1, `${language}: Gabbe equipment image`);
+        assert.ok((await gabbeImage.getAttribute("src")).endsWith("gabbe-hockey-front-relaxed.png"), `${language}: front pose is the fallback`);
+        if (language === "en" && testPage === page) {
+          const waitForPose = (pose, timeout) => testPage.waitForFunction(
+            (expected) => document.querySelector("[data-gabbe-hockey-sequence] img")?.dataset.pose === expected,
+            pose,
+            { timeout }
+          );
+          await testPage.locator("[data-gabbe-hockey-sequence]").hover();
+          assert.equal(await gabbeImage.getAttribute("data-pose"), "celebration", "hover shows the raised-hands pose");
+          await testPage.mouse.move(0, 0);
+          assert.equal(await gabbeImage.getAttribute("data-pose"), "front", "leaving restores the current pose");
+          await waitForPose("side", 6500);
+          await waitForPose("back", 1500);
+          await waitForPose("front", 1500);
+        }
+        for (const section of [...equipmentSections.slice(0, 4), ...equipmentSections.slice(-3)]) {
+          const rendered = testPage.locator("main article section").filter({
+            has: testPage.getByRole("heading", { name: section.heading[language], exact: true })
+          });
+          assert.equal((await rendered.locator("p").allInnerTexts()).join("\n\n"), section.text[language], `${language}: localized equipment text`);
+          if (section.source) {
+            const source = rendered.locator("a");
+            assert.equal(await source.getAttribute("href"), section.source.href, `${language}: equipment source URL`);
+            assert.equal(await source.innerText(), section.source.labels[language], `${language}: localized equipment source`);
+            const style = await source.evaluate((link) => {
+              const computed = getComputedStyle(link);
+              return { color: computed.color, decoration: computed.textDecorationLine };
+            });
+            assert.deepEqual(style, { color: "rgb(23, 105, 209)", decoration: "underline" }, `${language}: visible text link`);
+          }
+        }
+        if (language === "sv") {
+          const swedishEquipment = contentPages.find((item) => item.slug === "hockey-equipment");
+          for (const section of swedishEquipment.sections.filter(({ heading }) =>
+            ["Hjälm och ansiktsskydd", "Halsskydd"].includes(heading.sv)
+          )) {
+            const rendered = testPage.locator("main article section").filter({
+              has: testPage.getByRole("heading", { name: section.heading.sv, exact: true })
+            });
+            assert.equal((await rendered.locator("p").allInnerTexts()).join("\n\n"), section.text.sv);
+          }
+        }
+        const helmetSource = testPage.locator('main a[href^="https://www.cdc.gov/heads-up/"]');
+        assert.equal(await helmetSource.count(), 1, `${language}: helmet source`);
+        assert.equal(await helmetSource.getAttribute("rel"), "noopener noreferrer");
+        for (const slug of ["hockey-beginners", "hockey-parents"]) {
+          assert.equal(await testPage.locator(`main a[href="${prefix}/${slug}/"]`).count(), 1, `${language}: related ${slug} link`);
+        }
+        await testPage.setViewportSize({ width: 320, height: 900 });
+        assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+          `${language}: equipment fits mobile viewport`);
+        await testPage.setViewportSize({ width: 1280, height: 720 });
         await testPage.goto(`${origin}${prefix}/skate-profiling/`);
         const decimal = language === "en" ? "." : ",";
         const profileSeriesText = [1.83, 2.74, 3.66, 4.57].map((value) => value.toFixed(2).replace(".", decimal)).join("–");

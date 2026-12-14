@@ -218,16 +218,16 @@
     fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", sticks: "Mailat", sticksSlug: "jaakiekkomailat", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
   };
   const navigationLabels = {
-    cs: ["Kalkulačky", "Hokejky", "Brusle", "Pro koho?", "O webu"],
-    en: ["Calculators", "Sticks", "Skates", "For whom?", "About the site"],
-    sv: ["Kalkylatorer", "Klubbor", "Skridskor", "För vem?", "Om sajten"],
-    no: ["Kalkulatorer", "Køller", "Skøyter", "For hvem?", "Om nettstedet"],
-    da: ["Beregnere", "Stave", "Skøjter", "For hvem?", "Om siden"],
-    fi: ["Laskurit", "Mailat", "Luistimet", "Kenelle?", "Tietoa sivustosta"],
-    de: ["Rechner", "Schläger", "Schlittschuhe", "Für wen?", "Über die Website"],
-    fr: ["Calculateurs", "Crosses", "Patins", "Pour qui ?", "À propos du site"]
+    cs: ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "O webu"],
+    en: ["Calculators", "Sticks", "Skates", "Equipment", "For whom?", "About the site"],
+    sv: ["Kalkylatorer", "Klubbor", "Skridskor", "Hockeyutrustning", "För vem?", "Om sajten"],
+    no: ["Kalkulatorer", "Køller", "Skøyter", "Hockeyutstyr", "For hvem?", "Om nettstedet"],
+    da: ["Beregnere", "Stave", "Skøjter", "Hockeyudstyr", "For hvem?", "Om siden"],
+    fi: ["Laskurit", "Mailat", "Luistimet", "Jääkiekkovarusteet", "Kenelle?", "Tietoa sivustosta"],
+    de: ["Rechner", "Schläger", "Schlittschuhe", "Hockeyausrüstung", "Für wen?", "Über die Website"],
+    fr: ["Calculateurs", "Crosses", "Patins", "Équipement de hockey", "Pour qui ?", "À propos du site"]
   };
-  const primaryNavigationSlugs = ["calculators", "stick-guides", "skate-guides", "for-players", "about-site"];
+  const primaryNavigationSlugs = ["calculators", "stick-guides", "skate-guides", "hockey-equipment", "for-players", "about-site"];
   const primaryNavigationPath = (language, slug) => {
     const prefix = language === "en" ? "" : `/${language}`;
     return slug === "calculators" ? `${prefix}/#calculators` : `${prefix}/${slug}/`;
@@ -3987,6 +3987,50 @@
       translations
     };
     return;
+  }
+
+  const gabbeSequence = document.querySelector("[data-gabbe-hockey-sequence]");
+  if (gabbeSequence) {
+    const image = gabbeSequence.querySelector("img");
+    const poses = ["front", "side", "back"];
+    const poseFiles = {
+      front: "front-relaxed",
+      side: "side",
+      back: "back-view",
+      celebration: "hands-raised"
+    };
+    let activePose = 0;
+    let celebrating = false;
+
+    const showPose = () => {
+      const pose = celebrating ? "celebration" : poses[activePose];
+      image.src = `../assets/gabbe-hockey-${poseFiles[pose]}.png`;
+      image.dataset.pose = pose;
+    };
+    const advancePose = () => {
+      window.setTimeout(() => {
+        activePose = (activePose + 1) % poses.length;
+        showPose();
+        advancePose();
+      }, activePose === 0 ? 5000 : 1000);
+    };
+
+    for (const pose of ["side", "back", "celebration"]) {
+      const preload = new Image();
+      preload.fetchPriority = "low";
+      preload.src = `../assets/gabbe-hockey-${poseFiles[pose]}.png`;
+    }
+
+    showPose();
+    gabbeSequence.addEventListener("pointerenter", () => {
+      celebrating = true;
+      showPose();
+    });
+    gabbeSequence.addEventListener("pointerleave", () => {
+      celebrating = false;
+      showPose();
+    });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) advancePose();
   }
 
   const localizedRouteMatch = location.pathname.match(/^\/(sv|no|da|fi|de|fr|cs)(?:\/|$)/);
