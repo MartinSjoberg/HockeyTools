@@ -45,6 +45,8 @@ const assets = [
   "assets/hockey-shoulder-pads-white.png",
   "assets/hockey-elbow-pads-white.png",
   "assets/hockey-helmet-black-cage-white.png",
+  "assets/hockey-gloves-black-white.png",
+  "assets/hockey-base-layer-jockstrap-white.png",
   "assets/stenungsund-team-2015.svg",
   "assets/swedehockey-elite-2027.png",
   socialImage,
@@ -341,6 +343,32 @@ function renderContentPage(page, language, seo) {
           de: "Illustration eines dunklen Eishockeyhelms mit schwarzem Gesichtsgitter, Kinnschutz und Befestigungsriemen.",
           fr: "Illustration d’un casque de hockey sombre avec grille faciale noire, mentonnière et sangles de maintien.",
           cs: "Ilustrace tmavé hokejové helmy s černým obličejovým mřížkovým krytem, chráničem brady a upevňovacími pásky."
+        }
+      },
+      "Gloves": {
+        file: "hockey-gloves-black-white.png",
+        alt: {
+          en: "Illustration of black ice hockey gloves with black-on-black stitching, padded fingers and dark palms.",
+          sv: "Illustration av svarta hockeyhandskar med svarta sömmar, vadderade fingrar och mörka handflator.",
+          no: "Illustrasjon av svarte hockeyhansker med svarte sømmer, polstrede fingre og mørke håndflater.",
+          da: "Illustration af sorte ishockeyhandsker med sorte sømme, polstrede fingre og mørke håndflader.",
+          fi: "Kuvitus mustista jääkiekkohanskoista, joissa on mustat saumat, pehmustetut sormet ja tummat kämmenet.",
+          de: "Illustration schwarzer Eishockeyhandschuhe mit schwarzen Nähten, gepolsterten Fingern und dunklen Handflächen.",
+          fr: "Illustration de gants de hockey noirs avec des coutures noires, des doigts rembourrés et des paumes sombres.",
+          cs: "Ilustrace černých hokejových rukavic s černým prošíváním, polstrovanými prsty a tmavými dlaněmi."
+        }
+      },
+      "Base layer and pelvic protection": {
+        file: "hockey-base-layer-jockstrap-white.png",
+        alt: {
+          en: "Illustration of black hockey compression shorts with a built-in pelvic protector beside a separate black jockstrap.",
+          sv: "Illustration av svarta hockeykompressionsshorts med inbyggt susp bredvid en separat svart suspensoar.",
+          no: "Illustrasjon av svarte hockeykompresjonsshorts med innebygd susp ved siden av en separat svart susp.",
+          da: "Illustration af sorte hockeykompressionsshorts med indbygget skridtbeskytter ved siden af en separat sort suspensor.",
+          fi: "Kuvitus mustista jääkiekon kompressioshortsista, joissa on sisäänrakennettu alasuojatasku, erillisen mustan alasuojan vierellä.",
+          de: "Illustration schwarzer Eishockey-Kompressionsshorts mit integriertem Tiefschutz neben einem separaten schwarzen Suspensorium.",
+          fr: "Illustration d’un short de compression de hockey noir avec protection intégrée, à côté d’un suspensoir noir séparé.",
+          cs: "Ilustrace černých hokejových kompresních šortek s integrovaným suspenzorem vedle samostatného černého suspenzoru."
         }
       }
     };
