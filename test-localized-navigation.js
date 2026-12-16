@@ -266,7 +266,9 @@ const server = http.createServer((request, response) => {
           ["Elbow pads", "hockey-elbow-pads-white.png"],
           ["Helmet and face protection", "hockey-helmet-black-cage-white.png"],
           ["Gloves", "hockey-gloves-black-white.png"],
-          ["Base layer and pelvic protection", "hockey-base-layer-jockstrap-white.png"]
+          ["Base layer and pelvic protection", "hockey-base-layer-jockstrap-white.png"],
+          ["Hockey socks", "hockey-socks-striped-white.png"],
+          ["Jersey", "hockey-jersey-teal-white.png"]
         ]) {
           const section = equipmentSections.find((item) => item.heading.en === heading);
           const image = testPage.locator("main article section").filter({

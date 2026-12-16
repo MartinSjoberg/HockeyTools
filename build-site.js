@@ -47,6 +47,8 @@ const assets = [
   "assets/hockey-helmet-black-cage-white.png",
   "assets/hockey-gloves-black-white.png",
   "assets/hockey-base-layer-jockstrap-white.png",
+  "assets/hockey-socks-striped-white.png",
+  "assets/hockey-jersey-teal-white.png",
   "assets/stenungsund-team-2015.svg",
   "assets/swedehockey-elite-2027.png",
   socialImage,
@@ -369,6 +371,32 @@ function renderContentPage(page, language, seo) {
           de: "Illustration schwarzer Eishockey-Kompressionsshorts mit integriertem Tiefschutz neben einem separaten schwarzen Suspensorium.",
           fr: "Illustration d’un short de compression de hockey noir avec protection intégrée, à côté d’un suspensoir noir séparé.",
           cs: "Ilustrace černých hokejových kompresních šortek s integrovaným suspenzorem vedle samostatného černého suspenzoru."
+        }
+      },
+      "Hockey socks": {
+        file: "hockey-socks-striped-white.png",
+        alt: {
+          en: "Illustration of a pair of black hockey socks with broad white stripes, gray borders and top fastening tabs.",
+          sv: "Illustration av ett par svarta hockeydamasker med breda vita ränder, grå kantband och fästflikar upptill.",
+          no: "Illustrasjon av et par svarte hockeystrømper med brede hvite striper, grå kanter og festeløkker øverst.",
+          da: "Illustration af et par sorte hockeystrømper med brede hvide striber, grå kanter og fastgørelsesstropper øverst.",
+          fi: "Kuvitus mustista jääkiekkosukista, joissa on leveät valkoiset raidat, harmaat reunukset ja kiinnityslenkit ylhäällä.",
+          de: "Illustration eines Paars schwarzer Eishockeystrümpfe mit breiten weißen Streifen, grauen Rändern und Befestigungslaschen oben.",
+          fr: "Illustration d’une paire de chaussettes de hockey noires avec de larges bandes blanches, des bordures grises et des languettes de fixation en haut.",
+          cs: "Ilustrace páru černých hokejových štulpen se širokými bílými pruhy, šedými okraji a upevňovacími poutky nahoře."
+        }
+      },
+      "Jersey": {
+        file: "hockey-jersey-teal-white.png",
+        alt: {
+          en: "Illustration of two teal hockey jerseys, front and back, with black-and-white stripes and number 41.",
+          sv: "Illustration av två turkosa hockeytröjor, en framifrån och en bakifrån, med svarta och vita ränder och nummer 41.",
+          no: "Illustrasjon av to turkise hockeydrakter, en forfra og en bakfra, med svarte og hvite striper og nummer 41.",
+          da: "Illustration af to turkise ishockeytrøjer, en forfra og en bagfra, med sorte og hvide striber og nummer 41.",
+          fi: "Kuvitus kahdesta turkoosista jääkiekkopaidasta, toinen edestä ja toinen takaa, mustavalkoisin raidoin ja numerolla 41.",
+          de: "Illustration zweier türkisfarbener Eishockeytrikots, Vorder- und Rückansicht, mit schwarz-weißen Streifen und der Nummer 41.",
+          fr: "Illustration de deux maillots de hockey turquoise, vus de face et de dos, avec des rayures noires et blanches et le numéro 41.",
+          cs: "Ilustrace dvou tyrkysových hokejových dresů, zepředu a zezadu, s černobílými pruhy a číslem 41."
         }
       }
     };
