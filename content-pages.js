@@ -182,9 +182,10 @@ module.exports = [
   },
   {
     slug: "hockey-equipment",
-    links: ["hockey-beginners", "hockey-parents"],
+    links: ["stick-guides", "skate-guides", "hockey-beginners", "hockey-parents"],
     sections: [
       {
+        "id": "base-layer-and-pelvic-protection",
         "heading": {
           "en": "Base layer and pelvic protection",
           "sv": "Underställ och suspensoar",
@@ -207,6 +208,7 @@ module.exports = [
         }
       },
       {
+        "id": "shin-guards",
         "heading": {
           "en": "Shin guards",
           "sv": "Benskydd",
@@ -229,6 +231,7 @@ module.exports = [
         }
       },
       {
+        "id": "hockey-socks",
         "heading": {
           "en": "Hockey socks",
           "sv": "Damasker",
@@ -251,6 +254,7 @@ module.exports = [
         }
       },
       {
+        "id": "hockey-pants",
         "heading": {
           "en": "Hockey pants",
           "sv": "Hockeybyxor",
@@ -273,6 +277,7 @@ module.exports = [
         }
       },
       {
+        "id": "shoulder-and-chest-pads",
         "heading": {
           "en": "Shoulder and chest pads",
           "sv": "Axelskydd",
@@ -295,6 +300,7 @@ module.exports = [
         }
       },
       {
+        "id": "elbow-pads",
         "heading": {
           "en": "Elbow pads",
           "sv": "Armbågsskydd",
@@ -317,6 +323,7 @@ module.exports = [
         }
       },
       {
+        "id": "jersey",
         "heading": {
           "en": "Jersey",
           "sv": "Matchtröja",
@@ -339,6 +346,7 @@ module.exports = [
         }
       },
       {
+        "id": "helmet-and-face-protection",
         "heading": {
           "en": "Helmet and face protection",
           "sv": "Hjälm och galler eller visir",
@@ -361,6 +369,7 @@ module.exports = [
         }
       },
       {
+        "id": "neck-guard",
         "heading": {
           "en": "Neck guard",
           "sv": "Halsskydd",
@@ -383,6 +392,7 @@ module.exports = [
         }
       },
       {
+        "id": "gloves",
         "heading": {
           "en": "Gloves",
           "sv": "Handskar",
@@ -405,6 +415,7 @@ module.exports = [
         }
       },
       {
+        "id": "mouthguard",
         "heading": {
           "en": "Mouthguard",
           "sv": "Tandskydd",
@@ -427,6 +438,7 @@ module.exports = [
         }
       },
       {
+        "id": "goalkeeper-equipment",
         "heading": {
           "en": "Goalkeeper equipment",
           "sv": "Målvaktsutrustning",
@@ -449,6 +461,7 @@ module.exports = [
         }
       },
       {
+        "id": "goalkeeper-mask",
         "heading": {
           "en": "Goalkeeper mask",
           "sv": "Målvaktsmask",
@@ -471,6 +484,7 @@ module.exports = [
         }
       },
       {
+        "id": "goalkeeper-chest-and-arm-protector",
         "heading": {
           "en": "Goalkeeper chest and arm protector",
           "sv": "Målvaktsväst",
@@ -493,6 +507,7 @@ module.exports = [
         }
       },
       {
+        "id": "goalkeeper-pants",
         "heading": {
           "en": "Goalkeeper pants",
           "sv": "Målvaktsbyxor",
@@ -515,6 +530,7 @@ module.exports = [
         }
       },
       {
+        "id": "goalkeeper-leg-pads",
         "heading": {
           "en": "Goalkeeper leg pads",
           "sv": "Målvaktsbenskydd",
@@ -537,6 +553,7 @@ module.exports = [
         }
       },
       {
+        "id": "goalkeeper-blocker",
         "heading": {
           "en": "Goalkeeper blocker",
           "sv": "Målvaktsstöt",
@@ -559,6 +576,7 @@ module.exports = [
         }
       },
       {
+        "id": "goalkeeper-catching-glove",
         "heading": {
           "en": "Goalkeeper catching glove",
           "sv": "Målvaktens plockhandske",
@@ -581,6 +599,7 @@ module.exports = [
         }
       },
       {
+        "id": "certifications-and-local-rules",
         "heading": {
           "en": "Certifications and local rules",
           "sv": "Certifieringar och lokala regler",
@@ -600,6 +619,26 @@ module.exports = [
           "de": "Zertifizierungen gelten für bestimmte Produkte; welche Kennzeichnung akzeptiert wird, hängt von den Regeln ab. HECC zertifiziert Gesichtsschutz für Spieler nach ASTM F513 und Kopfschutz für Torhüter nach ASTM F1587. Bei von USA Hockey sanktionierten Spielen in den USA ist HECC-zertifizierter Gesichtsschutz in allen Altersklassen außer der Erwachsenenklasse vorgeschrieben; auch der Helm/die Maske eines Jugendtorhüters muss HECC-zertifiziert sein. In Kanada verlangt Hockey Canada CSA-zertifizierte Helme und dazu passenden CSA-zertifizierten Gesichtsschutz, einschließlich zertifiziertem Kopf- und Gesichtsschutz für Torhüter. Zu den CSA-Normen gehören Z262.1 für Hockeyhelme und Kopf-/Gesichtsschutz für Torhüter sowie Z262.2 für Gesichtsschutz. Der vorgeschriebene Typ hängt von Alter und Position ab.\n\nFür Schulter-/Brustschutz, Ellbogenschützer, Schienbeinschoner, Hosen, Handschuhe und sonstige Polster legen Regelwerke in der Regel Anforderungen an Passform, Abdeckung, Bauweise oder Maße fest, aber keine allgemeine Zertifizierung. Dies sind Verbandsregeln und keine einheitliche Regel für alle Spieler eines Landes. Eltern und Spieler sind selbst dafür verantwortlich, vor dem Kauf oder der Nutzung die aktuellen Anforderungen beim nationalen oder örtlichen Verband, der Liga und Organisation zu prüfen. Für Körperschutz von Feldspielern legt CEN/TS 15256:2005 Prüfanforderungen fest; ISO 10256-1:2024 enthält allgemeine Anforderungen an Eishockey-Protektoren. Eine Norm oder Prüfmethode ist nicht automatisch eine Liga-Zulassung oder ein überall vorgeschriebenes Zertifizierungszeichen.\n\nEine Prüfnorm ist keine automatische Spielzulassung. Prüfe stets die aktuellen Regeln für Alter, Liga und Wettbewerb.",
           "fr": "La certification concerne des produits précis et le marquage accepté dépend du règlement. HECC certifie les protections faciales des joueurs selon ASTM F513 et les protections de tête des gardiens selon ASTM F1587. Aux États-Unis, les matchs sanctionnés par USA Hockey exigent une protection faciale certifiée HECC dans toutes les catégories sauf adultes ; le casque/masque d’un gardien jeune doit également être certifié HECC. Au Canada, Hockey Canada exige un casque certifié CSA et une protection faciale CSA compatible, y compris une protection de tête et de visage certifiée pour les gardiens. Les normes CSA comprennent Z262.1 pour les casques de hockey et les protections de tête/visage des gardiens, et Z262.2 pour les protections faciales. Le type requis dépend de l’âge et du poste.\n\nPour les épaulières/plastrons, coudières, jambières, pantalons, gants et autres rembourrages, les règlements fixent généralement des exigences d’ajustement, de couverture, de construction ou de dimensions plutôt qu’une certification unique. Ce sont des règles de fédérations, pas une règle commune à tous les joueurs d’un pays. Les parents et les joueurs sont eux-mêmes responsables de vérifier les exigences en vigueur auprès de leur fédération nationale ou locale, de leur ligue et de l’organisation avant l’achat ou l’utilisation. Pour les protections corporelles des joueurs de champ, CEN/TS 15256:2005 définit des exigences d’essai et ISO 10256-1:2024 des exigences générales pour les protections de hockey. Une norme ou méthode d’essai ne vaut pas homologation par une ligue ni certification exigée partout.\n\nUne norme d’essai n’équivaut pas à une autorisation de jouer. Vérifiez toujours les règles actuelles de l’âge, de la ligue et de la compétition.",
           "cs": "Certifikace se vztahuje na konkrétní výrobky a přijímané označení závisí na pravidlech. HECC certifikuje ochranu obličeje hráčů podle ASTM F513 a ochranu hlavy brankářů podle ASTM F1587. V USA se při zápasech pod záštitou USA Hockey vyžaduje ochrana obličeje s certifikací HECC ve všech kategoriích kromě dospělých; také helma/maska mladého brankáře musí mít certifikaci HECC. V Kanadě Hockey Canada vyžaduje helmy s certifikací CSA a kompatibilní ochranu obličeje CSA, včetně certifikované ochrany hlavy a obličeje brankářů. Mezi normy CSA patří Z262.1 pro hokejové helmy a ochranu hlavy/obličeje brankářů a Z262.2 pro ochranu obličeje. Požadovaný typ závisí na věku a pozici.\n\nU chráničů ramen/hrudníku, loktů, holení, kalhot, rukavic a dalšího polstrování stanovují pravidla obvykle požadavky na padnutí, krytí, konstrukci nebo rozměry, nikoli jednotnou certifikaci. Jde o pravidla svazů, nikoli o jednotné pravidlo pro všechny hráče v dané zemi. Rodiče a hráči sami odpovídají za ověření aktuálních požadavků u příslušného národního či místního svazu, ligy a organizace před nákupem nebo použitím. Pro chrániče těla hráčů v poli stanovuje CEN/TS 15256:2005 zkušební požadavky a ISO 10256-1:2024 obecné požadavky na hokejové chrániče. Norma či zkušební metoda sama o sobě neznamená schválení ligou ani certifikační označení vyžadované všude.\n\nZkušební norma není automatické schválení pro hru. Vždy ověřte aktuální pravidla věkové kategorie, ligy a soutěže."
+        },
+        "sourcesHeading": {
+          "en": "Official sources and further reading",
+          "sv": "Officiella källor och vidare läsning",
+          "no": "Offisielle kilder og videre lesning",
+          "da": "Officielle kilder og videre læsning",
+          "fi": "Viralliset lähteet ja lisätietoa",
+          "de": "Offizielle Quellen und weitere Informationen",
+          "fr": "Sources officielles et ressources complémentaires",
+          "cs": "Oficiální zdroje a další informace"
+        },
+        "sourcesIntro": {
+          "en": "The sources below include rulebooks from the IIHF and national federations, equipment guidance from Hockey Canada, and information on standards and certification from ISO, CEN/CENELEC and HECC. Check the rules that apply to your country, federation, league, competition and age group.",
+          "sv": "Källorna nedan omfattar regelböcker från IIHF och nationella förbund, utrustningsråd från Hockey Canada samt information om standarder och certifiering från ISO, CEN/CENELEC och HECC. Kontrollera de regler som gäller i ditt land, förbund, din liga, tävling och åldersklass.",
+          "no": "Kildene nedenfor omfatter regelbøker fra IIHF og nasjonale forbund, utstyrsråd fra Hockey Canada samt informasjon om standarder og sertifisering fra ISO, CEN/CENELEC og HECC. Sjekk reglene som gjelder i ditt land, forbund, din liga, konkurranse og aldersklasse.",
+          "da": "Kilderne nedenfor omfatter regelbøger fra IIHF og nationale forbund, udstyrsråd fra Hockey Canada samt information om standarder og certificering fra ISO, CEN/CENELEC og HECC. Kontrollér reglerne for dit land, forbund, din liga, turnering og aldersklasse.",
+          "fi": "Alla oleviin lähteisiin kuuluvat IIHF:n ja kansallisten liittojen sääntökirjat, Hockey Canadan varusteohjeet sekä ISO:n, CEN/CENELECin ja HECC:n tiedot standardeista ja sertifioinnista. Tarkista oman maasi, liittosi, sarjasi, kilpailusi ja ikäluokkasi säännöt.",
+          "de": "Die folgenden Quellen umfassen Regelbücher der IIHF und nationaler Verbände, Ausrüstungshinweise von Hockey Canada sowie Informationen zu Normen und Zertifizierung von ISO, CEN/CENELEC und HECC. Prüfe die Regeln für dein Land, deinen Verband, deine Liga, deinen Wettbewerb und deine Altersklasse.",
+          "fr": "Les sources ci-dessous comprennent les règlements de l’IIHF et des fédérations nationales, les conseils d’équipement de Hockey Canada et les informations de l’ISO, du CEN/CENELEC et du HECC sur les normes et la certification. Vérifiez les règles de votre pays, fédération, ligue, compétition et catégorie d’âge.",
+          "cs": "Níže najdete pravidla IIHF a národních svazů, doporučení Hockey Canada k výstroji a informace ISO, CEN/CENELEC a HECC o normách a certifikaci. Ověřte si pravidla své země, svazu, ligy, soutěže a věkové kategorie."
         },
         "sources": [
           {
@@ -681,7 +720,7 @@ module.exports = [
             }
           },
           {
-            "href": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf",
+            "href": "https://content-delivery-api.iihf.com/media/urwiu40k/iihf-official-rule-book-2026-27.pdf",
             "labels": {
               "en": "IIHF Official Rulebook 2026–27 (English)",
               "sv": "IIHF:s officiella regelbok 2026–27 (engelska)",
@@ -813,6 +852,7 @@ module.exports = [
         ]
       },
       {
+        "id": "disclaimer",
         "heading": {
           "en": "Disclaimer",
           "sv": "Ansvarsfriskrivning",
@@ -836,14 +876,14 @@ module.exports = [
       }
     ],
     languages: {
-      en: { title: "Hockey equipment", intro: "A practical guide to protective gear and clothing worn by hockey players, from helmets and face protection to gloves and base layers.", body: "This guide covers player equipment other than sticks and skates. Fit, coverage and current league rules matter more than choosing a particular brand. Try protective pieces together and check how they move with you." },
-      sv: { title: "Hockeyutrustning", intro: "En praktisk guide till skydd och kläder för hockeyspelare, från hjälm och ansiktsskydd till handskar och underställ.", body: "Guiden handlar om spelarutrustning utöver klubbor och skridskor. Passform, täckning och aktuella regler är viktigare än ett visst märke. Prova skydden tillsammans och kontrollera att de följer kroppens rörelser." },
-      no: { title: "Hockeyutstyr", intro: "En praktisk guide til beskyttelse og klær for hockeyspillere, fra hjelm og ansiktsbeskyttelse til hansker og undertøy.", body: "Guiden dekker spillerutstyr utenom køller og skøyter. Passform, dekning og gjeldende regler er viktigere enn et bestemt merke. Prøv beskyttelsen samlet og sjekk at den følger kroppens bevegelser." },
-      da: { title: "Hockeyudstyr", intro: "En praktisk guide til beskyttelse og beklædning til hockeyspillere, fra hjelm og ansigtsbeskyttelse til handsker og undertøj.", body: "Guiden handler om spillerudstyr ud over stave og skøjter. Pasform, dækning og gældende regler er vigtigere end et bestemt mærke. Prøv beskytterne samlet, og kontrollér, at de følger kroppens bevægelser." },
-      fi: { title: "Jääkiekkovarusteet", intro: "Käytännön opas jääkiekkoilijan suojiin ja vaatetukseen kypärästä ja kasvosuojuksesta hanskoihin ja aluskerrokseen.", body: "Tämä opas käsittelee pelaajan varusteita mailojen ja luistinten lisäksi. Istuvuus, suojaavuus ja voimassa olevat säännöt ovat tärkeämpiä kuin tietty tuotemerkki. Kokeile suojia yhdessä ja tarkista, että ne liikkuvat mukana." },
-      de: { title: "Hockeyausrüstung", intro: "Ein praktischer Ratgeber zu Schutzkleidung für Hockeyspieler: von Helm und Gesichtsschutz bis zu Handschuhen und Basisschichten.", body: "Dieser Ratgeber behandelt Spielerausrüstung außer Schlägern und Schlittschuhen. Passform, Abdeckung und aktuelle Regeln sind wichtiger als eine bestimmte Marke. Probiere die Protektoren zusammen an und prüfe ihre Beweglichkeit." },
-      fr: { title: "Équipement de hockey", intro: "Un guide pratique des protections et vêtements des joueurs, du casque et de la protection du visage aux gants et couches de base.", body: "Ce guide couvre l’équipement du joueur à l’exception des crosses et des patins. L’ajustement, la couverture et le règlement en vigueur comptent plus qu’une marque particulière. Essayez les protections ensemble et vérifiez qu’elles accompagnent vos mouvements." },
-      cs: { title: "Hokejová výstroj", intro: "Praktický průvodce ochrannou výstrojí a oblečením hokejistů od helmy a ochrany obličeje po rukavice a první vrstvu.", body: "Průvodce se věnuje hráčské výstroji kromě hokejek a bruslí. Důležitější než konkrétní značka je správné usazení, krytí a dodržení aktuálních pravidel. Vyzkoušejte chrániče společně a ověřte, jak se pohybují s tělem." }
+      en: { title: "Hockey equipment", seoTitle: "Hockey Equipment for Players and Goalies", description: "Explore hockey protective gear and clothing for players and goalies, with practical guidance on fit, coverage, certifications and rules.", contentsTitle: "On this page", intro: "Explore protective equipment and clothing for hockey players and goalies, from base layers and helmets to goalie pads and gloves.", body: "Learn about fit, coverage, certifications and competition rules. Try equipment together and check how it moves with you. Sticks and skates are covered in separate guides." },
+      sv: { title: "Hockeyutrustning", seoTitle: "Hockeyutrustning för utespelare och målvakter", description: "Guide till hockeyskydd och kläder för utespelare och målvakter. Läs om passform, täckning, certifieringar och regler.", contentsTitle: "På den här sidan", intro: "Här hittar du skydd och kläder för både utespelare och målvakter, från underställ och hjälm till målvaktens benskydd och handskar.", body: "Läs om passform, täckning, certifieringar och tävlingsregler. Prova skydden tillsammans och kontrollera att de följer kroppens rörelser. Klubbor och skridskor har separata guider." },
+      no: { title: "Hockeyutstyr", seoTitle: "Hockeyutstyr for utespillere og målvakter", description: "Guide til hockeybeskyttelse og klær for utespillere og målvakter. Les om passform, dekning, sertifisering og regler.", contentsTitle: "På denne siden", intro: "Her finner du beskyttelse og klær for både utespillere og målvakter, fra undertøy og hjelm til målvaktens leggskinn og hansker.", body: "Les om passform, dekning, sertifiseringer og konkurranseregler. Prøv beskyttelsen samlet og sjekk at den følger kroppens bevegelser. Køller og skøyter har egne guider." },
+      da: { title: "Hockeyudstyr", seoTitle: "Hockeyudstyr til markspillere og målmænd", description: "Guide til hockeybeskyttelse og beklædning for markspillere og målmænd. Læs om pasform, dækning, certificering og regler.", contentsTitle: "På denne side", intro: "Her finder du beskyttelse og beklædning til både markspillere og målmænd, fra undertøj og hjelm til målmandens benskinner og handsker.", body: "Læs om pasform, dækning, certificeringer og turneringsregler. Prøv beskytterne samlet, og kontrollér, at de følger kroppens bevægelser. Stave og skøjter har separate guider." },
+      fi: { title: "Jääkiekkovarusteet", seoTitle: "Jääkiekkovarusteet pelaajalle ja maalivahdille", description: "Opas kenttäpelaajan ja maalivahdin jääkiekkosuojiin ja -vaatteisiin. Tutustu istuvuuteen, peittävyyteen, sertifiointeihin ja sääntöihin.", contentsTitle: "Tällä sivulla", intro: "Tutustu kenttäpelaajan ja maalivahdin suojiin ja vaatteisiin alusasusta ja kypärästä maalivahdin patjoihin, kilpeen ja räpylään.", body: "Opas käsittelee istuvuutta, peittävyyttä, sertifiointeja ja kilpailusääntöjä. Kokeile suojia yhdessä ja tarkista niiden liikkuvuus. Mailoille ja luistimille on omat oppaansa." },
+      de: { title: "Hockeyausrüstung", seoTitle: "Eishockeyausrüstung für Feldspieler und Torhüter", description: "Schutzausrüstung und Kleidung für Feldspieler und Torhüter: Hinweise zu Passform, Abdeckung, Zertifizierungen und Regeln.", contentsTitle: "Auf dieser Seite", intro: "Entdecke Schutz und Kleidung für Feldspieler und Torhüter – von Unterwäsche und Helm bis zu Torwartschienen und Handschuhen.", body: "Der Ratgeber behandelt Passform, Abdeckung, Zertifizierungen und Wettbewerbsregeln. Probiere die Ausrüstung zusammen an und prüfe die Beweglichkeit. Für Schläger und Schlittschuhe gibt es eigene Ratgeber." },
+      fr: { title: "Équipement de hockey", seoTitle: "Équipement de hockey : joueurs et gardiens", description: "Protections et vêtements des joueurs et gardiens de hockey : conseils d’ajustement, couverture, certifications et règles.", contentsTitle: "Sur cette page", intro: "Découvrez les protections et vêtements des joueurs de champ et des gardiens, du sous-vêtement et du casque aux jambières et gants du gardien.", body: "Ce guide traite de l’ajustement, de la couverture, des certifications et des règles de compétition. Essayez les protections ensemble et vérifiez votre mobilité. Les crosses et les patins ont leurs propres guides." },
+      cs: { title: "Hokejová výstroj", seoTitle: "Hokejová výstroj pro hráče a brankáře", description: "Průvodce hokejovou výstrojí a oblečením pro hráče i brankáře: jak má výstroj sedět a krýt tělo, certifikace a pravidla.", contentsTitle: "Na této stránce", intro: "Prohlédněte si chrániče a oblečení hráčů v poli i brankářů, od spodní vrstvy a helmy po brankářské betony a rukavice.", body: "Průvodce popisuje správné padnutí, krytí, certifikace a soutěžní pravidla. Vyzkoušejte výstroj společně a ověřte, jak se při pohybu chová. Hokejkám a bruslím se věnují samostatní průvodci." }
     }
   }
 ];

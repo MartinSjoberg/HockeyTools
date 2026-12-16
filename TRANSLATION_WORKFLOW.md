@@ -31,6 +31,8 @@ Each About article must have an `advertising-section`; the build adds the shared
 
 The topic and audience pages are defined in `content-pages.js`. Each entry supplies a title, introduction and body in every language, plus a shared list of links. Grouped pages also define translated headings and link counts. The build renders these pages, their localized metadata and the new main navigation; update the content there rather than editing `site-output`. Existing article URLs remain unchanged.
 
+For these pages, `seoTitle` and `description` can override the title and introduction used for search metadata; the builder appends ` | Hockey Tools` to the SEO title. A page with `contentsTitle` uses its sections' stable, unique `id` values and localized headings for its contents navigation. Keep those IDs unchanged when editing headings.
+
 Breadcrumbs follow the primary navigation hierarchy, not browsing history. Grouped links use the group's stable `id` as an anchor on the parent page, and the same translated breadcrumb trail is included in structured data. Keep group IDs stable when editing their labels or links.
 
 The header and footer use the same primary navigation labels and routes, defined in `assets/app.js`. Keep both menus synchronized in every language; the calculators link points to the homepage's `#calculators` section, and the footer also retains the Instagram link.

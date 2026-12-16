@@ -207,6 +207,28 @@ const server = http.createServer((request, response) => {
   });
 });
 
+async function assertFooterLayout(footer, label) {
+  const issues = await footer.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const controls = [...element.querySelectorAll(".footer-navigation a, [data-instagram-link], .consent-settings")];
+    const boxes = controls.map((control) => ({ text: control.textContent.trim(), ...control.getBoundingClientRect().toJSON() }));
+    const problems = [];
+    if (element.scrollWidth > element.clientWidth) problems.push("footer overflows");
+    for (const [index, box] of boxes.entries()) {
+      if (box.left < bounds.left || box.right > bounds.right || box.top < bounds.top || box.bottom > bounds.bottom) {
+        problems.push(`outside footer: ${box.text}`);
+      }
+      for (const other of boxes.slice(0, index)) {
+        if (box.left < other.right && other.left < box.right && box.top < other.bottom && other.top < box.bottom) {
+          problems.push(`overlap: ${other.text} / ${box.text}`);
+        }
+      }
+    }
+    return problems;
+  });
+  assert.deepEqual(issues, [], label);
+}
+
 (async () => {
   const swedishOnly = "Rekommendationer för spelare som vill utveckla sin teknik på isen.";
   const englishCopy = "This English sentence should be translated for every supported language.";
@@ -250,6 +272,58 @@ const server = http.createServer((request, response) => {
     browser = await chromium.launch(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {});
     const page = await browser.newPage();
     const noJsPage = await browser.newPage({ javaScriptEnabled: false });
+    await page.goto(`${origin}/hockey-equipment/`);
+    for (const filename of [
+      "hockey-neck-guard-base-layer-white.png",
+      "hockey-mouthguard-black-white.png",
+      "hockey-jersey-teal-white.png",
+      "hockey-goalie-equipment-overview-v3-white.png",
+      "hockey-goalie-mask-v2-black-white.png",
+      "hockey-goalie-chest-arms-black-white.png",
+      "hockey-goalie-pants-black-white.png",
+      "hockey-goalie-leg-pads-black-white.png",
+      "hockey-goalie-blocker-black-white.png",
+      "hockey-goalie-catching-glove-v2-black-white.png",
+      "hockey-goalie-equipment-illustration.png",
+      "hockey-rules-judge-illustration.png",
+      "gabbe-hockey-front-relaxed.png",
+      "gabbe-hockey-side.png",
+      "gabbe-hockey-back-view.png",
+      "gabbe-hockey-hands-raised.png"
+    ]) {
+      const problem = await page.evaluate(async (name) => {
+        const image = new Image();
+        image.src = `/assets/${name}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(image, 0, 0);
+        const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
+        const isWhite = (x, y) => {
+          const offset = (y * width + x) * 4;
+          return data[offset] === 255 && data[offset + 1] === 255
+            && data[offset + 2] === 255 && data[offset + 3] === 255;
+        };
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            if ((x < 20 || y < 20 || x >= width - 20 || y >= height - 20) && !isWhite(x, y)) {
+              return `non-white outer background at ${x},${y}`;
+            }
+          }
+        }
+        if (name === "hockey-goalie-equipment-overview-v3-white.png") {
+          for (const y of [23, 476, 523, 976]) {
+            for (const x of [23, 476, 523, 976, 1023, 1476]) {
+              if (!isWhite(x, y)) return `non-white overview panel at ${x},${y}`;
+            }
+          }
+        }
+        return null;
+      }, filename);
+      assert.equal(problem, null, `${filename}: white image background`);
+    }
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       for (const testPage of [page, noJsPage]) {
@@ -259,16 +333,29 @@ const server = http.createServer((request, response) => {
         for (const section of equipmentSections) {
           assert.ok(equipmentHeadings.includes(section.heading[language]), `${language}: equipment section ${section.heading[language]}`);
         }
+        const desktopFooter = testPage.locator(".site-footer");
+        assert.ok(await desktopFooter.evaluate((footer) => footer.getBoundingClientRect().height <= 70),
+          `${language}: desktop footer remains compact`);
+        await assertFooterLayout(desktopFooter, `${language}: desktop footer layout`);
         for (const [heading, filename] of [
           ["Shin guards", "hockey-shin-guard-white.png"],
           ["Hockey pants", "hockey-pants-velcro-white.png"],
           ["Shoulder and chest pads", "hockey-shoulder-pads-white.png"],
           ["Elbow pads", "hockey-elbow-pads-white.png"],
           ["Helmet and face protection", "hockey-helmet-black-cage-white.png"],
+          ["Neck guard", "hockey-neck-guard-base-layer-white.png"],
+          ["Mouthguard", "hockey-mouthguard-black-white.png"],
           ["Gloves", "hockey-gloves-black-white.png"],
           ["Base layer and pelvic protection", "hockey-base-layer-jockstrap-white.png"],
           ["Hockey socks", "hockey-socks-striped-white.png"],
-          ["Jersey", "hockey-jersey-teal-white.png"]
+          ["Jersey", "hockey-jersey-teal-white.png"],
+          ["Goalkeeper equipment", "hockey-goalie-equipment-overview-v3-white.png"],
+          ["Goalkeeper mask", "hockey-goalie-mask-v2-black-white.png"],
+          ["Goalkeeper chest and arm protector", "hockey-goalie-chest-arms-black-white.png"],
+          ["Goalkeeper pants", "hockey-goalie-pants-black-white.png"],
+          ["Goalkeeper leg pads", "hockey-goalie-leg-pads-black-white.png"],
+          ["Goalkeeper blocker", "hockey-goalie-blocker-black-white.png"],
+          ["Goalkeeper catching glove", "hockey-goalie-catching-glove-v2-black-white.png"]
         ]) {
           const section = equipmentSections.find((item) => item.heading.en === heading);
           const image = testPage.locator("main article section").filter({
@@ -276,6 +363,18 @@ const server = http.createServer((request, response) => {
           }).locator(".equipment-section-figure img");
           assert.equal(await image.count(), 1, `${language}: ${heading} illustration`);
           assert.ok((await image.getAttribute("src")).endsWith(filename), `${language}: ${heading} image`);
+          if (["Neck guard", "Mouthguard"].includes(heading) || heading.startsWith("Goalkeeper ")) {
+            assert.ok(await image.getAttribute("alt"), `${language}: ${heading} image description`);
+            await image.scrollIntoViewIfNeeded();
+            await image.evaluate((img) => img.decode());
+            assert.ok(await image.evaluate((img) => img.complete && img.naturalWidth > 0), `${language}: ${heading} image loads`);
+            const layout = await image.evaluate((img) => {
+              const figure = img.closest("figure").getBoundingClientRect();
+              const copy = img.closest(".equipment-section-layout").querySelector(".equipment-section-copy").getBoundingClientRect();
+              return { figureLeft: figure.left, copyRight: copy.right };
+            });
+            assert.ok(layout.figureLeft >= layout.copyRight, `${language}: ${heading} image beside text on desktop`);
+          }
           const backgrounds = await image.evaluate((img) => ({
             frame: getComputedStyle(img.parentElement).backgroundColor,
             image: getComputedStyle(img).backgroundColor
@@ -288,6 +387,37 @@ const server = http.createServer((request, response) => {
         const gabbeImage = testPage.locator("[data-gabbe-hockey-sequence] img");
         assert.equal(await gabbeImage.count(), 1, `${language}: Gabbe equipment image`);
         assert.ok((await gabbeImage.getAttribute("src")).endsWith("gabbe-hockey-front-relaxed.png"), `${language}: front pose is the fallback`);
+        const goalieFigure = testPage.locator(".goalie-equipment-figure");
+        assert.equal(await goalieFigure.count(), 1, `${language}: goalie illustration`);
+        const goalieImage = goalieFigure.locator("img");
+        assert.ok((await goalieImage.getAttribute("src")).endsWith("hockey-goalie-equipment-illustration.png"), `${language}: goalie image`);
+        assert.ok(await goalieImage.getAttribute("alt"), `${language}: goalie image description`);
+        await goalieImage.scrollIntoViewIfNeeded();
+        await goalieImage.evaluate((img) => img.decode());
+        assert.ok(await goalieImage.evaluate((img) => img.complete && img.naturalWidth > 0), `${language}: goalie image loads`);
+        const surroundingHeadings = await goalieFigure.evaluate((figure) => ({
+          before: figure.previousElementSibling?.querySelector("h2")?.textContent,
+          after: figure.nextElementSibling?.querySelector("h2")?.textContent
+        }));
+        assert.deepEqual(surroundingHeadings, {
+          before: equipmentSections.find((section) => section.heading.en === "Mouthguard").heading[language],
+          after: equipmentSections.find((section) => section.heading.en === "Goalkeeper equipment").heading[language]
+        }, `${language}: goalie illustration separates skater and goalie equipment`);
+        const rulesFigure = testPage.locator(".rules-illustration");
+        assert.equal(await rulesFigure.count(), 1, `${language}: rules illustration`);
+        const rulesImage = rulesFigure.locator("img");
+        assert.ok((await rulesImage.getAttribute("src")).endsWith("hockey-rules-judge-illustration.png"), `${language}: rules image`);
+        assert.ok(await rulesImage.getAttribute("alt"), `${language}: rules image description`);
+        await rulesImage.scrollIntoViewIfNeeded();
+        await rulesImage.evaluate((img) => img.decode());
+        const rulesHeadings = await rulesFigure.evaluate((figure) => ({
+          before: figure.previousElementSibling?.querySelector("h2")?.textContent,
+          after: figure.nextElementSibling?.querySelector("h2")?.textContent
+        }));
+        assert.deepEqual(rulesHeadings, {
+          before: equipmentSections.find((section) => section.heading.en === "Goalkeeper catching glove").heading[language],
+          after: equipmentSections.find((section) => section.heading.en === "Certifications and local rules").heading[language]
+        }, `${language}: rules illustration follows goalie equipment`);
         if (language === "en" && testPage === page) {
           const waitForPose = (pose, timeout) => testPage.waitForFunction(
             (expected) => document.querySelector("[data-gabbe-hockey-sequence] img")?.dataset.pose === expected,
@@ -306,7 +436,11 @@ const server = http.createServer((request, response) => {
           const rendered = testPage.locator("main article section").filter({
             has: testPage.getByRole("heading", { name: section.heading[language], exact: true })
           });
-          assert.equal((await rendered.locator("p").allInnerTexts()).join("\n\n"), section.text[language], `${language}: localized equipment text`);
+          assert.equal((await rendered.locator("p:not(.source-intro)").allInnerTexts()).join("\n\n"), section.text[language], `${language}: localized equipment text`);
+          if (section.sourcesIntro) {
+            assert.equal(await rendered.locator(".source-intro").innerText(), section.sourcesIntro[language], `${language}: localized source introduction`);
+            assert.equal(await rendered.locator("h3").innerText(), section.sourcesHeading[language], `${language}: localized source heading`);
+          }
           if (section.source) {
             const source = rendered.locator("a");
             assert.equal(await source.getAttribute("href"), section.source.href, `${language}: equipment source URL`);
@@ -338,6 +472,28 @@ const server = http.createServer((request, response) => {
         await testPage.setViewportSize({ width: 320, height: 900 });
         assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
           `${language}: equipment fits mobile viewport`);
+        await assertFooterLayout(desktopFooter, `${language}: mobile footer layout`);
+        assert.ok(await goalieFigure.evaluate((figure) => figure.getBoundingClientRect().width <= document.documentElement.clientWidth),
+          `${language}: goalie illustration fits mobile viewport`);
+        assert.ok(await rulesFigure.evaluate((figure) => figure.getBoundingClientRect().width <= document.documentElement.clientWidth),
+          `${language}: rules illustration fits mobile viewport`);
+        for (const heading of [
+          "Neck guard", "Mouthguard", "Goalkeeper equipment", "Goalkeeper mask",
+          "Goalkeeper chest and arm protector", "Goalkeeper pants", "Goalkeeper leg pads",
+          "Goalkeeper blocker", "Goalkeeper catching glove"
+        ]) {
+          const section = testPage.locator("main article section").filter({
+            has: testPage.getByRole("heading", {
+              name: equipmentSections.find((item) => item.heading.en === heading).heading[language],
+              exact: true
+            })
+          });
+          const mobileLayout = await section.locator(".equipment-section-layout").evaluate((layout) => ({
+            copyBottom: layout.querySelector(".equipment-section-copy").getBoundingClientRect().bottom,
+            figureTop: layout.querySelector("figure").getBoundingClientRect().top
+          }));
+          assert.ok(mobileLayout.figureTop >= mobileLayout.copyBottom, `${language}: ${heading} image below text on mobile`);
+        }
         await testPage.setViewportSize({ width: 1280, height: 720 });
         await testPage.goto(`${origin}${prefix}/skate-profiling/`);
         const decimal = language === "en" ? "." : ",";

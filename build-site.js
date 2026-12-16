@@ -38,6 +38,15 @@ const assets = [
   "assets/gabbe-hockey-side.png",
   "assets/gabbe-hockey-back-view.png",
   "assets/gabbe-hockey-hands-raised.png",
+  "assets/hockey-goalie-equipment-illustration.png",
+  "assets/hockey-rules-judge-illustration.png",
+  "assets/hockey-goalie-equipment-overview-v3-white.png",
+  "assets/hockey-goalie-mask-v2-black-white.png",
+  "assets/hockey-goalie-chest-arms-black-white.png",
+  "assets/hockey-goalie-pants-black-white.png",
+  "assets/hockey-goalie-leg-pads-black-white.png",
+  "assets/hockey-goalie-blocker-black-white.png",
+  "assets/hockey-goalie-catching-glove-v2-black-white.png",
   "assets/martin-portrait.jpg",
   "assets/stenungsunds-hockey-logo.png",
   "assets/hockey-shin-guard-white.png",
@@ -45,6 +54,8 @@ const assets = [
   "assets/hockey-shoulder-pads-white.png",
   "assets/hockey-elbow-pads-white.png",
   "assets/hockey-helmet-black-cage-white.png",
+  "assets/hockey-neck-guard-base-layer-white.png",
+  "assets/hockey-mouthguard-black-white.png",
   "assets/hockey-gloves-black-white.png",
   "assets/hockey-base-layer-jockstrap-white.png",
   "assets/hockey-socks-striped-white.png",
@@ -280,7 +291,18 @@ function renderContentPage(page, language, seo) {
     return `<li><a href="${getPagePath(language, slug)}">${escapeHtml(title.split("|")[0].trim())}</a></li>`;
   }).join("");
   let linkSections = "";
+  let contents = "";
   if (page.content.sections) {
+    if (content.contentsTitle) {
+      const ids = new Set();
+      for (const section of page.content.sections) {
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(section.id || "") || ids.has(section.id) || !section.heading[language]) {
+          throw new Error(`Missing or duplicate section id or heading for ${page.key} (${language}).`);
+        }
+        ids.add(section.id);
+      }
+      contents = `<nav class="equipment-toc" aria-labelledby="equipment-contents"><h2 id="equipment-contents">${escapeHtml(content.contentsTitle)}</h2><ul>${page.content.sections.map((section) => `<li><a href="#${section.id}">${escapeHtml(section.heading[language])}</a></li>`).join("")}</ul></nav>`;
+    }
     const equipmentIllustrations = {
       "Shin guards": {
         file: "hockey-shin-guard-white.png",
@@ -347,6 +369,32 @@ function renderContentPage(page, language, seo) {
           cs: "Ilustrace tmavé hokejové helmy s černým obličejovým mřížkovým krytem, chráničem brady a upevňovacími pásky."
         }
       },
+      "Neck guard": {
+        file: "hockey-neck-guard-base-layer-white.png",
+        alt: {
+          en: "A black hockey neck guard beside a black base-layer shirt with an integrated neck guard.",
+          sv: "Ett svart halsskydd för hockey bredvid en svart underställströja med inbyggt halsskydd.",
+          no: "En svart halsbeskytter til hockey ved siden av en svart undertrøye med innebygd halsbeskyttelse.",
+          da: "En sort halsbeskytter til ishockey ved siden af en sort undertrøje med indbygget halsbeskyttelse.",
+          fi: "Musta jääkiekon kaulasuoja mustan, integroidulla kaulasuojalla varustetun aluspaidan vieressä.",
+          de: "Ein schwarzer Eishockey-Halsschutz neben einem schwarzen Unterziehshirt mit integriertem Halsschutz.",
+          fr: "Un protège-cou de hockey noir à côté d’un sous-maillot noir avec protège-cou intégré.",
+          cs: "Černý hokejový chránič krku vedle černého spodního trika s integrovaným chráničem krku."
+        }
+      },
+      "Mouthguard": {
+        file: "hockey-mouthguard-black-white.png",
+        alt: {
+          en: "A black sports mouthguard.",
+          sv: "Ett svart tandskydd för sport.",
+          no: "En svart tannbeskytter til sport.",
+          da: "En sort tandbeskytter til sport.",
+          fi: "Musta urheiluhammassuoja.",
+          de: "Ein schwarzer Sport-Mundschutz.",
+          fr: "Un protège-dents de sport noir.",
+          cs: "Černý sportovní chránič zubů."
+        }
+      },
       "Gloves": {
         file: "hockey-gloves-black-white.png",
         alt: {
@@ -398,15 +446,129 @@ function renderContentPage(page, language, seo) {
           fr: "Illustration de deux maillots de hockey turquoise, vus de face et de dos, avec des rayures noires et blanches et le numéro 41.",
           cs: "Ilustrace dvou tyrkysových hokejových dresů, zepředu a zezadu, s černobílými pruhy a číslem 41."
         }
+      },
+      "Goalkeeper equipment": {
+        file: "hockey-goalie-equipment-overview-v3-white.png",
+        alt: {
+          en: "A selection of black ice hockey goalie equipment.",
+          sv: "Ett urval av svart målvaktsutrustning för ishockey.",
+          no: "Et utvalg svart målvaktsutstyr til ishockey.",
+          da: "Et udvalg af sort målmandsudstyr til ishockey.",
+          fi: "Valikoima mustia jääkiekkomaalivahdin varusteita.",
+          de: "Eine Auswahl schwarzer Eishockey-Torwartausrüstung.",
+          fr: "Une sélection d’équipement noir de gardien de hockey.",
+          cs: "Výběr černé hokejové brankářské výstroje."
+        }
+      },
+      "Goalkeeper mask": {
+        file: "hockey-goalie-mask-v2-black-white.png",
+        alt: {
+          en: "A black ice hockey goalie mask with a face cage.",
+          sv: "En svart målvaktsmask för ishockey med galler.",
+          no: "En svart ishockeymålvaktsmaske med gitter.",
+          da: "En sort ishockeymålmandsmaske med gitter.",
+          fi: "Musta jääkiekkomaalivahdin maski ja ristikko.",
+          de: "Eine schwarze Eishockey-Torwartmaske mit Gesichtsgitter.",
+          fr: "Un masque noir de gardien de hockey avec grille.",
+          cs: "Černá hokejová brankářská maska s mřížkou."
+        }
+      },
+      "Goalkeeper chest and arm protector": {
+        file: "hockey-goalie-chest-arms-black-white.png",
+        alt: {
+          en: "A black goalie chest and arm protector.",
+          sv: "En svart målvaktsväst med bröst- och armskydd.",
+          no: "En svart målvaktsvest med bryst- og armbeskyttelse.",
+          da: "En sort målmandsvest med bryst- og armbeskyttelse.",
+          fi: "Musta maalivahdin rinta- ja käsisuoja.",
+          de: "Ein schwarzer Torwart-Brust- und Armschutz.",
+          fr: "Un plastron noir de gardien avec protections des bras.",
+          cs: "Černá brankářská vesta s ochranou hrudi a paží."
+        }
+      },
+      "Goalkeeper pants": {
+        file: "hockey-goalie-pants-black-white.png",
+        alt: {
+          en: "Black padded ice hockey goalie pants.",
+          sv: "Svarta vadderade målvaktsbyxor för ishockey.",
+          no: "Svart polstret målvaktsbukse til ishockey.",
+          da: "Sorte polstrede målmandsbukser til ishockey.",
+          fi: "Mustat pehmustetut jääkiekkomaalivahdin housut.",
+          de: "Eine schwarze gepolsterte Eishockey-Torwarthose.",
+          fr: "Une culotte noire rembourrée de gardien de hockey.",
+          cs: "Černé polstrované hokejové brankářské kalhoty."
+        }
+      },
+      "Goalkeeper leg pads": {
+        file: "hockey-goalie-leg-pads-black-white.png",
+        alt: {
+          en: "A pair of black ice hockey goalie leg pads.",
+          sv: "Ett par svarta målvaktsbenskydd för ishockey.",
+          no: "Et par svarte målvaktsleggskinn til ishockey.",
+          da: "Et par sorte målmandsbenskinner til ishockey.",
+          fi: "Pari mustia jääkiekkomaalivahdin patjoja.",
+          de: "Ein Paar schwarze Eishockey-Torwartschienen.",
+          fr: "Une paire de jambières noires de gardien de hockey.",
+          cs: "Pár černých hokejových brankářských betonů."
+        }
+      },
+      "Goalkeeper blocker": {
+        file: "hockey-goalie-blocker-black-white.png",
+        alt: {
+          en: "A black goalie blocker with a rectangular blocking board.",
+          sv: "En svart målvaktsstöt med rektangulär stötyta.",
+          no: "En svart målvaktsblokker med rektangulær blokkflate.",
+          da: "En sort målmandsblokhandske med rektangulær blokflade.",
+          fi: "Musta maalivahdin kilpi ja sen suorakulmainen torjuntapinta.",
+          de: "Ein schwarzer Torwart-Stockhandschuh mit rechteckiger Blockfläche.",
+          fr: "Un bloqueur noir de gardien avec une surface rectangulaire.",
+          cs: "Černá brankářská vyrážečka s obdélníkovou vyrážecí plochou."
+        }
+      },
+      "Goalkeeper catching glove": {
+        file: "hockey-goalie-catching-glove-v2-black-white.png",
+        alt: {
+          en: "A black goalie catching glove with a laced pocket.",
+          sv: "En svart målvaktsplockhandske med snörad ficka.",
+          no: "En svart målvaktsfangsthanske med snørt lomme.",
+          da: "En sort målmandsgribehandske med snøret lomme.",
+          fi: "Musta maalivahdin räpylä, jossa on nyöritetty tasku.",
+          de: "Ein schwarzer Torwart-Fanghandschuh mit geschnürter Fangtasche.",
+          fr: "Une mitaine noire de gardien avec une poche lacée.",
+          cs: "Černá brankářská lapačka s vyplétanou kapsou."
+        }
       }
+    };
+    const goalieIllustrationAlts = {
+      en: "Drawing of an ice hockey goalie wearing protective equipment and holding a goalie stick.",
+      sv: "Teckning av en ishockeymålvakt i skyddsutrustning med målvaktsklubba.",
+      no: "Tegning av en ishockeymålvakt med beskyttelsesutstyr og målvaktskølle.",
+      da: "Tegning af en ishockeymålmand med beskyttelsesudstyr og målmandsstav.",
+      fi: "Piirros jääkiekkomaalivahdista suojavarusteissa maalivahdin maila kädessä.",
+      de: "Zeichnung eines Eishockeytorwarts mit Schutzausrüstung und Torwartschläger.",
+      fr: "Dessin d’un gardien de hockey en équipement de protection avec une crosse de gardien.",
+      cs: "Kresba hokejového brankáře v ochranné výstroji s brankářskou holí."
+    };
+    const rulesIllustrationAlts = {
+      en: "Drawing of a judge on hockey skates with a wig, rulebook and certificate.",
+      sv: "Teckning av en domare på skridskor med peruk, regelbok och certifikat.",
+      no: "Tegning av en dommer på skøyter med parykk, regelbok og sertifikat.",
+      da: "Tegning af en dommer på skøjter med paryk, regelbog og certifikat.",
+      fi: "Piirros peruukkipäisestä tuomarista luistimilla, sääntökirjan ja todistuksen kanssa.",
+      de: "Zeichnung eines Richters auf Schlittschuhen mit Perücke, Regelbuch und Zertifikat.",
+      fr: "Dessin d’un juge en patins avec perruque, règlement et certificat.",
+      cs: "Kresba soudce na bruslích s parukou, pravidly a certifikátem."
     };
     linkSections += page.content.sections.map((section) => {
       const sources = [...(section.sources || []), ...(section.source ? [section.source] : [])];
       if (!section.heading[language] || !section.text[language] || sources.some((source) => !source.labels[language])) {
         throw new Error(`Missing section content for ${page.key} (${language}).`);
       }
+      if ((section.sourcesHeading && !section.sourcesHeading[language]) || (section.sourcesIntro && !section.sourcesIntro[language])) {
+        throw new Error(`Missing source introduction for ${page.key} (${language}).`);
+      }
       const source = sources.length
-        ? `<ul class="content-links">${sources.map((item) => `<li><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.labels[language])}</a></li>`).join("")}</ul>`
+        ? `${section.sourcesHeading ? `<h3>${escapeHtml(section.sourcesHeading[language])}</h3>` : ""}${section.sourcesIntro ? `<p class="source-intro">${escapeHtml(section.sourcesIntro[language])}</p>` : ""}<ul class="content-links">${sources.map((item) => `<li><a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.labels[language])}</a></li>`).join("")}</ul>`
         : "";
       const paragraphs = section.text[language]
         .split(/\n\s*\n/)
@@ -415,11 +577,17 @@ function renderContentPage(page, language, seo) {
       const illustration = page.slug === "hockey-equipment"
         ? equipmentIllustrations[section.heading.en]
         : null;
+      const goalieFigure = page.slug === "hockey-equipment" && section.heading.en === "Goalkeeper equipment"
+        ? `<figure class="goalie-equipment-figure"><img src="../assets/hockey-goalie-equipment-illustration.png" alt="${escapeHtml(goalieIllustrationAlts[language])}" loading="lazy" decoding="async"></figure>`
+        : "";
+      const rulesFigure = page.slug === "hockey-equipment" && section.heading.en === "Certifications and local rules"
+        ? `<figure class="rules-illustration"><img src="../assets/hockey-rules-judge-illustration.png" alt="${escapeHtml(rulesIllustrationAlts[language])}" loading="lazy" decoding="async"></figure>`
+        : "";
       if (illustration) {
         if (!illustration.alt[language]) throw new Error(`Missing image description for ${section.heading.en} (${language}).`);
-        return `<section class="equipment-illustrated-section"><h2>${escapeHtml(section.heading[language])}</h2><div class="equipment-section-layout"><div class="equipment-section-copy">${paragraphs}</div><figure class="equipment-section-figure"><img src="../assets/${illustration.file}" alt="${escapeHtml(illustration.alt[language])}" loading="lazy" decoding="async"></figure></div>${source}</section>`;
+        return `${goalieFigure}${rulesFigure}<section class="equipment-illustrated-section"><h2${section.id ? ` id="${escapeHtml(section.id)}"` : ""}>${escapeHtml(section.heading[language])}</h2><div class="equipment-section-layout"><div class="equipment-section-copy">${paragraphs}</div><figure class="equipment-section-figure"><img src="../assets/${illustration.file}" alt="${escapeHtml(illustration.alt[language])}" loading="lazy" decoding="async"></figure></div>${source}</section>`;
       }
-      return `<section><h2>${escapeHtml(section.heading[language])}</h2>${paragraphs}${source}</section>`;
+      return `${rulesFigure}<section><h2${section.id ? ` id="${escapeHtml(section.id)}"` : ""}>${escapeHtml(section.heading[language])}</h2>${paragraphs}${source}</section>`;
     }).join("");
   }
   if (page.content.groups) {
@@ -444,7 +612,7 @@ function renderContentPage(page, language, seo) {
   const gabbeSequence = page.slug === "hockey-equipment"
     ? '<figure class="gabbe-hockey-sequence" data-gabbe-hockey-sequence><img src="../assets/gabbe-hockey-front-relaxed.png" alt="" aria-hidden="true" decoding="async"></figure>'
     : "";
-  const article = `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}"><header class="hero tool-hero"><div><h1>${escapeHtml(content.title)}</h1><p class="hero-copy">${escapeHtml(content.intro)}</p></div></header><div class="section intro-copy"><p>${escapeHtml(content.body)}</p>${gabbeSequence}${linkSections}</div></article>`;
+  const article = `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}"><header class="hero tool-hero"><div><h1>${escapeHtml(content.title)}</h1><p class="hero-copy">${escapeHtml(content.intro)}</p></div></header><div class="section intro-copy"><p>${escapeHtml(content.body)}</p>${contents}${gabbeSequence}${linkSections}</div></article>`;
   return template
     .replace(/data-page="flex"/, 'data-page="content"')
     .replace(/<main>[\s\S]*?<\/main>/i, `<main>${article}</main>`);
@@ -843,7 +1011,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   const languageData = seo.languages?.[language];
   const metaKey = page.category === "home" ? "home" : page.category;
   const content = page.content?.languages[language];
-  const title = content ? `${content.title} | Hockey Tools` : languageData?.titles?.[page.key];
+  const title = content ? `${content.seoTitle || content.title} | Hockey Tools` : languageData?.titles?.[page.key];
   const description = content ? content.description || content.intro : languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
 
   if (!title) throw new Error(`Missing localized title for ${page.key} (${language}).`);
@@ -912,7 +1080,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   html = addSupplementalFaq(html, page, language);
   if (!page.slug) html = addHomeNavigation(html, language);
   html = addPrimaryNavigation(html, page, language);
-  const crumbs = getBreadcrumbs(page, language, title);
+  const crumbs = getBreadcrumbs(page, language, content?.seoTitle ? content.title : title);
   const breadcrumb = crumbs.length
     ? `<nav class="breadcrumbs" data-no-translate aria-label="${escapeHtml(breadcrumbLabels[language].aria)}"><ol>${crumbs.map((crumb, index) => {
       const name = escapeHtml(crumb.name);

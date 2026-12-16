@@ -19,8 +19,9 @@
 .advice-section{background:var(--ice);margin:0 24px;border-radius:16px}.advice-section p:not(.eyebrow),.editorial-note p,.editorial-note li{color:var(--muted)}.advice-section .check-list{margin:24px 0 0}.editorial-note{border-top:1px solid var(--line);font-size:.9rem}.editorial-note ul{margin-bottom:0;padding-left:20px}.editorial-note a{color:var(--blue);font-weight:700}
 .social-link{align-items:center;display:inline-flex;gap:8px}.social-link svg{height:18px;flex:0 0 18px;width:18px}.social-link:hover{color:var(--orange)}.contact-social{margin-top:14px}
 .site-footer{align-items:center;gap:16px;margin-top:4px;padding:2px 24px 8px}
+.site-footer>div:first-child{flex:0 0 auto;max-width:40%}
 .site-footer p{line-height:1.35;margin:0}
-.site-footer div:last-child{align-items:center;gap:5px 14px;line-height:1.35}
+.site-footer div:last-child{align-items:center;gap:5px 14px;line-height:1.35;min-width:0}
 .site-footer .footer-navigation{align-items:center;flex-wrap:wrap;gap:5px 14px}
 .site-header nav{align-items:center;flex-wrap:wrap}
 .site-header nav a[href$="#calculators"]{color:#86310f;position:relative;z-index:0}
@@ -39,7 +40,7 @@
 @media(max-width:720px){.site-header{align-items:flex-start;flex-direction:column;gap:16px;padding:16px 18px}nav{flex-wrap:wrap;gap:10px 16px}.hero{border-radius:0 0 16px 16px;min-height:0;padding:55px 24px 60px}.hero-puck{display:none}.hero-number{font-size:5rem}.hero h1{font-size:2.7rem}.tool-hero>div:first-child{min-width:0;width:100%}.tool-hero h1{overflow-wrap:anywhere}.section{padding:52px 18px}.tool-grid,.calculator-layout,.content-grid{grid-template-columns:1fr}.tool-card{padding:22px}.calculator-card,.result-card{padding:22px}.result-card{min-height:290px}.audience{margin:0 18px}.site-footer{align-items:flex-start;flex-direction:column;gap:20px}.site-footer div:last-child{flex-wrap:wrap}.profile-grid,.feature-list,.stats-strip{grid-template-columns:1fr}.profile-card{padding:18px}}
 @media(max-width:720px){.hero-number{display:none}}
 .site-footer div:last-child{flex-wrap:wrap}
-@media(max-width:720px){.site-footer{gap:6px}}
+@media(max-width:720px){.site-footer{gap:6px}.site-footer>div:first-child{max-width:100%}}
 .tool-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .affiliate-box a.retailer-placeholder,.retailer-placeholder{background:radial-gradient(circle at 100% 0,#ffffff24 0 38px,transparent 39px),linear-gradient(115deg,#081b33 0%,#1769d1 72%,#2b8fe5 100%);border:1px solid #ffffff3d;border-radius:12px;box-shadow:0 10px 24px #1769d129;color:#fff;cursor:pointer;display:block;font-size:.84rem;font-weight:750;line-height:1.45;margin:18px 0 0;max-width:420px;overflow:hidden;padding:16px 16px 16px 22px;position:relative;text-decoration:none;transition:filter .18s ease,transform .18s ease}
 .retailer-placeholder::before{background:var(--orange);border-radius:99px;content:"";inset:8px auto 8px 8px;position:absolute;width:4px}
@@ -97,8 +98,14 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 .equipment-flow-step svg{display:block;height:130px;margin:8px auto;width:100%}
 .equipment-flow-step h3{font-size:1.05rem;line-height:1.2;margin:8px 0}
 .equipment-flow-step p{color:var(--muted);font-size:.88rem;margin:0}
-.gabbe-hockey-sequence{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #09274c12;margin:28px auto 0;max-width:min(100%,360px);overflow:hidden}
-.gabbe-hockey-sequence img{display:block;height:min(70vh,540px);object-fit:contain;width:100%}
+.equipment-toc{background:var(--ice);border:1px solid var(--line);border-radius:16px;display:block;margin:28px 0;padding:24px}
+.equipment-toc h2{font-size:1.35rem;margin:0 0 16px}
+.equipment-toc ul{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));list-style:none;margin:0;padding:0}
+.equipment-toc a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.equipment-toc a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.gabbe-hockey-sequence,.goalie-equipment-figure,.rules-illustration{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #09274c12;margin:28px auto 0;max-width:min(100%,360px);overflow:hidden}
+.gabbe-hockey-sequence img,.goalie-equipment-figure img,.rules-illustration img{display:block;height:min(70vh,540px);object-fit:contain;width:100%}
+.goalie-equipment-figure,.rules-illustration{margin-bottom:28px}
 .equipment-section-layout{align-items:start;display:grid;gap:clamp(20px,4vw,42px);grid-template-columns:minmax(0,1fr) minmax(210px,290px)}
 .equipment-section-copy{min-width:0}
 .equipment-section-figure{align-self:start;background:#fff;border:1px solid var(--line);border-radius:16px;margin:0;overflow:hidden;padding:12px}
