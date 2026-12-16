@@ -259,6 +259,28 @@ const server = http.createServer((request, response) => {
         for (const section of equipmentSections) {
           assert.ok(equipmentHeadings.includes(section.heading[language]), `${language}: equipment section ${section.heading[language]}`);
         }
+        for (const [heading, filename] of [
+          ["Shin guards", "hockey-shin-guard-white.png"],
+          ["Hockey pants", "hockey-pants-velcro-white.png"],
+          ["Shoulder and chest pads", "hockey-shoulder-pads-white.png"],
+          ["Elbow pads", "hockey-elbow-pads-white.png"],
+          ["Helmet and face protection", "hockey-helmet-black-cage-white.png"]
+        ]) {
+          const section = equipmentSections.find((item) => item.heading.en === heading);
+          const image = testPage.locator("main article section").filter({
+            has: testPage.getByRole("heading", { name: section.heading[language], exact: true })
+          }).locator(".equipment-section-figure img");
+          assert.equal(await image.count(), 1, `${language}: ${heading} illustration`);
+          assert.ok((await image.getAttribute("src")).endsWith(filename), `${language}: ${heading} image`);
+          const backgrounds = await image.evaluate((img) => ({
+            frame: getComputedStyle(img.parentElement).backgroundColor,
+            image: getComputedStyle(img).backgroundColor
+          }));
+          assert.deepEqual(backgrounds, {
+            frame: "rgb(255, 255, 255)",
+            image: "rgb(255, 255, 255)"
+          }, `${language}: single-color white ${heading} background`);
+        }
         const gabbeImage = testPage.locator("[data-gabbe-hockey-sequence] img");
         assert.equal(await gabbeImage.count(), 1, `${language}: Gabbe equipment image`);
         assert.ok((await gabbeImage.getAttribute("src")).endsWith("gabbe-hockey-front-relaxed.png"), `${language}: front pose is the fallback`);

@@ -40,6 +40,11 @@ const assets = [
   "assets/gabbe-hockey-hands-raised.png",
   "assets/martin-portrait.jpg",
   "assets/stenungsunds-hockey-logo.png",
+  "assets/hockey-shin-guard-white.png",
+  "assets/hockey-pants-velcro-white.png",
+  "assets/hockey-shoulder-pads-white.png",
+  "assets/hockey-elbow-pads-white.png",
+  "assets/hockey-helmet-black-cage-white.png",
   "assets/stenungsund-team-2015.svg",
   "assets/swedehockey-elite-2027.png",
   socialImage,
@@ -272,6 +277,73 @@ function renderContentPage(page, language, seo) {
   }).join("");
   let linkSections = "";
   if (page.content.sections) {
+    const equipmentIllustrations = {
+      "Shin guards": {
+        file: "hockey-shin-guard-white.png",
+        alt: {
+          en: "Illustration of an ice hockey shin guard, showing the knee cup, shin shell and ankle protection.",
+          sv: "Illustration av ett hockeybenskydd med knäkåpa, skenbensskål och fotledsskydd.",
+          no: "Illustrasjon av en hockeyleggskinne med knebeskyttelse, leggbeskytter og ankelbeskyttelse.",
+          da: "Illustration af en ishockeybenskinne med knæskål, skinnebensbeskyttelse og ankelbeskyttelse.",
+          fi: "Kuvitus jääkiekon säärisuojasta, jossa näkyvät polvikuppi, säärisuoja ja nilkkasuoja.",
+          de: "Illustration eines Eishockey-Schienbeinschoners mit Knieschale, Schienbeinschutz und Knöchelschutz.",
+          fr: "Illustration d’une jambière de hockey avec coque de genou, protection du tibia et de la cheville.",
+          cs: "Ilustrace hokejového chrániče holení s kolenním košíčkem, holenní skořepinou a ochranou kotníku."
+        }
+      },
+      "Hockey pants": {
+        file: "hockey-pants-velcro-white.png",
+        alt: {
+          en: "Illustration of black ice hockey pants with padded hips, thigh panels, a waist belt and front lacing.",
+          sv: "Illustration av svarta hockeybyxor med vadderade höfter, lårpaneler, midjebälte och snörning framtill.",
+          no: "Illustrasjon av svarte hockeybukser med polstrede hofter, lårpaneler, midjebelte og snøring foran.",
+          da: "Illustration af sorte ishockeybukser med polstrede hofter, lårpaneler, taljebælte og snøring foran.",
+          fi: "Kuvitus mustista jääkiekkohousuista, joissa on pehmustetut lonkat, reisipaneelit, vyötäröhihna ja etunyöritys.",
+          de: "Illustration einer schwarzen Eishockeyhose mit gepolsterten Hüften, Oberschenkelpartien, Bundgurt und Schnürung vorn.",
+          fr: "Illustration d’un pantalon de hockey noir avec hanches rembourrées, panneaux de cuisse, ceinture et laçage devant.",
+          cs: "Ilustrace černých hokejových kalhot s polstrovanými boky, stehenními panely, pasem a předním šněrováním."
+        }
+      },
+      "Shoulder and chest pads": {
+        file: "hockey-shoulder-pads-white.png",
+        alt: {
+          en: "Illustration of hockey shoulder and chest protection showing padded shoulder caps, chest panels and arm protection.",
+          sv: "Illustration av hockeyskydd med axelkåpor, bröstpaneler och armskydd.",
+          no: "Illustrasjon av hockeybeskyttelse med skulderkopper, brystpaneler og armbeskyttere.",
+          da: "Illustration af hockeybeskyttelse med skulderkapper, brystpaneler og armbeskyttere.",
+          fi: "Kuvitus jääkiekkosuojista, joissa näkyvät olkakupit, rintapaneelit ja käsivarsisuojat.",
+          de: "Illustration eines Eishockey-Schulterschutzes mit Schulterkappen, Brustpolstern und Armschutz.",
+          fr: "Illustration d’une épaulière de hockey avec coques d’épaules, panneaux thoraciques et protections des bras.",
+          cs: "Ilustrace hokejových ramenních chráničů s ramenními kryty, hrudními panely a ochranou paží."
+        }
+      },
+      "Elbow pads": {
+        file: "hockey-elbow-pads-white.png",
+        alt: {
+          en: "Illustration of a black hockey elbow pad with a padded elbow cap, contoured arm panels and an adjustable strap.",
+          sv: "Illustration av ett svart armbågsskydd med vadderad armbågskåpa, formade armpaneler och justerbar rem.",
+          no: "Illustrasjon av en svart hockeyalbuebeskytter med polstret albuekopp, formede armpaneler og justerbar stropp.",
+          da: "Illustration af en sort hockeyalbuebeskytter med polstret albuestykke, formede armpaneler og justerbar rem.",
+          fi: "Kuvitus mustasta jääkiekon kyynärsuojasta, jossa on pehmustettu kyynärkuppi, muotoillut käsivarsipaneelit ja säädettävä hihna.",
+          de: "Illustration eines schwarzen Eishockey-Ellbogenschützers mit gepolsterter Ellbogenkappe, geformten Armpaneelen und verstellbarem Riemen.",
+          fr: "Illustration d’une coudière de hockey noire avec coque rembourrée, panneaux moulés pour le bras et sangle réglable.",
+          cs: "Ilustrace černého hokejového chrániče lokte s polstrovanou loketní miskou, tvarovanými panely na paži a nastavitelným popruhem."
+        }
+      },
+      "Helmet and face protection": {
+        file: "hockey-helmet-black-cage-white.png",
+        alt: {
+          en: "Illustration of a dark ice hockey helmet with a black wire face cage, chin cup and securing straps.",
+          sv: "Illustration av en mörk hockeyhjälm med svart galler, hakskål och hakremmar.",
+          no: "Illustrasjon av en mørk ishockeyhjelm med svart gitter, hakekopp og hakestropper.",
+          da: "Illustration af en mørk ishockeyhjelm med sort gitter, hagekop og hagestropper.",
+          fi: "Kuvitus tummasta jääkiekkokypärästä, jossa on musta kasvosäleikkö, leukakuppi ja kiinnityshihnat.",
+          de: "Illustration eines dunklen Eishockeyhelms mit schwarzem Gesichtsgitter, Kinnschutz und Befestigungsriemen.",
+          fr: "Illustration d’un casque de hockey sombre avec grille faciale noire, mentonnière et sangles de maintien.",
+          cs: "Ilustrace tmavé hokejové helmy s černým obličejovým mřížkovým krytem, chráničem brady a upevňovacími pásky."
+        }
+      }
+    };
     linkSections += page.content.sections.map((section) => {
       const sources = [...(section.sources || []), ...(section.source ? [section.source] : [])];
       if (!section.heading[language] || !section.text[language] || sources.some((source) => !source.labels[language])) {
@@ -284,6 +356,13 @@ function renderContentPage(page, language, seo) {
         .split(/\n\s*\n/)
         .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
         .join("");
+      const illustration = page.slug === "hockey-equipment"
+        ? equipmentIllustrations[section.heading.en]
+        : null;
+      if (illustration) {
+        if (!illustration.alt[language]) throw new Error(`Missing image description for ${section.heading.en} (${language}).`);
+        return `<section class="equipment-illustrated-section"><h2>${escapeHtml(section.heading[language])}</h2><div class="equipment-section-layout"><div class="equipment-section-copy">${paragraphs}</div><figure class="equipment-section-figure"><img src="../assets/${illustration.file}" alt="${escapeHtml(illustration.alt[language])}" loading="lazy" decoding="async"></figure></div>${source}</section>`;
+      }
       return `<section><h2>${escapeHtml(section.heading[language])}</h2>${paragraphs}${source}</section>`;
     }).join("");
   }
@@ -766,7 +845,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=35", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=36", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
     "assets/app.js?v=50", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
