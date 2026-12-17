@@ -437,6 +437,26 @@ async function assertFooterLayout(footer, label) {
         await goalieImage.scrollIntoViewIfNeeded();
         await goalieImage.evaluate((img) => img.decode());
         assert.ok(await goalieImage.evaluate((img) => img.complete && img.naturalWidth > 0), `${language}: goalie image loads`);
+        assert.equal(await testPage.locator(`main a[href="${prefix}/goalie-skates/"]`).count(), 1, `${language}: goalie equipment links to skate guide`);
+        await testPage.goto(`${origin}${prefix}/skate-guides/`);
+        assert.equal(await testPage.locator(`#goalies a[href="${prefix}/goalie-skates/"]`).count(), 1, `${language}: skate guides link to goalie guide`);
+        await testPage.goto(`${origin}${prefix}/goalie-skates/`);
+        const goalieSkates = contentPages.find((item) => item.slug === "goalie-skates");
+        assert.equal(await testPage.locator("main h1").textContent(), goalieSkates.languages[language].title);
+        for (const section of goalieSkates.sections) {
+          assert.equal(await testPage.locator(`main h2#${section.id}`).count(), 1, `${language}: goalie guide ${section.id}`);
+          assert.equal(await testPage.locator(`.equipment-toc a[href="#${section.id}"]`).count(), 1, `${language}: goalie guide contents ${section.id}`);
+        }
+        const hollowText = await testPage.locator("#hollow").locator("..").innerText();
+        for (const value of ["9[.,]5", "12[.,]7", "15[.,]9", "19[.,]1"]) {
+          assert.equal((hollowText.match(new RegExp(`${value}\\s*mm`, "g")) || []).length, 1, `${language}: goalie guide metric value ${value} appears once`);
+        }
+        assert.equal(await testPage.locator("#sources + p + ul a").count(), 4, `${language}: goalie guide sources`);
+        assert.equal(await testPage.locator(`main a[href="${prefix}/goalie-equipment/"]`).count(), 1, `${language}: goalie guide links back to equipment`);
+        await testPage.setViewportSize({ width: 320, height: 900 });
+        assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+          `${language}: goalie skate guide fits mobile viewport`);
+        await testPage.setViewportSize({ width: 1280, height: 720 });
         await testPage.goto(`${origin}${prefix}/hockey-equipment/`);
         const rulesFigure = testPage.locator(".rules-illustration");
         assert.equal(await rulesFigure.count(), 1, `${language}: rules illustration`);

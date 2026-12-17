@@ -2,6 +2,7 @@
 
 // Each page has the same links in every language; existing page slugs remain unchanged.
 module.exports = [
+  require("./goalie-skates-page.js"),
   {
     slug: "stick-guides",
     links: ["flex-calculator", "best-stick-flex-by-weight", "bauer-stick-flex-chart", "ccm-stick-flex-chart", "stick-length-calculator", "how-long-should-my-hockey-stick-be", "hockey-stick-cutting-guide", "youth-hockey-stick-sizing-guide", "klubbor", "stick-blade-patterns", "stick-kick-point", "stick-grip"],
@@ -23,11 +24,12 @@ module.exports = [
   },
   {
     slug: "skate-guides",
-    links: ["skate-sharpening-guide", "best-skate-hollow-for-beginners", "5-8-vs-1-2-skate-sharpening", "skate-profiling", "skate-fit", "skate-steel", "skate-care"],
+    links: ["skate-sharpening-guide", "best-skate-hollow-for-beginners", "5-8-vs-1-2-skate-sharpening", "skate-profiling", "skate-fit", "skate-steel", "skate-care", "goalie-skates"],
     groups: [
       { id: "sharpening", count: 3, labels: { en: "Sharpening", cs: "Broušení bruslí", sv: "Slipning", no: "Sliping", da: "Slibning", fi: "Teroitus", de: "Schliff", fr: "Affûtage" } },
       { id: "profiling", count: 1, labels: { en: "Profiling", cs: "Profilace bruslí", sv: "Profilering", no: "Profilering", da: "Profilering", fi: "Profilointi", de: "Profilierung", fr: "Profilage" } },
-      { id: "fit-and-care", count: 3, labels: { en: "Fit and care", cs: "Výběr a péče", sv: "Passform och skötsel", no: "Passform og vedlikehold", da: "Pasform og pleje", fi: "Istuvuus ja huolto", de: "Passform und Pflege", fr: "Ajustement et entretien" } }
+      { id: "fit-and-care", count: 3, labels: { en: "Fit and care", cs: "Výběr a péče", sv: "Passform och skötsel", no: "Passform og vedlikehold", da: "Pasform og pleje", fi: "Istuvuus ja huolto", de: "Passform und Pflege", fr: "Ajustement et entretien" } },
+      { id: "goalies", count: 1, labels: { en: "For goalies", cs: "Pro brankáře", sv: "För målvakter", no: "For målvakter", da: "For målmænd", fi: "Maalivahdeille", de: "Für Torhüter", fr: "Pour les gardiens" } }
     ],
     languages: {
       en: { title: "Hockey skate guides", intro: "Explore skate fit, sharpening, profiling, steel and care.", body: "Fit comes first. Sharpening shapes the hollow across the blade; profiling shapes its lengthwise curve. Change one setting at a time and ask a qualified fitter or sharpener when unsure." },
@@ -221,7 +223,7 @@ module.exports = [
       "goalkeeper-blocker",
       "goalkeeper-catching-glove"
     ],
-    links: ["hockey-beginners", "hockey-parents", "advanced-hockey-players", "skate-guides"],
+    links: ["hockey-beginners", "hockey-parents", "advanced-hockey-players", "skate-guides", "goalie-skates"],
     languages: {
       en: { title: "Goalie equipment", seoTitle: "Hockey Goalie Equipment and Fit", description: "Guide to hockey goalie equipment: mask, chest and arm protector, pants, leg pads, blocker and catching glove.", contentsTitle: "Goalie equipment", intro: "Fit a goalie's specialist protection around stance, butterfly movement, stick position and recovery.", body: "Goalie gear should move as one system while protecting gaps. Try it through butterfly, shuffle, edge and paddle movements, then check straps and coverage with a coach or qualified fitter." },
       sv: { title: "Målvaktsutrustning", seoTitle: "Hockeymålvaktsutrustning och passform", description: "Guide till målvaktsutrustning: mask, bröst- och armskydd, byxor, benskydd, blocker och catcher.", contentsTitle: "Målvaktsutrustning", intro: "Prova målvaktens specialutrustning i ställning, butterfly, shuffle, kanter och återgång.", body: "Utrustningen ska röra sig som ett system utan att lämna oskyddade glipor. Testa skenor, knäböj, sidförflyttning och uppresning och låt en tränare eller kunnig montör kontrollera remmar och täckning." },

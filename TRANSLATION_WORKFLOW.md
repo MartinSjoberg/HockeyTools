@@ -31,6 +31,8 @@ The build uses those sections for the About, Our method, Privacy and Advertising
 
 The topic and audience pages are defined in `content-pages.js`. Each entry supplies a title, introduction and body in every language, plus a shared list of links. Grouped pages also define translated headings and link counts. The build renders these pages, their localized metadata and the new main navigation; update the content there rather than editing `site-output`. Existing article URLs remain unchanged.
 
+The goalie skate guide's localized article and sources are maintained in `goalie-skates-page.js`, which is registered through `content-pages.js`. Keep its section IDs and meaning consistent across all languages.
+
 For these pages, `seoTitle` and `description` can override the title and introduction used for search metadata; the builder appends ` | Hockey Tools` to the SEO title. A page with `contentsTitle` uses its sections' stable, unique `id` values and localized headings for its contents navigation. Keep those IDs unchanged when editing headings.
 
 Breadcrumbs follow the primary navigation hierarchy, not browsing history. Grouped links use the group's stable `id` as an anchor on the parent page, and the same translated breadcrumb trail is included in structured data. Keep group IDs stable when editing their labels or links.
