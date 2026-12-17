@@ -487,7 +487,7 @@ module.exports = [
         "id": "goalkeeper-chest-and-arm-protector",
         "heading": {
           "en": "Goalkeeper chest and arm protector",
-          "sv": "Målvaktsväst",
+          "sv": "Kombinat",
           "no": "Målvaktsvest",
           "da": "Målmandsvest",
           "fi": "Maalivahdin rintapanssari",

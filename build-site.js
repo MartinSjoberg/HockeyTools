@@ -477,7 +477,7 @@ function renderContentPage(page, language, seo) {
         file: "hockey-goalie-chest-arms-black-white.png",
         alt: {
           en: "A black goalie chest and arm protector.",
-          sv: "En svart målvaktsväst med bröst- och armskydd.",
+          sv: "Ett svart kombinat med bröst- och armskydd.",
           no: "En svart målvaktsvest med bryst- og armbeskyttelse.",
           da: "En sort målmandsvest med bryst- og armbeskyttelse.",
           fi: "Musta maalivahdin rinta- ja käsisuoja.",
