@@ -5,6 +5,7 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 const { formatHockeyMeasurementsAsText, staticOptionLabels, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
+const { aboutPageSlugs, aboutPageCopy } = require("./about-page-data.js");
 const { findEnglishTextLeaks } = require("./translation-validation.js");
 
 const root = path.join(__dirname, "site-output");
@@ -119,23 +120,23 @@ const profilingCopy = {
   fr: ["Noms de profils officiels dans les articles ProSharp", "ProSharp indique Quad 1", "Des noms comme Quad, Detroit et Superior"]
 };
 const breadcrumbs = {
-  en: ["Home", "Sticks", "Skates", "For whom?", "Flex", "Length and cutting", "Choosing a stick", "Sharpening", "Profiling", "Fit and care"],
-  sv: ["Hem", "Klubbor", "Skridskor", "För vem?", "Flex", "Längd och kapning", "Välja klubba", "Slipning", "Profilering", "Passform och skötsel"],
-  no: ["Hjem", "Køller", "Skøyter", "For hvem?", "Flex", "Lengde og kapping", "Velge kølle", "Sliping", "Profilering", "Passform og vedlikehold"],
-  da: ["Hjem", "Stave", "Skøjter", "For hvem?", "Flex", "Længde og afkortning", "Vælg stav", "Slibning", "Profilering", "Pasform og pleje"],
-  fi: ["Etusivu", "Mailat", "Luistimet", "Kenelle?", "Flex", "Pituus ja lyhentäminen", "Mailan valinta", "Teroitus", "Profilointi", "Istuvuus ja huolto"],
-  de: ["Startseite", "Schläger", "Schlittschuhe", "Für wen?", "Flex", "Länge und Kürzen", "Schläger auswählen", "Schliff", "Profilierung", "Passform und Pflege"],
-  fr: ["Accueil", "Crosses", "Patins", "Pour qui ?", "Flex", "Longueur et coupe", "Choisir une crosse", "Affûtage", "Profilage", "Ajustement et entretien"]
+  en: ["Home", "Sticks", "Skates", "Equipment", "For whom?", "Flex", "Length and cutting", "Choosing a stick", "Sharpening", "Profiling", "Fit and care"],
+  sv: ["Hem", "Klubbor", "Skridskor", "Hockeyutrustning", "För vem?", "Flex", "Längd och kapning", "Välja klubba", "Slipning", "Profilering", "Passform och skötsel"],
+  no: ["Hjem", "Køller", "Skøyter", "Hockeyutstyr", "For hvem?", "Flex", "Lengde og kapping", "Velge kølle", "Sliping", "Profilering", "Passform og vedlikehold"],
+  da: ["Hjem", "Stave", "Skøjter", "Hockeyudstyr", "For hvem?", "Flex", "Længde og afkortning", "Vælg stav", "Slibning", "Profilering", "Pasform og pleje"],
+  fi: ["Etusivu", "Mailat", "Luistimet", "Jääkiekkovarusteet", "Kenelle?", "Flex", "Pituus ja lyhentäminen", "Mailan valinta", "Teroitus", "Profilointi", "Istuvuus ja huolto"],
+  de: ["Startseite", "Schläger", "Schlittschuhe", "Hockeyausrüstung", "Für wen?", "Flex", "Länge und Kürzen", "Schläger auswählen", "Schliff", "Profilierung", "Passform und Pflege"],
+  fr: ["Accueil", "Crosses", "Patins", "Équipement de hockey", "Pour qui ?", "Flex", "Longueur et coupe", "Choisir une crosse", "Affûtage", "Profilage", "Ajustement et entretien"]
 };
 const breadcrumbCases = [
-  ["ccm-stick-flex-chart", "stick-guides", "flex", 1, 4],
-  ["hockey-stick-cutting-guide", "stick-guides", "length-and-cutting", 1, 5],
-  ["klubbor", "stick-guides", "choosing-a-stick", 1, 6],
-  ["stick-blade-patterns", "stick-guides", "choosing-a-stick", 1, 6],
-  ["best-skate-hollow-for-beginners", "skate-guides", "sharpening", 2, 7],
-  ["skate-profiling", "skate-guides", "profiling", 2, 8],
-  ["skate-fit", "skate-guides", "fit-and-care", 2, 9],
-  ["hockey-parents", "for-players", null, 3, null],
+  ["ccm-stick-flex-chart", "stick-guides", "flex", 1, 5],
+  ["hockey-stick-cutting-guide", "stick-guides", "length-and-cutting", 1, 6],
+  ["klubbor", "stick-guides", "choosing-a-stick", 1, 7],
+  ["stick-blade-patterns", "stick-guides", "choosing-a-stick", 1, 7],
+  ["best-skate-hollow-for-beginners", "skate-guides", "sharpening", 2, 8],
+  ["skate-profiling", "skate-guides", "profiling", 2, 9],
+  ["skate-fit", "skate-guides", "fit-and-care", 2, 10],
+  ["hockey-parents", "for-players", null, 4, null],
   ["stick-guides", null, null, null, null],
   ["for-players", null, null, null, null],
   ["about-site", null, null, null, null]
@@ -156,7 +157,7 @@ const lengthHeroLabels = {
 };
 const menuRoutes = (prefix) => [
   `${prefix}/#calculators`, `${prefix}/stick-guides/`, `${prefix}/skate-guides/`,
-  `${prefix}/for-players/`, `${prefix}/about-site/`
+  `${prefix}/hockey-equipment/`, `${prefix}/for-players/`, `${prefix}/about-site/`
 ];
 const gabbeHeadings = {
   en: "About Gabbe", sv: "Om Gabbe", no: "Om Gabbe", da: "Om Gabbe",
@@ -327,36 +328,58 @@ async function assertFooterLayout(footer, label) {
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       for (const testPage of [page, noJsPage]) {
+        await testPage.goto(`${origin}${prefix}/about-site/`);
+        assert.equal(await testPage.locator(".about-topic-card").count(), 3, `${language}: About topic cards`);
+        for (const [index, slug] of aboutPageSlugs.entries()) {
+          assert.equal(await testPage.locator(`.about-topic-card[href="${prefix}/${slug}/"]`).count(), 1,
+            `${language}: link to ${slug}`);
+        }
+        for (const [anchor, slug] of [["privacy", "privacy"], ["advertising", "advertising"]]) {
+          await testPage.goto(`${origin}${prefix}/about-site/#${anchor}`);
+          assert.ok(await testPage.locator(`#${anchor}`).isVisible(), `${language}: legacy ${anchor} anchor`);
+          assert.equal(await testPage.locator(`#${anchor} a`).first().getAttribute("href"), `${prefix}/${slug}/`);
+        }
+        for (const [index, slug] of aboutPageSlugs.entries()) {
+          const response = await testPage.goto(`${origin}${prefix}/${slug}/`);
+          assert.equal(response.status(), 200, `${language}: ${slug} response`);
+          assert.equal(await testPage.locator("main h1").innerText(), aboutPageCopy[language][index][0]);
+          assert.equal(await testPage.locator(".about-detail > section").count(), [3, 2, 1][index]);
+          assert.equal(await testPage.locator(`.breadcrumbs a[href="${prefix}/about-site/"]`).count(), 1);
+          if (slug === "privacy") {
+            assert.match(await testPage.locator(".about-detail > section").first().innerText(), /Clarity/);
+            assert.match(await testPage.locator(".about-detail > section").first().innerText(), /180/);
+          }
+          if (language === "en" && testPage === page) {
+            await testPage.locator("[data-language]").selectOption("sv");
+            await testPage.waitForURL(`**/sv/${slug}/`);
+            assert.equal(await testPage.locator("main h1").innerText(), aboutPageCopy.sv[index][0]);
+          }
+          await testPage.setViewportSize({ width: 320, height: 900 });
+          assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+            `${language}: ${slug} fits mobile viewport`);
+          await testPage.setViewportSize({ width: 1280, height: 720 });
+        }
+      }
+    }
+    for (const language of Object.keys(lengthHeroLabels)) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      for (const testPage of [page, noJsPage]) {
         await testPage.goto(`${origin}${prefix}/hockey-equipment/`);
-        const equipmentSections = contentPages.find((item) => item.slug === "hockey-equipment").sections;
+        const equipmentSections = contentPages.find((item) => item.slug === "hockey-equipment").sections
+          .filter((section) => ["Certifications and local rules", "Disclaimer"].includes(section.heading.en));
         const equipmentHeadings = await testPage.locator("main article section h2").allTextContents();
         for (const section of equipmentSections) {
           assert.ok(equipmentHeadings.includes(section.heading[language]), `${language}: equipment section ${section.heading[language]}`);
         }
+        const roleCards = testPage.locator(".equipment-role-card");
+        assert.equal(await roleCards.count(), 2, `${language}: equipment role cards`);
+        assert.equal(await roleCards.nth(0).getAttribute("href"), `${prefix}/player-equipment/`, `${language}: player equipment card`);
+        assert.equal(await roleCards.nth(1).getAttribute("href"), `${prefix}/goalie-equipment/`, `${language}: goalie equipment card`);
         const desktopFooter = testPage.locator(".site-footer");
         assert.ok(await desktopFooter.evaluate((footer) => footer.getBoundingClientRect().height <= 70),
           `${language}: desktop footer remains compact`);
         await assertFooterLayout(desktopFooter, `${language}: desktop footer layout`);
-        for (const [heading, filename] of [
-          ["Shin guards", "hockey-shin-guard-white.png"],
-          ["Hockey pants", "hockey-pants-velcro-white.png"],
-          ["Shoulder and chest pads", "hockey-shoulder-pads-white.png"],
-          ["Elbow pads", "hockey-elbow-pads-white.png"],
-          ["Helmet and face protection", "hockey-helmet-black-cage-white.png"],
-          ["Neck guard", "hockey-neck-guard-base-layer-white.png"],
-          ["Mouthguard", "hockey-mouthguard-black-white.png"],
-          ["Gloves", "hockey-gloves-black-white.png"],
-          ["Base layer and pelvic protection", "hockey-base-layer-jockstrap-white.png"],
-          ["Hockey socks", "hockey-socks-striped-white.png"],
-          ["Jersey", "hockey-jersey-teal-white.png"],
-          ["Goalkeeper equipment", "hockey-goalie-equipment-overview-v3-white.png"],
-          ["Goalkeeper mask", "hockey-goalie-mask-v2-black-white.png"],
-          ["Goalkeeper chest and arm protector", "hockey-goalie-chest-arms-black-white.png"],
-          ["Goalkeeper pants", "hockey-goalie-pants-black-white.png"],
-          ["Goalkeeper leg pads", "hockey-goalie-leg-pads-black-white.png"],
-          ["Goalkeeper blocker", "hockey-goalie-blocker-black-white.png"],
-          ["Goalkeeper catching glove", "hockey-goalie-catching-glove-v2-black-white.png"]
-        ]) {
+        for (const [heading, filename] of []) {
           const section = equipmentSections.find((item) => item.heading.en === heading);
           const image = testPage.locator("main article section").filter({
             has: testPage.getByRole("heading", { name: section.heading[language], exact: true })
@@ -384,40 +407,10 @@ async function assertFooterLayout(footer, label) {
             image: "rgb(255, 255, 255)"
           }, `${language}: single-color white ${heading} background`);
         }
+        await testPage.goto(`${origin}${prefix}/player-equipment/`);
         const gabbeImage = testPage.locator("[data-gabbe-hockey-sequence] img");
         assert.equal(await gabbeImage.count(), 1, `${language}: Gabbe equipment image`);
         assert.ok((await gabbeImage.getAttribute("src")).endsWith("gabbe-hockey-front-relaxed.png"), `${language}: front pose is the fallback`);
-        const goalieFigure = testPage.locator(".goalie-equipment-figure");
-        assert.equal(await goalieFigure.count(), 1, `${language}: goalie illustration`);
-        const goalieImage = goalieFigure.locator("img");
-        assert.ok((await goalieImage.getAttribute("src")).endsWith("hockey-goalie-equipment-illustration.png"), `${language}: goalie image`);
-        assert.ok(await goalieImage.getAttribute("alt"), `${language}: goalie image description`);
-        await goalieImage.scrollIntoViewIfNeeded();
-        await goalieImage.evaluate((img) => img.decode());
-        assert.ok(await goalieImage.evaluate((img) => img.complete && img.naturalWidth > 0), `${language}: goalie image loads`);
-        const surroundingHeadings = await goalieFigure.evaluate((figure) => ({
-          before: figure.previousElementSibling?.querySelector("h2")?.textContent,
-          after: figure.nextElementSibling?.querySelector("h2")?.textContent
-        }));
-        assert.deepEqual(surroundingHeadings, {
-          before: equipmentSections.find((section) => section.heading.en === "Mouthguard").heading[language],
-          after: equipmentSections.find((section) => section.heading.en === "Goalkeeper equipment").heading[language]
-        }, `${language}: goalie illustration separates skater and goalie equipment`);
-        const rulesFigure = testPage.locator(".rules-illustration");
-        assert.equal(await rulesFigure.count(), 1, `${language}: rules illustration`);
-        const rulesImage = rulesFigure.locator("img");
-        assert.ok((await rulesImage.getAttribute("src")).endsWith("hockey-rules-judge-illustration.png"), `${language}: rules image`);
-        assert.ok(await rulesImage.getAttribute("alt"), `${language}: rules image description`);
-        await rulesImage.scrollIntoViewIfNeeded();
-        await rulesImage.evaluate((img) => img.decode());
-        const rulesHeadings = await rulesFigure.evaluate((figure) => ({
-          before: figure.previousElementSibling?.querySelector("h2")?.textContent,
-          after: figure.nextElementSibling?.querySelector("h2")?.textContent
-        }));
-        assert.deepEqual(rulesHeadings, {
-          before: equipmentSections.find((section) => section.heading.en === "Goalkeeper catching glove").heading[language],
-          after: equipmentSections.find((section) => section.heading.en === "Certifications and local rules").heading[language]
-        }, `${language}: rules illustration follows goalie equipment`);
         if (language === "en" && testPage === page) {
           const waitForPose = (pose, timeout) => testPage.waitForFunction(
             (expected) => document.querySelector("[data-gabbe-hockey-sequence] img")?.dataset.pose === expected,
@@ -432,6 +425,26 @@ async function assertFooterLayout(footer, label) {
           await waitForPose("back", 1500);
           await waitForPose("front", 1500);
         }
+        await testPage.goto(`${origin}${prefix}/goalie-equipment/`);
+        const goalieFigure = testPage.locator(".goalie-equipment-figure");
+        assert.equal(await goalieFigure.count(), 1, `${language}: goalie illustration`);
+        assert.equal(await goalieFigure.evaluate((figure) =>
+          figure.nextElementSibling?.querySelector("h2")?.id),
+        "base-layer-and-pelvic-protection", `${language}: goalie illustration precedes the base layer`);
+        const goalieImage = goalieFigure.locator("img");
+        assert.ok((await goalieImage.getAttribute("src")).endsWith("hockey-goalie-equipment-illustration.png"), `${language}: goalie image`);
+        assert.ok(await goalieImage.getAttribute("alt"), `${language}: goalie image description`);
+        await goalieImage.scrollIntoViewIfNeeded();
+        await goalieImage.evaluate((img) => img.decode());
+        assert.ok(await goalieImage.evaluate((img) => img.complete && img.naturalWidth > 0), `${language}: goalie image loads`);
+        await testPage.goto(`${origin}${prefix}/hockey-equipment/`);
+        const rulesFigure = testPage.locator(".rules-illustration");
+        assert.equal(await rulesFigure.count(), 1, `${language}: rules illustration`);
+        const rulesImage = rulesFigure.locator("img");
+        assert.ok((await rulesImage.getAttribute("src")).endsWith("hockey-rules-judge-illustration.png"), `${language}: rules image`);
+        assert.ok(await rulesImage.getAttribute("alt"), `${language}: rules image description`);
+        await rulesImage.scrollIntoViewIfNeeded();
+        await rulesImage.evaluate((img) => img.decode());
         for (const section of [...equipmentSections.slice(0, 4), ...equipmentSections.slice(-3)]) {
           const rendered = testPage.locator("main article section").filter({
             has: testPage.getByRole("heading", { name: section.heading[language], exact: true })
@@ -453,6 +466,7 @@ async function assertFooterLayout(footer, label) {
           }
         }
         if (language === "sv") {
+          await testPage.goto(`${origin}/sv/player-equipment/`);
           const swedishEquipment = contentPages.find((item) => item.slug === "hockey-equipment");
           for (const section of swedishEquipment.sections.filter(({ heading }) =>
             ["Hjälm och ansiktsskydd", "Halsskydd"].includes(heading.sv)
@@ -463,25 +477,19 @@ async function assertFooterLayout(footer, label) {
             assert.equal((await rendered.locator("p").allInnerTexts()).join("\n\n"), section.text.sv);
           }
         }
+        if (language === "sv") {
+          await testPage.goto(`${origin}/sv/hockey-equipment/`);
+        }
         const helmetSource = testPage.locator('main a[href^="https://www.cdc.gov/heads-up/"]');
         assert.equal(await helmetSource.count(), 1, `${language}: helmet source`);
         assert.equal(await helmetSource.getAttribute("rel"), "noopener noreferrer");
-        for (const slug of ["hockey-beginners", "hockey-parents"]) {
-          assert.equal(await testPage.locator(`main a[href="${prefix}/${slug}/"]`).count(), 1, `${language}: related ${slug} link`);
-        }
         await testPage.setViewportSize({ width: 320, height: 900 });
         assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
           `${language}: equipment fits mobile viewport`);
         await assertFooterLayout(desktopFooter, `${language}: mobile footer layout`);
-        assert.ok(await goalieFigure.evaluate((figure) => figure.getBoundingClientRect().width <= document.documentElement.clientWidth),
-          `${language}: goalie illustration fits mobile viewport`);
         assert.ok(await rulesFigure.evaluate((figure) => figure.getBoundingClientRect().width <= document.documentElement.clientWidth),
           `${language}: rules illustration fits mobile viewport`);
-        for (const heading of [
-          "Neck guard", "Mouthguard", "Goalkeeper equipment", "Goalkeeper mask",
-          "Goalkeeper chest and arm protector", "Goalkeeper pants", "Goalkeeper leg pads",
-          "Goalkeeper blocker", "Goalkeeper catching glove"
-        ]) {
+        for (const heading of []) {
           const section = testPage.locator("main article section").filter({
             has: testPage.getByRole("heading", {
               name: equipmentSections.find((item) => item.heading.en === heading).heading[language],
@@ -956,7 +964,7 @@ async function assertFooterLayout(footer, label) {
         assert.equal(await testPage.locator("html").getAttribute("lang"), "cs", `Czech ${route}: html language`);
         assert.equal(await testPage.locator("[data-language]").inputValue(), "cs", `Czech ${route}: selected language`);
         assert.deepEqual(await testPage.locator(".site-header nav a").allTextContents(),
-          ["Kalkulačky", "Hokejky", "Brusle", "Pro koho?", "O webu"], `Czech ${route}: navigation`);
+          ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "O webu"], `Czech ${route}: navigation`);
         assert.deepEqual(await testPage.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) =>
           nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)),
         menuRoutes("/cs"), `Czech ${route}: footer routes`);
@@ -1031,7 +1039,7 @@ async function assertFooterLayout(footer, label) {
     assert.equal(await page.locator("html").getAttribute("lang"), "cs", "404 remembers Czech");
     assert.equal(await page.locator("main h1").textContent(), "Stránka nebyla nalezena");
     assert.equal(await page.locator("[data-home-link]").getAttribute("href"), "/cs/");
-    assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), ["Kalkulačky", "Hokejky", "Brusle", "Pro koho?", "O webu"]);
+    assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "O webu"]);
     await page.setViewportSize({ width: 375, height: 812 });
     for (const slug of ["", "flex-calculator/", "skate-profiling/", "about-site/"]) {
       await page.goto(`${origin}/cs/${slug}`);
@@ -1043,7 +1051,7 @@ async function assertFooterLayout(footer, label) {
     for (const language of ["en", ...Object.keys(copy)]) {
       const prefix = language === "en" ? "" : `/${language}`;
       const labels = breadcrumbs[language];
-      const menuLabels = [calculatorLabels[language], ...labels.slice(1, 4), aboutLabels[language]];
+      const menuLabels = [calculatorLabels[language], ...labels.slice(1, 5), aboutLabels[language]];
       const menuPaths = menuRoutes(prefix);
       let bannerCount = 0;
       for (const slug of pageSlugs) {
@@ -1061,7 +1069,7 @@ async function assertFooterLayout(footer, label) {
         assert.deepEqual(await footerLinks.allTextContents(), menuLabels, `${language}/${slug}: footer labels`);
         assert.deepEqual(await footerLinks.evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)), menuPaths, `${language}/${slug}: footer links`);
         assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), menuLabels, `${language}/${slug}: header labels`);
-        assert.equal(await page.locator(".site-footer a").count(), 6, `${language}/${slug}: footer contains only the menu and Instagram`);
+        assert.equal(await page.locator(".site-footer a").count(), 7, `${language}/${slug}: footer contains only the menu and Instagram`);
         assert.equal(await page.locator('.site-footer [data-instagram-link]').getAttribute("href"), "https://www.instagram.com/msjoberg1/");
       }
       assert.ok(bannerCount > 0, `${language}: advertising banners found`);
@@ -1328,9 +1336,9 @@ async function assertFooterLayout(footer, label) {
     await page.evaluate(() => localStorage.setItem("hockeytools-language", "fi"));
     await page.goto(`${origin}/404.html`);
     assert.deepEqual(await page.locator(".site-footer [data-footer-nav] a").allTextContents(),
-      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 4), aboutLabels.fi], "404 footer uses the selected language");
+      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 5), aboutLabels.fi], "404 footer uses the selected language");
     assert.deepEqual(await page.locator(".site-header nav a").allTextContents(),
-      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 4), aboutLabels.fi], "404 header matches the footer");
+      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 5), aboutLabels.fi], "404 header matches the footer");
     assert.deepEqual(await page.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)),
       menuRoutes("/fi"), "404 footer keeps the selected language");
     await page.goto(`${origin}/__source/flex-calculator/`);

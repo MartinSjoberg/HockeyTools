@@ -72,7 +72,7 @@
   const description = document.createElement("p");
   description.textContent = text.description;
   const privacy = document.createElement("a");
-  privacy.href = `${language === "en" || !messages[language] ? "" : `/${language}`}/about-site/#privacy`;
+  privacy.href = `${language === "en" || !messages[language] ? "" : `/${language}`}/privacy/`;
   privacy.textContent = text.privacy;
   const actions = document.createElement("div");
   actions.className = "consent-actions";

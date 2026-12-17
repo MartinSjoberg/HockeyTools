@@ -27,7 +27,7 @@ Every visible source page must include all eight language options. English is th
 9. Keep the flex embed panel copy translated in `assets/app.js`, and preserve its `data-no-translate` code block.
 
 The About page declares `lang="sv"` and `data-source-language="sv"`. Keep one complete `<article data-page-locale="…">` block for each supported language, with matching section order and internal links. The build selects exactly one block per output language.
-Each About article must have an `advertising-section`; the build adds the shared `#advertising` anchor to the selected language.
+The build uses those sections for the About, Our method, Privacy and Advertising pages. Keep the existing section order and the `about-gabriel`, `om-martin` and `privacy` IDs; each article must also retain its `advertising-section`. The About page keeps its legacy `#privacy` and `#advertising` anchors with links to the full pages. Update the localized page titles and introductions in `about-page-data.js` when changing those pages.
 
 The topic and audience pages are defined in `content-pages.js`. Each entry supplies a title, introduction and body in every language, plus a shared list of links. Grouped pages also define translated headings and link counts. The build renders these pages, their localized metadata and the new main navigation; update the content there rather than editing `site-output`. Existing article URLs remain unchanged.
 

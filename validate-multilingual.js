@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { primaryNavigationSlugs, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
+const { aboutPageSlugs } = require("./about-page-data.js");
 const { findEnglishTextLeaks } = require("./translation-validation.js");
 
 const root = __dirname;
@@ -288,7 +289,8 @@ if (fs.existsSync(buildRoot)) {
         : path.relative(root, path.dirname(file)).replace(/\\/g, "/"),
       label: relativePage(file)
     })),
-    ...contentPages.map((page) => ({ slug: page.slug, label: page.slug }))
+    ...contentPages.map((page) => ({ slug: page.slug, label: page.slug })),
+    ...aboutPageSlugs.map((slug) => ({ slug, label: slug }))
   ];
   for (const page of pageIdentities) {
     const englishSlug = page.slug;
@@ -383,7 +385,7 @@ if (fs.existsSync(buildRoot)) {
     }
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
-    const expectedUrlCount = (sourcePages.length + contentPages.length) * supportedLanguages.length;
+    const expectedUrlCount = (sourcePages.length + contentPages.length + aboutPageSlugs.length) * supportedLanguages.length;
     if (urls.length !== expectedUrlCount) {
       errors.push(`site-output/sitemap.xml: expected ${expectedUrlCount} localized URLs, found ${urls.length}`);
     }

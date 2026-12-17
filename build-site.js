@@ -4,6 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const contentPages = require("./content-pages.js");
+const { aboutPageSlugs, aboutPageCopy } = require("./about-page-data.js");
 const {
   formatHockeyMeasurementsAsText,
   navigationLabels,
@@ -234,11 +235,16 @@ function discoverPages() {
     }
     pages.push({ slug: content.slug, key: content.slug, category: "content", content });
   }
+  for (const slug of aboutPageSlugs) {
+    if (pages.some((page) => page.slug === slug)) throw new Error(`Duplicate page slug: ${slug}`);
+    pages.push({ slug, key: slug, category: "about", source: path.join(root, "about-site", "index.html") });
+  }
   return pages;
 }
 
 function getNavigationSection(page) {
-  return primaryNavigationSlugs.includes(page.slug) ? page.slug
+  return aboutPageSlugs.includes(page.slug) ? "about-site"
+    : primaryNavigationSlugs.includes(page.slug) ? page.slug
     : primaryNavigationSlugs.find((slug) => contentPages.find((item) => item.slug === slug)?.links?.includes(page.slug));
 }
 
@@ -262,9 +268,9 @@ function getBreadcrumbs(page, language, title) {
     const sectionIndex = primaryNavigationSlugs.indexOf(sectionSlug);
     crumbs.push({ name: navigationLabels[language][sectionIndex], slug: sectionSlug });
     const section = contentPages.find((item) => item.slug === sectionSlug);
-    const linkIndex = section.links.indexOf(page.slug);
+    const linkIndex = section?.links?.indexOf(page.slug) ?? -1;
     let offset = 0;
-    for (const group of section.groups || []) {
+    for (const group of section?.groups || []) {
       if (linkIndex >= offset && linkIndex < offset + group.count) {
         crumbs.push({ name: group.labels[language], slug: sectionSlug, fragment: group.id });
         break;
@@ -292,16 +298,23 @@ function renderContentPage(page, language, seo) {
   }).join("");
   let linkSections = "";
   let contents = "";
-  if (page.content.sections) {
+  const inheritedSections = page.content.sectionsFrom
+    ? contentPages.find((item) => item.slug === page.content.sectionsFrom)?.sections
+    : null;
+  const availableSections = page.content.sections || inheritedSections;
+  const sections = availableSections && page.content.sectionIds
+    ? availableSections.filter((section) => page.content.sectionIds.includes(section.id))
+    : availableSections;
+  if (sections) {
     if (content.contentsTitle) {
       const ids = new Set();
-      for (const section of page.content.sections) {
+      for (const section of sections) {
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(section.id || "") || ids.has(section.id) || !section.heading[language]) {
           throw new Error(`Missing or duplicate section id or heading for ${page.key} (${language}).`);
         }
         ids.add(section.id);
       }
-      contents = `<nav class="equipment-toc" aria-labelledby="equipment-contents"><h2 id="equipment-contents">${escapeHtml(content.contentsTitle)}</h2><ul>${page.content.sections.map((section) => `<li><a href="#${section.id}">${escapeHtml(section.heading[language])}</a></li>`).join("")}</ul></nav>`;
+      contents = `<nav class="equipment-toc" aria-labelledby="equipment-contents"><h2 id="equipment-contents">${escapeHtml(content.contentsTitle)}</h2><ul>${sections.map((section) => `<li><a href="#${section.id}">${escapeHtml(section.heading[language])}</a></li>`).join("")}</ul></nav>`;
     }
     const equipmentIllustrations = {
       "Shin guards": {
@@ -559,7 +572,7 @@ function renderContentPage(page, language, seo) {
       fr: "Dessin d’un juge en patins avec perruque, règlement et certificat.",
       cs: "Kresba soudce na bruslích s parukou, pravidly a certifikátem."
     };
-    linkSections += page.content.sections.map((section) => {
+    linkSections += sections.map((section) => {
       const sources = [...(section.sources || []), ...(section.source ? [section.source] : [])];
       if (!section.heading[language] || !section.text[language] || sources.some((source) => !source.labels[language])) {
         throw new Error(`Missing section content for ${page.key} (${language}).`);
@@ -574,10 +587,10 @@ function renderContentPage(page, language, seo) {
         .split(/\n\s*\n/)
         .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
         .join("");
-      const illustration = page.slug === "hockey-equipment"
+      const illustration = ["hockey-equipment", "player-equipment", "goalie-equipment"].includes(page.slug)
         ? equipmentIllustrations[section.heading.en]
         : null;
-      const goalieFigure = page.slug === "hockey-equipment" && section.heading.en === "Goalkeeper equipment"
+      const goalieFigure = page.slug === "goalie-equipment" && section.id === "base-layer-and-pelvic-protection"
         ? `<figure class="goalie-equipment-figure"><img src="../assets/hockey-goalie-equipment-illustration.png" alt="${escapeHtml(goalieIllustrationAlts[language])}" loading="lazy" decoding="async"></figure>`
         : "";
       const rulesFigure = page.slug === "hockey-equipment" && section.heading.en === "Certifications and local rules"
@@ -590,7 +603,15 @@ function renderContentPage(page, language, seo) {
       return `${rulesFigure}<section><h2${section.id ? ` id="${escapeHtml(section.id)}"` : ""}>${escapeHtml(section.heading[language])}</h2>${paragraphs}${source}</section>`;
     }).join("");
   }
-  if (page.content.groups) {
+  if (page.content.roleCards) {
+    const cards = page.content.roleCards.map((card) => {
+      const title = card.languages[language]?.title;
+      const intro = card.languages[language]?.intro;
+      if (!title || !intro) throw new Error(`Missing role card content for ${card.slug} (${language}).`);
+      return `<a class="equipment-role-card" href="${getPagePath(language, card.slug)}"><span class="equipment-role-icon" aria-hidden="true">${card.icon}</span><div><h2>${escapeHtml(title)}</h2><p>${escapeHtml(intro)}</p><span class="equipment-role-link">${escapeHtml(card.languages[language].link)}</span></div></a>`;
+    }).join("");
+    contents = `<section class="equipment-role-grid" aria-label="${escapeHtml(content.roleCardsTitle || content.title)}">${cards}</section>${contents}`;
+  } else if (page.content.groups) {
     let offset = 0;
     const groupIds = new Set();
     linkSections = page.content.groups.map((group) => {
@@ -609,7 +630,7 @@ function renderContentPage(page, language, seo) {
     linkSections += `<section><h2>${labels[language]}</h2><ul class="content-links">${renderLinks(page.content.links)}</ul></section>`;
   }
   const template = fs.readFileSync(path.join(root, "flex-calculator", "index.html"), "utf8");
-  const gabbeSequence = page.slug === "hockey-equipment"
+  const gabbeSequence = page.slug === "player-equipment"
     ? '<figure class="gabbe-hockey-sequence" data-gabbe-hockey-sequence><img src="../assets/gabbe-hockey-front-relaxed.png" alt="" aria-hidden="true" decoding="async"></figure>'
     : "";
   const article = `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}"><header class="hero tool-hero"><div><h1>${escapeHtml(content.title)}</h1><p class="hero-copy">${escapeHtml(content.intro)}</p></div></header><div class="section intro-copy"><p>${escapeHtml(content.body)}</p>${contents}${gabbeSequence}${linkSections}</div></article>`;
@@ -731,6 +752,45 @@ function localizeLanguageBlocks(html, language, source) {
     throw new Error(`${path.relative(root, source)} must contain one localized page article for ${language}; found ${counts.page.selected}.`);
   }
   return localizedHtml;
+}
+
+function splitAboutPage(html, page, language) {
+  const articleMatch = html.match(/<article\b[^>]*\bdata-page-locale="[^"]+"[^>]*>[\s\S]*?<\/article>/i);
+  if (!articleMatch) throw new Error(`Missing localized about article for ${language}.`);
+  const article = articleMatch[0];
+  const sections = [...article.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/gi)].map((match) => match[0]);
+  if (sections.length !== 14 || !sections[1].includes('id="about-gabriel"')
+    || !sections[2].includes('id="om-martin"') || !sections[9].includes('id="privacy"')
+    || !sections[5].includes(`<h2>${aboutPageCopy[language][0][0]}</h2>`)
+    || !sections[12].includes('class="advertising-section"')) {
+    throw new Error(`Unexpected about page sections for ${language}.`);
+  }
+  const cards = aboutPageSlugs.map((slug, index) => {
+    if (slug === page.slug) return "";
+    const [title, intro] = aboutPageCopy[language][index];
+    return `<a class="about-topic-card" href="${getPagePath(language, slug)}"><span class="about-topic-number">0${index + 1}</span><h2>${escapeHtml(title)}</h2><p>${escapeHtml(intro)}</p><span class="about-topic-arrow" aria-hidden="true">→</span></a>`;
+  }).join("");
+  if (page.slug === "about-site") {
+    const summary = (index, id, className = "") => {
+      const [title, intro] = aboutPageCopy[language][index];
+      return `<section${className ? ` class="${className}"` : ""} id="${id}"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(intro)} <a href="${getPagePath(language, aboutPageSlugs[index])}">${escapeHtml(title)} →</a></p></section>`;
+    };
+    let index = 0;
+    const updated = article.replace(/<section\b[^>]*>[\s\S]*?<\/section>/gi, (section) => {
+      const current = index++;
+      if (current === 0) return `${section}<nav class="about-topic-grid" aria-label="${escapeHtml(aboutNavigationLabels[language])}">${cards}</nav>`;
+      if ([5, 6, 7, 10].includes(current)) return "";
+      if (current === 9) return summary(1, "privacy");
+      if (current === 12) return summary(2, "advertising", "advertising-section");
+      return section;
+    });
+    return html.replace(article, updated);
+  }
+  const pageIndex = aboutPageSlugs.indexOf(page.slug);
+  const [title, intro] = aboutPageCopy[language][pageIndex];
+  const indices = [[5, 6, 7], [9, 10], [12]][pageIndex];
+  const localizedArticle = `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}"><header class="hero tool-hero"><div><p class="eyebrow">Hockey Tools</p><h1>${escapeHtml(title)}</h1><p class="hero-copy">${escapeHtml(intro)}</p></div><div class="hero-number" aria-hidden="true">HT</div></header><div class="section intro-copy about-detail">${indices.map((index) => sections[index]).join("")}<nav class="about-topic-grid" aria-label="${escapeHtml(aboutNavigationLabels[language])}">${cards}</nav></div></article>`;
+  return html.replace(article, localizedArticle);
 }
 
 function decodeHtmlEntities(value) {
@@ -869,7 +929,7 @@ function addFooterLinks(html, language) {
 
 function addConsentScript(html) {
   return replaceRequired(html, /<\/body>/i,
-    '<script src="/assets/consent.js?v=1" defer></script>\n</body>', "consent script");
+    '<script src="/assets/consent.js?v=2" defer></script>\n</body>', "consent script");
 }
 
 function getVisibleFaqs(html) {
@@ -1011,8 +1071,10 @@ function buildLocalizedPage(page, language, origin, seo) {
   const languageData = seo.languages?.[language];
   const metaKey = page.category === "home" ? "home" : page.category;
   const content = page.content?.languages[language];
-  const title = content ? `${content.seoTitle || content.title} | Hockey Tools` : languageData?.titles?.[page.key];
-  const description = content ? content.description || content.intro : languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
+  const aboutPageIndex = aboutPageSlugs.indexOf(page.slug);
+  const aboutCopy = aboutPageIndex < 0 ? null : aboutPageCopy[language][aboutPageIndex];
+  const title = aboutCopy ? `${aboutCopy[0]} | Hockey Tools` : content ? `${content.seoTitle || content.title} | Hockey Tools` : languageData?.titles?.[page.key];
+  const description = aboutCopy ? aboutCopy[1] : content ? content.description || content.intro : languageData?.pageDescriptions?.[page.key] || languageData?.[metaKey]?.description;
 
   if (!title) throw new Error(`Missing localized title for ${page.key} (${language}).`);
   if (!description) throw new Error(`Missing localized description for ${metaKey} (${language}).`);
@@ -1028,6 +1090,7 @@ function buildLocalizedPage(page, language, origin, seo) {
 
   const profileTranslations = page.key === "skate-profiling" ? getProfileTranslations(html, language) : null;
   html = localizeLanguageBlocks(html, language, page.source || page.key);
+  if (page.key === "about-site" || aboutCopy) html = splitAboutPage(html, page, language);
   html = html.replace(/<section\b(?=[^>]*\bdata-czech-content\b)[^>]*>[\s\S]*?<\/section>/gi,
     (section) => language === "cs" ? section.replace(/\s+hidden(?=[\s>])/i, "") : "");
   if (page.key === "about-site") {
@@ -1069,7 +1132,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=36", `stylesheet in ${page.key}`);
+    `assets/styles.css?v=${page.category === "about" ? 37 : 36}`, `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
     "assets/app.js?v=50", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);

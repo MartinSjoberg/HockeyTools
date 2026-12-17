@@ -181,8 +181,92 @@ module.exports = [
     }
   },
   {
+    slug: "player-equipment",
+    sectionsFrom: "hockey-equipment",
+    sectionIds: [
+      "base-layer-and-pelvic-protection",
+      "shin-guards",
+      "hockey-socks",
+      "hockey-pants",
+      "shoulder-and-chest-pads",
+      "elbow-pads",
+      "jersey",
+      "helmet-and-face-protection",
+      "neck-guard",
+      "gloves",
+      "mouthguard"
+    ],
+    links: ["hockey-beginners", "hockey-parents", "stick-guides", "skate-guides"],
+    languages: {
+      en: { title: "Player equipment", seoTitle: "Hockey Player Equipment for Skaters", description: "Guide to hockey equipment for skaters: base layers, pelvic protection, shin guards, pants, shoulder and elbow pads, gloves and helmet.", contentsTitle: "Equipment sections", intro: "Choose and fit protective equipment for the complete skating role, from the base layer to helmet and face protection.", body: "Test the full set in a skating stance and make sure every piece stays in place while you bend, reach, turn and stop. Sticks and skates have their own detailed guides." },
+      sv: { title: "Utespelares utrustning", seoTitle: "Hockeyutrustning för utespelare", description: "Guide till skydd för utespelare: underställ, suspensoar, benskydd, byxor, axel- och armbågsskydd, handskar och hjälm.", contentsTitle: "Utrustningsavsnitt", intro: "Välj och prova skydd för hela skridskoåkningen, från underställ till hjälm och ansiktsskydd.", body: "Prova hela utrustningen i en skridskställning och kontrollera att allt ligger kvar när du böjer dig, sträcker dig, vrider dig och stannar. Klubbor och skridskor har egna guider." },
+      no: { title: "Utespillerens utstyr", seoTitle: "Hockeyutstyr for utespillere", description: "Guide til utstyr for utespillere: undertøy, susp, leggskinn, bukser, skulder- og albuebeskyttelse, hansker og hjelm.", contentsTitle: "Utstyrsseksjoner", intro: "Velg og tilpass beskyttelse for hele spillet, fra undertøy til hjelm og ansiktsbeskyttelse.", body: "Prøv hele settet i skøytestilling og sjekk at alt sitter når du bøyer, rekker, snur og stopper. Køller og skøyter har egne detaljerte guider." },
+      da: { title: "Markspillerens udstyr", seoTitle: "Hockeyudstyr til markspillere", description: "Guide til markspillernes udstyr: undertøj, skridtbeskytter, benskinner, bukser, skulder- og albuebeskyttere, handsker og hjelm.", contentsTitle: "Udstyrsafsnit", intro: "Vælg og afprøv beskyttelse til hele skøjtepositionen, fra undertøj til hjelm og ansigtsbeskyttelse.", body: "Prøv hele sættet i skøjtestilling, og kontrollér at hver del bliver på plads, når du bøjer dig, når frem, drejer og stopper. Stave og skøjter har separate guider." },
+      fi: { title: "Kenttäpelaajan varusteet", seoTitle: "Jääkiekkovarusteet kenttäpelaajille", description: "Opas kenttäpelaajan varusteisiin: alusasu, alasuojat, säärisuojat, housut, olka- ja kyynärsuojat, hanskat ja kypärä.", contentsTitle: "Varusteosiot", intro: "Valitse ja sovita kenttäpelaajan suojat kokonaisuudeksi alusasusta kypärään ja kasvosuojaan.", body: "Kokeile koko varusteryhmää luisteluasennossa ja varmista, että jokainen suoja pysyy paikallaan kumartuessa, ojentuessa, kääntyessä ja pysähtyessä. Mailoille ja luistimille on omat oppaat." },
+      de: { title: "Ausrüstung für Feldspieler", seoTitle: "Hockeyausrüstung für Feldspieler", description: "Ratgeber für Feldspielerausrüstung: Unterwäsche, Tiefschutz, Schienbeinschoner, Hose, Schulter- und Ellbogenschutz, Handschuhe und Helm.", contentsTitle: "Ausrüstungsbereiche", intro: "Wähle und prüfe die Schutzausrüstung als zusammenhängendes System — von Unterwäsche bis Helm und Gesichtsschutz.", body: "Teste das gesamte Set in der Schlittschuhhaltung und prüfe, ob jeder Teil beim Beugen, Greifen, Drehen und Stoppen an Ort und Stelle bleibt. Schläger und Schlittschuhe werden separat behandelt." },
+      fr: { title: "Équipement du joueur de champ", seoTitle: "Équipement de hockey pour joueurs de champ", description: "Guide des protections des joueurs de champ : sous-vêtement, coquille, jambières, culotte, épaulières, coudières, gants et casque.", contentsTitle: "Rubriques équipement", intro: "Choisissez et ajustez les protections comme un ensemble complet, du sous-vêtement au casque et à la protection faciale.", body: "Essayez l’ensemble en position de patinage et vérifiez que chaque pièce reste en place lorsque vous vous penchez, vous étendez, tournez et stoppez. Crosses et patins ont leurs propres guides." },
+      cs: { title: "Výstroj hráče v poli", seoTitle: "Hokejová výstroj pro hráče v poli", description: "Průvodce výstrojí hráče v poli: spodní vrstva, suspenzor, holeně, kalhoty, ramenní a loketní chrániče, rukavice a helma.", contentsTitle: "Části výstroje", intro: "Vyberte a vyzkoušejte kompletní soustavu chráničů od spodní vrstvy až po helmu a ochranu obličeje.", body: "Vyzkoušejte výstroj společně v bruslařském postoji a ověřte, že vše drží při předklonu, natažení, zatočení i zastavení. Hokejce a brusle mají samostatné průvodce." }
+    }
+  },
+  {
+    slug: "goalie-equipment",
+    sectionsFrom: "hockey-equipment",
+    sectionIds: [
+      "base-layer-and-pelvic-protection",
+      "goalkeeper-equipment",
+      "goalkeeper-mask",
+      "goalkeeper-chest-and-arm-protector",
+      "goalkeeper-pants",
+      "goalkeeper-leg-pads",
+      "goalkeeper-blocker",
+      "goalkeeper-catching-glove"
+    ],
+    links: ["hockey-beginners", "hockey-parents", "advanced-hockey-players", "skate-guides"],
+    languages: {
+      en: { title: "Goalie equipment", seoTitle: "Hockey Goalie Equipment and Fit", description: "Guide to hockey goalie equipment: mask, chest and arm protector, pants, leg pads, blocker and catching glove.", contentsTitle: "Goalie equipment", intro: "Fit a goalie's specialist protection around stance, butterfly movement, stick position and recovery.", body: "Goalie gear should move as one system while protecting gaps. Try it through butterfly, shuffle, edge and paddle movements, then check straps and coverage with a coach or qualified fitter." },
+      sv: { title: "Målvaktsutrustning", seoTitle: "Hockeymålvaktsutrustning och passform", description: "Guide till målvaktsutrustning: mask, bröst- och armskydd, byxor, benskydd, blocker och catcher.", contentsTitle: "Målvaktsutrustning", intro: "Prova målvaktens specialutrustning i ställning, butterfly, shuffle, kanter och återgång.", body: "Utrustningen ska röra sig som ett system utan att lämna oskyddade glipor. Testa skenor, knäböj, sidförflyttning och uppresning och låt en tränare eller kunnig montör kontrollera remmar och täckning." },
+      no: { title: "Målvaktens utstyr", seoTitle: "Hockeymålvaktutstyr og passform", description: "Guide til målvaktutstyr: maske, bryst- og armbeskyttelse, bukse, leggskinn, blocker og fle hand.", contentsTitle: "Målvaktutstyr", intro: "Tilpass målvaktens spesialbeskyttelse til stående, butterfly, shuffle, kantbevegelser og retur.", body: "Utstyret skal bevege seg som ett system uten ubeskyttede hull. Test butterfly, sidebevegelser og oppreisning, og få en trener eller kvalifisert tilpasser til å kontrollere stropp og dekning." },
+      da: { title: "Målmandens udstyr", seoTitle: "Hockeymålmandens udstyr og pasform", description: "Guide til målmandsudstyr: maske, bryst- og armbeskyttelse, bukser, benskinner, blocker og handske.", contentsTitle: "Målmandens udstyr", intro: "Tilpas målmandens specialudstyr til stance, butterfly, shuffle, kantbevægelser og returskridt.", body: "Udstyret skal bevæge sig som ét system uden ubeskyttede huller. Afprøv butterfly, sidetrin og oprejning, og lad en træner eller kvalificeret tilpasser kontrollere remme og dækning." },
+      fi: { title: "Maalivahdin varusteet", seoTitle: "Jääkiekkomaalivahdin varusteet ja istuvuus", description: "Opas maalivahdin varusteisiin: maski, rinta- ja käsisuojat, housut, säärisuojat, blocker ja räpylä.", contentsTitle: "Maalivahdin varusteet", intro: "Sovita maalivahdin erikoissuojaus perusasentoon, butterfly-liikkeisiin, siirtoihin ja paluureaktioihin.", body: "Varusteiden tulee toimia yhtenä kokonaisuutena ilman suojaamattomia aukkoja. Kokeile butterfly-, liuku- ja reunaliikkeitä sekä ylösnousua; trener tai sovittaja voi tarkistaa hihnat ja peittävyyden." },
+      de: { title: "Ausrüstung für Torhüter", seoTitle: "Eishockey-Torhüterausrüstung und Passform", description: "Ratgeber für Torhüterausrüstung: Maske, Brust- und Armschutz, Hose, Beinschienen, Blocker und Fanghand.", contentsTitle: "Torhüterausrüstung", intro: "Passe die Torwartausrüstung auf Grundstellung, Butterfly, Slides, Kantenbewegung und Aufrichtung an.", body: "Die Ausrüstung muss sich als System bewegen und keine ungeschützten Lücken öffnen. Teste Butterfly, Seitwärtsbewegungen und Aufrichten und lasse Riemen sowie Abdeckung von Trainer oder Fachperson prüfen." },
+      fr: { title: "Équipement du gardien", seoTitle: "Équipement et ajustement du gardien de hockey", description: "Guide de l’équipement du gardien : masque, plastron, pantalon, jambières, blocker et gant attrapeur.", contentsTitle: "Équipement du gardien", intro: "Ajustez les protections du gardien à sa position, au butterfly, aux déplacements latéraux, aux patins et aux remontées.", body: "L’équipement doit fonctionner comme un ensemble sans laisser de zone découverte. Testez butterfly, déplacements, arrêts et redressements, puis faites vérifier sangles et couverture." },
+      cs: { title: "Výstroj brankáře", seoTitle: "Hokejová výstroj brankáře a správné padnutí", description: "Průvodce výstrojí brankáře: maska, chrániče hrudi a paží, kalhoty, betony, blocker a lapačka.", contentsTitle: "Brankářská výstroj", intro: "Přizpůsobte výstroj brankáře základnímu postoji, butterfly pohybu, posunům, hranám bruslí i vstávání.", body: "Výstroj má fungovat jako jeden systém bez nechráněných mezer. Vyzkoušejte butterfly, posuny, zastavení i vstávání a požádejte trenéra nebo odborného montéra, aby ověřil pásky a krytí těla." }
+    }
+  },
+  {
     slug: "hockey-equipment",
-    links: ["stick-guides", "skate-guides", "hockey-beginners", "hockey-parents"],
+    links: ["player-equipment", "goalie-equipment"],
+    sectionIds: ["certifications-and-local-rules", "disclaimer"],
+    roleCards: [
+      {
+        slug: "player-equipment",
+        icon: "P",
+        languages: {
+          en: { title: "Player equipment", intro: "Protective gear for skaters: base layers, shin guards, pants, shoulder protection, gloves and helmet.", link: "Explore player equipment" },
+          sv: { title: "Utespelares utrustning", intro: "Skydd för utespelare: underställ, benskydd, byxor, axelskydd, handskar och hjälm.", link: "Utforska utespelares utrustning" },
+          no: { title: "Utespillerens utstyr", intro: "Beskyttelse for utespillere: undertøy, leggskinn, bukser, skulderbeskyttelse, hansker og hjelm.", link: "Utforsk utespillerutstyr" },
+          da: { title: "Markspillerens udstyr", intro: "Beskyttelse til markspillere: undertøj, benskinner, bukser, skulderbeskyttelse, handsker og hjelm.", link: "Udforsk markspillerudstyr" },
+          fi: { title: "Kenttäpelaajan varusteet", intro: "Kenttäpelaajan suojaus: alusasu, säärisuojat, housut, olkasuoja, hanskat ja kypärä.", link: "Tutustu kenttäpelaajan varusteisiin" },
+          de: { title: "Ausrüstung für Feldspieler", intro: "Schutz für Feldspieler: Unterwäsche, Schienbeinschoner, Hose, Schulterschutz, Handschuhe und Helm.", link: "Ausrüstung für Feldspieler ansehen" },
+          fr: { title: "Équipement du joueur de champ", intro: "Protections pour les joueurs de champ : sous-vêtement, jambières, culotte, épaulières, gants et casque.", link: "Voir l’équipement du joueur" },
+          cs: { title: "Výstroj hráče v poli", intro: "Chrániče pro hráče v poli: spodní vrstva, holeně, kalhoty, ramena, rukavice a helma.", link: "Prohlédnout výstroj hráče" }
+        }
+      },
+      {
+        slug: "goalie-equipment",
+        icon: "G",
+        languages: {
+          en: { title: "Goalie equipment", intro: "Specialist gear for goalkeepers: mask, chest and arm protector, pants, leg pads, blocker and catching glove.", link: "Explore goalie equipment" },
+          sv: { title: "Målvaktsutrustning", intro: "Specialutrustning för målvakter: mask, bryst- och armbeskydd, byxor, benskydd, blocker och catcher.", link: "Utforska målvaktsutrustning" },
+          no: { title: "Målvaktens utstyr", intro: "Spesialutstyr for målvakter: maske, bryst- og armbeskyttelse, bukse, leggskinn, blocker og fle hand.", link: "Utforsk målvaktutstyr" },
+          da: { title: "Målmandens udstyr", intro: "Specialudstyr til målmænd: maske, bryst- og armbeskyttelse, bukser, benskinner, blocker og handske.", link: "Udforsk målmandens udstyr" },
+          fi: { title: "Maalivahdin varusteet", intro: "Maalivahdin erikoisvarusteet: maski, rinta- ja käsisuojat, housut, säärisuojat, blocker ja räpylä.", link: "Tutustu maalivahdin varusteisiin" },
+          de: { title: "Ausrüstung für Torhüter", intro: "Spezialausrüstung für Torhüter: Maske, Brust- und Armschutz, Hose, Beinschienen, Blocker und Fanghand.", link: "Ausrüstung für Torhüter ansehen" },
+          fr: { title: "Équipement du gardien", intro: "Matériel spécialisé du gardien : masque, plastron, pantalon, jambières, blocker et gant attrapeur.", link: "Voir l’équipement du gardien" },
+          cs: { title: "Výstroj brankáře", intro: "Speciální výstroj brankáře: maska, chrániče hrudi a paží, kalhoty, betony, blocker a lapačka.", link: "Prohlédnout výstroj brankáře" }
+        }
+      }
+    ],
     sections: [
       {
         "id": "base-layer-and-pelvic-protection",

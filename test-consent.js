@@ -96,7 +96,7 @@ const server = http.createServer((request, response) => {
       await page.goto(`${origin}${prefix}/`);
       assert.equal(await panel.isVisible(), true, `${language}: consent shown`);
       const privacyLink = await panel.locator("a").getAttribute("href");
-      assert.equal(privacyLink, `${prefix}/about-site/#privacy`);
+      assert.equal(privacyLink, `${prefix}/privacy/`);
       await page.goto(`${origin}${privacyLink}`);
       assert.equal(await page.locator("#privacy").count(), 1, `${language}: privacy information exists`);
     }
