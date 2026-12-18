@@ -2,6 +2,56 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
+
+  if (typeof document !== "undefined") {
+    document.querySelectorAll("[data-advertising-form]").forEach((form) => {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const { user, domain, tld, subject, success, error, loading } = form.dataset;
+        if (!user || !domain || !tld) return;
+
+        const button = form.querySelector("button[type='submit']");
+        const status = form.querySelector(".advertising-form-status") || document.createElement("p");
+        if (!status.className) {
+          status.className = "advertising-form-status";
+          form.appendChild(status);
+        }
+        status.textContent = "";
+        status.className = "advertising-form-status";
+
+        const payload = new FormData(form);
+        payload.set("_subject", subject || "VIA HOCKEYTOOLS");
+        payload.set("_template", "table");
+        payload.set("_captcha", "false");
+        if (button) {
+          if (!form.dataset.buttonText) form.dataset.buttonText = button.textContent;
+          button.disabled = true;
+          button.textContent = loading || "Sending...";
+        }
+
+        try {
+          const response = await fetch(`https://formsubmit.co/ajax/${user}@${domain}.${tld}`, {
+            method: "POST",
+            body: payload,
+            headers: { Accept: "application/json" }
+          });
+          if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+          status.textContent = success || "Thank you! Your message has been sent.";
+          status.className = "advertising-form-status success";
+          form.reset();
+        } catch (submissionError) {
+          status.textContent = error || "The message could not be sent. Please try again.";
+          status.className = "advertising-form-status error";
+        } finally {
+          if (button) {
+            button.disabled = false;
+            button.textContent = form.dataset.buttonText || button.textContent;
+          }
+        }
+      });
+    });
+  }
+
   const roundToFive = (value) => Math.max(5, Math.round(value / 5) * 5);
   const measurementMarker = "\uE000";
   const hockeyConversions = Object.freeze({ millimetersPerInch: 25.4, centimetersPerInch: 2.54, metersPerFoot: 0.3048, poundsPerKilogram: 2.20462 });

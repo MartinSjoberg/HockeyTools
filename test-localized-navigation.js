@@ -457,6 +457,21 @@ async function assertFooterLayout(footer, label) {
         assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
           `${language}: goalie skate guide fits mobile viewport`);
         await testPage.setViewportSize({ width: 1280, height: 720 });
+        await testPage.goto(`${origin}${prefix}/skate-care/`);
+        const skateCare = contentPages.find((item) => item.slug === "skate-care");
+        assert.equal(await testPage.locator("main h1").textContent(), skateCare.languages[language].title);
+        for (const section of skateCare.sections) {
+          assert.equal(await testPage.locator(`main h2#${section.id}`).count(), 1, `${language}: skate care section ${section.id}`);
+        }
+        assert.equal(await testPage.locator("#quick-routine ~ ul.check-list li").count(), 5, `${language}: post-skate checklist`);
+        assert.equal(await testPage.locator("#inspection + p + .table-wrap tbody tr").count(), 4, `${language}: inspection table`);
+        assert.equal(await testPage.locator("#faq + p + .faq details").count(), 3, `${language}: skate care FAQs`);
+        assert.equal(await testPage.locator("#sources + p + ul.content-links a").count(), 4, `${language}: skate care sources`);
+        assert.ok(await testPage.locator(`main a[href="${prefix}/skate-sharpening-guide/"]`).count() >= 1, `${language}: skate care links to sharpening guide`);
+        await testPage.setViewportSize({ width: 320, height: 900 });
+        assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+          `${language}: skate care guide fits mobile viewport`);
+        await testPage.setViewportSize({ width: 1280, height: 720 });
         await testPage.goto(`${origin}${prefix}/hockey-equipment/`);
         const rulesFigure = testPage.locator(".rules-illustration");
         assert.equal(await rulesFigure.count(), 1, `${language}: rules illustration`);

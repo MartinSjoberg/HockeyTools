@@ -587,6 +587,29 @@ function renderContentPage(page, language, seo) {
         .split(/\n\s*\n/)
         .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
         .join("");
+      const items = section.items?.[language];
+      if (section.items && (!Array.isArray(items) || items.length === 0 || items.some((item) => !item))) {
+        throw new Error(`Missing checklist items for ${page.key} (${language}).`);
+      }
+      const itemList = items
+        ? `<ul class="check-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+        : "";
+      const tableData = section.table?.[language];
+      if (section.table && (!tableData?.headers?.length || !tableData.rows?.length
+        || tableData.rows.some((row) => row.length !== tableData.headers.length || row.some((cell) => !cell)))) {
+        throw new Error(`Missing or invalid table content for ${page.key} (${language}).`);
+      }
+      const table = tableData
+        ? `<div class="table-wrap"><table><thead><tr>${tableData.headers.map((cell) => `<th>${escapeHtml(cell)}</th>`).join("")}</tr></thead><tbody>${tableData.rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+        : "";
+      const faqs = section.faqs?.[language];
+      if (section.faqs && (!Array.isArray(faqs) || faqs.length === 0
+        || faqs.some(([question, answer]) => !question || !answer))) {
+        throw new Error(`Missing FAQ content for ${page.key} (${language}).`);
+      }
+      const faqList = faqs
+        ? `<div class="faq">${faqs.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div>`
+        : "";
       const illustration = ["hockey-equipment", "player-equipment", "goalie-equipment"].includes(page.slug)
         ? equipmentIllustrations[section.heading.en]
         : null;
@@ -598,9 +621,9 @@ function renderContentPage(page, language, seo) {
         : "";
       if (illustration) {
         if (!illustration.alt[language]) throw new Error(`Missing image description for ${section.heading.en} (${language}).`);
-        return `${goalieFigure}${rulesFigure}<section class="equipment-illustrated-section"><h2${section.id ? ` id="${escapeHtml(section.id)}"` : ""}>${escapeHtml(section.heading[language])}</h2><div class="equipment-section-layout"><div class="equipment-section-copy">${paragraphs}</div><figure class="equipment-section-figure"><img src="../assets/${illustration.file}" alt="${escapeHtml(illustration.alt[language])}" loading="lazy" decoding="async"></figure></div>${source}</section>`;
+        return `${goalieFigure}${rulesFigure}<section class="equipment-illustrated-section"><h2${section.id ? ` id="${escapeHtml(section.id)}"` : ""}>${escapeHtml(section.heading[language])}</h2><div class="equipment-section-layout"><div class="equipment-section-copy">${paragraphs}${itemList}${table}${faqList}</div><figure class="equipment-section-figure"><img src="../assets/${illustration.file}" alt="${escapeHtml(illustration.alt[language])}" loading="lazy" decoding="async"></figure></div>${source}</section>`;
       }
-      return `${rulesFigure}<section><h2${section.id ? ` id="${escapeHtml(section.id)}"` : ""}>${escapeHtml(section.heading[language])}</h2>${paragraphs}${source}</section>`;
+      return `${rulesFigure}<section><h2${section.id ? ` id="${escapeHtml(section.id)}"` : ""}>${escapeHtml(section.heading[language])}</h2>${paragraphs}${itemList}${table}${faqList}${source}</section>`;
     }).join("");
   }
   if (page.content.roleCards) {
@@ -677,7 +700,7 @@ function addCzechContextualLinks(html, page) {
       ["Na této stránce najdete pět nejnovějších hráčských hokejek", `Před výběrem modelu porovnejte také ${link("flex-calculator", "flex")} a ${link("stick-length-calculator", "délku hokejky")}.`]
     ],
     "skate-care": [
-      ["Hrany ověřujte kontrolní měrkou nebo požádejte brusiče", `Více o ${link("skate-sharpening-guide", "kontrole hran a broušení bruslí")} najdete v průvodci broušením.`]
+      ["Hrany ověřujte kontrolní měrkou", `Další informace o ${link("skate-sharpening-guide", "kontrole hran a broušení bruslí")} najdete v průvodci broušením.`]
     ],
     "skate-fit": [
       ["Při přetrvávající bolesti, znecitlivění nebo tlaku požádejte o pomoc odborníka", `Pokud vybíráte brusle pro dítě, přečtěte si také ${link("hockey-parents", "průvodce hokejovou výstrojí pro rodiče")}.`]
