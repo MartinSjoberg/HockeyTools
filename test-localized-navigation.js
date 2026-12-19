@@ -325,52 +325,46 @@ async function assertFooterLayout(footer, label) {
       }, filename);
       assert.equal(problem, null, `${filename}: white image background`);
     }
-    // Intercept submissions: these checks must never send email.
+    // The form uses native HTML submission so it works without JavaScript or fetch/CORS support.
+    const formId = process.env.FORMSUBMIT_ID?.trim();
+    const endpoint = `https://formsubmit.co/${formId}`;
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       await page.goto(`${origin}${prefix}/advertising/`);
+      await page.addStyleTag({ content: ".advertising-section { display: none !important; }" });
       const form = page.locator("[data-advertising-form]");
-      await form.locator('[name="company"]').fill("Test organization");
-      await form.locator('[name="name"]').fill("Test contact");
-      await form.locator('[name="email"]').fill("contact@example.com");
-      await form.locator('[name="message"]').fill("Partnership test");
-      const button = form.locator('button[type="submit"]');
-      const buttonText = await button.textContent();
-      const status = form.locator('[role="status"]');
-      const gmailLink = page.getByRole("link", { name: "Gmail", exact: true });
-      const gmailUrl = new URL(await gmailLink.getAttribute("href"));
-      assert.equal(gmailUrl.searchParams.get("su"), "VIA HOCKEYTOOLS");
-      assert.match(gmailUrl.searchParams.get("body"), /Partnership test/);
-      assert.match(await page.locator('a[href^="mailto:"]').getAttribute("href"),
-        /\?subject=VIA%20HOCKEYTOOLS$/);
-      for (const [result, expected] of [
-        [{ success: "false", message: "Please activate your form" }, "error"],
-        [{ success: false }, "error"],
-        [{}, "error"],
-        [null, "error"],
-        ["invalid-json", "error"],
-        ["network-error", "error"],
-        ["http-error", "error"],
-        [{ success: "true" }, "success"],
-        [{ success: true }, "success"]
-      ]) {
-        await page.route("https://formsubmit.co/ajax/**", async (route) => {
-          assert.match(route.request().postData(), /VIA HOCKEYTOOLS/);
-          if (result === "network-error") return route.abort("failed");
-          return route.fulfill({
-            status: result === "http-error" ? 503 : 200,
-            contentType: "application/json",
-            body: result === "invalid-json" ? "invalid" : JSON.stringify(result)
-          });
-        });
-        await button.click();
-        await page.waitForFunction((expected) =>
-          document.querySelector(".advertising-form-status")?.classList.contains(expected), expected);
-        assert.equal(await status.textContent(), await form.getAttribute(`data-${expected}`));
-        assert.equal(await form.locator('[name="message"]').inputValue(), "Partnership test");
-        assert.equal(await button.textContent(), buttonText);
-        assert.equal(await button.isEnabled(), true);
-        await page.unroute("https://formsubmit.co/ajax/**");
+      assert.doesNotMatch(await page.content(), /@gmail\.com|data-user=|data-domain=|\/api\/contact\//i);
+      if (!formId) {
+        assert.equal(await form.count(), 0);
+        assert.ok(await page.locator('.contact-section a[href*="instagram.com"]').isVisible());
+        continue;
+      }
+      assert.ok(await form.isVisible(), `${language}: contact form survives EasyList cosmetic rule`);
+      assert.equal(await form.getAttribute("method"), "POST", `${language}: native POST form`);
+      assert.equal(await form.getAttribute("action"), endpoint,
+        `${language}: configured form endpoint`);
+      assert.equal(await page.getByRole("link", { name: "Gmail", exact: true }).count(), 0,
+        `${language}: Gmail link is not displayed`);
+      assert.equal(await page.locator('a[href^="mailto:"]').count(), 0,
+        `${language}: email address is not displayed`);
+    }
+
+    if (formId) {
+      await noJsPage.goto(`${origin}/advertising/`);
+      const noJsForm = noJsPage.locator("[data-advertising-form]");
+      await noJsForm.locator('[name="company"]').fill("Test organization");
+      await noJsForm.locator('[name="name"]').fill("Test contact");
+      await noJsForm.locator('[name="email"]').fill("contact@example.com");
+      await noJsForm.locator('[name="message"]').fill("Partnership test");
+      await noJsPage.route("https://formsubmit.co/**", (route) => route.fulfill({ contentType: "text/html", body: "Received" }));
+      const [submittedRequest] = await Promise.all([
+        noJsPage.waitForRequest(endpoint),
+        noJsForm.locator('button[type="submit"]').press("Enter")
+      ]);
+      assert.equal(submittedRequest.method(), "POST");
+      for (const field of ["company=Test+organization", "name=Test+contact", "email=contact%40example.com",
+        "message=Partnership+test", "_subject=VIA+HOCKEYTOOLS", "_template=table"]) {
+        assert.ok(submittedRequest.postData().includes(field), `submission includes ${field}`);
       }
     }
     for (const language of Object.keys(lengthHeroLabels)) {
@@ -384,6 +378,7 @@ async function assertFooterLayout(footer, label) {
         }
         for (const [anchor, slug] of [["privacy", "privacy"], ["advertising", "advertising"]]) {
           await testPage.goto(`${origin}${prefix}/about-site/#${anchor}`);
+          await testPage.addStyleTag({ content: ".advertising-section { display: none !important; }" });
           assert.ok(await testPage.locator(`#${anchor}`).isVisible(), `${language}: legacy ${anchor} anchor`);
           assert.equal(await testPage.locator(`#${anchor} a`).first().getAttribute("href"), `${prefix}/${slug}/`);
         }

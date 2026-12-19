@@ -144,7 +144,7 @@ if (fs.existsSync(buildRoot)) {
         errors.push(`site-output/${page}: retailer placeholder is not localized for "${htmlLanguage}"`);
       }
     }
-    if (page.endsWith("about-site/index.html") && !/<section class="advertising-section" id="advertising">/i.test(html)) {
+    if (page.endsWith("about-site/index.html") && !/<section class="contact-section" id="advertising">/i.test(html)) {
       errors.push(`site-output/${page}: missing advertising section anchor`);
     }
     if (page.endsWith("flex-calculator/index.html")) {

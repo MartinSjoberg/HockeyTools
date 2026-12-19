@@ -17,6 +17,7 @@ const {
 
 const root = __dirname;
 const outputDirectory = path.join(root, "site-output");
+const formSubmitId = process.env.FORMSUBMIT_ID?.trim();
 const canonicalOrigin = "https://hockeytools.org";
 const languages = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"];
 const ignoredDirectories = new Set([
@@ -785,7 +786,7 @@ function splitAboutPage(html, page, language) {
   if (sections.length !== 14 || !sections[1].includes('id="about-gabriel"')
     || !sections[2].includes('id="om-martin"') || !sections[9].includes('id="privacy"')
     || !sections[5].includes(`<h2>${aboutPageCopy[language][0][0]}</h2>`)
-    || !sections[12].includes('class="advertising-section"')) {
+    || !sections[12].includes('class="contact-section"')) {
     throw new Error(`Unexpected about page sections for ${language}.`);
   }
   const cards = aboutPageSlugs.map((slug, index) => {
@@ -804,7 +805,7 @@ function splitAboutPage(html, page, language) {
       if (current === 0) return `${section}<nav class="about-topic-grid" aria-label="${escapeHtml(aboutNavigationLabels[language])}">${cards}</nav>`;
       if ([5, 6, 7, 10].includes(current)) return "";
       if (current === 9) return summary(1, "privacy");
-      if (current === 12) return summary(2, "advertising", "advertising-section");
+      if (current === 12) return summary(2, "advertising", "contact-section");
       return section;
     });
     return html.replace(article, updated);
@@ -1114,11 +1115,17 @@ function buildLocalizedPage(page, language, origin, seo) {
   const profileTranslations = page.key === "skate-profiling" ? getProfileTranslations(html, language) : null;
   html = localizeLanguageBlocks(html, language, page.source || page.key);
   if (page.key === "about-site" || aboutCopy) html = splitAboutPage(html, page, language);
+  if (page.slug === "advertising") {
+    html = formSubmitId
+      ? replaceRequired(html, /\{\{FORMSUBMIT_ID\}\}/, formSubmitId, "FormSubmit ID")
+      : replaceRequired(html, /<form\b[^>]*data-advertising-form[^>]*>[\s\S]*?<\/form>/,
+        '<a class="social-link" href="https://www.instagram.com/msjoberg1/">Instagram</a>', "advertising contact");
+  }
   html = html.replace(/<section\b(?=[^>]*\bdata-czech-content\b)[^>]*>[\s\S]*?<\/section>/gi,
     (section) => language === "cs" ? section.replace(/\s+hidden(?=[\s>])/i, "") : "");
   if (page.key === "about-site") {
-    html = replaceRequired(html, /<section class="advertising-section"(?: id="advertising")?>/i,
-      '<section class="advertising-section" id="advertising">', `advertising section in ${language}`);
+    html = replaceRequired(html, /<section class="contact-section"(?: id="advertising")?>/i,
+      '<section class="contact-section" id="advertising">', `advertising section in ${language}`);
   }
   html = localizeStaticMarkup(html, language, page.category, profileTranslations);
   if (language === "cs") html = addCzechContextualLinks(html, page);
@@ -1157,7 +1164,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
     `assets/styles.css?v=${page.category === "about" ? 37 : 36}`, `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=50", `script in ${page.key}`);
+    `assets/app.js?v=${page.slug === "advertising" ? 51 : 50}`, `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
@@ -1359,6 +1366,11 @@ function copyStaticFiles(origin, pages) {
 }
 
 function build() {
+  if (!formSubmitId) {
+    console.warn("FORMSUBMIT_ID is missing. Advertising pages will offer Instagram instead of the form.");
+  } else if (!/^[a-zA-Z0-9_-]+$/.test(formSubmitId)) {
+    throw new Error("FORMSUBMIT_ID must be the anonymous FormSubmit ID, not an email or URL.");
+  }
   const origin = getSiteOrigin();
   const seo = JSON.parse(fs.readFileSync(path.join(root, "assets", "localized-seo.json"), "utf8"));
   const pages = discoverPages();
