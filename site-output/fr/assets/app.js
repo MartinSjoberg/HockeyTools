@@ -5,17 +5,41 @@
 
   if (typeof document !== "undefined") {
     document.querySelectorAll("[data-advertising-form]").forEach((form) => {
+      const { user, domain, tld, subject } = form.dataset;
+      if (!user || !domain || !tld || !subject) {
+        throw new Error("Missing advertising contact configuration.");
+      }
+      const address = `${user}@${domain}.${tld}`;
+      const contact = document.createElement("p");
+      const emailLink = document.createElement("a");
+      emailLink.href = `mailto:${address}?subject=${encodeURIComponent(subject)}`;
+      emailLink.textContent = address;
+      const gmailLink = document.createElement("a");
+      gmailLink.textContent = "Gmail";
+      gmailLink.target = "_blank";
+      gmailLink.rel = "noopener noreferrer";
+      const updateGmailLink = () => {
+        const fields = new FormData(form);
+        const body = ["company", "name", "email", "message"]
+          .map((key) => fields.get(key)).filter(Boolean).join("\n\n");
+        gmailLink.href = `https://mail.google.com/mail/?${new URLSearchParams({
+          view: "cm", fs: "1", to: address, su: subject, body
+        })}`;
+      };
+      updateGmailLink();
+      form.addEventListener("input", updateGmailLink);
+      contact.append(emailLink, " | ", gmailLink);
+      form.after(contact);
+      const status = document.createElement("p");
+      status.className = "advertising-form-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      form.appendChild(status);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const { user, domain, tld, subject, success, error, loading } = form.dataset;
-        if (!user || !domain || !tld) return;
 
         const button = form.querySelector("button[type='submit']");
-        const status = form.querySelector(".advertising-form-status") || document.createElement("p");
-        if (!status.className) {
-          status.className = "advertising-form-status";
-          form.appendChild(status);
-        }
         status.textContent = "";
         status.className = "advertising-form-status";
 
@@ -33,13 +57,18 @@
           const response = await fetch(`https://formsubmit.co/ajax/${user}@${domain}.${tld}`, {
             method: "POST",
             body: payload,
-            headers: { Accept: "application/json" }
+            headers: { Accept: "application/json" },
+            signal: AbortSignal.timeout(15000)
           });
           if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
-          status.textContent = success || "Thank you! Your message has been sent.";
+          const result = await response.json();
+          if (result?.success !== true && result?.success !== "true") {
+            throw new Error("FormSubmit did not accept the message.");
+          }
+          status.textContent = success;
           status.className = "advertising-form-status success";
-          form.reset();
         } catch (submissionError) {
+          console.error("Advertising form submission failed:", submissionError);
           status.textContent = error || "The message could not be sent. Please try again.";
           status.className = "advertising-form-status error";
         } finally {

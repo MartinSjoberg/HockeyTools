@@ -325,6 +325,54 @@ async function assertFooterLayout(footer, label) {
       }, filename);
       assert.equal(problem, null, `${filename}: white image background`);
     }
+    // Intercept submissions: these checks must never send email.
+    for (const language of Object.keys(lengthHeroLabels)) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      await page.goto(`${origin}${prefix}/advertising/`);
+      const form = page.locator("[data-advertising-form]");
+      await form.locator('[name="company"]').fill("Test organization");
+      await form.locator('[name="name"]').fill("Test contact");
+      await form.locator('[name="email"]').fill("contact@example.com");
+      await form.locator('[name="message"]').fill("Partnership test");
+      const button = form.locator('button[type="submit"]');
+      const buttonText = await button.textContent();
+      const status = form.locator('[role="status"]');
+      const gmailLink = page.getByRole("link", { name: "Gmail", exact: true });
+      const gmailUrl = new URL(await gmailLink.getAttribute("href"));
+      assert.equal(gmailUrl.searchParams.get("su"), "VIA HOCKEYTOOLS");
+      assert.match(gmailUrl.searchParams.get("body"), /Partnership test/);
+      assert.match(await page.locator('a[href^="mailto:"]').getAttribute("href"),
+        /\?subject=VIA%20HOCKEYTOOLS$/);
+      for (const [result, expected] of [
+        [{ success: "false", message: "Please activate your form" }, "error"],
+        [{ success: false }, "error"],
+        [{}, "error"],
+        [null, "error"],
+        ["invalid-json", "error"],
+        ["network-error", "error"],
+        ["http-error", "error"],
+        [{ success: "true" }, "success"],
+        [{ success: true }, "success"]
+      ]) {
+        await page.route("https://formsubmit.co/ajax/**", async (route) => {
+          assert.match(route.request().postData(), /VIA HOCKEYTOOLS/);
+          if (result === "network-error") return route.abort("failed");
+          return route.fulfill({
+            status: result === "http-error" ? 503 : 200,
+            contentType: "application/json",
+            body: result === "invalid-json" ? "invalid" : JSON.stringify(result)
+          });
+        });
+        await button.click();
+        await page.waitForFunction((expected) =>
+          document.querySelector(".advertising-form-status")?.classList.contains(expected), expected);
+        assert.equal(await status.textContent(), await form.getAttribute(`data-${expected}`));
+        assert.equal(await form.locator('[name="message"]').inputValue(), "Partnership test");
+        assert.equal(await button.textContent(), buttonText);
+        assert.equal(await button.isEnabled(), true);
+        await page.unroute("https://formsubmit.co/ajax/**");
+      }
+    }
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       for (const testPage of [page, noJsPage]) {
