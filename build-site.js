@@ -17,7 +17,6 @@ const {
 
 const root = __dirname;
 const outputDirectory = path.join(root, "site-output");
-const formSubmitId = process.env.FORMSUBMIT_ID?.trim();
 const canonicalOrigin = "https://hockeytools.org";
 const languages = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"];
 const ignoredDirectories = new Set([
@@ -1115,12 +1114,6 @@ function buildLocalizedPage(page, language, origin, seo) {
   const profileTranslations = page.key === "skate-profiling" ? getProfileTranslations(html, language) : null;
   html = localizeLanguageBlocks(html, language, page.source || page.key);
   if (page.key === "about-site" || aboutCopy) html = splitAboutPage(html, page, language);
-  if (page.slug === "advertising") {
-    html = formSubmitId
-      ? replaceRequired(html, /\{\{FORMSUBMIT_ID\}\}/, formSubmitId, "FormSubmit ID")
-      : replaceRequired(html, /<form\b[^>]*data-advertising-form[^>]*>[\s\S]*?<\/form>/,
-        '<a class="social-link" href="https://www.instagram.com/msjoberg1/">Instagram</a>', "advertising contact");
-  }
   html = html.replace(/<section\b(?=[^>]*\bdata-czech-content\b)[^>]*>[\s\S]*?<\/section>/gi,
     (section) => language === "cs" ? section.replace(/\s+hidden(?=[\s>])/i, "") : "");
   if (page.key === "about-site") {
@@ -1366,11 +1359,6 @@ function copyStaticFiles(origin, pages) {
 }
 
 function build() {
-  if (!formSubmitId) {
-    console.warn("FORMSUBMIT_ID is missing. Advertising pages will offer Instagram instead of the form.");
-  } else if (!/^[a-zA-Z0-9_-]+$/.test(formSubmitId)) {
-    throw new Error("FORMSUBMIT_ID must be the anonymous FormSubmit ID, not an email or URL.");
-  }
   const origin = getSiteOrigin();
   const seo = JSON.parse(fs.readFileSync(path.join(root, "assets", "localized-seo.json"), "utf8"));
   const pages = discoverPages();

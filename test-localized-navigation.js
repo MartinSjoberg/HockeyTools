@@ -326,22 +326,19 @@ async function assertFooterLayout(footer, label) {
       assert.equal(problem, null, `${filename}: white image background`);
     }
     // The form uses native HTML submission so it works without JavaScript or fetch/CORS support.
-    const formId = process.env.FORMSUBMIT_ID?.trim();
-    const endpoint = `https://formsubmit.co/${formId}`;
+    let endpoint;
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       await page.goto(`${origin}${prefix}/advertising/`);
       await page.addStyleTag({ content: ".advertising-section { display: none !important; }" });
       const form = page.locator("[data-advertising-form]");
       assert.doesNotMatch(await page.content(), /@gmail\.com|data-user=|data-domain=|\/api\/contact\//i);
-      if (!formId) {
-        assert.equal(await form.count(), 0);
-        assert.ok(await page.locator('.contact-section a[href*="instagram.com"]').isVisible());
-        continue;
-      }
       assert.ok(await form.isVisible(), `${language}: contact form survives EasyList cosmetic rule`);
       assert.equal(await form.getAttribute("method"), "POST", `${language}: native POST form`);
-      assert.equal(await form.getAttribute("action"), endpoint,
+      const action = await form.getAttribute("action");
+      assert.match(action, /^https:\/\/formsubmit\.co\/[a-zA-Z0-9_-]+$/);
+      if (!endpoint) endpoint = action;
+      assert.equal(action, endpoint,
         `${language}: configured form endpoint`);
       assert.equal(await page.getByRole("link", { name: "Gmail", exact: true }).count(), 0,
         `${language}: Gmail link is not displayed`);
@@ -349,7 +346,7 @@ async function assertFooterLayout(footer, label) {
         `${language}: email address is not displayed`);
     }
 
-    if (formId) {
+    {
       await noJsPage.goto(`${origin}/advertising/`);
       const noJsForm = noJsPage.locator("[data-advertising-form]");
       await noJsForm.locator('[name="company"]').fill("Test organization");

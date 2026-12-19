@@ -90,7 +90,7 @@ The Wrangler configuration targets Workers Static Assets, not Cloudflare Pages:
 
 - Build command: `npm run build`
 - Static assets directory: `site-output` (configured in `wrangler.jsonc`)
-- Set `FORMSUBMIT_ID` locally and as a GitHub Actions repository variable to the public random string from FormSubmit's confirmation email (see [Invisible emails](https://formsubmit.co/documentation)). Never use an email address, activation link or API key. The built forms POST directly to FormSubmit. Without an ID, the build displays an Instagram contact link instead of collecting messages.
+- Advertising forms POST directly to FormSubmit using the anonymous ID from its confirmation email (see [Invisible emails](https://formsubmit.co/documentation)). Do not replace it with an email address or activation link.
 - Set `SITE_ORIGIN` to the canonical HTTPS origin before building.
 - Use Node.js 22; `.nvmrc` selects it and `package.json` requires Node.js 20 or newer.
 

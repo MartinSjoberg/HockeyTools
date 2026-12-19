@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_ORIGIN: https://hockeytools.org
-      FORMSUBMIT_ID: ${{ vars.FORMSUBMIT_ID }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
