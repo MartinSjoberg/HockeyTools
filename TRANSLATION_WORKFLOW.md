@@ -90,7 +90,7 @@ The Wrangler configuration targets Workers Static Assets, not Cloudflare Pages:
 
 - Build command: `npm run build`
 - Static assets directory: `site-output` (configured in `wrangler.jsonc`)
-- Advertising forms POST directly to FormSubmit using the anonymous ID from its confirmation email (see [Invisible emails](https://formsubmit.co/documentation)). Do not replace it with an email address or activation link.
+- Advertising contact details are published as visible `mailto:` links. Do not add a form or third-party form service.
 - Set `SITE_ORIGIN` to the canonical HTTPS origin before building.
 - Use Node.js 22; `.nvmrc` selects it and `package.json` requires Node.js 20 or newer.
 

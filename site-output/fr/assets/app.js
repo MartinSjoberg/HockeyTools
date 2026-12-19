@@ -5184,4 +5184,15 @@
       formatMeasurementsInElement($("hollow-range"), currentLanguage(), "sharpening");
     });
   }
+
+  document.querySelectorAll("[data-protected-email]").forEach((link) => {
+    const user = link.dataset.emailUser;
+    const domain = link.dataset.emailDomain;
+    const tld = link.dataset.emailTld;
+    if (!user || !domain || !tld) return;
+
+    const address = `${user}@${domain}.${tld}`;
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+  });
 })();

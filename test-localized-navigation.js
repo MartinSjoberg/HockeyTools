@@ -325,44 +325,15 @@ async function assertFooterLayout(footer, label) {
       }, filename);
       assert.equal(problem, null, `${filename}: white image background`);
     }
-    // The form uses native HTML submission so it works without JavaScript or fetch/CORS support.
-    let endpoint;
+    // Advertising contact details are visible mailto links, not a third-party form.
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
       await page.goto(`${origin}${prefix}/advertising/`);
       await page.addStyleTag({ content: ".advertising-section { display: none !important; }" });
-      const form = page.locator("[data-advertising-form]");
-      assert.doesNotMatch(await page.content(), /@gmail\.com|data-user=|data-domain=|\/api\/contact\//i);
-      assert.ok(await form.isVisible(), `${language}: contact form survives EasyList cosmetic rule`);
-      assert.equal(await form.getAttribute("method"), "POST", `${language}: native POST form`);
-      const action = await form.getAttribute("action");
-      assert.match(action, /^https:\/\/formsubmit\.co\/[a-zA-Z0-9_-]+$/);
-      if (!endpoint) endpoint = action;
-      assert.equal(action, endpoint,
-        `${language}: configured form endpoint`);
-      assert.equal(await page.getByRole("link", { name: "Gmail", exact: true }).count(), 0,
-        `${language}: Gmail link is not displayed`);
-      assert.equal(await page.locator('a[href^="mailto:"]').count(), 0,
-        `${language}: email address is not displayed`);
-    }
-
-    {
-      await noJsPage.goto(`${origin}/advertising/`);
-      const noJsForm = noJsPage.locator("[data-advertising-form]");
-      await noJsForm.locator('[name="company"]').fill("Test organization");
-      await noJsForm.locator('[name="name"]').fill("Test contact");
-      await noJsForm.locator('[name="email"]').fill("contact@example.com");
-      await noJsForm.locator('[name="message"]').fill("Partnership test");
-      await noJsPage.route("https://formsubmit.co/**", (route) => route.fulfill({ contentType: "text/html", body: "Received" }));
-      const [submittedRequest] = await Promise.all([
-        noJsPage.waitForRequest(endpoint),
-        noJsForm.locator('button[type="submit"]').press("Enter")
-      ]);
-      assert.equal(submittedRequest.method(), "POST");
-      for (const field of ["company=Test+organization", "name=Test+contact", "email=contact%40example.com",
-        "message=Partnership+test", "_subject=VIA+HOCKEYTOOLS", "_template=table"]) {
-        assert.ok(submittedRequest.postData().includes(field), `submission includes ${field}`);
-      }
+      assert.equal(await page.locator("[data-advertising-form]").count(), 0,
+        `${language}: advertising form is removed`);
+      assert.equal(await page.locator('a[href^="mailto:"]').count(), 1,
+        `${language}: contact email mailto link is present`);
     }
     for (const language of Object.keys(lengthHeroLabels)) {
       const prefix = language === "en" ? "" : `/${language}`;
