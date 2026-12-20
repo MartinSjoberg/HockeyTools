@@ -33,6 +33,8 @@ The topic and audience pages are defined in `content-pages.js`. Each entry suppl
 
 The goalie skate and skate-care guides' localized articles and sources are maintained in `goalie-skates-page.js` and `skate-care-page.js`, registered through `content-pages.js`. Keep their section IDs, checklists, tables, FAQs and source links consistent across all languages.
 
+The TRUE, CCM, Bauer and Warrior flex guides are maintained in `brand-flex-guides.js`. Prioritize verified manufacturer figures and guidance, link to the original sources, and identify the specific model, size, market and verification date when relevant. Do not present model-specific examples as a complete range or as stock availability; clearly distinguish Hockey Tools estimates from manufacturer recommendations. Apply these distinctions consistently in all eight languages.
+
 For these pages, `seoTitle` and `description` can override the title and introduction used for search metadata; the builder appends ` | Hockey Tools` to the SEO title. A page with `contentsTitle` uses its sections' stable, unique `id` values and localized headings for its contents navigation. Keep those IDs unchanged when editing headings.
 
 Breadcrumbs follow the primary navigation hierarchy, not browsing history. Grouped links use the group's stable `id` as an anchor on the parent page, and the same translated breadcrumb trail is included in structured data. Keep group IDs stable when editing their labels or links.
@@ -96,7 +98,7 @@ The Wrangler configuration targets Workers Static Assets, not Cloudflare Pages:
 
 The build is platform-independent Node.js and does not require PowerShell. Install dependencies with `npm ci` in CI before running the build.
 
-The GitHub Actions workflow builds and validates every push and pull request. It deploys to Cloudflare on pushes to the repository's default branch, with `SITE_ORIGIN` explicitly set to `https://hockeytools.org`. The builder also replaces any accidental `workers.dev` origin with the canonical domain and prints a warning. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets for deployment to work. The build writes the same generated sitemap to `site-output/sitemap.xml` and the repository-root `sitemap.xml`. After a successful default-branch deployment, the workflow commits the root sitemap if it changed; the repository must allow GitHub Actions to push to that branch.
+The GitHub Actions workflow builds and validates every push and pull request. It deploys to Cloudflare on pushes to the repository's default branch using Wrangler 4, with `SITE_ORIGIN` explicitly set to `https://hockeytools.org`. The builder also replaces any accidental `workers.dev` origin with the canonical domain and prints a warning. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets for deployment to work. The build writes the same generated sitemap to `site-output/sitemap.xml` and the repository-root `sitemap.xml`. After a successful default-branch deployment, the workflow commits the root sitemap if it changed; the repository must allow GitHub Actions to push to that branch.
 
 Before publication, manually verify:
 

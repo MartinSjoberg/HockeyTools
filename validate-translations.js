@@ -16,8 +16,6 @@ const { chromium } = require('playwright');
     'best-stick-flex-by-weight/index.html',
     'how-long-should-my-hockey-stick-be/index.html',
     'youth-hockey-stick-sizing-guide/index.html',
-    'ccm-stick-flex-chart/index.html',
-    'bauer-stick-flex-chart/index.html',
     '5-8-vs-1-2-skate-sharpening/index.html'
   ];
 

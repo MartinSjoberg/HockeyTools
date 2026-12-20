@@ -330,38 +330,115 @@ if (fs.existsSync(buildRoot)) {
     }
   }
 
-  const brandGuideCopy = {
-    sv: ["En enkel guide till att välja CCM-klubbans kategori och flex efter spelaren.", "Flexintervall", "Tryckt flex:", "Känns CCM-klubbor olika beroende på modell?", "Ja. Tacks kan kännas styvare", "Använder Bauer samma flex för alla modeller?"],
-    no: ["En enkel guide til valg av CCM-køllekategori og flex som passer spilleren.", "Flexområde", "Påtrykt flex:", "Føles CCM-køller ulike fra modell til modell?", "Ja. Tacks kan føles stivere", "Bruker Bauer samme flex på alle modeller?"],
-    da: ["En enkel guide til valg af CCM-stavkategori og flex, der passer til spilleren.", "Flexinterval", "Påtrykt flex:", "Føles CCM-stave forskellige fra model til model?", "Ja. Tacks kan føles stivere", "Bruger Bauer samme flex på alle modeller?"],
-    fi: ["Yksinkertainen opas pelaajalle sopivan CCM-mailaluokan ja flexin valintaan.", "Flexalue", "Merkitty flex:", "Tuntuvatko CCM-mailat erilaisilta mallista riippuen?", "Kyllä. Tacks voi tuntua", "Käyttääkö Bauer samaa flexiä kaikissa malleissa?"],
-    de: ["Ein einfacher Ratgeber zur passenden CCM-Schlägerkategorie und zum Flex.", "Flexbereich", "Aufgedruckter Flex:", "Fühlen sich CCM-Schläger je nach Modell anders an?", "Ja. Tacks kann sich", "Verwendet Bauer bei allen Modellen denselben Flex?"],
-    fr: ["Un guide simple pour choisir une catégorie et un flex de crosse CCM adaptés au joueur.", "Plage de flex", "Flex inscrit :", "Les crosses CCM donnent-elles des sensations différentes selon le modèle ?", "Oui. Une Tacks peut sembler", "Bauer utilise-t-il le même flex pour tous les modèles ?"]
+  const brandGuideSlugs = ["true-stick-flex-chart", "ccm-stick-flex-chart", "bauer-stick-flex-chart", "warrior-stick-flex-chart"];
+  const brandGuideChecks = {
+    en: ["not a complete range or flex recommendations", "our own estimates", "Cutting generally makes", "How do I know if my flex is too stiff?"],
+    sv: ["inte ett fullständigt sortiment eller rekommenderade flexvärden", "våra egna uppskattningar", "Kapning gör vanligtvis", "Hur vet jag om flexen är för styv?"]
   };
-  for (const [language, [intro, tableHeading, inlineLabel, ccmQuestion, answerStart, bauerQuestion]] of Object.entries(brandGuideCopy)) {
-    for (const [slug, question, target] of [
-      ["ccm-stick-flex-chart", ccmQuestion, "bauer-stick-flex-chart"],
-      ["bauer-stick-flex-chart", bauerQuestion, "ccm-stick-flex-chart"]
-    ]) {
-      const file = path.join(buildRoot, language, slug, "index.html");
+  const brandGuideSources = {
+    "bauer-stick-flex-chart": "https://www.bauer.com/pages/flex-guide-stick",
+    "ccm-stick-flex-chart": "https://ccmhockey.com/en-fi/Hockeystick-Flex.html",
+    "true-stick-flex-chart": "https://www.true-sports.com/en-us/hockey/hockey-more-information/uflex-junior-sticks.html",
+    "warrior-stick-flex-chart": "https://www.warrior.com/en/guide/hockey-stick-buying-guide"
+  };
+  const brandModelExamples = {
+    "bauer-stick-flex-chart": [
+      ["MYBAUER VAPOR FLYLITE Senior", "65, 70, 77, 87"],
+      ["MYBAUER VAPOR FLYLITE Intermediate", "55, 65"],
+      ["MYBAUER VAPOR FLYLITE Junior", "30, 40, 50"]
+    ],
+    "ccm-stick-flex-chart": [
+      ["CCM JetSpeed FT8 Senior", "70, 75, 85"],
+      ["CCM JetSpeed FT8 Intermediate", "55, 65"],
+      ["CCM JetSpeed FT8 Junior", "40, 50"]
+    ],
+    "true-stick-flex-chart": [["TRUE HZRDUS 5X5 Senior", "65, 75, 85, 95"]],
+    "warrior-stick-flex-chart": [
+      ["Warrior Covert QR7 Pro Senior", "65, 75, 85"],
+      ["Warrior Covert QR7 Pro Intermediate", "55, 65"],
+      ["Warrior Covert QR7 Pro Junior", "30, 40"]
+    ]
+  };
+  for (const language of supportedLanguages) {
+    const prefix = language === "en" ? "" : `/${language}`;
+    const brandLinks = (html) => [...html.matchAll(/href="[^"]*\/(true|ccm|bauer|warrior)-stick-flex-chart\/"/g)]
+      .map((match) => `${match[1]}-stick-flex-chart`);
+    const navigationFile = path.join(buildRoot, language === "en" ? "" : language, "stick-guides", "index.html");
+    if (fs.existsSync(navigationFile)) {
+      const navigation = fs.readFileSync(navigationFile, "utf8").match(/<section id="flex">([\s\S]*?)<\/section>/)?.[1] || "";
+      if (JSON.stringify(brandLinks(navigation)) !== JSON.stringify(brandGuideSlugs)) {
+        errors.push(`${language}/stick-guides: brand guides are not in the expected order`);
+      }
+    }
+    for (const slug of brandGuideSlugs) {
+      const file = path.join(buildRoot, language === "en" ? "" : language, slug, "index.html");
       if (!fs.existsSync(file)) {
         errors.push(`${language}/${slug}: missing localized brand guide`);
         continue;
       }
       const html = fs.readFileSync(file, "utf8");
-      for (const expected of [`<th>${tableHeading}</th>`, `<b>${inlineLabel}</b>`, `<summary>${question}</summary>`, `href="../${target}/"`]) {
-        if (!html.includes(expected)) errors.push(`${language}/${slug}: missing localized content or link: ${expected}`);
+      const article = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/)?.[0] || "";
+      if (JSON.stringify(brandLinks(article)) !== JSON.stringify(brandGuideSlugs.filter((other) => other !== slug))) {
+        errors.push(`${language}/${slug}: brand comparisons are not in the expected order`);
       }
-      if (slug === "ccm-stick-flex-chart" && !html.includes(intro)) {
-        errors.push(`${language}/${slug}: missing localized introduction`);
+      for (const [model, flexes] of brandModelExamples[slug]) {
+        if (!article.includes(`>${model}</a></th><td>${flexes}</td>`)) errors.push(`${language}/${slug}: missing manufacturer model and flexes: ${model} (${flexes})`);
+      }
+      if (slug === "bauer-stick-flex-chart") {
+        const lengths = {
+          "MYBAUER VAPOR FLYLITE Senior": [[65, 60], [70, 60], [77, 62], [87, 62]],
+          "MYBAUER VAPOR FLYLITE Intermediate": [[55, 58], [65, 58]],
+          "MYBAUER VAPOR FLYLITE Junior": [[30, 50], [40, 52], [50, 54]]
+        };
+        const rows = [...article.matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)].map((match) => match[0]);
+        for (const [model, values] of Object.entries(lengths)) {
+          const row = rows.find((item) => item.includes(`>${model}</a>`)) || "";
+          for (const [flex, inches] of values) {
+            if (!row.includes(`${flex}: ${Math.round(inches * 2.54)} cm (${inches}&quot;)`)) {
+              errors.push(`${language}/${slug}: missing manufacturer length for ${model}, flex ${flex}`);
+            }
+          }
+        }
+      }
+      if (slug === "true-stick-flex-chart") {
+        const chart = article.match(/<div class="table-wrap brand-flex-table-wrap" role="region" aria-labelledby="true-fitting-table"[\s\S]*?<\/div>/)?.[0] || "";
+        for (const [height, weight, flex] of [[44, 30, 15], [46, 40, 20], [48, 60, 30], [50, 80, 40], [56, 110, 50]]) {
+          if (!new RegExp(`\\(${height}&quot;\\)</td><td>[^<]*\\(${weight} lb\\)</td><td>${flex}</td></tr>`).test(chart)) {
+            errors.push(`${language}/${slug}: missing TRUE UFLEX chart example ${height} inches, ${weight} lb, flex ${flex}`);
+          }
+        }
+        if (!article.includes('href="https://www.true-sports.com/media/wysiwyg/Fitting_Guide_Desktop.png"')) {
+          errors.push(`${language}/${slug}: missing original UFLEX chart`);
+        }
+      }
+      if (slug === "warrior-stick-flex-chart") {
+        for (const source of ["qr7-pro-30-jr", "qr7-pro-40-jr", "qr7-pro-55-int", "qr7-pro-65-int", "qr7-pro-65-sr", "qr7-pro-75-sr", "qr7-pro-85-sr", "novium-3-65-sr"]) {
+          if (!html.includes(`https://www.warrior.com/en/product/${source}`)) errors.push(`${language}/${slug}: missing Warrior source ${source}`);
+        }
+        if (!html.includes("Novium 3")) errors.push(`${language}/${slug}: missing model comparison`);
+      }
+      if (getFaqStructure(html).length !== 3) errors.push(`${language}/${slug}: expected three FAQ answers`);
+      for (const text of brandGuideChecks[language] || []) {
+        if (!html.includes(text)) errors.push(`${language}/${slug}: missing guide explanation: ${text}`);
+      }
+      if (!article.includes(`href="${brandGuideSources[slug]}"`) || /5[–-]10 points per inch|5[–-]10 enheter per tum/.test(article)) {
+        errors.push(`${language}/${slug}: missing manufacturer guide or contains the old fixed cutting claim`);
+      }
+      for (const target of ["flex-calculator", "best-stick-flex-by-weight", "hockey-stick-cutting-guide", "youth-hockey-stick-sizing-guide", ...brandGuideSlugs.filter((other) => other !== slug)]) {
+        if (!html.includes(`href="${prefix}/${target}/"`)) errors.push(`${language}/${slug}: missing link to ${target}`);
+      }
+      if (!article.includes('id="brand-flex-guidance"') || !article.includes('aria-labelledby="brand-model-table" tabindex="0"') ||
+          /18–41 kg|36–59 kg|54–77 kg|68–91 kg|91\+ kg|70 kg.{0,8}154 lb|25 kg.{0,8}55 lb/.test(article) ||
+          article.includes('class="retailer-placeholder"')) {
+        errors.push(`${language}/${slug}: missing manufacturer guidance or obsolete estimates remain`);
       }
       const script = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
       if (script) {
         try {
           const graph = JSON.parse(script[1])["@graph"];
           const faq = Array.isArray(graph) && graph.find((item) => item["@type"] === "FAQPage");
-          const firstQuestion = faq?.mainEntity?.[0];
-          if (firstQuestion?.name !== question.replace(/\s+([?!])/g, "$1") || (slug === "ccm-stick-flex-chart" && !firstQuestion?.acceptedAnswer?.text?.startsWith(answerStart))) {
+          const firstQuestion = getFaqStructure(html)[0]?.question.replace(/\s+([?!])/g, "$1");
+          if (faq?.mainEntity?.[0]?.name !== firstQuestion) {
             errors.push(`${language}/${slug}: localized FAQ schema does not match the guide`);
           }
         } catch (error) {

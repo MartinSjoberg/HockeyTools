@@ -4,6 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const contentPages = require("./content-pages.js");
+const { renderBrandFlexGuide, reviewStatus: brandReviewStatus } = require("./brand-flex-guides.js");
 const { aboutPageSlugs, aboutPageCopy } = require("./about-page-data.js");
 const {
   formatHockeyMeasurementsAsText,
@@ -286,6 +287,13 @@ function renderContentPage(page, language, seo) {
   const content = page.content.languages[language];
   if (!content || !content.title || !content.intro || !content.body) {
     throw new Error(`Missing complete content for ${page.key} (${language}).`);
+  }
+
+  if (page.content.brandFlex) {
+    const template = fs.readFileSync(path.join(root, "flex-calculator", "index.html"), "utf8");
+    const article = renderBrandFlexGuide(page.content, language, getPagePath, escapeHtml);
+    return template.replace(/data-page="flex"/, 'data-page="content"')
+      .replace(/<main>[\s\S]*?<\/main>/i, `<main>${article}</main>`);
   }
 
   const renderLinks = (slugs) => slugs.map((slug) => {
@@ -671,17 +679,11 @@ function addCzechContextualLinks(html, page) {
     "advanced-hockey-players": [
       ["Zaznamenejte současný model, délku, flex, nože, profil a rádius žlábku.", `Podrobněji si můžete prostudovat ${link("skate-profiling", "profil bruslí")}.`]
     ],
-    "bauer-stick-flex-chart": [
-      ["Hmotnost, výška a konečná délka po zkrácení jsou důležitější než samotná značka.", `Zjistěte, jak spolu souvisejí ${link("hockey-stick-cutting-guide", "zkrácení hokejky a flex")}.`]
-    ],
     "best-skate-hollow-for-beginners": [
       ["Pro větší záběr zvolte ", `Podrobnější ${link("5-8-vs-1-2-skate-sharpening", "srovnání žlábků 5/8 a 1/2")} pomůže při vyzkoušení obou možností.`]
     ],
     "best-stick-flex-by-weight": [
       ["Věk, síla, jistota a konečná délka hokejky jsou stejně důležité", `Podívejte se také, ${link("hockey-stick-cutting-guide", "jak zkrácení ovlivní flex")}.`]
-    ],
-    "ccm-stick-flex-chart": [
-      ["Hmotnost a délka jsou nejspolehlivějšími vodítky, ale důležitý je i vlastní pocit.", `Přečtěte si, jak spolu souvisejí ${link("hockey-stick-cutting-guide", "zkrácení hokejky a flex")}.`]
     ],
     "flex-calculator": [
       ["Flex označuje tvrdost hokejky", `Další srovnání nabízí ${link("best-stick-flex-by-weight", "flex hokejky podle hmotnosti")}.`],
@@ -979,6 +981,8 @@ function addEditorialNote(html, page, language) {
     "best-stick-flex-by-weight",
     "bauer-stick-flex-chart",
     "ccm-stick-flex-chart",
+    "true-stick-flex-chart",
+    "warrior-stick-flex-chart",
     "hockey-stick-cutting-guide",
     "how-long-should-my-hockey-stick-be",
     "youth-hockey-stick-sizing-guide"
@@ -1025,7 +1029,10 @@ function addEditorialNote(html, page, language) {
   let note = "";
 
   if (stickPages.has(page.key)) {
-    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values.")}</p><p>${review("Calculator recommendations and house ranges are Hockey Tools rules of thumb. Linked manufacturer guidance or research provides context; it does not validate our formulas or every chart value.")}</p><ul><li><a href="https://www.usahockey.com/news_article/show/971864" rel="noopener noreferrer" target="_blank">${review("USA Hockey: Tips for buying equipment as an adult")}</a></li></ul></section>`;
+    const checkedSources = page.content?.brandFlex
+      ? escapeHtml(brandReviewStatus[language])
+      : review("Reference links last checked 1 December 2026. No independent professional review has been completed.");
+    note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${checkedSources}</p><p>${review("This official USA Hockey article discusses equipment fit, stick flex and the effect of cutting. It does not prescribe this site's calculator ranges or manufacturer-specific chart values.")}</p><p>${review("Calculator recommendations and house ranges are Hockey Tools rules of thumb. Linked manufacturer guidance or research provides context; it does not validate our formulas or every chart value.")}</p><ul><li><a href="https://www.usahockey.com/news_article/show/971864" rel="noopener noreferrer" target="_blank">${review("USA Hockey: Tips for buying equipment as an adult")}</a></li></ul></section>`;
   } else if (skatePages.has(page.key)) {
     note = `<section class="section editorial-note source-check-note"><h2>${review("Sources and review status")}</h2><p>${review("Reference links last checked 1 December 2026. No independent professional review has been completed.")}</p><p>${review("This industry article explains skate hollow, edge bite and glide in general terms. It does not establish a universally best hollow or replace an individual sharpening assessment.")}</p><ul><li><a href="https://www.betterhockey.com/blogs/hockey-training/hockey-skate-sharpening-guide" rel="noopener noreferrer" target="_blank">${review("Better Hockey: Hockey Skate Sharpening and Profiling Explained")}</a></li></ul></section>`;
   } else if (page.key === "skate-profiling") {
@@ -1155,9 +1162,9 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    `assets/styles.css?v=${page.category === "about" ? 37 : 36}`, `stylesheet in ${page.key}`);
+    `assets/styles.css?v=${page.content?.brandFlex ? 40 : page.category === "about" ? 37 : 36}`, `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    `assets/app.js?v=${page.slug === "advertising" ? 51 : 50}`, `script in ${page.key}`);
+    "assets/app.js?v=52", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);

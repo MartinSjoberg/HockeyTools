@@ -9,6 +9,12 @@ const { aboutPageSlugs, aboutPageCopy } = require("./about-page-data.js");
 const { findEnglishTextLeaks } = require("./translation-validation.js");
 
 const root = path.join(__dirname, "site-output");
+const brandGuideSources = {
+  "true-stick-flex-chart": "https://www.true-sports.com/en-us/hockey/hockey-more-information/uflex-junior-sticks.html",
+  "ccm-stick-flex-chart": "https://ccmhockey.com/en-fi/Hockeystick-Flex.html",
+  "bauer-stick-flex-chart": "https://www.bauer.com/pages/flex-guide-stick",
+  "warrior-stick-flex-chart": "https://www.warrior.com/en/guide/hockey-stick-buying-guide"
+};
 const trainingBannerCopy = {
   en: ["Players born in 2017", "Click here"],
   sv: ["Spelare födda 2017", "Klicka här"],
@@ -39,14 +45,6 @@ const gabbeReviewComments = {
   en: "Dad Martin's comment", sv: "Pappa Martins kommentar", no: "Pappa Martins kommentar",
   da: "Far Martins kommentar", fi: "Isä Martinin kommentti", de: "Papa Martins Kommentar",
   fr: "Le commentaire de papa Martin", cs: "Komentář táty Martina"
-};
-const copy = {
-  sv: ["Flexintervall", "Känns CCM-klubbor olika beroende på modell?", "Använder Bauer samma flex för alla modeller?"],
-  no: ["Flexområde", "Føles CCM-køller ulike fra modell til modell?", "Bruker Bauer samme flex på alle modeller?"],
-  da: ["Flexinterval", "Føles CCM-stave forskellige fra model til model?", "Bruger Bauer samme flex på alle modeller?"],
-  fi: ["Flexalue", "Tuntuvatko CCM-mailat erilaisilta mallista riippuen?", "Käyttääkö Bauer samaa flexiä kaikissa malleissa?"],
-  de: ["Flexbereich", "Fühlen sich CCM-Schläger je nach Modell anders an?", "Verwendet Bauer bei allen Modellen denselben Flex?"],
-  fr: ["Plage de flex", "Les crosses CCM donnent-elles des sensations différentes selon le modèle ?", "Bauer utilise-t-il le même flex pour tous les modèles ?"]
 };
 const beginnerGuideCopy = {
   sv: ["Börja med en balanserad skålradie", "Greppnivå", "Börja med 15,9 mm (5/8 tum)", "Vilken skålradie ska en nybörjare använda?", "15,9 mm (5/8 tum) är den vanligaste startpunkten", "Kan skålradien bli för grund?"],
@@ -130,6 +128,7 @@ const breadcrumbs = {
 };
 const breadcrumbCases = [
   ["ccm-stick-flex-chart", "stick-guides", "flex", 1, 5],
+  ["warrior-stick-flex-chart", "stick-guides", "flex", 1, 5],
   ["hockey-stick-cutting-guide", "stick-guides", "length-and-cutting", 1, 6],
   ["klubbor", "stick-guides", "choosing-a-stick", 1, 7],
   ["stick-blade-patterns", "stick-guides", "choosing-a-stick", 1, 7],
@@ -266,6 +265,13 @@ async function assertFooterLayout(footer, label) {
   assert.equal(formatHockeyMeasurementsAsText("under 120 lb och över 210 lb", "sv", "sharpening"), "under 54,43 kg (120 lb) och över 95,25 kg (210 lb)");
   assert.equal(formatHockeyMeasurementsAsText("120/210 lb:n", "fi", "sharpening"), "54,43/95,25 kg:n (120/210 lb)");
   assert.equal(formatHockeyMeasurementsAsText("75 kg", "en", "flex"), "75 kg (165.35 lb)");
+  for (let i = 0; i < 2; i++) {
+    assert.equal(formatHockeyMeasurementsAsText("Hockey without measurements", "sv", "sharpening"), "Hockey without measurements");
+    assert.equal(formatHockeyMeasurementsAsText("1/2 in", "en", "length"), "12.7 mm (1/2 in)");
+    assert.equal(formatHockeyMeasurementsAsText("1/2 in", "sv", "length"), "12,7 mm (1/2 in)");
+    assert.equal(translateText("Main navigation", "cs", "home"), "Hlavní navigace");
+    assert.equal(translateText("Main navigation", "sv", "home"), "Huvudnavigation");
+  }
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
   let browser;
@@ -592,8 +598,6 @@ async function assertFooterLayout(footer, label) {
         }
         await testPage.setViewportSize({ width: 1280, height: 720 });
         for (const [slug, weights] of Object.entries({
-          "bauer-stick-flex-chart": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "54–77 kg (120–170 lb)", "68–91 kg (150–200 lb)", "91+ kg (200+ lb)"],
-          "ccm-stick-flex-chart": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "54–77 kg (120–170 lb)", "68–95 kg (150–210 lb)", "91+ kg (200+ lb)"],
           "best-stick-flex-by-weight": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "59–86 kg (130–190 lb)", "77–104 kg (170–230 lb)", "90+ kg (200+ lb)"],
           "flex-calculator": ["18–41 kg (40–90 lb)", "36–59 kg (80–130 lb)", "59–86 kg (130–190 lb)", "77–104 kg (170–230 lb)", "91+ kg (200+ lb)"]
         })) {
@@ -1094,7 +1098,7 @@ async function assertFooterLayout(footer, label) {
     }
     await page.setViewportSize({ width: 1280, height: 720 });
     assert.deepEqual(czechErrors, []);
-    for (const language of ["en", ...Object.keys(copy)]) {
+    for (const language of ["en", "sv", "no", "da", "fi", "de", "fr"]) {
       const prefix = language === "en" ? "" : `/${language}`;
       const labels = breadcrumbs[language];
       const menuLabels = [calculatorLabels[language], ...labels.slice(1, 5), aboutLabels[language]];
@@ -1332,25 +1336,71 @@ async function assertFooterLayout(footer, label) {
       assert.ok((await svgResponse.text()).includes(weightGuideCopy[language][4]), `${language}: diagram text`);
       const staticPage = await page.request.get(`${origin}${prefix}/best-stick-flex-by-weight/`);
       assert.ok((await staticPage.text()).includes(imageSrc), `${language}: diagram source without JavaScript`);
-      for (const slug of ["ccm-stick-flex-chart", "bauer-stick-flex-chart", "skate-profiling", "about-site", "stick-guides"]) {
+      for (const slug of ["ccm-stick-flex-chart", "bauer-stick-flex-chart", "true-stick-flex-chart", "warrior-stick-flex-chart", "skate-profiling", "about-site", "stick-guides"]) {
         await page.goto(`${origin}${prefix}/${slug}/`);
         assert.equal(await page.locator("[data-language]").inputValue(), language);
       }
+      assert.equal(await page.locator(`#flex a[href="${prefix}/warrior-stick-flex-chart/"]`).count(), 1, `${language}: Warrior flex navigation`);
       if (language === "en") continue;
-      const [tableHeading, ccmQuestion, bauerQuestion] = copy[language];
       await page.goto(`${origin}${prefix}/ccm-stick-flex-chart/`);
-      assert.ok((await page.locator("main table").textContent()).includes(tableHeading), `${language}: CCM table`);
-      assert.ok((await page.locator("main").textContent()).includes(ccmQuestion), `${language}: CCM FAQ`);
+      assert.equal(await page.locator("main #brand-flex-guidance").count(), 1, `${language}: CCM manufacturer guidance`);
+      assert.equal(await page.locator("main .faq details").count(), 3, `${language}: CCM FAQ`);
+      await page.locator('main a[href*="true-stick-flex-chart"]').first().click();
+      assert.equal(new URL(page.url()).pathname, `${prefix}/true-stick-flex-chart/`);
+      assert.equal(await page.locator("[data-language]").inputValue(), language);
+      assert.equal(await page.locator("main .faq details").count(), 3, `${language}: TRUE FAQ`);
       await page.locator('main a[href*="bauer-stick-flex-chart"]').first().click();
       assert.equal(new URL(page.url()).pathname, `${prefix}/bauer-stick-flex-chart/`);
-      assert.equal(await page.locator("[data-language]").inputValue(), language);
-      assert.ok((await page.locator("main").textContent()).includes(bauerQuestion), `${language}: Bauer FAQ`);
       await page.locator('.site-footer [data-footer-nav] a[href$="/skate-guides/"]').click();
       assert.equal(new URL(page.url()).pathname, `${prefix}/skate-guides/`);
       await page.locator('main a[href*="skate-profiling"]').click();
       assert.equal(new URL(page.url()).pathname, `${prefix}/skate-profiling/`);
       assert.equal(await page.locator("[data-language]").inputValue(), language);
     }
+    await page.setViewportSize({ width: 320, height: 800 });
+    await noJsPage.setViewportSize({ width: 320, height: 800 });
+    for (const language of Object.keys(lengthHeroLabels)) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      for (const [slug, source] of Object.entries(brandGuideSources)) {
+        await noJsPage.goto(`${origin}${prefix}/${slug}/`);
+        assert.equal(await noJsPage.locator(".brand-flex-hero a").getAttribute("href"), source, `${language}/${slug}: manufacturer guide`);
+        assert.equal(await noJsPage.locator("#brand-flex-guidance").count(), 1, `${language}/${slug}: manufacturer guidance without JavaScript`);
+        assert.equal(await noJsPage.locator('[aria-labelledby="brand-model-table"] table').count(), 1, `${language}/${slug}: manufacturer model table`);
+        assert.equal(await noJsPage.locator('[aria-labelledby="true-fitting-table"] tbody tr').count(), slug === "true-stick-flex-chart" ? 5 : 0,
+          `${language}/${slug}: TRUE UFLEX source examples`);
+        assert.ok(await noJsPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+          `${language}/${slug}: fits mobile viewport without JavaScript`);
+      }
+    }
+    for (const [slug, model, flexes] of [
+      ["bauer-stick-flex-chart", "MYBAUER VAPOR FLYLITE Senior", "65, 70, 77, 87"],
+      ["ccm-stick-flex-chart", "CCM JetSpeed FT8 Senior", "70, 75, 85"],
+      ["true-stick-flex-chart", "TRUE HZRDUS 5X5 Senior", "65, 75, 85, 95"],
+      ["warrior-stick-flex-chart", "Warrior Covert QR7 Pro Senior", "65, 75, 85"]
+    ]) {
+      await page.goto(`${origin}/sv/${slug}/`);
+      const guide = await page.locator("main article").innerText();
+      for (const expected of [model, flexes, "För unga spelare", "Hur vet jag om flexen är för styv?"]) {
+        assert.ok(guide.includes(expected), `${slug}: ${expected}`);
+      }
+      const staticGuide = await (await page.request.get(`${origin}/sv/${slug}/`)).text();
+      assert.ok(staticGuide.includes(model) && staticGuide.includes(flexes), `${slug}: model example without JavaScript`);
+      const faqSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())
+        ["@graph"].find((item) => item["@type"] === "FAQPage");
+      assert.equal(faqSchema.mainEntity[2].name, "Hur vet jag om flexen är för styv?", `${slug}: FAQ schema`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+        `${slug}: fits mobile viewport`);
+      const table = page.locator('[aria-labelledby="brand-model-table"]');
+      assert.ok(await table.evaluate((element) => element.scrollWidth > element.clientWidth), `${slug}: table scrolls on mobile`);
+      assert.ok(await page.locator(".brand-flex-scroll-hint").first().isVisible(), `${slug}: mobile scroll hint`);
+      await table.focus();
+      assert.ok(await table.evaluate((element) => document.activeElement === element), `${slug}: table is keyboard focusable`);
+      const source = page.locator(".brand-flex-hero a");
+      assert.ok((await source.getAttribute("href")).startsWith("https://"), `${slug}: manufacturer guide link`);
+      await source.focus();
+      assert.ok(await source.evaluate((element) => document.activeElement === element), `${slug}: source link is keyboard focusable`);
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(`${origin}/sv/ccm-stick-flex-chart/`);
     await page.locator("[data-language]").selectOption("fi");
     await page.waitForURL(`${origin}/fi/ccm-stick-flex-chart/`);

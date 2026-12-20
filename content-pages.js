@@ -1,13 +1,16 @@
 "use strict";
 
+const brandFlexPages = require("./brand-flex-guides.js").pages;
+
 // Each page has the same links in every language; existing page slugs remain unchanged.
 module.exports = [
   require("./goalie-skates-page.js"),
+  ...brandFlexPages,
   {
     slug: "stick-guides",
-    links: ["flex-calculator", "best-stick-flex-by-weight", "bauer-stick-flex-chart", "ccm-stick-flex-chart", "stick-length-calculator", "how-long-should-my-hockey-stick-be", "hockey-stick-cutting-guide", "youth-hockey-stick-sizing-guide", "klubbor", "stick-blade-patterns", "stick-kick-point", "stick-grip"],
+    links: ["flex-calculator", "best-stick-flex-by-weight", ...brandFlexPages.map((page) => page.slug), "stick-length-calculator", "how-long-should-my-hockey-stick-be", "hockey-stick-cutting-guide", "youth-hockey-stick-sizing-guide", "klubbor", "stick-blade-patterns", "stick-kick-point", "stick-grip"],
     groups: [
-      { id: "flex", count: 4, labels: { en: "Flex", cs: "Flex hokejky", sv: "Flex", no: "Flex", da: "Flex", fi: "Flex", de: "Flex", fr: "Flex" } },
+      { id: "flex", count: 6, labels: { en: "Flex", cs: "Flex hokejky", sv: "Flex", no: "Flex", da: "Flex", fi: "Flex", de: "Flex", fr: "Flex" } },
       { id: "length-and-cutting", count: 3, labels: { en: "Length and cutting", cs: "Délka a zkracování hokejky", sv: "Längd och kapning", no: "Lengde og kapping", da: "Længde og afkortning", fi: "Pituus ja lyhentäminen", de: "Länge und Kürzen", fr: "Longueur et coupe" } },
       { id: "choosing-a-stick", count: 5, labels: { en: "Choosing a stick", cs: "Výběr hokejky", sv: "Välja klubba", no: "Velge kølle", da: "Vælg stav", fi: "Mailan valinta", de: "Schläger auswählen", fr: "Choisir une crosse" } }
     ],
