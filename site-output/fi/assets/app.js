@@ -18,14 +18,21 @@
     const [numerator, denominator] = value.replace(",", ".").split("/");
     return denominator ? Number(numerator) / Number(denominator) : Number(numerator);
   };
+  const metricFormatters = new Map();
   const metricNumber = (value, digits, code, fixed = false) => {
     const factor = 10 ** digits;
     const rounded = Math.round((value + Number.EPSILON * Math.max(1, Math.abs(value))) * factor) / factor;
-    return new Intl.NumberFormat(code, {
-      minimumFractionDigits: fixed ? digits : 0,
-      maximumFractionDigits: digits,
-      useGrouping: false
-    }).format(rounded);
+    const key = typeof code === "string" ? `${code}:${digits}:${fixed}` : null;
+    let formatter = key === null ? undefined : metricFormatters.get(key);
+    if (!formatter) {
+      formatter = new Intl.NumberFormat(code, {
+        minimumFractionDigits: fixed ? digits : 0,
+        maximumFractionDigits: digits,
+        useGrouping: false
+      });
+      if (key !== null) metricFormatters.set(key, formatter);
+    }
+    return formatter.format(rounded);
   };
   const formatHollowMetric = (value, code) => {
     const metric = hollowMillimeters[value] ?? measurementValue(value) * hockeyConversions.millimetersPerInch;
@@ -70,37 +77,38 @@
     const lb = firstIsMetric ? second || convert(first, hockeyConversions.poundsPerKilogram) : first;
     return `${kg} kg${suffix}${measurementMarker}${lb} lb${measurementMarker}`;
   });
-  const formatHockeyMeasurements = (text, code, page) => {
-    const suffix = String.raw`(?<existing>${metricSuffix})`;
-    const metricFirst = new RegExp(
-      String.raw`(?<metric>(?<![\w/])[+−±-]?\d+(?:[.,]\d+)?(?:\s*[–−-]\s*\d+(?:[.,]\d+)?)?\s*(?:mm|cm|m))\s*\(\s*(?<imperial>(?=[^()]*\d)(?=[^()]*(?:${inchUnit}(?![\p{L}])|(?:ft|feet|foot|stop(?:a|y)?)\b|['′’]))[^()]+?)\s*\)`,
-      "gi"
-    );
-    const footSeries = new RegExp(
-      String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?(?:\s*(?:[-–/,]|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo|à|bis)\s*\d+(?:[.,]\d+)?)+\s*(?:ft|feet|foot|stop(?:a|y)?)\b)(?!\uE000)${suffix}`,
-      "gi"
-    );
-    const footInch = new RegExp(
-      String.raw`(?<imperial>(?<![\w\d])\d+\s*['′’]\s*\d+(?:[.,]\d+)?\s*(?:"|″))${suffix}`,
-      "gi"
-    );
-    const feet = new RegExp(
-      String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?\s*(?:(?:feet|foot|ft|stop(?:a|y)?)\b|[′’']))(?!\uE000)(?!\s*\d+\s*(?:"|″))${suffix}`,
-      "gi"
-    );
-    const inchRange = new RegExp(
-      String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}(?:\s*[–−-]\s*${inchNumber})+\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
-      "gi"
-    );
-    const inchList = new RegExp(
-      String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}(?:\s*(?:,|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo)\s*${inchNumber})+\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
-      "gi"
-    );
-    const inches = new RegExp(
-      String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
-      "gi"
-    );
+  const suffix = String.raw`(?<existing>${metricSuffix})`;
+  const metricFirst = new RegExp(
+    String.raw`(?<metric>(?<![\w/])[+−±-]?\d+(?:[.,]\d+)?(?:\s*[–−-]\s*\d+(?:[.,]\d+)?)?\s*(?:mm|cm|m))\s*\(\s*(?<imperial>(?=[^()]*\d)(?=[^()]*(?:${inchUnit}(?![\p{L}])|(?:ft|feet|foot|stop(?:a|y)?)\b|['′’]))[^()]+?)\s*\)`,
+    "gi"
+  );
+  const footSeries = new RegExp(
+    String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?(?:\s*(?:[-–/,]|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo|à|bis)\s*\d+(?:[.,]\d+)?)+\s*(?:ft|feet|foot|stop(?:a|y)?)\b)(?!\uE000)${suffix}`,
+    "gi"
+  );
+  const footInch = new RegExp(
+    String.raw`(?<imperial>(?<![\w\d])\d+\s*['′’]\s*\d+(?:[.,]\d+)?\s*(?:"|″))${suffix}`,
+    "gi"
+  );
+  const feet = new RegExp(
+    String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?\s*(?:(?:feet|foot|ft|stop(?:a|y)?)\b|[′’']))(?!\uE000)(?!\s*\d+\s*(?:"|″))${suffix}`,
+    "gi"
+  );
+  const inchRange = new RegExp(
+    String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}(?:\s*[–−-]\s*${inchNumber})+\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
+    "gi"
+  );
+  const inchList = new RegExp(
+    String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}(?:\s*(?:,|and|or|och|eller|og|tai|und|oder|et|ou|a|nebo)\s*${inchNumber})+\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
+    "gi"
+  );
+  const inches = new RegExp(
+    String.raw`(?<imperial>(?<![\w/"″])[+−±-]?${inchNumber}\s*${inchUnit})(?!\uE000)(?![A-Za-z])${suffix}`,
+    "gi"
+  );
 
+  const formatHockeyMeasurements = (text, code, page) => {
+    if (typeof text === "string" && !/\d/.test(text)) return text;
     let formatted = formatWeightMeasurements(text, code);
     const applyUnmarked = (transform) => {
       formatted = formatted.split(measurementMarker).map((part, index) => index % 2 ? part : transform(part)).join(measurementMarker);
@@ -2531,12 +2539,13 @@
     "It reflects Gabbe's personal opinion from the perspective of a young hockey player. It is not an independent product test or a guarantee that the stick will suit everyone.": "Vyjadřuje Gabbeho osobní názor z pohledu mladého hokejisty. Nejde o nezávislý test výrobku ani záruku, že hokejka bude vyhovovat každému."
   };
   const shortGuideLanguageIndexes = { sv: 0, no: 1, da: 2, fi: 3, de: 4, fr: 5 };
+  let addedCopy;
   const translateText = (text, code, pageOverride) => {
     if (code === "en" || !text.trim()) return text;
     const key = text.trim();
     const activePageKey = pageKey(pageOverride);
     let translated = null;
-    const addedCopy = {
+    if (!addedCopy) addedCopy = {
       "This calculation is a Hockey Tools rule of thumb. The linked sources provide context; they do not validate the formula, its weights or its adjustments.": {
         cs: "Tento výpočet je orientační pravidlo Hockey Tools. Odkazované zdroje poskytují kontext, ale nepotvrzují vzorec, jeho váhy ani úpravy.",
         sv: "Den här beräkningen är en tumregel från Hockey Tools. De länkade källorna ger sammanhang men bekräftar inte formeln, dess vikter eller justeringar.",

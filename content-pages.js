@@ -5,6 +5,7 @@ const brandFlexPages = require("./brand-flex-guides.js").pages;
 // Each page has the same links in every language; existing page slugs remain unchanged.
 module.exports = [
   require("./goalie-skates-page.js"),
+  require("./rink-ice-temperature-page.js"),
   ...brandFlexPages,
   {
     slug: "stick-guides",
@@ -27,9 +28,9 @@ module.exports = [
   },
   {
     slug: "skate-guides",
-    links: ["skate-sharpening-guide", "best-skate-hollow-for-beginners", "5-8-vs-1-2-skate-sharpening", "skate-profiling", "skate-fit", "skate-steel", "skate-care", "goalie-skates"],
+    links: ["skate-sharpening-guide", "best-skate-hollow-for-beginners", "5-8-vs-1-2-skate-sharpening", "rink-ice-temperature-skate-sharpening", "skate-profiling", "skate-fit", "skate-steel", "skate-care", "goalie-skates"],
     groups: [
-      { id: "sharpening", count: 3, labels: { en: "Sharpening", cs: "Broušení bruslí", sv: "Slipning", no: "Sliping", da: "Slibning", fi: "Teroitus", de: "Schliff", fr: "Affûtage" } },
+      { id: "sharpening", count: 4, labels: { en: "Sharpening", cs: "Broušení bruslí", sv: "Slipning", no: "Sliping", da: "Slibning", fi: "Teroitus", de: "Schliff", fr: "Affûtage" } },
       { id: "profiling", count: 1, labels: { en: "Profiling", cs: "Profilace bruslí", sv: "Profilering", no: "Profilering", da: "Profilering", fi: "Profilointi", de: "Profilierung", fr: "Profilage" } },
       { id: "fit-and-care", count: 3, labels: { en: "Fit and care", cs: "Výběr a péče", sv: "Passform och skötsel", no: "Passform og vedlikehold", da: "Pasform og pleje", fi: "Istuvuus ja huolto", de: "Passform und Pflege", fr: "Ajustement et entretien" } },
       { id: "goalies", count: 1, labels: { en: "For goalies", cs: "Pro brankáře", sv: "För målvakter", no: "For målvakter", da: "For målmænd", fi: "Maalivahdeille", de: "Für Torhüter", fr: "Pour les gardiens" } }

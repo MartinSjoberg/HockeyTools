@@ -110,6 +110,16 @@ const breadcrumbLabels = Object.freeze({
   fr: { aria: "Fil d’Ariane", home: "Accueil" },
   cs: { aria: "Drobečková navigace", home: "Domů" }
 });
+const iceTemperatureGuideLabels = Object.freeze({
+  en: "Ice temperature and skate sharpening",
+  sv: "Isens temperatur och skridskoslipning",
+  no: "Istemperatur og sliping av skøyter",
+  da: "Isens temperatur og slibning af skøjter",
+  fi: "Jään lämpötila ja luistinten teroitus",
+  de: "Eistemperatur und Schlittschuhschliff",
+  fr: "Température de la glace et affûtage des patins",
+  cs: "Teplota ledu a broušení bruslí"
+});
 
 function getSiteOrigin() {
   const rawOrigin = (process.env.SITE_ORIGIN || canonicalOrigin).trim();
@@ -1128,6 +1138,15 @@ function buildLocalizedPage(page, language, origin, seo) {
       '<section class="contact-section" id="advertising">', `advertising section in ${language}`);
   }
   html = localizeStaticMarkup(html, language, page.category, profileTranslations);
+  if (page.key === "skate-sharpening-guide") {
+    const temperatureGuideLink = `<p class="related-guide-link"><a class="text-link" href="${getPagePath(language, "rink-ice-temperature-skate-sharpening")}">${escapeHtml(iceTemperatureGuideLabels[language])}</a></p>`;
+    html = replaceRequired(
+      html,
+      /(<section\b(?=[^>]*class="[^"]*\bintro-copy\b)[^>]*>[\s\S]*?)(<\/section>)/i,
+      `$1${temperatureGuideLink}$2`,
+      `temperature guide link in ${language}`
+    );
+  }
   if (language === "cs") html = addCzechContextualLinks(html, page);
   if (!page.slug) {
     html = replaceRequired(html, /<p class="source-note">(?=(?:(?!<\/p>)[\s\S])*?<a href="https:\/\/www\.latimes\.com\/archives\/la-xpm-2003-may-19-fi-sticks19-story\.html")/i,

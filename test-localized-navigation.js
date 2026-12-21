@@ -132,6 +132,7 @@ const breadcrumbCases = [
   ["hockey-stick-cutting-guide", "stick-guides", "length-and-cutting", 1, 6],
   ["klubbor", "stick-guides", "choosing-a-stick", 1, 7],
   ["stick-blade-patterns", "stick-guides", "choosing-a-stick", 1, 7],
+  ["rink-ice-temperature-skate-sharpening", "skate-guides", "sharpening", 2, 8],
   ["best-skate-hollow-for-beginners", "skate-guides", "sharpening", 2, 8],
   ["skate-profiling", "skate-guides", "profiling", 2, 9],
   ["skate-fit", "skate-guides", "fit-and-care", 2, 10],
@@ -457,6 +458,8 @@ async function assertFooterLayout(footer, label) {
         assert.equal(await testPage.locator(`main a[href="${prefix}/goalie-skates/"]`).count(), 1, `${language}: goalie equipment links to skate guide`);
         await testPage.goto(`${origin}${prefix}/skate-guides/`);
         assert.equal(await testPage.locator(`#goalies a[href="${prefix}/goalie-skates/"]`).count(), 1, `${language}: skate guides link to goalie guide`);
+        assert.equal(await testPage.locator(`main a[href="${prefix}/rink-ice-temperature-skate-sharpening/"]`).count(), 1,
+          `${language}: skate guides retain the ice temperature guide in the sharpening list`);
         await testPage.goto(`${origin}${prefix}/goalie-skates/`);
         const goalieSkates = contentPages.find((item) => item.slug === "goalie-skates");
         assert.equal(await testPage.locator("main h1").textContent(), goalieSkates.languages[language].title);
@@ -488,6 +491,24 @@ async function assertFooterLayout(footer, label) {
         await testPage.setViewportSize({ width: 320, height: 900 });
         assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
           `${language}: skate care guide fits mobile viewport`);
+        await testPage.setViewportSize({ width: 1280, height: 720 });
+        await testPage.goto(`${origin}${prefix}/rink-ice-temperature-skate-sharpening/`);
+        const iceTemperaturePage = contentPages.find((item) => item.slug === "rink-ice-temperature-skate-sharpening");
+        assert.equal(await testPage.locator("main h1").textContent(), iceTemperaturePage.languages[language].title);
+        for (const section of iceTemperaturePage.sections) {
+          assert.equal(await testPage.locator(`main h2#${section.id}`).count(), 1, `${language}: ice temperature section ${section.id}`);
+        }
+        assert.equal(await testPage.locator("#compare-rinks + p + .table-wrap tbody tr").count(), 4,
+          `${language}: rink comparison log`);
+        assert.equal(await testPage.locator("#common-questions + p + .faq details").count(), 3,
+          `${language}: ice temperature FAQs`);
+        assert.equal(await testPage.locator("#sources + p + ul.content-links a").count(), 4,
+          `${language}: ice temperature sources`);
+        assert.ok(await testPage.locator(`main a[href="${prefix}/skate-sharpening-guide/"]`).count() >= 1,
+          `${language}: ice temperature page links to sharpening guide`);
+        await testPage.setViewportSize({ width: 320, height: 900 });
+        assert.ok(await testPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+          `${language}: ice temperature guide fits mobile viewport`);
         await testPage.setViewportSize({ width: 1280, height: 720 });
         await testPage.goto(`${origin}${prefix}/hockey-equipment/`);
         const rulesFigure = testPage.locator(".rules-illustration");
@@ -806,6 +827,15 @@ async function assertFooterLayout(footer, label) {
       }
     }
     await page.setViewportSize({ width: 1280, height: 720 });
+    for (const language of Object.keys(lengthHeroLabels)) {
+      const prefix = language === "en" ? "" : `/${language}`;
+      await page.goto(`${origin}${prefix}/skate-sharpening-guide/`);
+      assert.equal(
+        await page.locator("main .related-guide-link a").getAttribute("href"),
+        `${prefix}/rink-ice-temperature-skate-sharpening/`,
+        `${language}: sharpening guide links to the ice temperature page`
+      );
+    }
     const assertAuthorLink = async (testPage, language) => {
       const prefix = language === "en" ? "" : `/${language}`;
       const author = testPage.locator(".page-editorial-byline a").filter({ hasText: "Martin Sjöberg" });
