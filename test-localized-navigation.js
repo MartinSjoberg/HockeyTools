@@ -502,7 +502,7 @@ async function assertFooterLayout(footer, label) {
           `${language}: rink comparison log`);
         assert.equal(await testPage.locator("#common-questions + p + .faq details").count(), 3,
           `${language}: ice temperature FAQs`);
-        assert.equal(await testPage.locator("#sources + p + ul.content-links a").count(), 4,
+        assert.equal(await testPage.locator("#sources + p + ul.content-links a").count(), 7,
           `${language}: ice temperature sources`);
         assert.ok(await testPage.locator(`main a[href="${prefix}/skate-sharpening-guide/"]`).count() >= 1,
           `${language}: ice temperature page links to sharpening guide`);

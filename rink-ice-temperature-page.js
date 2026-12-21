@@ -101,6 +101,29 @@ const page = {
       }
     },
     {
+      id: "conflicting-advice",
+      heading: {
+        en: "Cold ice, different answers: what the sources say",
+        sv: "Kall is, olika besked: vad källorna säger",
+        no: "Kald is, ulike svar: hva kildene sier",
+        da: "Kold is, forskellige svar: hvad kilderne siger",
+        fi: "Kylmä jää, ristiriitaiset neuvot: mitä lähteet sanovat",
+        de: "Kaltes Eis, unterschiedliche Antworten: Was die Quellen sagen",
+        fr: "Glace froide, avis opposés : ce que disent les sources",
+        cs: "Studený led, různé odpovědi: co říkají zdroje"
+      },
+      text: {
+        en: "BladeBuddy recommends a deeper hollow on cold, hard ice for grip and a shallower one on warm, soft ice to avoid excessive bite. Time Out Source for Sports recommends the opposite: a shallower hollow on hard, cold ice and a deeper one on soft ice. These are competing commercial guides, not proof that either rule works for everyone. Smaller radius means a deeper hollow; larger radius means a shallower hollow.\n\nResearch gives us firmer pieces of the puzzle, but not a winning temperature-to-hollow chart. Federolf and Redmond measured higher friction with smaller hollow radii and tested 15 hockey players; performance differences varied by individual. A Scientific Reports review drawing on responses from 55 North American rink managers describes colder ice as stronger and more durable for hockey. Neither study establishes which hollow to use at a given ice temperature. Du, Ke and Hong examine how ice temperature and other factors interact in skating friction. ProSharp calls hollow choice individual, but its cited FAQ does not give a temperature rule. Links to all of these are below.",
+        sv: "BladeBuddy rekommenderar djupare skål på kall, hård is för att få grepp, och grundare skål på varm, mjuk is för att undvika för mycket bett. Time Out Source for Sports rekommenderar tvärtom: grundare skål på kall, hård is och djupare på mjuk is. Det är motstridiga kommersiella guider, inte bevis för att någon av reglerna passar alla. Mindre radie ger djupare skål; större radie ger grundare skål.\n\nForskningen ger fastare pusselbitar, men ingen avgörande temperaturtabell för slipning. Federolf och Redmond uppmätte högre friktion med mindre skålradie och testade 15 hockeyspelare; prestationsskillnaderna varierade mellan individer. En översikt i Scientific Reports, som bland annat bygger på svar från 55 nordamerikanska ishallsansvariga, beskriver kallare is som starkare och tåligare för hockey. Ingen av studierna fastställer vilken skålradie som passar vid en viss istemperatur. Du, Ke och Hong undersöker hur istemperatur och andra faktorer samverkar vid skridskofriktion. ProSharp beskriver valet som individuellt men ger ingen temperaturregel i den FAQ vi hänvisar till. Länkar till samtliga finns nedan.",
+        no: "BladeBuddy anbefaler dypere hulning på kald, hard is for grep og grunnere hulning på varm, myk is for å unngå for mye bitt. Time Out Source for Sports anbefaler det motsatte: grunnere hulning på kald, hard is og dypere på myk is. Dette er motstridende kommersielle guider, ikke bevis for at noen av reglene passer alle. Mindre radius gir dypere hulning; større radius gir grunnere hulning.\n\nForskningen gir sikrere brikker, men ingen avgjørende temperaturtabell for sliping. Federolf og Redmond målte høyere friksjon med mindre hulningsradius og testet 15 hockeyspillere; forskjellene i prestasjon var individuelle. En oversikt i Scientific Reports, som blant annet bygger på svar fra 55 nordamerikanske ishallansvarlige, beskriver kaldere is som sterkere og mer slitesterk for hockey. Ingen av studiene fastslår hvilken hulning som passer ved en bestemt istemperatur. Du, Ke og Hong undersøker hvordan istemperatur og andre faktorer virker sammen ved skøytefriksjon. ProSharp beskriver valget som individuelt, men oppgir ingen temperaturregel i FAQ-en vi viser til. Lenker til alle kildene finnes nedenfor.",
+        da: "BladeBuddy anbefaler en dybere hulning på kold, hård is for at få greb og en fladere hulning på varm, blød is for at undgå for meget bid. Time Out Source for Sports anbefaler det modsatte: fladere hulning på kold, hård is og dybere på blød is. Det er modstridende kommercielle guides, ikke bevis for at nogen af reglerne passer til alle. Mindre radius giver dybere hulning; større radius giver fladere hulning.\n\nForskningen giver sikrere brikker, men ingen afgørende temperaturtabel for slibning. Federolf og Redmond målte større friktion med mindre sliberadius og testede 15 hockeyspillere; præstationsforskellene varierede fra person til person. En oversigt i Scientific Reports, der blandt andet bygger på svar fra 55 nordamerikanske halansvarlige, beskriver koldere is som stærkere og mere holdbar til hockey. Ingen af studierne fastslår, hvilken sliberadius der passer ved en bestemt istemperatur. Du, Ke og Hong undersøger, hvordan istemperatur og andre faktorer spiller sammen i skøjtefriktion. ProSharp beskriver valget som individuelt, men giver ingen temperaturregel i den FAQ, vi henviser til. Links til alle kilderne findes nedenfor.",
+        fi: "BladeBuddy suosittelee kylmälle, kovalle jäälle syvempää uraa pidon lisäämiseksi ja lämpimälle, pehmeälle jäälle matalampaa uraa liiallisen purevuuden välttämiseksi. Time Out Source for Sports suosittelee päinvastoin: kylmälle, kovalle jäälle matalampaa ja pehmeälle syvempää uraa. Nämä ovat keskenään ristiriitaisia kaupallisia ohjeita, eivät todiste siitä, että kumpikaan sääntö sopisi kaikille. Pienempi säde tekee urasta syvemmän, suurempi matalamman.\n\nTutkimus antaa varmempia palasia, mutta ei ratkaisevaa lämpötilataulukkoa teroitukselle. Federolf ja Redmond mittasivat suurempaa kitkaa pienemmällä urasäteellä ja testasivat 15 jääkiekkoilijaa; suorituserot vaihtelivat yksilöllisesti. Scientific Reports -katsaus, joka perustuu muun muassa 55 pohjoisamerikkalaisen jäähallivastaavan vastauksiin, kuvaa kylmempää jäätä lujemmaksi ja kestävämmäksi jääkiekossa. Kumpikaan tutkimus ei määritä sopivaa uraa tietylle jään lämpötilalle. Du, Ke ja Hong tutkivat jään lämpötilan ja muiden tekijöiden yhteisvaikutusta luistelukitkaan. ProSharp kuvaa valintaa yksilölliseksi, mutta viitattu FAQ ei anna lämpötilasääntöä. Linkit kaikkiin lähteisiin ovat alla.",
+        de: "BladeBuddy empfiehlt bei kaltem, hartem Eis einen tieferen Hohlschliff für mehr Halt und bei warmem, weichem Eis einen flacheren gegen übermäßiges Eingraben. Time Out Source for Sports empfiehlt das Gegenteil: flacher auf kaltem, hartem und tiefer auf weichem Eis. Das sind widersprüchliche kommerzielle Ratgeber, keine Beweise für eine allgemeingültige Regel. Ein kleinerer Radius ergibt einen tieferen, ein größerer einen flacheren Hohlschliff.\n\nDie Forschung liefert belastbarere Puzzleteile, aber keine entscheidende Temperaturtabelle für den Schliff. Federolf und Redmond maßen höhere Reibung bei kleinerem Hohlradius und testeten 15 Eishockeyspieler; Leistungsunterschiede waren individuell. Ein Überblick in Scientific Reports, der unter anderem Antworten von 55 nordamerikanischen Eisbahnbetreibern auswertet, beschreibt kälteres Eis als stärker und widerstandsfähiger für Eishockey. Keine der Studien bestimmt den passenden Hohlschliff für eine bestimmte Eistemperatur. Du, Ke und Hong untersuchen das Zusammenspiel von Eistemperatur und anderen Faktoren bei der Reibung. ProSharp bezeichnet die Wahl als individuell, nennt in den zitierten FAQ aber keine Temperaturregel. Alle Links stehen unten.",
+        fr: "BladeBuddy recommande un creux plus profond sur glace froide et dure pour l’accroche, et moins profond sur glace chaude et molle pour éviter un mordant excessif. Time Out Source for Sports recommande l’inverse : moins profond sur glace froide et dure, plus profond sur glace molle. Ce sont des guides commerciaux contradictoires, pas la preuve qu’une règle convienne à tous. Un petit rayon donne un creux plus profond ; un grand rayon, un creux moins profond.\n\nLa recherche apporte des éléments plus solides, mais pas de tableau décisif reliant température et affûtage. Federolf et Redmond ont mesuré davantage de friction avec un plus petit rayon de creux et testé 15 hockeyeurs ; les différences de performance variaient selon les personnes. Une synthèse dans Scientific Reports, fondée notamment sur les réponses de 55 responsables nord-américains de patinoires, décrit la glace plus froide comme plus résistante et durable pour le hockey. Aucune des deux études ne détermine le creux adapté à une température donnée. Du, Ke et Hong examinent l’interaction entre température de la glace et autres facteurs de friction. ProSharp décrit le choix comme individuel, mais sa FAQ citée ne donne aucune règle liée à la température. Tous les liens figurent ci-dessous.",
+        cs: "BladeBuddy doporučuje na studený, tvrdý led hlubší žlábek pro lepší záběr a na teplý, měkký led mělčí, aby se hrany příliš nezakousávaly. Time Out Source for Sports doporučuje opak: na studený, tvrdý led mělčí žlábek a na měkký hlubší. Jde o protichůdné komerční rady, nikoli důkaz, že některé pravidlo platí pro každého. Menší poloměr vytváří hlubší žlábek; větší mělčí.\n\nVýzkum přináší pevnější dílky skládačky, ale ne rozhodující tabulku pro převod teploty na broušení. Federolf a Redmond naměřili vyšší tření při menším poloměru žlábku a testovali 15 hokejistů; rozdíly ve výkonu byly individuální. Přehled v Scientific Reports, který čerpá mimo jiné z odpovědí 55 severoamerických správců stadionů, popisuje chladnější led jako pevnější a odolnější pro hokej. Žádná z těchto studií neurčuje vhodný žlábek pro konkrétní teplotu ledu. Du, Ke a Hong zkoumají souhru teploty ledu a dalších faktorů při tření. ProSharp označuje volbu za individuální, ale v citovaných FAQ neuvádí teplotní pravidlo. Odkazy na všechny zdroje jsou níže."
+      }
+    },
+    {
       id: "choosing-hollow",
       heading: {
         en: "So, should you change your hollow?",
@@ -331,6 +354,45 @@ const page = {
         cs: "Níže uvedené zdroje se věnují provozu zimních stadionů, doporučením výrobce k žlábku a recenzovanému výzkumu tření při bruslení. Žádný z nich neposkytuje ověřený vzorec pro převod teploty povrchu ledu na doporučený žlábek. Neprohlašujeme, že stránku nezávisle zkontroloval profesionální brusič bruslí. Odkazy ověřeny 21. prosince 2026."
       },
       sources: [
+        {
+          href: "https://www.bladebuddyapp.com/guides/hollow-and-ice-temperature",
+          labels: {
+            en: "BladeBuddy: Hollow and ice temperature (commercial guide)",
+            sv: "BladeBuddy: Skålradie och istemperatur (kommersiell guide)",
+            no: "BladeBuddy: Hulning og istemperatur (kommersiell guide)",
+            da: "BladeBuddy: Sliberadius og istemperatur (kommerciel guide)",
+            fi: "BladeBuddy: Teroitusura ja jään lämpötila (kaupallinen opas)",
+            de: "BladeBuddy: Hohlschliff und Eistemperatur (kommerzieller Ratgeber)",
+            fr: "BladeBuddy : creux et température de la glace (guide commercial)",
+            cs: "BladeBuddy: Žlábek a teplota ledu (komerční průvodce)"
+          }
+        },
+        {
+          href: "https://www.timeoutsports.ca/blogs/news/skate-sharpening-hollow-guide-for-different-ice-conditions",
+          labels: {
+            en: "Time Out Source for Sports: Hollow guide for ice conditions (retailer)",
+            sv: "Time Out Source for Sports: Skålradie för olika isförhållanden (återförsäljare)",
+            no: "Time Out Source for Sports: Hulning for ulike isforhold (forhandler)",
+            da: "Time Out Source for Sports: Sliberadius til forskellige isforhold (forhandler)",
+            fi: "Time Out Source for Sports: Teroitusurat eri jääolosuhteisiin (jälleenmyyjä)",
+            de: "Time Out Source for Sports: Hohlschliff für verschiedene Eisbedingungen (Händler)",
+            fr: "Time Out Source for Sports : creux selon les conditions de glace (détaillant)",
+            cs: "Time Out Source for Sports: Žlábek podle stavu ledu (prodejce)"
+          }
+        },
+        {
+          href: "https://www.nature.com/articles/s41598-025-97405-5",
+          labels: {
+            en: "Scientific Reports (2025): Arena ice quality and performance",
+            sv: "Scientific Reports (2025): Iskvalitet i ishallar och prestation",
+            no: "Scientific Reports (2025): Iskvalitet i ishaller og prestasjon",
+            da: "Scientific Reports (2025): Iskvalitet i skøjtehaller og præstation",
+            fi: "Scientific Reports (2025): Jäähallien jään laatu ja suorituskyky",
+            de: "Scientific Reports (2025): Eisqualität in Hallen und Leistung",
+            fr: "Scientific Reports (2025) : qualité de glace et performance",
+            cs: "Scientific Reports (2025): Kvalita ledu na stadionech a výkon"
+          }
+        },
         {
           href: "https://eu-west.iihf.com/en/static/5890/iihf-ice-rink-guide",
           labels: {
