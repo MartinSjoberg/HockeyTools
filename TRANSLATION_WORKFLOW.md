@@ -74,6 +74,12 @@ Each built page must contain:
 
 ## Quality control
 
+For a local preview, run `npm start`. It rebuilds and validates the site before
+serving `site-output` at http://127.0.0.1:8000/. Press Ctrl+C to stop the server.
+Restart the command after changing source files; it does not rebuild automatically.
+If port 8000 is in use, set `PORT` before starting (for example,
+`$env:PORT=8001` in PowerShell). The build also updates the root `sitemap.xml`.
+
 Run:
 
 ```powershell
