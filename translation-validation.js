@@ -53,4 +53,4 @@ const findEnglishTextLeaks = (englishHtml, localizedHtml) => {
   return extractComparableTextNodes(englishHtml, true).filter((text) => localizedNodes.has(text));
 };
 
-module.exports = { findEnglishTextLeaks };
+module.exports = { decodeHtmlText, findEnglishTextLeaks };

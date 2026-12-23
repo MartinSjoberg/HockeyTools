@@ -3,7 +3,7 @@ const path = require("path");
 const { primaryNavigationSlugs, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
 const { aboutPageSlugs } = require("./about-page-data.js");
-const { findEnglishTextLeaks } = require("./translation-validation.js");
+const { decodeHtmlText, findEnglishTextLeaks } = require("./translation-validation.js");
 
 const root = __dirname;
 const supportedLanguages = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"];
@@ -277,7 +277,8 @@ if (fs.existsSync(buildRoot)) {
     if (!fs.existsSync(homePage)) continue;
     const html = fs.readFileSync(homePage, "utf8");
     const localizedHeading = translateText("Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening", language, "home");
-    if (!html.includes(`<h1>${localizedHeading}</h1>`)) {
+    const heading = html.match(/<h1>([^<]*)<\/h1>/i)?.[1];
+    if (heading === undefined || decodeHtmlText(heading) !== localizedHeading) {
       errors.push(`site-output/${language}/index.html: home heading is not statically localized`);
     }
   }
