@@ -20,6 +20,7 @@ const root = __dirname;
 const outputDirectory = path.join(root, "site-output");
 const canonicalOrigin = "https://hockeytools.org";
 const languages = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"];
+const trainingBannerLanguages = new Set(["en", "sv", "no", "da", "fi"]);
 const ignoredDirectories = new Set([
   ".git",
   ".github",
@@ -173,9 +174,8 @@ function buildSitemap(pages, origin) {
   for (const page of pages) {
     for (const language of languages) {
       const alternates = languages.map((alternateLanguage) => {
-        const hreflang = alternateLanguage === "no" ? "nb" : alternateLanguage;
         const alternateUrl = getPageUrl(origin, alternateLanguage, page.slug);
-        return `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(alternateUrl)}"/>`;
+        return `<xhtml:link rel="alternate" hreflang="${alternateLanguage}" href="${escapeXml(alternateUrl)}"/>`;
       });
       alternates.push(
         `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(getPageUrl(origin, "en", page.slug))}"/>`
@@ -1183,14 +1183,19 @@ function buildLocalizedPage(page, language, origin, seo) {
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
     `assets/styles.css?v=${page.content?.brandFlex ? 40 : page.category === "about" ? 37 : 36}`, `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=53", `script in ${page.key}`);
+    "assets/app.js?v=54", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
   html = addEditorialNote(html, page, language);
   html = addEditorialByline(html, page, language);
   html = addSupplementalFaq(html, page, language);
-  if (!page.slug) html = addHomeNavigation(html, language);
+  if (!page.slug) {
+    html = addHomeNavigation(html, language);
+    if (!trainingBannerLanguages.has(language)) {
+      html = replaceRequired(html, /<section class="home-training-banner">[\s\S]*?<\/section>/i, "", `training banner in ${language}`);
+    }
+  }
   html = addPrimaryNavigation(html, page, language);
   const crumbs = getBreadcrumbs(page, language, content?.seoTitle ? content.title : title);
   const breadcrumb = crumbs.length
@@ -1232,8 +1237,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   }, `body in ${page.key}`);
 
   const alternateLinks = languages.map((alternateLanguage) => {
-    const hreflang = alternateLanguage === "no" ? "nb" : alternateLanguage;
-    return `  <link rel="alternate" hreflang="${hreflang}" href="${getPageUrl(origin, alternateLanguage, page.slug)}">`;
+    return `  <link rel="alternate" hreflang="${alternateLanguage}" href="${getPageUrl(origin, alternateLanguage, page.slug)}">`;
   });
   alternateLinks.push(
     `  <link rel="alternate" hreflang="x-default" href="${getPageUrl(origin, "en", page.slug)}">`

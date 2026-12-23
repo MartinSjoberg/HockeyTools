@@ -454,7 +454,7 @@
       ,"Simple tools for better hockey gear decisions": ["Enkla verktyg för bättre hockeyutrustning", "Des outils simples pour mieux choisir son équipement", "Einfache Werkzeuge für bessere Ausrüstungsentscheidungen"]
       ,"Practical hockey equipment guides": ["Praktiska guider om hockeyutrustning", "Guides pratiques sur l’équipement de hockey", "Praktische Ratgeber zur Hockeyausrüstung"]
       ,"Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": ["Guider och kalkylatorer för hockeyutrustning – Flex, klubblängd & skridskoslipning", "Guides et calculateurs d'équipement de hockey – Flex, longueur de crosse et affûtage", "Eishockey-Ausrüstung Guides & Rechner – Schläger-Flex, Länge & Schlittschuhschliff"]
-      ,"Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": ["Gratis kalkylatorer och praktiska guider hjälper spelare, föräldrar och tränare att hitta en utgångspunkt för klubbflex, klubblängd, skridskoslipning och skridskoprofilering.", "Des calculateurs gratuits et des guides pratiques aident les joueurs, les parents et les entraîneurs à trouver un point de départ pour le flex, la longueur de crosse, l’affûtage et le profilage des patins.", "Kostenlose Rechner und praktische Ratgeber helfen Spielern, Eltern und Trainern, einen Ausgangspunkt für Schläger-Flex, Schlägerlänge, Schlittschuhschliff und Profilierung zu finden."]
+      ,"Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": ["Gratis kalkylatorer och praktiska guider hjälper spelare, föräldrar och tränare att hitta en utgångspunkt för klubbflex, klubblängd, skridskoslipning och skridskoprofilering.", "Des calculateurs gratuits et des guides pratiques aident les joueurs, les parents et les entraîneurs à choisir le flex et la longueur d’une crosse (ou bâton) de hockey, ainsi que l’affûtage et le profilage des patins.", "Kostenlose Rechner und praktische Ratgeber helfen Spielern, Eltern und Trainern, einen Ausgangspunkt für Schläger-Flex, Schlägerlänge, Schlittschuhschliff und Profilierung zu finden."]
       ,"Calculate stick flex": ["Beräkna klubbflex", "Calculer le flex", "Flex berechnen"]
       ,"Explore skate profiling": ["Utforska skridskoprofilering", "Découvrir le profilage des patins", "Schlittschuhprofilierung entdecken"]
       ,"Free hockey tools and guides": ["Kostnadsfria hockeyverktyg och guider", "Outils et guides de hockey gratuits", "Kostenlose Hockey-Tools und Ratgeber"]
@@ -481,7 +481,7 @@
       ,"or": ["eller", "ou", "oder"]
       ,"Hockey equipment FAQs": ["Vanliga frågor om hockeyutrustning", "Questions fréquentes sur l’équipement de hockey", "Häufige Fragen zur Hockeyausrüstung"]
       ,"How do I choose hockey stick flex?": ["Hur väljer jag flex på hockeyklubban?", "Comment choisir le flex d’une crosse de hockey ?", "Wie wähle ich den Flex meines Hockeyschlägers?"]
-      ,"Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible.": ["Vikt kan ge en första riktlinje, men ta även hänsyn till styrka, ålder, skottstil och klubbans slutliga längd. Testa om möjligt en närliggande mjukare eller styvare flex.", "Le poids est un premier repère parmi d’autres : tenez aussi compte de la force, de l’âge, du style de tir et de la longueur finale de la crosse. Si possible, essayez un flex légèrement plus souple ou plus rigide.", "Das Gewicht ist nur ein erster Anhaltspunkt. Berücksichtige auch Kraft, Alter, Schussstil und die endgültige Schlägerlänge. Teste nach Möglichkeit einen etwas weicheren oder steiferen Flex."]
+      ,"Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible.": ["Vikt kan ge en första riktlinje, men ta även hänsyn till styrka, ålder, skottstil och klubbans slutliga längd. Testa om möjligt en närliggande mjukare eller styvare flex.", "Pour choisir le flex d’une crosse (ou bâton) de hockey, utilisez le poids comme premier repère et tenez compte de la force, de l’âge, du style de tir et de la longueur finale. Si possible, essayez un flex légèrement plus souple ou plus rigide.", "Das Gewicht ist nur ein erster Anhaltspunkt. Berücksichtige auch Kraft, Alter, Schussstil und die endgültige Schlägerlänge. Teste nach Möglichkeit einen etwas weicheren oder steiferen Flex."]
       ,"Use the flex calculator.": ["Beräkna flex med kalkylatorn.", "Utiliser le calculateur de flex.", "Flex mit dem Rechner ermitteln."]
       ,"How long should a hockey stick be?": ["Hur lång ska en hockeyklubba vara?", "Quelle longueur doit avoir une crosse de hockey ?", "Wie lang sollte ein Hockeyschläger sein?"]
       ,"There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting.": ["Det finns ingen längd som passar alla. Kontrollera klubban i din vanliga skridskoställning och ta hänsyn till bladets kontakt med isen, position och komfort innan du kapar den.", "Il n’existe pas de longueur idéale pour tout le monde. Vérifiez la crosse dans votre posture de patinage et tenez compte du contact de la lame avec la glace, du poste et du confort avant de la couper.", "Es gibt keine Länge, die für alle passt. Prüfe den Schläger in deiner üblichen Laufhaltung und berücksichtige Blattkontakt, Position und Komfort, bevor du ihn kürzt."]
@@ -2048,7 +2048,7 @@
     "Copy and paste this code into your website:": "Zkopírujte a vložte tento kód na svůj web:",
     "Copy embed code": "Zkopírovat kód pro vložení",
     "Practical hockey equipment guides": "Praktičtí průvodci hokejovou výstrojí",
-    "Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": "Vybírejte hokejovou výstroj s přehledem.",
+    "Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": "Průvodci a kalkulačky pro hokejovou výstroj – Flex, délka hokejky a broušení bruslí",
     "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Bezplatné kalkulačky a praktičtí průvodci pomáhají hráčům, rodičům a trenérům najít výchozí nastavení flexu a délky hokejky, broušení a profilování bruslí.",
     "Calculate stick flex": "Vypočítat flex hokejky",
     "Explore skate profiling": "Poznejte profilaci bruslí",
@@ -4238,14 +4238,14 @@
     document.querySelectorAll("[data-language]").forEach((select) => { select.value = code; });
     const pageTitles = {
       home: {
-        cs: "Průvodci a nástroje pro hokejovou výstroj | Hokejky a brusle",
-        en: "Hockey Equipment Guides & Tools | Stick & Skate Setup",
-        sv: "Hockeyguider och verktyg | Klubba och skridskor",
-        fr: "Guides et outils de hockey | Crosse et patins",
-        de: "Hockey-Ratgeber & Tools | Schläger und Schlittschuhe",
-        no: "Hockeyguider og verktøy | Kølle og skøyter",
-        da: "Hockeyguides og værktøjer | Stav og skøjter",
-        fi: "Jääkiekon varusteoppaat ja työkalut | Maila ja luistimet"
+        cs: "Hokejová výstroj | Flex hokejky, délka a broušení bruslí",
+        en: "Hockey Equipment Guides | Stick Flex, Length & Skate Sharpening",
+        sv: "Hockeyguider | Klubbflex, klubblängd och skridskoslipning",
+        fr: "Guides de hockey | Flex, longueur de crosse et affûtage",
+        de: "Eishockey-Ratgeber | Schläger-Flex, Länge & Schlittschuhschliff",
+        no: "Hockeyguider | Kølleflex, køllelengde og skøytesliping",
+        da: "Hockeyguides | Stavflex, stavlængde og skøjteslibning",
+        fi: "Jääkiekko-oppaat | Mailan flex, pituus ja luistinten teroitus"
       },
       flex: {
         cs: "Kalkulačka flexu hokejky | Jaký flex zvolit?",

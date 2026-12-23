@@ -121,13 +121,44 @@ if (!fs.existsSync(seoFile)) {
 
 const buildRoot = path.join(root, "site-output");
 if (fs.existsSync(buildRoot)) {
+  const configuredOrigin = new URL((process.env.SITE_ORIGIN || "https://hockeytools.org").trim());
+  const origin = configuredOrigin.hostname === "workers.dev" || configuredOrigin.hostname.endsWith(".workers.dev")
+    ? "https://hockeytools.org"
+    : configuredOrigin.origin;
+  const descriptions = new Map();
+  const titles = new Map();
+  const homeFlexTerms = {
+    en: /stick flex/i, sv: /klubbflex/i, no: /kølleflex/i, da: /stavflex/i,
+    fi: /mailan flex/i, de: /schläger-flex/i, fr: /flex/i, cs: /flex hokejky/i
+  };
   const validateBuiltPage = (file) => {
     const html = fs.readFileSync(file, "utf8");
     const page = path.relative(buildRoot, file).replace(/\\/g, "/");
+    const segments = page.split("/");
+    const language = supportedLanguages.includes(segments[0]) && segments[0] !== "en" ? segments.shift() : "en";
+    segments.pop();
+    const localizedSlug = segments.join("/");
+    const slug = localizedSlug === translations[language].sticksSlug ? "klubbor" : localizedSlug;
+    const pageUrl = (code) => {
+      const prefix = code === "en" ? "" : `/${code}`;
+      const translatedSlug = slug === "klubbor" ? translations[code].sticksSlug : slug;
+      return `${origin}${prefix}/${translatedSlug ? `${translatedSlug}/` : ""}`;
+    };
 
     if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`site-output/${page}: missing title`);
     if (!/<meta name="description" content="[^"]+">/i.test(html)) errors.push(`site-output/${page}: missing meta description`);
-    if (!/<link rel="canonical" href="https:\/\/[^"]+\/[^"]*">/i.test(html)) errors.push(`site-output/${page}: missing HTTPS canonical`);
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/i)?.[1];
+    for (const [value, seen, label] of [[title, titles, "title"], [description, descriptions, "meta description"]]) {
+      if (!value) continue;
+      const normalized = decodeHtmlText(value).replace(/\s+/g, " ").trim().toLocaleLowerCase();
+      if (seen.has(normalized)) errors.push(`site-output/${page}: duplicate ${label} with ${seen.get(normalized)}`);
+      else seen.set(normalized, page);
+    }
+    const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/gi)];
+    if (canonicals.length !== 1 || canonicals[0][1] !== pageUrl(language)) {
+      errors.push(`site-output/${page}: canonical must point to ${pageUrl(language)}`);
+    }
     if (!/<meta property="og:locale" content="[a-z]{2}_[A-Z]{2}">/i.test(html)) errors.push(`site-output/${page}: missing og:locale`);
     if (!/<meta property="og:image" content="https:\/\/[^"]+\/assets\/hockey-tools-social\.png\?v=2">/i.test(html)) errors.push(`site-output/${page}: missing absolute Open Graph image`);
     if (!/<meta name="twitter:card" content="summary_large_image">/i.test(html)) errors.push(`site-output/${page}: missing large-image Twitter card`);
@@ -177,6 +208,13 @@ if (fs.existsSync(buildRoot)) {
     const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
     if (hreflangs.length !== supportedLanguages.length + 1) {
       errors.push(`site-output/${page}: expected ${supportedLanguages.length + 1} hreflang entries, found ${hreflangs.length}`);
+    }
+    for (const code of [...supportedLanguages, "x-default"]) {
+      const expectedUrl = pageUrl(code === "x-default" ? "en" : code);
+      const matches = hreflangs.filter(([, hreflang]) => hreflang === code);
+      if (matches.length !== 1 || matches[0][2] !== expectedUrl) {
+        errors.push(`site-output/${page}: hreflang ${code} must point to ${expectedUrl}`);
+      }
     }
 
     const schemaScripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
@@ -255,6 +293,25 @@ if (fs.existsSync(buildRoot)) {
     const home = path.join(languageRoot, "index.html");
     if (fs.existsSync(home)) {
       const html = fs.readFileSync(home, "utf8");
+      const homeTitle = decodeHtmlText(html.match(/<title>([^<]+)<\/title>/i)?.[1] || "");
+      const homeDescription = decodeHtmlText(html.match(/<meta name="description" content="([^"]+)">/i)?.[1] || "");
+      if (!homeFlexTerms[language].test(homeTitle) || !homeFlexTerms[language].test(homeDescription)) {
+        errors.push(`${language}: homepage title and description must include the localized stick flex term`);
+      }
+      const shouldShowBanner = ["en", "sv", "no", "da", "fi"].includes(language);
+      const banners = [...html.matchAll(/<section class="home-training-banner">/g)];
+      if (banners.length !== (shouldShowBanner ? 1 : 0)) {
+        errors.push(`${language}: unexpected training banner visibility`);
+      }
+      if (language === "fr") {
+        const intro = html.match(/<p class="hero-copy">([\s\S]*?)<\/p>/i)?.[1] || "";
+        const faq = getFaqStructure(html)[0];
+        const schema = JSON.parse(html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] || "{}");
+        const schemaFaq = schema["@graph"]?.find((item) => item["@type"] === "FAQPage")?.mainEntity?.[0];
+        if (!intro.includes("bâton") || !faq?.answer.includes("bâton") || !schemaFaq?.acceptedAnswer?.text.includes("bâton")) {
+          errors.push("fr: homepage intro, first FAQ answer and FAQ schema must include bâton");
+        }
+      }
       const nav = html.match(/<header\b[^>]*class="[^"]*\bsite-header\b[^"]*"[^>]*>[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
       const paths = [...nav.matchAll(/\bhref="([^"]+)"/g)].map(([, href]) => {
         try {

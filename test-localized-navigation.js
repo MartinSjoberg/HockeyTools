@@ -20,10 +20,7 @@ const trainingBannerCopy = {
   sv: ["Spelare födda 2017", "Klicka här"],
   no: ["Spillere født i 2017", "Klikk her"],
   da: ["Spillere født i 2017", "Klik her"],
-  fi: ["Vuonna 2017 syntyneille pelaajille", "Klikkaa tästä"],
-  de: ["Für Jahrgang 2017", "Hier klicken"],
-  fr: ["Joueurs nés en 2017", "Cliquez ici"],
-  cs: ["Pro hráče narozené v roce 2017", "Klikněte zde"]
+  fi: ["Vuonna 2017 syntyneille pelaajille", "Klikkaa tästä"]
 };
 const gabbeReviewCopy = {
   en: "Glitch is my favourite",
@@ -242,7 +239,7 @@ async function assertFooterLayout(footer, label) {
   assert.equal(translateText(czechQuestion, "cs", "flex"), "Změní zkrácení hokejky její flex?");
   assert.equal(translateText(czechAnswer, "cs", "flex"), "Ano. Každý zkrácený palec způsobí, že hokejka bude působit znatelně tužší. Před výběrem flexu si určete konečnou délku.");
   assert.equal(translateText(`  ${czechQuestion}  `, "cs", "flex"), "  Změní zkrácení hokejky její flex?  ");
-  assert.equal(translateText("Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening", "cs", "home"), "Vybírejte hokejovou výstroj s přehledem.");
+  assert.equal(translateText("Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening", "cs", "home"), "Průvodci a kalkulačky pro hokejovou výstroj – Flex, délka hokejky a broušení bruslí");
   assert.equal(translateText("How long should my hockey stick be?", "cs", "length"), "Jak dlouhá má být moje hokejka?");
   assert.equal(translateText("What hollow should I use?", "cs", "sharpening"), "Jaký žlábek mám zvolit?");
   assert.equal(translateText("Pitch is a separate adjustment", "cs", "profiling"), "Náklon je samostatná úprava");
@@ -606,21 +603,23 @@ async function assertFooterLayout(footer, label) {
         assert.equal((await heroLink.innerText()).trim(), `${lengthHeroLabels[language]} →`, `${language}: length CTA`);
         assert.equal(await heroLink.evaluate((node) => new URL(node.href).pathname), `${prefix}/stick-length-calculator/`, `${language}: length CTA destination`);
         const banner = testPage.locator(".home-training-banner .training-banner");
-        assert.equal(await banner.count(), 1, `${language}: one training banner`);
-        assert.ok(await banner.isVisible(), `${language}: training banner visible`);
-        assert.ok(await banner.locator(".club-banner-copy").innerText().then((text) => text.includes(trainingBannerCopy[language][0])), `${language}: localized training details`);
-        assert.ok(await banner.locator(".training-banner-cta").innerText().then((text) => text.includes(trainingBannerCopy[language][1])), `${language}: localized banner CTA`);
-        assert.equal(await banner.getAttribute("href"), "/assets/swedehockey-elite-2027.png");
-        assert.equal(await banner.getAttribute("target"), "_blank");
-        assert.equal(await banner.getAttribute("rel"), "noopener noreferrer");
-        assert.ok((await banner.locator(".club-banner-new-tab").textContent()).trim(), `${language}: new-tab notice`);
-        assert.ok(await banner.evaluate((node) => node.closest("section").previousElementSibling.matches(".hero-home")), `${language}: banner follows hero`);
-        for (const width of [320, 390, 1280]) {
-          await testPage.setViewportSize({ width, height: 900 });
-          const box = await banner.boundingBox();
-          assert.ok(Math.abs(box.width - (width === 1280 ? 802 : width - 36)) < 1, `${language} ${width}px: banner matches club banner width`);
-          assert.ok(box.x >= 0 && box.x + box.width <= width, `${language} ${width}px: banner fits viewport`);
-          assert.ok(await banner.evaluate((node) => node.scrollWidth <= node.clientWidth), `${language} ${width}px: banner content fits`);
+        assert.equal(await banner.count(), trainingBannerCopy[language] ? 1 : 0, `${language}: training banner visibility`);
+        if (trainingBannerCopy[language]) {
+          assert.ok(await banner.isVisible(), `${language}: training banner visible`);
+          assert.ok(await banner.locator(".club-banner-copy").innerText().then((text) => text.includes(trainingBannerCopy[language][0])), `${language}: localized training details`);
+          assert.ok(await banner.locator(".training-banner-cta").innerText().then((text) => text.includes(trainingBannerCopy[language][1])), `${language}: localized banner CTA`);
+          assert.equal(await banner.getAttribute("href"), "/assets/swedehockey-elite-2027.png");
+          assert.equal(await banner.getAttribute("target"), "_blank");
+          assert.equal(await banner.getAttribute("rel"), "noopener noreferrer");
+          assert.ok((await banner.locator(".club-banner-new-tab").textContent()).trim(), `${language}: new-tab notice`);
+          assert.ok(await banner.evaluate((node) => node.closest("section").previousElementSibling.matches(".hero-home")), `${language}: banner follows hero`);
+          for (const width of [320, 390, 1280]) {
+            await testPage.setViewportSize({ width, height: 900 });
+            const box = await banner.boundingBox();
+            assert.ok(Math.abs(box.width - (width === 1280 ? 802 : width - 36)) < 1, `${language} ${width}px: banner matches club banner width`);
+            assert.ok(box.x >= 0 && box.x + box.width <= width, `${language} ${width}px: banner fits viewport`);
+            assert.ok(await banner.evaluate((node) => node.scrollWidth <= node.clientWidth), `${language} ${width}px: banner content fits`);
+          }
         }
         await testPage.setViewportSize({ width: 1280, height: 720 });
         for (const [slug, weights] of Object.entries({

@@ -4,7 +4,7 @@ const aboutPageSlugs = ["our-method", "privacy", "advertising"];
 const aboutPageCopy = {
   en: [["Our method", "How we research, assess sources and explain uncertainty."], ["Privacy", "How analytics and your privacy choices work."], ["Advertising", "Advertising opportunities and editorial independence."]],
   sv: [["Vår metod", "Så granskar vi källor och förklarar osäkerhet."], ["Integritet", "Så fungerar analys och dina integritetsval."], ["Annonsering", "Annonsmöjligheter och redaktionellt oberoende."]],
-  no: [["Vår metode", "Slik vurderer vi kilder og forklarer usikkerhet."], ["Personvern", "Slik fungerer analyse og personvernvalgene dine."], ["Annonsering", "Annonsemuligheter og redaksjonell uavhengighet."]],
+  no: [["Vår metode", "Slik vurderer vi kilder og forklarer usikkerhet."], ["Personvern", "Slik fungerer analyse og personvernvalgene dine."], ["Annonsering på nettstedet", "Annonsemuligheter og redaksjonell uavhengighet."]],
   da: [["Vores metode", "Sådan vurderer vi kilder og forklarer usikkerhed."], ["Privatliv", "Sådan fungerer analyse og dine privatlivsvalg."], ["Annoncering", "Annoncemuligheder og redaktionel uafhængighed."]],
   fi: [["Menetelmämme", "Näin arvioimme lähteitä ja kerromme epävarmuuksista."], ["Tietosuoja", "Näin analytiikka ja tietosuojavalintasi toimivat."], ["Mainonta", "Mainosmahdollisuudet ja toimituksellinen riippumattomuus."]],
   de: [["Unsere Methode", "So prüfen wir Quellen und erklären Unsicherheiten."], ["Datenschutz", "So funktionieren Analyse und deine Datenschutzauswahl."], ["Werbung", "Werbemöglichkeiten und redaktionelle Unabhängigkeit."]],
