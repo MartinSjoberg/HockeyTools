@@ -4,8 +4,10 @@
   "main": "validate-translations.js",
   "scripts": {
     "build": "node build-site.js && node validate-multilingual.js",
+    "start": "npm run build && node preview-site.js",
     "validate:translations": "node validate-multilingual.js",
     "test": "npm run validate:translations",
+    "test:preview": "node --test test-preview.js",
     "test:browser": "node test-localized-navigation.js",
     "test:consent": "node test-consent.js"
   },

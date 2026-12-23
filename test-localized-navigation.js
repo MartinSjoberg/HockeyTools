@@ -503,8 +503,12 @@ async function assertFooterLayout(footer, label) {
           `${language}: rink comparison log`);
         assert.equal(await testPage.locator("#common-questions + p + .faq details").count(), 3,
           `${language}: ice temperature FAQs`);
-        assert.equal(await testPage.locator("#sources + p + ul.content-links a").count(), 7,
+        assert.equal(await testPage.locator("#sources + p + ul.content-links a").count(), 9,
           `${language}: ice temperature sources`);
+        assert.match(await testPage.locator("#temperature-and-feel + p + p").innerText(), /Lever[\s\S]*\(2022\)[\s\S]*0 °C/, `${language}: Lever findings`);
+        assert.match(await testPage.locator("#conflicting-advice + p + p").innerText(), /Lockwood[\s\S]*Frost \(2009\)[\s\S]*Broadbent/, `${language}: Lockwood and Frost findings`);
+        assert.equal(await testPage.locator('#sources ~ ul.content-links a[href="https://doi.org/10.1017/jog.2021.97"]').count(), 1, `${language}: Lever source`);
+        assert.equal(await testPage.locator('#sources ~ ul.content-links a[href="https://doi.org/10.1520/JAI101850"]').count(), 1, `${language}: Lockwood and Frost source`);
         assert.ok(await testPage.locator(`main a[href="${prefix}/skate-sharpening-guide/"]`).count() >= 1,
           `${language}: ice temperature page links to sharpening guide`);
         await testPage.setViewportSize({ width: 320, height: 900 });
