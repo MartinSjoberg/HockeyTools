@@ -242,7 +242,7 @@ async function assertFooterLayout(footer, label) {
   assert.equal(translateText(czechQuestion, "cs", "flex"), "Změní zkrácení hokejky její flex?");
   assert.equal(translateText(czechAnswer, "cs", "flex"), "Ano. Každý zkrácený palec způsobí, že hokejka bude působit znatelně tužší. Před výběrem flexu si určete konečnou délku.");
   assert.equal(translateText(`  ${czechQuestion}  `, "cs", "flex"), "  Změní zkrácení hokejky její flex?  ");
-  assert.equal(translateText("Make informed choices about hockey equipment.", "cs", "home"), "Vybírejte hokejovou výstroj s přehledem.");
+  assert.equal(translateText("Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening", "cs", "home"), "Vybírejte hokejovou výstroj s přehledem.");
   assert.equal(translateText("How long should my hockey stick be?", "cs", "length"), "Jak dlouhá má být moje hokejka?");
   assert.equal(translateText("What hollow should I use?", "cs", "sharpening"), "Jaký žlábek mám zvolit?");
   assert.equal(translateText("Pitch is a separate adjustment", "cs", "profiling"), "Náklon je samostatná úprava");
@@ -266,6 +266,7 @@ async function assertFooterLayout(footer, label) {
   assert.equal(formatHockeyMeasurementsAsText("under 120 lb och över 210 lb", "sv", "sharpening"), "under 54,43 kg (120 lb) och över 95,25 kg (210 lb)");
   assert.equal(formatHockeyMeasurementsAsText("120/210 lb:n", "fi", "sharpening"), "54,43/95,25 kg:n (120/210 lb)");
   assert.equal(formatHockeyMeasurementsAsText("75 kg", "en", "flex"), "75 kg (165.35 lb)");
+  assert.equal(formatHockeyMeasurementsAsText("Begyndelsen af 1980'erne", "da", "home"), "Begyndelsen af 1980'erne");
   for (let i = 0; i < 2; i++) {
     assert.equal(formatHockeyMeasurementsAsText("Hockey without measurements", "sv", "sharpening"), "Hockey without measurements");
     assert.equal(formatHockeyMeasurementsAsText("1/2 in", "en", "length"), "12.7 mm (1/2 in)");

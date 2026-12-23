@@ -276,7 +276,7 @@ if (fs.existsSync(buildRoot)) {
     const homePage = path.join(buildRoot, language, "index.html");
     if (!fs.existsSync(homePage)) continue;
     const html = fs.readFileSync(homePage, "utf8");
-    const localizedHeading = translateText("Make informed choices about hockey equipment.", language, "home");
+    const localizedHeading = translateText("Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening", language, "home");
     if (!html.includes(`<h1>${localizedHeading}</h1>`)) {
       errors.push(`site-output/${language}/index.html: home heading is not statically localized`);
     }
