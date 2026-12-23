@@ -99,7 +99,7 @@
       "home": {"title": "Hockeyguider | Klubbflex, klubblängd och skridskoslipning", "description": "Jämför klubbflex och klubblängd, skridskoslipning och profiler. Använd kalkylatorer, källmedvetna guider och en metod för att testa ändringar.", "faq": [
         {"question": "Hur väljer jag flex på hockeyklubban?", "answer": "Vikt kan ge en första riktlinje, men ta även hänsyn till styrka, ålder, skottstil och klubbans slutliga längd. Testa om möjligt en närliggande mjukare eller styvare flex."},
         {"question": "Hur lång ska en hockeyklubba vara?", "answer": "Det finns ingen längd som passar alla. Kontrollera klubban i din vanliga skridskoställning och ta hänsyn till bladets kontakt med isen, position och komfort innan du kapar den."},
-        {"question": "Vad är skillnaden mellan skridskoslipning och skridskoprofilering?", "answer": "Slipningen formar skålradien mellan skenans kanter. Profileringen formar skenans längsgående rocker och kontaktyta. De påverkar olika delar av skridskons känsla."}
+        {"question": "Vad är skillnaden mellan skridskoslipning och skridskoprofilering?", "answer": "Skålslipning skapar en skålad ränna tvärs över skenan och bildar dess två kanter. Skålradien anger rännans radie. Profilering formar skenans längsgående kurva och kontaktyta mot isen. De påverkar olika delar av skridskons känsla."}
       ]},
       "about": {"description": "Lär känna Gabriel och Martin bakom Hockey Tools och upptäck hur vi arbetar faktabaserat med hockeyklubbor, flex, hockeyskridskor, skridskoprofilering och slipning."},
       "flex": {"description": "Beräkna en startpunkt för hockeyklubbans flex utifrån vikt, längd, ålder och spelstil. Jämför närliggande alternativ innan du väljer klubba."},
@@ -191,7 +191,7 @@
       "home": {"title": "Hockeyguides | Stavflex, stavlængde og skøjteslibning", "description": "Sammenlign stavflex og -længde, skøjteslibning og profiler. Brug beregnere, kildebevidste guides og en metode til at teste ændringer.", "faq": [
         {"question": "Hvordan vælger jeg flex på en hockeystav?", "answer": "Brug vægten som ét udgangspunkt, og tag også højde for styrke, alder, skudstil og stavens endelige længde. Prøv om muligt en lidt blødere eller stivere flex."},
         {"question": "Hvor lang skal en hockeystav være?", "answer": "Der findes ikke én længde, der passer til alle. Kontrollér staven i din normale skøjtestilling, og tag højde for bladkontakt, position og komfort, før du afkorter den."},
-        {"question": "Hvad er forskellen på skøjteslibning og profilering?", "answer": "Slibning laver hulslibningen mellem skøjtens kanter. Profilering former skøjtens rocker og kontaktflade på langs. De påvirker forskellige dele af skøjtens følelse."}
+        {"question": "Hvad er forskellen på skøjteslibning og profilering?", "answer": "Hulslibning skaber en konkav rille på tværs af skøjtejernet og danner de to skær. Sliberadius angiver rillens radius. Profilering former skøjtejernets kurve på langs og kontaktfladen mod isen. De to ændringer påvirker skøjten forskelligt."}
       ]},
       "about": {"description": "Mød Gabriel og Martin bag Hockey Tools, og læs om vores faktabaserede tilgang til hockeystave, skøjter, profilering, slibning og spillerudvikling."},
       "flex": {"description": "Find et udgangspunkt for hockeystavens flex ud fra vægt, højde, alder og spillestil. Sammenlign nærliggende muligheder, før du vælger stav."},

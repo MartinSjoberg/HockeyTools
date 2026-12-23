@@ -298,10 +298,35 @@ if (fs.existsSync(buildRoot)) {
       if (!homeFlexTerms[language].test(homeTitle) || !homeFlexTerms[language].test(homeDescription)) {
         errors.push(`${language}: homepage title and description must include the localized stick flex term`);
       }
-      const shouldShowBanner = ["en", "sv", "no", "da", "fi"].includes(language);
+      const sharpeningCopy = {
+        sv: { label: "Skålradie / skålslipning", question: "Vad är skillnaden mellan skridskoslipning och skridskoprofilering?", term: "skålslipning" },
+        da: { label: "Sliberadius / hulslibning", question: "Hvad er forskellen på skøjteslibning og profilering?", term: "hulslibning" }
+      }[language];
+      if (sharpeningCopy) {
+        const faq = getFaqStructure(html).find((item) => decodeHtmlText(item.question) === sharpeningCopy.question);
+        const schema = JSON.parse(html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] || "{}");
+        const schemaFaq = schema["@graph"]?.find((item) => item["@type"] === "FAQPage")?.mainEntity
+          ?.find((item) => item.name === sharpeningCopy.question);
+        if (!html.includes(`<strong>${sharpeningCopy.label}</strong>`)
+          || !faq?.answer.toLowerCase().includes(sharpeningCopy.term)
+          || !schemaFaq?.acceptedAnswer?.text.toLowerCase().includes(sharpeningCopy.term)) {
+          errors.push(`${language}: homepage table, FAQ and FAQ schema must use the localized sharpening term`);
+        }
+      }
       const banners = [...html.matchAll(/<section class="home-training-banner">/g)];
-      if (banners.length !== (shouldShowBanner ? 1 : 0)) {
+      if (banners.length !== 1) {
         errors.push(`${language}: unexpected training banner visibility`);
+      }
+      const banner = html.match(/<section class="home-training-banner">([\s\S]*?)<\/section>/i)?.[1] || "";
+      if (!/<a class="club-banner training-banner" href="\/assets\/swedehockey-elite-2027\.png" target="_blank" rel="noopener noreferrer">/i.test(banner)) {
+        errors.push(`${language}: training banner link differs from the shared component`);
+      }
+      const expectedBannerCopy = {
+        de: ["Spieler Jahrgang 2017 · Munkedal, Schweden · Frühjahr 2027 · 21 Stunden auf dem Eis", "Hier klicken", "(öffnet sich in einem neuen Tab)"],
+        cs: ["Hráči ročník 2017 · Munkedal, Švédsko · jaro 2027 · 21 hodin na ledě", "Klikněte zde", "(otevře se na nové kartě)"]
+      }[language];
+      if (expectedBannerCopy && expectedBannerCopy.some((copy) => !decodeHtmlText(banner).includes(copy))) {
+        errors.push(`${language}: training banner copy does not match the requested translation`);
       }
       if (language === "fr") {
         const intro = html.match(/<p class="hero-copy">([\s\S]*?)<\/p>/i)?.[1] || "";
@@ -337,6 +362,9 @@ if (fs.existsSync(buildRoot)) {
     const heading = html.match(/<h1>([^<]*)<\/h1>/i)?.[1];
     if (heading === undefined || decodeHtmlText(heading) !== localizedHeading) {
       errors.push(`site-output/${language}/index.html: home heading is not statically localized`);
+    }
+    if (language === "de" && decodeHtmlText(heading || "") !== "Eishockey-Ausrüstung Ratgeber & Rechner – Schläger-Flex, Länge & Schlittschuhschliff") {
+      errors.push("site-output/de/index.html: German home heading does not use the requested Ratgeber wording");
     }
   }
 
