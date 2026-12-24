@@ -6,6 +6,7 @@ const path = require("node:path");
 const contentPages = require("./content-pages.js");
 const { renderBrandFlexGuide, reviewStatus: brandReviewStatus } = require("./brand-flex-guides.js");
 const { aboutPageSlugs, aboutPageCopy } = require("./about-page-data.js");
+const { renderTrainingEvents } = require("./training-events.js");
 const {
   formatHockeyMeasurementsAsText,
   navigationLabels,
@@ -32,6 +33,7 @@ const binaryFiles = ["favicon.ico"];
 const socialImage = "assets/hockey-tools-social.png";
 const assets = [
   "assets/app.js",
+  "assets/training-events.js",
   "assets/consent.js",
   "assets/styles.css",
   "assets/Gabbe-approved-badge.jpg",
@@ -296,6 +298,13 @@ function renderContentPage(page, language, seo) {
   const content = page.content.languages[language];
   if (!content || !content.title || !content.intro || !content.body) {
     throw new Error(`Missing complete content for ${page.key} (${language}).`);
+  }
+
+  if (page.content.trainingEvents) {
+    const template = fs.readFileSync(path.join(root, "flex-calculator", "index.html"), "utf8");
+    const article = renderTrainingEvents(language, escapeHtml, translateText, getPagePath);
+    return template.replace(/data-page="flex"/, 'data-page="content"')
+      .replace(/<main>[\s\S]*?<\/main>/i, `<main>${article}</main>`);
   }
 
   if (page.content.brandFlex) {
@@ -753,7 +762,7 @@ function addCzechContextualLinks(html, page) {
 }
 
 function addHomeNavigation(html, language) {
-  const slugs = ["stick-guides", "skate-guides", "hockey-equipment", "for-players"];
+  const slugs = ["stick-guides", "skate-guides", "hockey-equipment", "for-players", "hockey-training-events"];
   const cards = slugs.map((slug) => {
     const content = contentPages.find((page) => page.slug === slug).languages[language];
     return `<a class="tool-card" href="${getPagePath(language, slug)}"><h3>${escapeHtml(content.title)}</h3><p>${escapeHtml(content.intro)}</p></a>`;
@@ -775,7 +784,7 @@ function localizeLanguageBlocks(html, language, source) {
       localizedBlocks.matched += 1;
       if (blockLanguage !== language) return "";
       localizedBlocks.selected += 1;
-      return block.replace(/\s+hidden(?=[\s>])/i, "");
+      return block.replace(/^<[^>]+>/, (tag) => tag.replace(/\s+hidden(?=[\s>])/i, ""));
     }
   );
 
@@ -1180,9 +1189,9 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    `assets/styles.css?v=${page.content?.brandFlex ? 40 : page.category === "about" ? 37 : 36}`, `stylesheet in ${page.key}`);
+    "assets/styles.css?v=43", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=57", `script in ${page.key}`);
+    "assets/app.js?v=58", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
@@ -1331,6 +1340,9 @@ function buildLocalizedPage(page, language, origin, seo) {
     `structured data in ${page.key}`
   );
   html = addConsentScript(html);
+  if (page.content?.trainingEvents) {
+    html = replaceRequired(html, /<\/body>/i, '<script src="/assets/training-events.js?v=1" defer></script>\n</body>', "training calendar script");
+  }
 
   const localizedSlug = getLocalizedSlug(page.slug, language);
   const localizedRoot = language === "en"

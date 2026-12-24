@@ -9,6 +9,7 @@
     "test": "npm run validate:translations",
     "test:preview": "node --test test-preview.js",
     "test:browser": "node test-localized-navigation.js",
+    "test:calendar": "node --test test-training-events.js",
     "test:consent": "node test-consent.js"
   },
   "engines": {

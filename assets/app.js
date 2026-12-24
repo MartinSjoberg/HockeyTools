@@ -227,16 +227,16 @@
     fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", sticks: "Mailat", sticksSlug: "jaakiekkomailat", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
   };
   const navigationLabels = {
-    cs: ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "O webu"],
-    en: ["Calculators", "Sticks", "Skates", "Equipment", "For whom?", "About the site"],
-    sv: ["Kalkylatorer", "Klubbor", "Skridskor", "Hockeyutrustning", "För vem?", "Om sajten"],
-    no: ["Kalkulatorer", "Køller", "Skøyter", "Hockeyutstyr", "For hvem?", "Om nettstedet"],
-    da: ["Beregnere", "Stave", "Skøjter", "Hockeyudstyr", "For hvem?", "Om siden"],
-    fi: ["Laskurit", "Mailat", "Luistimet", "Jääkiekkovarusteet", "Kenelle?", "Tietoa sivustosta"],
-    de: ["Rechner", "Schläger", "Schlittschuhe", "Hockeyausrüstung", "Für wen?", "Über die Website"],
-    fr: ["Calculateurs", "Crosses", "Patins", "Équipement de hockey", "Pour qui ?", "À propos du site"]
+    cs: ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "Tréninky a kempy", "O webu"],
+    en: ["Calculators", "Sticks", "Skates", "Equipment", "For whom?", "Training & camps", "About the site"],
+    sv: ["Kalkylatorer", "Klubbor", "Skridskor", "Hockeyutrustning", "För vem?", "Hockeyträning & läger", "Om sajten"],
+    no: ["Kalkulatorer", "Køller", "Skøyter", "Hockeyutstyr", "For hvem?", "Trening og leirer", "Om nettstedet"],
+    da: ["Beregnere", "Stave", "Skøjter", "Hockeyudstyr", "For hvem?", "Træning og lejre", "Om siden"],
+    fi: ["Laskurit", "Mailat", "Luistimet", "Jääkiekkovarusteet", "Kenelle?", "Harjoitukset ja leirit", "Tietoa sivustosta"],
+    de: ["Rechner", "Schläger", "Schlittschuhe", "Hockeyausrüstung", "Für wen?", "Training & Camps", "Über die Website"],
+    fr: ["Calculateurs", "Crosses", "Patins", "Équipement de hockey", "Pour qui ?", "Entraînements et stages", "À propos du site"]
   };
-  const primaryNavigationSlugs = ["calculators", "stick-guides", "skate-guides", "hockey-equipment", "for-players", "about-site"];
+  const primaryNavigationSlugs = ["calculators", "stick-guides", "skate-guides", "hockey-equipment", "for-players", "hockey-training-events", "about-site"];
   const primaryNavigationPath = (language, slug) => {
     const prefix = language === "en" ? "" : `/${language}`;
     return slug === "calculators" ? `${prefix}/#calculators` : `${prefix}/${slug}/`;

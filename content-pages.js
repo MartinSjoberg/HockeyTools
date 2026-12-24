@@ -6,6 +6,7 @@ const brandFlexPages = require("./brand-flex-guides.js").pages;
 module.exports = [
   require("./goalie-skates-page.js"),
   require("./rink-ice-temperature-page.js"),
+  require("./training-events.js").page,
   ...brandFlexPages,
   {
     slug: "stick-guides",
@@ -76,7 +77,7 @@ module.exports = [
   },
   {
     slug: "hockey-parents",
-    links: ["youth-hockey-stick-sizing-guide", "stick-length-calculator", "flex-calculator", "skate-fit", "skate-care"],
+    links: ["youth-hockey-stick-sizing-guide", "stick-length-calculator", "flex-calculator", "skate-fit", "skate-care", "hockey-training-events"],
     languages: {
       en: { title: "Hockey equipment for parents", intro: "Help a young player find comfortable equipment that fits now, not only after a growth spurt.", body: "Check the stick in the player's stance before cutting and recheck fit as the child grows. Avoid buying a much longer stick to grow into: cutting changes its feel. A skate fitter can help assess space, support and comfort." },
       cs: { title: "Dětská hokejová výstroj: průvodce pro rodiče", description: "Pomozte mladému hráči vybrat pohodlnou hokejovou výstroj: délku a flex hokejky, dobře padnoucí brusle a péči o ně.", intro: "Pomozte mladému hráči vybrat pohodlnou výstroj, která mu dobře sedí už nyní, nejen až o něco povyroste.", body: "Před zkrácením zkontrolujte hokejku v hráčském postoji a s růstem dítěte délku znovu ověřujte. V mládežnickém hokeji, například v přípravce, se můžete poradit také s trenérem. Nekupujte výrazně delší hokejku s tím, že do ní dítě doroste: zkrácení změní to, jak hokejka při hře působí. Odborník na výběr bruslí pomůže posoudit prostor, oporu a pohodlí." },

@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const { chromium } = require("playwright");
-const { formatHockeyMeasurementsAsText, staticOptionLabels, translateText, translations } = require("./assets/app.js");
+const { formatHockeyMeasurementsAsText, navigationLabels, staticOptionLabels, translateText, translations } = require("./assets/app.js");
 const contentPages = require("./content-pages.js");
 const { aboutPageSlugs, aboutPageCopy } = require("./about-page-data.js");
 const { findEnglishTextLeaks } = require("./translation-validation.js");
@@ -157,7 +157,7 @@ const lengthHeroLabels = {
 };
 const menuRoutes = (prefix) => [
   `${prefix}/#calculators`, `${prefix}/stick-guides/`, `${prefix}/skate-guides/`,
-  `${prefix}/hockey-equipment/`, `${prefix}/for-players/`, `${prefix}/about-site/`
+  `${prefix}/hockey-equipment/`, `${prefix}/for-players/`, `${prefix}/hockey-training-events/`, `${prefix}/about-site/`
 ];
 const gabbeHeadings = {
   en: "About Gabbe", sv: "Om Gabbe", no: "Om Gabbe", da: "Om Gabbe",
@@ -1053,7 +1053,7 @@ async function assertFooterLayout(footer, label) {
         assert.equal(await testPage.locator("html").getAttribute("lang"), "cs", `Czech ${route}: html language`);
         assert.equal(await testPage.locator("[data-language]").inputValue(), "cs", `Czech ${route}: selected language`);
         assert.deepEqual(await testPage.locator(".site-header nav a").allTextContents(),
-          ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "O webu"], `Czech ${route}: navigation`);
+          navigationLabels.cs, `Czech ${route}: navigation`);
         assert.deepEqual(await testPage.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) =>
           nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)),
         menuRoutes("/cs"), `Czech ${route}: footer routes`);
@@ -1128,7 +1128,7 @@ async function assertFooterLayout(footer, label) {
     assert.equal(await page.locator("html").getAttribute("lang"), "cs", "404 remembers Czech");
     assert.equal(await page.locator("main h1").textContent(), "Stránka nebyla nalezena");
     assert.equal(await page.locator("[data-home-link]").getAttribute("href"), "/cs/");
-    assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "O webu"]);
+    assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), navigationLabels.cs);
     await page.setViewportSize({ width: 375, height: 812 });
     for (const slug of ["", "flex-calculator/", "skate-profiling/", "about-site/"]) {
       await page.goto(`${origin}/cs/${slug}`);
@@ -1140,7 +1140,7 @@ async function assertFooterLayout(footer, label) {
     for (const language of ["en", "sv", "no", "da", "fi", "de", "fr"]) {
       const prefix = language === "en" ? "" : `/${language}`;
       const labels = breadcrumbs[language];
-      const menuLabels = [calculatorLabels[language], ...labels.slice(1, 5), aboutLabels[language]];
+      const menuLabels = navigationLabels[language];
       const menuPaths = menuRoutes(prefix);
       let bannerCount = 0;
       for (const slug of pageSlugs) {
@@ -1158,7 +1158,7 @@ async function assertFooterLayout(footer, label) {
         assert.deepEqual(await footerLinks.allTextContents(), menuLabels, `${language}/${slug}: footer labels`);
         assert.deepEqual(await footerLinks.evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)), menuPaths, `${language}/${slug}: footer links`);
         assert.deepEqual(await page.locator(".site-header nav a").allTextContents(), menuLabels, `${language}/${slug}: header labels`);
-        assert.equal(await page.locator(".site-footer a").count(), 7, `${language}/${slug}: footer contains only the menu and Instagram`);
+        assert.equal(await page.locator(".site-footer a").count(), menuLabels.length + 1, `${language}/${slug}: footer contains only the menu and Instagram`);
         assert.equal(await page.locator('.site-footer [data-instagram-link]').getAttribute("href"), "https://www.instagram.com/msjoberg1/");
       }
       assert.ok(bannerCount > 0, `${language}: advertising banners found`);
@@ -1471,9 +1471,9 @@ async function assertFooterLayout(footer, label) {
     await page.evaluate(() => localStorage.setItem("hockeytools-language", "fi"));
     await page.goto(`${origin}/404.html`);
     assert.deepEqual(await page.locator(".site-footer [data-footer-nav] a").allTextContents(),
-      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 5), aboutLabels.fi], "404 footer uses the selected language");
+      navigationLabels.fi, "404 footer uses the selected language");
     assert.deepEqual(await page.locator(".site-header nav a").allTextContents(),
-      [calculatorLabels.fi, ...breadcrumbs.fi.slice(1, 5), aboutLabels.fi], "404 header matches the footer");
+      navigationLabels.fi, "404 header matches the footer");
     assert.deepEqual(await page.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash)),
       menuRoutes("/fi"), "404 footer keeps the selected language");
     await page.goto(`${origin}/__source/flex-calculator/`);

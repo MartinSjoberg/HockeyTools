@@ -347,7 +347,7 @@ if (fs.existsSync(buildRoot)) {
         }
       });
       const prefix = language === "en" ? "" : `/${language}`;
-      const expected = [`${prefix}/#calculators`, `${prefix}/stick-guides/`, `${prefix}/skate-guides/`, `${prefix}/hockey-equipment/`, `${prefix}/for-players/`, `${prefix}/about-site/`];
+      const expected = [`${prefix}/#calculators`, `${prefix}/stick-guides/`, `${prefix}/skate-guides/`, `${prefix}/hockey-equipment/`, `${prefix}/for-players/`, `${prefix}/hockey-training-events/`, `${prefix}/about-site/`];
       if (paths.length !== expected.length || paths.some((value, index) => value !== expected[index])) {
         errors.push(`${language}: main navigation does not contain the expected localized routes`);
       }
