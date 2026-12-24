@@ -8,6 +8,8 @@ const swedeHockey = {
   country: "se",
   type: "program",
   birthYears: [2017],
+  positions: ["skater", "goalie"],
+  isFeatured: false,
   activityLanguages: [],
   coach: "Henrik Rehnberg",
   poster: "/assets/swedehockey-elite-2027.png",
@@ -65,13 +67,6 @@ const copy = {
   }
 };
 
-const events = [{
-  ...swedeHockey,
-  labels: Object.fromEntries(Object.entries(copy).map(([language, text]) => [
-    language, { hours: text.hours, price: text.priceValue, focus: text.focusValue, posterAlt: text.posterAlt }
-  ]))
-}];
-
 const tableLabels = {
   en: { event: "Activity", dates: "Dates", age: "Birth year", sessions: "sessions" },
   sv: { event: "Aktivitet", dates: "Datum", age: "Födelseår", sessions: "pass" },
@@ -94,6 +89,64 @@ const advertiserCopy = {
   cs: { title: "Oslovte hokejisty a jejich rodiny", body: "Pořádáte tréninky, kempy či kurzy nebo nabízíte jiné hokejové produkty a služby? Představte svou nabídku návštěvníkům Hockey Tools.", contact: "Ohledně inzerce nám napište na", details: "Popište svou činnost, cílovou skupinu a to, co chcete představit.", more: "Více o inzerci" }
 };
 
+const calendarUi = {
+  en: {
+    banner: "Organising hockey training or a camp? Help players find your event.", open: "Add your event", position: "Position", allPositions: "All positions", skater: "Skater", goalie: "Goalie", both: "Skaters and goalies", unknownPosition: "Positions not specified", featured: "Featured", readMore: "View invitation", register: "Learn more & register",
+    description: "Seven ice sessions for players born in 2017 in Munkedal in spring 2027. The focus is game understanding and game-like situations.",
+    benefits: [["Relevant audience", "Introduce your offer to hockey players and parents."], ["International visibility", "The calendar is available in eight languages."], ["Contextual visibility", "Discuss visibility alongside relevant stick and skate guides."]],
+    modal: "Suggest an event", eventName: "Event title", pitch: "Short description", url: "Registration URL", email: "Contact email", submit: "Prepare email", close: "Close", help: "Your email app will open with a draft for you to review and send. Nothing is submitted automatically.", draft: "Your draft is ready. Open your email app, review it and send it.", draftLink: "Open email draft"
+  },
+  sv: {
+    banner: "Arrangerar du hockeycamp? Få fler anmälningar – lägg till ditt event här →", open: "Lägg till ditt event", position: "Position", allPositions: "Alla positioner", skater: "Utespelare", goalie: "Målvakt", both: "Utespelare och målvakter", unknownPosition: "Positioner inte angivna", featured: "Utvald", readMore: "Visa inbjudan", register: "Läs mer & anmäl",
+    description: "Sju ispass för spelare födda 2017 i Munkedal under våren 2027. Fokus ligger på spelförståelse och matchliknande situationer.",
+    benefits: [["Riktad målgrupp", "Presentera ditt erbjudande för hockeyspelare och föräldrar."], ["Internationell räckvidd", "Kalendern finns på åtta språk."], ["Kontextuell synlighet", "Diskutera synlighet i samband med relevanta klubb- och skridskoguider."]],
+    modal: "Föreslå ett event", eventName: "Eventets namn", pitch: "Kort beskrivning", url: "Anmälningslänk", email: "Kontaktens e-postadress", submit: "Förbered e-post", close: "Stäng", help: "Du får ett e-postutkast att granska och skicka i ditt eget e-postprogram. Ingenting skickas automatiskt.", draft: "Ditt utkast är klart. Öppna e-postprogrammet, granska och skicka det.", draftLink: "Öppna e-postutkast"
+  },
+  no: {
+    banner: "Arrangerer du hockeytrening eller leir? Hjelp spillere med å finne tilbudet.", open: "Legg til aktiviteten", position: "Posisjon", allPositions: "Alle posisjoner", skater: "Utespiller", goalie: "Målvakt", both: "Utespillere og målvakter", unknownPosition: "Posisjoner ikke oppgitt", featured: "Utvalgt", readMore: "Se invitasjonen", register: "Les mer og meld deg på",
+    description: "Sju isøkter for spillere født i 2017 i Munkedal våren 2027. Fokus er spillforståelse og kamplignende situasjoner.",
+    benefits: [["Relevant målgruppe", "Presenter tilbudet for hockeyspillere og foreldre."], ["Internasjonal synlighet", "Kalenderen finnes på åtte språk."], ["Kontekstuell synlighet", "Diskuter synlighet ved relevante kølle- og skøyteguider."]],
+    modal: "Foreslå en aktivitet", eventName: "Aktivitetens navn", pitch: "Kort beskrivelse", url: "Påmeldingslenke", email: "Kontaktens e-postadresse", submit: "Klargjør e-post", close: "Lukk", help: "Du får et e-postutkast som du kan kontrollere og sende. Ingenting sendes automatisk.", draft: "Utkastet er klart. Åpne e-postprogrammet, kontroller og send det.", draftLink: "Åpne e-postutkast"
+  },
+  da: {
+    banner: "Arrangerer du hockeytræning eller lejr? Hjælp spillere med at finde dit tilbud.", open: "Tilføj din aktivitet", position: "Position", allPositions: "Alle positioner", skater: "Markspiller", goalie: "Målmand", both: "Markspillere og målmænd", unknownPosition: "Positioner ikke oplyst", featured: "Udvalgt", readMore: "Se invitationen", register: "Læs mere og tilmeld dig",
+    description: "Syv ispas for spillere født i 2017 i Munkedal i foråret 2027. Fokus er på spilforståelse og kamplignende situationer.",
+    benefits: [["Relevant målgruppe", "Præsenter dit tilbud for hockeyspillere og forældre."], ["International synlighed", "Kalenderen findes på otte sprog."], ["Kontekstuel synlighed", "Tal med os om synlighed ved relevante stav- og skøjteguides."]],
+    modal: "Foreslå en aktivitet", eventName: "Aktivitetens navn", pitch: "Kort beskrivelse", url: "Tilmeldingslink", email: "Kontaktens e-mailadresse", submit: "Forbered e-mail", close: "Luk", help: "Du får en e-mailkladde, som du kan kontrollere og sende. Intet sendes automatisk.", draft: "Din kladde er klar. Åbn e-mailprogrammet, kontrollér og send den.", draftLink: "Åbn e-mailkladde"
+  },
+  fi: {
+    banner: "Järjestätkö jääkiekkoharjoituksia tai leirin? Auta pelaajia löytämään tapahtumasi.", open: "Lisää tapahtumasi", position: "Pelipaikka", allPositions: "Kaikki pelipaikat", skater: "Kenttäpelaaja", goalie: "Maalivahti", both: "Kenttäpelaajat ja maalivahdit", unknownPosition: "Pelipaikkoja ei ole ilmoitettu", featured: "Nosto", readMore: "Katso kutsu", register: "Lue lisää ja ilmoittaudu",
+    description: "Seitsemän jäävuoroa vuonna 2017 syntyneille pelaajille Munkedalissa keväällä 2027. Painopisteenä ovat pelintuntemus ja pelinomaiset tilanteet.",
+    benefits: [["Sopiva kohderyhmä", "Esittele tarjontasi jääkiekkoilijoille ja vanhemmille."], ["Kansainvälinen näkyvyys", "Kalenteri on saatavilla kahdeksalla kielellä."], ["Aiheeseen sopiva näkyvyys", "Kysy näkyvyydestä maila- ja luisteluoppaiden yhteydessä."]],
+    modal: "Ehdota tapahtumaa", eventName: "Tapahtuman nimi", pitch: "Lyhyt kuvaus", url: "Ilmoittautumislinkki", email: "Yhteyshenkilön sähköposti", submit: "Valmistele sähköposti", close: "Sulje", help: "Saat sähköpostiluonnoksen tarkistettavaksi ja lähetettäväksi. Mitään ei lähetetä automaattisesti.", draft: "Luonnos on valmis. Avaa sähköpostiohjelma, tarkista ja lähetä se.", draftLink: "Avaa sähköpostiluonnos"
+  },
+  de: {
+    banner: "Du organisierst Eishockeytraining oder ein Camp? Hilf Spielern, dein Angebot zu finden.", open: "Angebot hinzufügen", position: "Position", allPositions: "Alle Positionen", skater: "Feldspieler", goalie: "Torwart", both: "Feldspieler und Torhüter", unknownPosition: "Positionen nicht angegeben", featured: "Ausgewählt", readMore: "Einladung ansehen", register: "Mehr erfahren & anmelden",
+    description: "Sieben Eiseinheiten für Spieler des Jahrgangs 2017 in Munkedal im Frühjahr 2027. Im Mittelpunkt stehen Spielverständnis und spielnahe Situationen.",
+    benefits: [["Passende Zielgruppe", "Stelle dein Angebot Eishockeyspielern und Eltern vor."], ["Internationale Sichtbarkeit", "Der Kalender ist in acht Sprachen verfügbar."], ["Kontextuelle Sichtbarkeit", "Besprich Sichtbarkeit bei passenden Schläger- und Schlittschuhratgebern."]],
+    modal: "Angebot vorschlagen", eventName: "Name der Veranstaltung", pitch: "Kurzbeschreibung", url: "Anmeldelink", email: "Kontakt-E-Mail", submit: "E-Mail vorbereiten", close: "Schließen", help: "Du erhältst einen E-Mail-Entwurf zum Prüfen und Senden. Es wird nichts automatisch gesendet.", draft: "Dein Entwurf ist bereit. Öffne dein E-Mail-Programm, prüfe und sende ihn.", draftLink: "E-Mail-Entwurf öffnen"
+  },
+  fr: {
+    banner: "Vous organisez un entraînement ou un stage de hockey ? Aidez les joueurs à le trouver.", open: "Ajouter votre activité", position: "Poste", allPositions: "Tous les postes", skater: "Joueur de champ", goalie: "Gardien", both: "Joueurs de champ et gardiens", unknownPosition: "Postes non précisés", featured: "À la une", readMore: "Voir l’invitation", register: "En savoir plus et s’inscrire",
+    description: "Sept séances sur glace pour les joueurs nés en 2017 à Munkedal au printemps 2027. Elles portent sur la compréhension du jeu et les situations proches du match.",
+    benefits: [["Public pertinent", "Présentez votre offre aux joueurs de hockey et à leurs parents."], ["Visibilité internationale", "Le calendrier est disponible en huit langues."], ["Visibilité contextuelle", "Discutez d’une présence près des guides de crosses et de patins."]],
+    modal: "Proposer une activité", eventName: "Nom de l’activité", pitch: "Courte description", url: "Lien d’inscription", email: "Courriel de contact", submit: "Préparer le courriel", close: "Fermer", help: "Un brouillon sera préparé pour vérification et envoi depuis votre messagerie. Rien n’est envoyé automatiquement.", draft: "Votre brouillon est prêt. Ouvrez votre messagerie, vérifiez-le et envoyez-le.", draftLink: "Ouvrir le brouillon"
+  },
+  cs: {
+    banner: "Pořádáte hokejový trénink nebo kemp? Pomozte hráčům najít vaši akci.", open: "Přidat akci", position: "Post", allPositions: "Všechny posty", skater: "Hráč v poli", goalie: "Brankář", both: "Hráči v poli a brankáři", unknownPosition: "Posty nejsou uvedeny", featured: "Vybráno", readMore: "Zobrazit pozvánku", register: "Více informací a přihlášení",
+    description: "Sedm tréninků na ledě pro hráče narozené v roce 2017 v Munkedalu na jaře 2027. Zaměřují se na herní myšlení a situace podobné zápasu.",
+    benefits: [["Vhodná cílová skupina", "Představte nabídku hokejistům a rodičům."], ["Mezinárodní viditelnost", "Kalendář je dostupný v osmi jazycích."], ["Kontextová viditelnost", "Domluvte se na zviditelnění u průvodců hokejkami a bruslemi."]],
+    modal: "Navrhnout akci", eventName: "Název akce", pitch: "Krátký popis", url: "Odkaz na přihlášení", email: "Kontaktní e-mail", submit: "Připravit e-mail", close: "Zavřít", help: "Připravíme koncept e-mailu, který si zkontrolujete a odešlete. Nic se neodesílá automaticky.", draft: "Koncept je připraven. Otevřete e-mailový program, zkontrolujte jej a odešlete.", draftLink: "Otevřít koncept e-mailu"
+  }
+};
+
+const events = [{
+  ...swedeHockey,
+  labels: Object.fromEntries(Object.entries(copy).map(([language, text]) => [
+    language, { hours: text.hours, price: text.priceValue, description: calendarUi[language].description, posterAlt: text.posterAlt }
+  ]))
+}];
+
 const page = {
   slug: "hockey-training-events",
   trainingEvents: true,
@@ -103,44 +156,51 @@ const page = {
   ]))
 };
 
-function renderTrainingEvents(language, escapeHtml, translateText, getPagePath) {
+function renderTrainingEvents(language, escapeHtml, translateText, getPagePath, eventList = events) {
   const t = copy[language];
   if (!t) throw new Error(`Missing training calendar translation for ${language}.`);
   const e = escapeHtml;
   const dateFormatter = new Intl.DateTimeFormat(language === "no" ? "nb" : language, { dateStyle: "medium", timeZone: "UTC" });
   const countryNames = new Intl.DisplayNames([language === "no" ? "nb" : language], { type: "region" });
   const country = (code) => code === "se" ? t.sweden : countryNames.of(code.toUpperCase());
-  const countries = [...new Set(events.map((item) => item.country))];
+  const countries = [...new Set(eventList.map((item) => item.country))];
   const headings = tableLabels[language];
-  const rows = events.map((item) => {
+  const ui = calendarUi[language];
+  const ad = advertiserCopy[language];
+  const placeholder = "/assets/training-event-placeholder.svg";
+  const cards = eventList.map((item) => {
     const labels = item.labels[language];
-    if (!labels || !t[item.type]) throw new Error(`Missing calendar event translation for ${item.name} (${language}).`);
+    if (!labels?.description || !t[item.type]) throw new Error(`Missing calendar event translation for ${item.name} (${language}).`);
     const startDate = item.startDate || item.sessions[0]?.[0];
     const endDate = item.endDate || item.sessions.at(-1)?.[0];
     if (!startDate || !endDate || startDate > endDate) throw new Error(`Missing or invalid dates for ${item.name}.`);
-    const posterLabel = `${t.poster}: ${labels.posterAlt} ${translateText("(opens in a new tab)", language, "home")}`;
+    if (item.organizerUrl && !["http:", "https:"].includes(new URL(item.organizerUrl).protocol)) throw new Error(`Invalid organiser URL for ${item.name}.`);
+    const target = item.organizerUrl || item.poster;
+    if (!target) throw new Error(`Missing organiser URL or invitation for ${item.name}.`);
+    const action = item.organizerUrl ? ui.register : ui.readMore;
+    const actionLabel = `${action}: ${item.name} ${translateText("(opens in a new tab)", language, "home")}`;
     const formatDate = (date) => `<time datetime="${e(date)}">${e(dateFormatter.format(new Date(`${date}T12:00:00Z`)))}</time>`;
     const dateRange = startDate === endDate ? formatDate(startDate) : `${formatDate(startDate)} – ${formatDate(endDate)}`;
     const sessionsLabel = headings.sessionsFew && new Intl.PluralRules(language).select(item.sessions.length) === "few" ? headings.sessionsFew : headings.sessions;
     const sessionCount = item.sessions.length > 1 ? `<span class="training-date-note">${item.sessions.length} ${e(sessionsLabel)}</span>` : "";
-    return `<tr role="row" data-training-event data-type="${e(item.type)}" data-country="${e(item.country)}" data-city="${e(item.city)}" data-birth-years="${item.birthYears.join(",")}" data-dates="${item.sessions.map(([date]) => date).join(",")}" data-start="${e(startDate)}" data-end="${e(endDate)}">
-        <td role="cell" data-label="${e(headings.event)}"><strong class="training-event-name">${e(item.name)}</strong><span class="training-event-type">${e(t[item.type])} · ${e(labels.hours)}</span><div class="training-event-actions"><a href="${e(item.poster)}" target="_blank" rel="noopener noreferrer" aria-label="${e(posterLabel)}">${e(t.poster)} ↗</a></div></td>
-        <td role="cell" data-label="${e(headings.dates)}">${dateRange}${sessionCount}</td>
-        <td role="cell" data-label="${e(t.location)}">${e(item.city)}, ${e(country(item.country))}</td>
-        <td role="cell" data-label="${e(headings.age)}">${item.birthYears.join(", ")}</td>
-        <td role="cell" data-label="${e(t.price)}">${e(labels.price)}</td>
-      </tr>`;
+    const positions = item.positions || [];
+    if (positions.some((position) => !["skater", "goalie"].includes(position))) throw new Error(`Invalid position for ${item.name}.`);
+    const positionTags = positions.length ? positions.map((position) => ui[position]) : [ui.unknownPosition];
+    return `<article class="training-event-card" data-training-event data-type="${e(item.type)}" data-country="${e(item.country)}" data-city="${e(item.city)}" data-birth-years="${item.birthYears.join(",")}" data-positions="${e(positions.join(","))}" data-dates="${item.sessions.map(([date]) => date).join(",")}" data-start="${e(startDate)}" data-end="${e(endDate)}">
+        <div class="training-card-header"><img class="training-card-logo" src="${e(item.logo || placeholder)}" data-logo-fallback="${e(placeholder)}" alt="" width="64" height="64"><div><p class="training-event-type">${e(item.organizer)} · ${e(t[item.type])}</p><h2 class="training-event-name">${e(item.name)}</h2></div>${item.isFeatured ? `<span class="training-featured">${e(ui.featured)}</span>` : ""}</div>
+        <p class="training-card-description">${e(labels.description)}</p>
+        <div class="training-tags">${positionTags.map((tag) => `<span>${e(tag)}</span>`).join("")}<span>${e(headings.age)}: ${item.birthYears.join(", ")}</span></div>
+        <dl class="training-card-facts"><div><dt>${e(headings.dates)}</dt><dd>${dateRange}${sessionCount}</dd></div><div><dt>${e(t.location)}</dt><dd>${e(item.city)}, ${e(country(item.country))}</dd></div><div><dt>${e(t.price)}</dt><dd>${e(labels.price)}</dd></div><div><dt>${e(t.dates)}</dt><dd>${e(labels.hours)}</dd></div></dl>
+        <div class="training-card-actions"><a class="button" href="${e(target)}" target="_blank" rel="noopener noreferrer" aria-label="${e(actionLabel)}">${e(action)} ↗</a></div>
+      </article>`;
   }).join("");
-  return `<article data-page-locale="${language}" lang="${language === "no" ? "nb" : language}">
+  const field = (name, label, attributes) => `<div class="field"><label for="submission-${name}">${e(label)}</label><input id="submission-${name}" name="${name}" ${attributes}></div>`;
+  const openButton = (id = "") => `<button ${id ? `id="${id}" ` : ""}class="button" type="button" data-open-submission hidden>${e(ui.open)} →</button>`;
+  return `<article data-page-locale="${language}" data-no-measurement-format lang="${language === "no" ? "nb" : language}">
     <header class="hero tool-hero"><div><h1>${e(t.title)}</h1><p class="hero-copy">${e(t.intro)}</p></div></header>
     <section class="section training-calendar" data-training-calendar data-count-label="${e(t.count)}" data-empty-message="${e(t.empty)}" data-invalid-year="${e(t.invalidYear)}" data-invalid-dates="${e(t.invalidDates)}">
       <p>${e(t.body)}</p>
-      <aside class="training-advertise" data-training-advertise>
-        <h2>${e(advertiserCopy[language].title)}</h2>
-        <p>${e(advertiserCopy[language].body)}</p>
-        <p>${e(advertiserCopy[language].contact)} <a data-protected-email data-email-user="kontakt" data-email-domain="hockeytools" data-email-tld="org" href="${e(getPagePath(language, "advertising"))}">kontakt&#64;hockeytools.org</a>. ${e(advertiserCopy[language].details)}</p>
-        <a class="text-link" href="${e(getPagePath(language, "advertising"))}">${e(advertiserCopy[language].more)} →</a>
-      </aside>
+      <aside class="training-banner"><p>${e(ui.banner)}</p>${openButton("open-submit-modal")}<noscript><a class="text-link" href="#training-advertise">${e(ui.open)} →</a></noscript></aside>
       <form class="training-filters" data-training-filters hidden>
         <h2>${e(t.filters)}</h2>
         <div class="training-filter-grid">
@@ -150,15 +210,41 @@ function renderTrainingEvents(language, escapeHtml, translateText, getPagePath) 
           <div class="field"><label for="training-from">${e(t.from)}</label><input id="training-from" name="from" type="date"></div>
           <div class="field"><label for="training-to">${e(t.to)}</label><input id="training-to" name="to" type="date"></div>
           <div class="field"><label for="training-birth-year">${e(t.birthYear)}</label><input id="training-birth-year" name="birthYear" type="text" inputmode="numeric" maxlength="4" aria-describedby="training-birth-hint"><span class="field-help" id="training-birth-hint">${e(t.birthHint)}</span></div>
+          <div class="field"><label for="filter-position">${e(ui.position)}</label><select id="filter-position" name="position"><option value="">${e(ui.allPositions)}</option><option value="skater">${e(ui.skater)}</option><option value="goalie">${e(ui.goalie)}</option></select></div>
         </div>
         <button type="reset" class="button button-secondary">${e(t.reset)}</button>
       </form>
       <p class="training-results" data-training-status role="status" aria-live="polite"></p>
-      <table class="training-table" role="table">
-        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">${e(headings.event)}</th><th scope="col" role="columnheader">${e(headings.dates)}</th><th scope="col" role="columnheader">${e(t.location)}</th><th scope="col" role="columnheader">${e(headings.age)}</th><th scope="col" role="columnheader">${e(t.price)}</th></tr></thead>
-        <tbody role="rowgroup">${rows}</tbody>
-      </table>
+      <div class="training-cards" data-training-cards>${cards}</div>
       <p class="training-notice">${e(t.notice)}</p>
+      <aside class="training-advertise" id="training-advertise" data-training-advertise>
+        <h2>${e(ad.title)}</h2><p>${e(ad.body)}</p>
+        <div class="training-benefits">${ui.benefits.map(([title, text]) => `<div><h3>${e(title)}</h3><p>${e(text)}</p></div>`).join("")}</div>
+        <p>${e(ad.contact)} <a data-protected-email data-email-user="kontakt" data-email-domain="hockeytools" data-email-tld="org" href="${e(getPagePath(language, "advertising"))}">kontakt&#64;hockeytools.org</a>. ${e(ad.details)}</p>
+        ${openButton()} <a class="text-link training-advertise-more" href="${e(getPagePath(language, "advertising"))}">${e(ad.more)} →</a>
+      </aside>
+      <dialog class="training-dialog" aria-labelledby="submission-title" aria-describedby="submission-help">
+        <div class="training-dialog-header"><h2 id="submission-title">${e(ui.modal)}</h2><button class="training-dialog-close" type="button" data-close-submission aria-label="${e(ui.close)}">×</button></div>
+        <p id="submission-help">${e(ui.help)}</p>
+        <form data-submission-form data-invalid-dates="${e(t.invalidDates)}" data-draft-message="${e(ui.draft)}" data-subject="${e(ui.modal)}">
+          <div class="training-submission-grid">
+            ${field("organizer", t.organizer, 'type="text" maxlength="120" required autofocus')}
+            ${field("event", ui.eventName, 'type="text" maxlength="120" required')}
+            <div class="field"><label for="submission-type">${e(t.type)}</label><select id="submission-type" name="type" required><option value="">—</option><option value="training">${e(t.training)}</option><option value="camp">${e(t.camp)}</option><option value="program">${e(t.program)}</option></select></div>
+            ${field("start", t.from, 'type="date" required')}
+            ${field("end", t.to, 'type="date" required')}
+            ${field("city", t.city, 'type="text" maxlength="120" required')}
+            ${field("birthYear", t.birthYear, 'type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required')}
+            <div class="field"><label for="submission-position">${e(ui.position)}</label><select id="submission-position" name="position" required><option value="">—</option><option value="skater">${e(ui.skater)}</option><option value="goalie">${e(ui.goalie)}</option><option value="both">${e(ui.both)}</option></select></div>
+            ${field("price", t.price, 'type="text" maxlength="120" required')}
+            ${field("url", ui.url, 'type="url" pattern="https?://.+" maxlength="500" required')}
+            ${field("email", ui.email, 'type="email" maxlength="254" required')}
+            <div class="field training-submission-wide"><label for="submission-pitch">${e(ui.pitch)} (max 200)</label><textarea id="submission-pitch" name="pitch" maxlength="200" rows="3" required></textarea></div>
+          </div>
+          <button class="button" type="submit">${e(ui.submit)}</button>
+          <p role="status" data-submission-status></p><a class="text-link" data-submission-draft hidden>${e(ui.draftLink)} →</a>
+        </form>
+      </dialog>
     </section>
   </article>`;
 }
