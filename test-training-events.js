@@ -61,6 +61,16 @@ test("localized training calendar renders and filters the announced sessions", {
   const noJsPage = await browser.newPage({ javaScriptEnabled: false });
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin });
   const sessions = ["2027-04-04", "2027-04-24", "2027-04-25", "2027-05-02", "2027-05-23", "2027-05-29", "2027-06-12"];
+  const highlightCopy = {
+    en: ["Month after month", "all eight languages"],
+    sv: ["Månad efter månad", "alla åtta språk"],
+    no: ["måned etter måned", "alle åtte språk"],
+    da: ["måned efter måned", "alle otte sprog"],
+    fi: ["kuukaudesta toiseen", "kaikilla kahdeksalla kielellä"],
+    de: ["Monat für Monat", "allen acht Sprachen"],
+    fr: ["mois après mois", "huit langues"],
+    cs: ["měsíc co měsíc", "ve všech osmi jazycích"]
+  };
 
   for (const language of ["en", "sv", "no", "da", "fi", "de", "fr", "cs"]) {
     const prefix = language === "en" ? "" : `/${language}`;
@@ -80,14 +90,18 @@ test("localized training calendar renders and filters the announced sessions", {
     assert.equal(await event.locator('a[href^="mailto:"]').count(), 0, `${language}: no event interest email`);
     const advertiser = page.locator("[data-training-advertise]");
     assert.equal(await advertiser.locator("h2").isVisible(), true, `${language}: advertiser invitation visible`);
+    const highlight = await advertiser.locator(".training-advertise-highlight").innerText();
+    assert.equal(await advertiser.locator(".training-advertise-highlight").isVisible(), true, `${language}: monthly highlight visible`);
+    for (const phrase of highlightCopy[language]) assert.ok(highlight.toLocaleLowerCase().includes(phrase.toLocaleLowerCase()), `${language}: social proof includes "${phrase}"`);
     assert.equal(await advertiser.evaluate((node) => Boolean(node.compareDocumentPosition(document.querySelector("[data-training-cards]")) & Node.DOCUMENT_POSITION_PRECEDING)), true, `${language}: advertiser invitation follows cards`);
     assert.equal(await page.locator("#open-submit-modal").isVisible(), true, `${language}: submission button visible`);
-    assert.equal(await page.locator(".training-banner [data-open-submission]").count(), 1, `${language}: one CTA in top banner`);
+    assert.equal(await page.locator(".training-banner [data-open-submission]:visible").count(), 1, `${language}: one visible CTA in top banner`);
+    assert.equal(await page.locator(".training-banner a:visible").count(), 0, `${language}: no duplicate link under the CTA`);
     assert.equal(await page.locator(".training-calendar > p:not(.training-results):not(.training-notice)").count(), 0, `${language}: no misplaced introduction above the banner`);
     assert.equal(await advertiser.locator("[data-open-submission]").count(), 1, `${language}: separate advertiser CTA`);
     if (language === "sv") {
       assert.equal(await advertiser.locator("[data-open-submission]").innerText(), "Publicera ditt event kostnadsfritt →");
-      assert.match(await advertiser.locator(".training-advertise-highlight").innerText(), /Varje månad/);
+      assert.match(await advertiser.locator(".training-advertise-highlight").innerText(), /Månad efter månad/);
     }
     assert.equal(await advertiser.locator('a[data-protected-email]').getAttribute("href"), "mailto:kontakt@hockeytools.org");
     assert.equal(await advertiser.locator('a[data-protected-email]').innerText(), "kontakt@hockeytools.org");
@@ -102,6 +116,13 @@ test("localized training calendar renders and filters the announced sessions", {
     assert.deepEqual(headerLinks, footerLinks, `${language}: header and footer routes match`);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `https://hockeytools.org${route}`);
     assert.equal(await page.locator('link[rel="alternate"]').count(), 9);
+    if (language === "en" || language === "sv") {
+      const dialog = page.locator("dialog.training-dialog");
+      await page.locator("#open-submit-modal").click();
+      assert.equal(await dialog.evaluate((node) => node.open), true, `${language}: primary CTA opens the dialog`);
+      await dialog.locator("[data-close-submission]").click();
+      assert.equal(await dialog.evaluate((node) => node.open), false, `${language}: dialog can be closed`);
+    }
     for (const width of [320, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, `${language}: layout fits ${width}px`);
