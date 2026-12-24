@@ -70,6 +70,7 @@
 
   calendar.querySelectorAll("[data-logo-fallback]").forEach((image) => {
     const useFallback = () => {
+      image.closest(".training-card-logo-wrap")?.classList.add("training-card-logo-fallback");
       if (image.getAttribute("src") !== image.dataset.logoFallback) image.src = image.dataset.logoFallback;
     };
     image.addEventListener("error", useFallback);
@@ -81,10 +82,13 @@
   const closeButton = calendar.querySelector("[data-close-submission]");
   const submissionStatus = calendar.querySelector("[data-submission-status]");
   const draft = calendar.querySelector("[data-submission-draft]");
-  if (!dialog || !submission || !closeButton || !submissionStatus || !draft) throw new Error("Training submission dialog is incomplete.");
+  const copyButton = calendar.querySelector("[data-copy-submission]");
+  const copyStatus = calendar.querySelector("[data-copy-status]");
+  if (!dialog || !submission || !closeButton || !submissionStatus || !draft || !copyButton || !copyStatus) throw new Error("Training submission dialog is incomplete.");
   const start = submission.elements.namedItem("start");
   const end = submission.elements.namedItem("end");
   if (!start || !end) throw new Error("Training submission dates are missing.");
+  let submissionDetails = "";
 
   calendar.querySelectorAll("[data-open-submission]").forEach((button) => {
     button.addEventListener("click", () => dialog.showModal());
@@ -96,6 +100,23 @@
     draft.hidden = true;
     draft.removeAttribute("href");
     submissionStatus.textContent = "";
+    copyButton.hidden = true;
+    copyStatus.textContent = "";
+    submissionDetails = "";
+  };
+  const copyLegacy = (text) => {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    dialog.append(textarea);
+    try {
+      textarea.select();
+      return document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
   };
   submission.addEventListener("input", updateSubmission);
   submission.addEventListener("change", updateSubmission);
@@ -108,9 +129,26 @@
       const value = control.tagName === "SELECT" ? control.selectedOptions[0].textContent : control.value.trim();
       return `${control.labels[0].textContent}: ${value}`;
     });
-    draft.href = `mailto:kontakt@hockeytools.org?subject=${encodeURIComponent(submission.dataset.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    submissionDetails = lines.join("\n");
+    draft.href = `mailto:kontakt@hockeytools.org?subject=${encodeURIComponent(submission.dataset.subject)}&body=${encodeURIComponent(submissionDetails)}`;
     draft.hidden = false;
+    copyButton.hidden = false;
     submissionStatus.textContent = submission.dataset.draftMessage;
+  });
+  copyButton.addEventListener("click", async () => {
+    if (!submissionDetails) return;
+    try {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(submissionDetails);
+        } catch {
+          if (!copyLegacy(submissionDetails)) throw new Error("Clipboard copy failed.");
+        }
+      } else if (!copyLegacy(submissionDetails)) throw new Error("Clipboard copy failed.");
+      copyStatus.textContent = copyButton.dataset.copied;
+    } catch {
+      copyStatus.textContent = copyButton.dataset.copyFailed;
+    }
   });
   form.hidden = false;
   update();

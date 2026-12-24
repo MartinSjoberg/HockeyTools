@@ -59,6 +59,7 @@ test("localized training calendar renders and filters the announced sessions", {
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const noJsPage = await browser.newPage({ javaScriptEnabled: false });
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin });
   const sessions = ["2027-04-04", "2027-04-24", "2027-04-25", "2027-05-02", "2027-05-23", "2027-05-29", "2027-06-12"];
 
   for (const language of ["en", "sv", "no", "da", "fi", "de", "fr", "cs"]) {
@@ -72,6 +73,8 @@ test("localized training calendar renders and filters the announced sessions", {
     assert.equal(await event.locator(".training-event-name").innerText(), "SwedeHockey Elite");
     assert.equal(await event.getAttribute("data-positions"), "skater,goalie");
     assert.equal(await event.locator(".training-card-logo").getAttribute("src"), "/assets/training-event-placeholder.svg");
+    assert.ok((await event.locator(".training-card-logo-wrap.training-card-logo-fallback span").innerText()).length > 0, `${language}: fallback badge shows event type`);
+    if (language === "sv") assert.equal(await page.locator(".training-banner [data-open-submission]").innerText(), "Lägg till ditt event →");
     assert.deepEqual((await event.getAttribute("data-dates")).split(","), sessions);
     assert.deepEqual(await event.locator("time").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("datetime"))), [sessions[0], sessions.at(-1)]);
     assert.equal(await event.locator('a[href^="mailto:"]').count(), 0, `${language}: no event interest email`);
@@ -79,6 +82,13 @@ test("localized training calendar renders and filters the announced sessions", {
     assert.equal(await advertiser.locator("h2").isVisible(), true, `${language}: advertiser invitation visible`);
     assert.equal(await advertiser.evaluate((node) => Boolean(node.compareDocumentPosition(document.querySelector("[data-training-cards]")) & Node.DOCUMENT_POSITION_PRECEDING)), true, `${language}: advertiser invitation follows cards`);
     assert.equal(await page.locator("#open-submit-modal").isVisible(), true, `${language}: submission button visible`);
+    assert.equal(await page.locator(".training-banner [data-open-submission]").count(), 1, `${language}: one CTA in top banner`);
+    assert.equal(await page.locator(".training-calendar > p:not(.training-results):not(.training-notice)").count(), 0, `${language}: no misplaced introduction above the banner`);
+    assert.equal(await advertiser.locator("[data-open-submission]").count(), 1, `${language}: separate advertiser CTA`);
+    if (language === "sv") {
+      assert.equal(await advertiser.locator("[data-open-submission]").innerText(), "Publicera ditt event kostnadsfritt →");
+      assert.match(await advertiser.locator(".training-advertise-highlight").innerText(), /Varje månad/);
+    }
     assert.equal(await advertiser.locator('a[data-protected-email]').getAttribute("href"), "mailto:kontakt@hockeytools.org");
     assert.equal(await advertiser.locator('a[data-protected-email]').innerText(), "kontakt@hockeytools.org");
     assert.equal(await advertiser.locator(`a[href="${prefix}/advertising/"]`).count(), 1, `${language}: localized advertising page`);
@@ -101,6 +111,17 @@ test("localized training calendar renders and filters the announced sessions", {
         const boxes = await page.locator(".training-benefits > div").evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON()));
         assert.equal(boxes.length, 3);
         assert.equal(boxes[0].y === boxes[1].y, width === 1280, `${width}px: advertiser benefits use the intended layout`);
+      }
+    }
+    if (language === "sv") {
+      const route = `${prefix}/hockey-training-events/`;
+      for (const width of [320, 720, 721, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const calendarBannerWidth = await page.locator(".training-banner").evaluate((node) => node.getBoundingClientRect().width);
+        await page.goto(`${origin}${prefix}/`);
+        const homepageBannerWidth = await page.locator(".training-banner").evaluate((node) => node.getBoundingClientRect().width);
+        assert.equal(calendarBannerWidth, homepageBannerWidth, `${width}px: calendar banner matches homepage banner width`);
+        await page.goto(`${origin}${route}`);
       }
     }
     if (language === "sv") {
@@ -197,6 +218,8 @@ test("localized training calendar renders and filters the announced sessions", {
   assert.equal(await dialog.evaluate((node) => node.open && node.matches(":modal")), true);
   assert.equal(await dialog.locator('[name="organizer"]').evaluate((node) => document.activeElement === node), true, "dialog focuses the first input");
   const draft = dialog.locator("[data-submission-draft]");
+  const copyButton = dialog.locator("[data-copy-submission]");
+  assert.equal(await copyButton.isVisible(), false, "copy action is hidden before form validation");
   await dialog.getByRole("button", { name: "Förbered e-post" }).click();
   assert.equal(await draft.isVisible(), false, "required fields block empty submission");
   await dialog.locator('[name="organizer"]').fill("Hockeyklubben");
@@ -222,12 +245,20 @@ test("localized training calendar renders and filters the announced sessions", {
   await dialog.locator('[name="organizer"]').fill("Hockeyklubben");
   await dialog.getByRole("button", { name: "Förbered e-post" }).click();
   assert.equal(await draft.isVisible(), true);
+  assert.equal(await copyButton.isVisible(), true);
+  await copyButton.click();
+  await page.waitForFunction(() => document.querySelector("[data-copy-status]")?.textContent === "Kopierat!");
+  assert.equal(await dialog.locator("[data-copy-status]").innerText(), "Kopierat!");
+  const copiedDetails = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(copiedDetails, /Sommarträning/);
+  assert.match(copiedDetails, /https:\/\/example\.com\/anmalan/);
   const emailDraft = new URL(await draft.getAttribute("href"));
   assert.equal(emailDraft.pathname, "kontakt@hockeytools.org");
   assert.match(emailDraft.searchParams.get("body"), /Sommarträning/);
   assert.match(emailDraft.searchParams.get("body"), /https:\/\/example\.com\/anmalan/);
   await dialog.locator('[name="city"]').fill("Uddevalla");
   assert.equal(await draft.isVisible(), false, "editing invalidates the prepared draft");
+  assert.equal(await copyButton.isVisible(), false, "editing hides the stale copy action");
   await dialog.getByRole("button", { name: "Stäng" }).click();
   assert.equal(await dialog.isVisible(), false);
   assert.equal(await page.locator("#open-submit-modal").evaluate((node) => document.activeElement === node), true, "closing returns focus to the trigger");

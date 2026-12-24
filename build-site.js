@@ -1190,7 +1190,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=44", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=45", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
     "assets/app.js?v=58", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
@@ -1342,7 +1342,7 @@ function buildLocalizedPage(page, language, origin, seo) {
   );
   html = addConsentScript(html);
   if (page.content?.trainingEvents) {
-    html = replaceRequired(html, /<\/body>/i, '<script src="/assets/training-events.js?v=2" defer></script>\n</body>', "training calendar script");
+    html = replaceRequired(html, /<\/body>/i, '<script src="/assets/training-events.js?v=3" defer></script>\n</body>', "training calendar script");
   }
 
   const localizedSlug = getLocalizedSlug(page.slug, language);

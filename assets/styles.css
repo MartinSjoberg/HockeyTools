@@ -1,24 +1,32 @@
 :root{--navy:#081b33;--blue:#1769d1;--ice:#eff7ff;--muted:#607086;--line:#d8e3ef;--orange:#ff7043;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--navy);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff}a{color:inherit;text-decoration:none}.site-header{align-items:center;border-bottom:1px solid var(--line);display:flex;gap:20px;justify-content:space-between;margin:auto;max-width:1180px;padding:20px 24px}
 .training-calendar{margin:auto;max-width:1000px}
+.section.training-calendar{padding:40px 24px}
 .training-calendar .button:not(.button-secondary){background:#b3461f;color:#fff}
 .training-calendar .button:not(.button-secondary):hover{background:#923718}
 .training-calendar :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.training-filters{background:var(--ice);border:1px solid var(--line);border-radius:16px;margin:26px 0;padding:24px}
+.training-filters{background:var(--ice);border:1px solid var(--line);border-radius:16px;margin:20px 0;padding:20px}
 .training-filters h2{font-size:1.5rem;margin:0 0 20px}
 .training-filter-grid{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .training-filters .button{margin-top:0}
-.training-results{font-weight:700}
-.training-banner{align-items:center;background:var(--navy);border-radius:12px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;margin:26px 0;padding:16px 20px}
+.training-results{font-weight:700;margin:8px 0}
+.training-banner{align-items:center;background:var(--navy);border-radius:12px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;margin:20px 0;padding:14px 18px}
 .training-banner p{color:#fff;font-weight:700;margin:0}
 .training-banner .button{margin:0}
-.training-calendar [data-open-submission][hidden],.training-calendar [data-submission-draft][hidden]{display:none}
+.training-calendar [data-open-submission][hidden],.training-calendar [data-submission-draft][hidden],.training-calendar [data-copy-submission][hidden]{display:none}
 .training-banner .text-link{color:#fff}
-.training-cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.training-cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .training-event-card{border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-width:0;padding:24px}
 .training-event-card[hidden]{display:none}
 .training-card-header{align-items:center;display:flex;flex-wrap:wrap;gap:12px}
 .training-card-header>div{flex:1;min-width:0}
+.training-card-logo-wrap{align-items:center;background:#081b33;border:1px solid #24466b;border-radius:12px;color:#fff;display:flex;flex:none;flex-direction:column;height:64px;justify-content:center;overflow:hidden;position:relative;width:64px}
+.training-card-logo-wrap::before,.training-card-logo-wrap::after{border:1px solid #ffffff35;border-radius:50%;content:"";height:42px;position:absolute;width:42px}
+.training-card-logo-wrap::after{height:54px;width:54px}
 .training-card-logo{background:var(--ice);border-radius:12px;flex:none;height:64px;object-fit:contain;width:64px}
+.training-card-logo-wrap .training-card-logo{border-radius:11px;height:100%;inset:0;position:absolute;width:100%}
+.training-card-logo-fallback .training-card-logo{opacity:.38}
+.training-card-logo-wrap:not(.training-card-logo-fallback) span{display:none}
+.training-card-logo-wrap span{color:#fff;font-size:.55rem;font-weight:800;letter-spacing:.04em;line-height:1.1;max-width:56px;position:relative;text-align:center;text-shadow:0 1px 5px #081b33;z-index:1}
 .training-calendar .training-event-card h2{font-size:1.3rem;letter-spacing:-.03em;line-height:1.2;margin:4px 0 0}
 .training-event-type{font-size:.8rem;margin:0}
 .training-featured{background:#fff1e9;border-radius:99px;color:#86310f;font-size:.75rem;font-weight:800;padding:4px 10px}
@@ -31,18 +39,19 @@
 .training-date-note{display:block;font-size:.82rem;margin-top:3px}
 .training-card-actions{margin-top:auto;padding-top:20px}
 .training-card-actions .button{margin:0}
-.training-notice{color:var(--muted);font-size:.9rem}
-.training-advertise{background:var(--ice);border:1px solid var(--line);border-radius:16px;margin-top:32px;padding:clamp(20px,4vw,28px)}
+.training-notice{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+.training-advertise{background:var(--ice);border:1px solid var(--line);border-radius:16px;margin-top:24px;padding:clamp(18px,3vw,24px)}
 .training-calendar .training-advertise h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin:0 0 12px}
-.training-advertise p{margin:0 0 12px}
+.training-advertise p{margin:0 0 8px}
+.training-advertise .training-advertise-highlight{background:#fff;border-left:4px solid var(--orange);border-radius:4px;color:var(--navy);font-weight:750;margin:10px 0;padding:10px 14px}
 .training-advertise a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
 .training-advertise a:not(.text-link){text-decoration:underline;text-underline-offset:2px}
-.training-benefits{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+.training-benefits{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
 .training-benefits>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
 .training-benefits h3{font-size:1rem;line-height:1.3;margin:0 0 8px}
 .training-benefits p{font-size:.88rem;margin:0}
 .training-advertise .button{margin:4px 18px 4px 0}
-.training-advertise-more{display:inline-block;margin:8px 0}
+.training-advertise-more{display:inline-block;margin:4px 0}
 .training-dialog{border:0;border-radius:16px;color:var(--navy);max-height:90vh;max-width:740px;overflow:auto;padding:clamp(20px,4vw,32px);width:calc(100% - 32px)}
 .training-dialog::backdrop{background:#081b33b8}
 .training-dialog-header{align-items:start;display:flex;gap:16px;justify-content:space-between}
@@ -260,11 +269,12 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 .club-banner-copy>span{font-size:.85rem}
 .club-banner-arrow{flex:none;font-size:2rem;line-height:1;margin-left:auto}
 .club-banner-new-tab{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.home-training-banner{margin:24px auto 0;max-width:850px;padding:0 24px}
+.home-training-banner,.banner-width{margin:24px auto 0;max-width:850px;padding:0 24px}
+.training-calendar .banner-width{margin:0 auto;max-width:802px;padding:0}
 .training-banner{background:linear-gradient(90deg,#081b33 0%,#081b33ed 60%,#081b3366 100%),url("/assets/swedehockey-elite-2027.png") center 14%/cover;color:#fff;min-height:82px}
 .training-banner:hover{background:linear-gradient(90deg,#102c4b 0%,#102c4bed 60%,#102c4b66 100%),url("/assets/swedehockey-elite-2027.png") center 14%/cover}
 .training-banner-cta{background:#081b33ed;border:1px solid #ffda80;border-radius:999px;color:#ffda80;flex:none;font-size:.85rem;font-weight:800;margin-left:auto;padding:5px 10px}
-@media(max-width:720px){.home-training-banner{padding:0 18px}}
+@media(max-width:720px){.section.training-calendar{padding:32px 18px}.home-training-banner,.banner-width{padding:0 18px}}
 @media(max-width:380px){.training-banner{gap:10px}.training-banner-cta{font-size:.75rem}}
 @media(max-width:380px){.club-banner-mark{flex-basis:44px;width:44px}}
 @media(max-width:600px){.gabbe-profile,.martin-profile{grid-template-columns:minmax(0,1fr)}.gabbe-portrait,.martin-portrait{grid-column:1;grid-row:auto;margin-bottom:12px}}
