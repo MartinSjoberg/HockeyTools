@@ -307,3 +307,7 @@ body.embed-mode .embed-attribution a:focus-visible{outline:3px solid var(--orang
 @media(max-width:720px){.brand-flex-scroll-hint{display:block}}
 .brand-flex-hero~.intro-copy a:not(.button){color:var(--blue);font-weight:700}
 .advertising-form{background:var(--ice);border:1px solid var(--line);border-radius:14px;margin-top:24px;padding:20px}.advertising-form-grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.advertising-form label{color:var(--navy);display:flex;flex-direction:column;font-size:.86rem;font-weight:800;gap:7px;margin:0 0 14px}.advertising-form input,.advertising-form textarea{border:1px solid #b8c9da;border-radius:7px;color:var(--navy);font:inherit;padding:11px 12px;width:100%}.advertising-form textarea{resize:vertical}.advertising-form-honey{display:none!important}.advertising-form-status{font-weight:800;margin:12px 0 0}.advertising-form-status.success{color:#17633a}.advertising-form-status.error{color:#b42318}@media(max-width:700px){.advertising-form-grid{grid-template-columns:1fr}}
+body[data-page="home"] main>section:not(.hero-home){padding-block:28px}
+body[data-page="home"] main>.equipment-flow-section{margin-top:20px}
+body[data-page="home"] main>.home-training-banner{margin:0 auto;padding:24px}
+@media(max-width:720px){body[data-page="home"] main>section:not(.hero-home){padding-block:24px}body[data-page="home"] main>.equipment-flow-section{margin-top:16px}body[data-page="home"] main>.home-training-banner{padding:20px 18px}}

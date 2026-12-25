@@ -652,6 +652,21 @@ async function assertFooterLayout(footer, label) {
           `${language}: compact heading spacing`);
         for (const width of [320, 390, 1280]) {
           await testPage.setViewportSize({ width, height: 900 });
+          const sectionPadding = await testPage.locator('body[data-page="home"] main > section:not(.hero-home)')
+            .evaluateAll((nodes) => nodes.map((node) => {
+              const style = getComputedStyle(node);
+              return [style.paddingTop, style.paddingBottom];
+            }));
+          const expectedSectionPadding = width <= 720 ? "24px" : "28px";
+          assert.ok(sectionPadding.length > 0
+            && sectionPadding.every(([top, bottom]) => top === expectedSectionPadding && bottom === expectedSectionPadding),
+          `${language} ${width}px: homepage sections share consistent vertical spacing`);
+          assert.equal(await testPage.locator(".home-training-banner").evaluate((node) => getComputedStyle(node).marginTop),
+            "0px", `${language} ${width}px: sponsor section has no extra top margin`);
+          const heroBottom = await testPage.locator(".hero-home").evaluate((node) => node.getBoundingClientRect().bottom);
+          const equipmentFlowTop = await testPage.locator(".equipment-flow-section").evaluate((node) => node.getBoundingClientRect().top);
+          assert.equal(equipmentFlowTop - heroBottom, width <= 720 ? 16 : 20,
+            `${language} ${width}px: equipment panel is separated from hero`);
           const swedeBox = await banner.boundingBox();
           const eaglesBox = await eaglesBanner.boundingBox();
           assert.ok(Math.abs(swedeBox.width - eaglesBox.width) < 1, `${language} ${width}px: advertiser banners have equal width`);
