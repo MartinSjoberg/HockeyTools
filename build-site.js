@@ -6,7 +6,7 @@ const path = require("node:path");
 const contentPages = require("./content-pages.js");
 const { renderBrandFlexGuide, reviewStatus: brandReviewStatus } = require("./brand-flex-guides.js");
 const { aboutPageSlugs, aboutPageCopy } = require("./about-page-data.js");
-const { renderTrainingEvents } = require("./training-events.js");
+const { renderTrainingEvents, getTrainingEventSchema } = require("./training-events.js");
 const {
   formatHockeyMeasurementsAsText,
   navigationLabels,
@@ -1190,9 +1190,9 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=45", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=46", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
-    "assets/app.js?v=58", `script in ${page.key}`);
+    "assets/app.js?v=59", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);
   html = selectCurrentLanguage(html, language);
   html = addFooterLinks(html, language);
@@ -1328,21 +1328,24 @@ function buildLocalizedPage(page, language, origin, seo) {
       }))
     });
   }
+  if (page.content?.trainingEvents) {
+    schemaGraph.push(...getTrainingEventSchema(language));
+  }
   const schema = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": schemaGraph
   }).replaceAll("<", "\\u003c");
 
-  html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi, "");
+  html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "");
   html = replaceRequired(
     html,
     /<\/head>/i,
-    `<script type="application/ld+json">${schema}</script>\n</head>`,
+    `<script type="application/ld+json"${page.content?.trainingEvents ? " data-no-measurement-format" : ""}>${schema}</script>\n</head>`,
     `structured data in ${page.key}`
   );
   html = addConsentScript(html);
   if (page.content?.trainingEvents) {
-    html = replaceRequired(html, /<\/body>/i, '<script src="/assets/training-events.js?v=3" defer></script>\n</body>', "training calendar script");
+    html = replaceRequired(html, /<\/body>/i, '<script src="/assets/training-events.js?v=5" defer></script>\n</body>', "training calendar script");
   }
 
   const localizedSlug = getLocalizedSlug(page.slug, language);

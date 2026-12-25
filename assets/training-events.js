@@ -90,11 +90,25 @@
   if (!start || !end) throw new Error("Training submission dates are missing.");
   let submissionDetails = "";
 
+  const openDialog = () => {
+    dialog.setAttribute("aria-hidden", "false");
+    dialog.showModal();
+  };
   calendar.querySelectorAll("[data-open-submission]").forEach((button) => {
-    button.addEventListener("click", () => dialog.showModal());
+    button.addEventListener("click", openDialog);
     button.hidden = false;
   });
+  const faqSubmitLink = calendar.querySelector("[data-faq-submit-link]");
+  if (!faqSubmitLink) throw new Error("Training FAQ submission link is missing.");
+  faqSubmitLink.href = "#open-submit-modal";
+  faqSubmitLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    openDialog();
+  });
   closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    if (!dialog.open) dialog.setAttribute("aria-hidden", "true");
+  });
   const updateSubmission = () => {
     end.setCustomValidity(start.value && end.value && end.value < start.value ? submission.dataset.invalidDates : "");
     draft.hidden = true;

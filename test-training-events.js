@@ -7,7 +7,7 @@ const { test } = require("node:test");
 const { chromium } = require("playwright");
 const { navigationLabels } = require("./assets/app.js");
 const { matchesDates, matchesPosition } = require("./assets/training-events.js");
-const { renderTrainingEvents } = require("./training-events.js");
+const { renderTrainingEvents, getTrainingEventSchema } = require("./training-events.js");
 
 test("date filters match separate sessions or a continuous event range", () => {
   const sessions = ["2027-05-02", "2027-05-23"];
@@ -29,7 +29,8 @@ test("featured events use their verified registration URL and position tags", ()
     name: "Test Camp", organizer: "Test", city: "Munkedal", country: "se", type: "camp",
     birthYears: [2017], positions: ["skater", "goalie"], isFeatured: true,
     organizerUrl: "https://example.com/register", sessions: [["2027-07-01", "10:00", "12:00"]],
-    labels: { sv: { description: "Ett träningspass. För unga spelare.", price: "500 kr", hours: "2 timmar" } }
+    labels: { sv: { description: "Ett träningspass. För unga spelare.", price: "500 kr", hours: "2 timmar" } },
+    price: { amount: 500, currency: "SEK", valueAddedTaxIncluded: true }
   };
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const render = () => renderTrainingEvents("sv", escapeHtml, () => "(öppnas i en ny flik)", () => "/sv/advertising/", [event]);
@@ -37,8 +38,48 @@ test("featured events use their verified registration URL and position tags", ()
   assert.match(html, /class="training-featured">Utvald/);
   assert.match(html, /<span>Utespelare<\/span><span>Målvakt<\/span>/);
   assert.match(html, /href="https:\/\/example\.com\/register"[^>]*>Läs mer &amp; anmäl ↗<\/a>/);
+  assert.ok(html.includes(new Intl.NumberFormat("sv", { style: "currency", currency: "SEK" }).format(500)));
+  event.price.valueAddedTaxIncluded = false;
+  assert.throws(render, /invalid structured price/i);
+  delete event.price;
+  event.labels.sv.price = "500 kr + moms";
+  assert.match(render(), /Fråga arrangören/);
+  assert.doesNotMatch(render(), /500 kr \+ moms/);
   event.organizerUrl = "javascript:alert(1)";
   assert.throws(render, /Invalid organiser URL/);
+});
+
+test("event schema follows supplied event data without inventing availability or URLs", () => {
+  const first = {
+    name: "Test Camp", organizer: "Test", city: "Munkedal", country: "se", venue: "Test Arena",
+    startDate: "2027-07-01", endDate: "2027-07-03", sessions: [],
+    labels: { sv: { description: "Ett träningsläger." } },
+    organizerUrl: "https://example.com/register",
+    price: { amount: 500, currency: "SEK", valueAddedTaxIncluded: true }
+  };
+  const second = {
+    name: "Second Camp", organizer: "Test", city: "Oslo", country: "no",
+    sessions: [["2027-08-01", "10:00", "12:00"]], labels: { sv: { description: "Ett ispass." } }
+  };
+  const [withOffer, withoutOffer] = getTrainingEventSchema("sv", [first, second]);
+  assert.equal(withOffer.startDate, "2027-07-01");
+  assert.equal(withOffer.endDate, "2027-07-03");
+  assert.equal(withOffer.location.name, "Test Arena");
+  assert.deepEqual(withOffer.offers, {
+    "@type": "Offer", price: 500, priceCurrency: "SEK",
+    priceSpecification: { "@type": "UnitPriceSpecification", price: 500, priceCurrency: "SEK", valueAddedTaxIncluded: true },
+    url: "https://example.com/register"
+  });
+  assert.equal(withoutOffer.location.name, "Oslo");
+  assert.equal(withoutOffer.location.address.addressCountry, "NO");
+  assert.equal(withoutOffer.startDate, "2027-08-01");
+  assert.equal(withoutOffer.endDate, "2027-08-01");
+  assert.equal(withoutOffer.offers, undefined);
+  assert.equal(withoutOffer.eventStatus, undefined);
+  assert.equal(withoutOffer.eventAttendanceMode, undefined);
+  assert.throws(() => getTrainingEventSchema("sv", [{ ...first, startDate: "2027-02-30" }]), /invalid dates/i);
+  assert.throws(() => getTrainingEventSchema("sv", [{ ...first, price: { amount: 500, currency: "SEK" } }]), /invalid structured price/i);
+  assert.throws(() => getTrainingEventSchema("sv", [{ ...first, price: { amount: 500, currency: "SEK", valueAddedTaxIncluded: false } }]), /invalid structured price/i);
 });
 
 test("localized training calendar renders and filters the announced sessions", { timeout: 120000 }, async (t) => {
@@ -71,16 +112,38 @@ test("localized training calendar renders and filters the announced sessions", {
     fr: ["mois après mois", "huit langues"],
     cs: ["měsíc co měsíc", "ve všech osmi jazycích"]
   };
+  const vatCopy = {
+    en: ["Price including VAT", "Ask the organiser", "including VAT"],
+    sv: ["Pris inklusive moms", "Fråga arrangören", "inklusive moms"],
+    no: ["Pris inkludert mva.", "Spør arrangøren", "inkludert mva."],
+    da: ["Pris inklusive moms", "Spørg arrangøren", "inklusive moms"],
+    fi: ["Hinta sisältäen ALV:n", "Kysy järjestäjältä", "arvonlisäveron sisältäväksi"],
+    de: ["Preis inklusive MwSt.", "Beim Veranstalter erfragen", "inklusive Mehrwertsteuer"],
+    fr: ["Prix toutes taxes comprises", "Renseignez-vous auprès de l’organisateur", "toutes taxes comprises"],
+    cs: ["Cena včetně DPH", "Zeptejte se pořadatele", "včetně DPH"]
+  };
 
   for (const language of ["en", "sv", "no", "da", "fi", "de", "fr", "cs"]) {
     const prefix = language === "en" ? "" : `/${language}`;
     const route = `${prefix}/hockey-training-events/`;
     await page.goto(`${origin}${route}`);
+    const intro = await page.locator("article > .hero .hero-copy").innerText();
+    assert.equal(intro.split(/(?<=[.!?])\s+/).length, 2, `${language}: two-sentence localized introduction`);
+    if (language === "sv") {
+      assert.equal(await page.title(), "Hockeycamper, läger & extraträning 2027 – Hitta rätt hockeyskola | Hockey Tools");
+      assert.equal(await page.locator('head meta[name="description"]').getAttribute("content"), "Letar du efter nästa hockeycamp, teknikpass eller målvaktsträning? Jämför datum, istimmar och priser på hockeyläger i Sverige – slipp leta i blindo.");
+      assert.equal(await page.locator("h1").innerText(), "Hockeycamper, läger och träningar");
+      assert.equal(intro, "Oavsett om målet är att slipa på ytterskären inför sommarcampen, hitta ett intensivt höstlovsläger eller ge målvakten extra skott på sig – här samlar vi hockeyträningar och utbildningsprogram på ett ställe. Filtrera på årskull, ort och position så slipper du lägga kvällen på att jaga runt i tio olika föräldragrupper.");
+    }
     const event = page.locator("[data-training-event]:not([data-test-fixture])");
     assert.equal(await event.count(), 1, `${language}: one event`);
     assert.equal(await event.isVisible(), true, `${language}: event visible`);
     assert.equal(await page.locator("[data-training-cards] .training-event-card").count(), 1, `${language}: one card per event`);
     assert.equal(await event.locator(".training-event-name").innerText(), "SwedeHockey Elite");
+    const priceFact = event.locator(".training-card-facts > div").nth(2);
+    assert.equal(await priceFact.locator("dt").innerText(), vatCopy[language][0]);
+    assert.equal(await priceFact.locator("dd").innerText(), vatCopy[language][1]);
+    assert.equal(await page.locator('label[for="submission-price"]').innerText(), vatCopy[language][0]);
     assert.equal(await event.getAttribute("data-positions"), "skater,goalie");
     assert.equal(await event.locator(".training-card-logo").getAttribute("src"), "/assets/training-event-placeholder.svg");
     assert.ok((await event.locator(".training-card-logo-wrap.training-card-logo-fallback span").innerText()).length > 0, `${language}: fallback badge shows event type`);
@@ -114,14 +177,78 @@ test("localized training calendar renders and filters the announced sessions", {
     const headerLinks = await page.locator(".site-header nav a").evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash));
     const footerLinks = await page.locator(".site-footer [data-footer-nav] a").evaluateAll((nodes) => nodes.map((node) => new URL(node.href).pathname + new URL(node.href).hash));
     assert.deepEqual(headerLinks, footerLinks, `${language}: header and footer routes match`);
-    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `https://hockeytools.org${route}`);
-    assert.equal(await page.locator('link[rel="alternate"]').count(), 9);
+    const canonicals = await page.locator('head link[rel="canonical"]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")));
+    assert.deepEqual(canonicals, [`https://hockeytools.org${route}`], `${language}: canonical is self-referencing`);
+    const alternates = await page.locator('head link[rel="alternate"]').evaluateAll((nodes) =>
+      nodes.map((node) => [node.getAttribute("hreflang"), node.getAttribute("href")]));
+    const expectedAlternates = ["en", "sv", "no", "da", "fi", "de", "fr", "cs"].map((code) =>
+      [code, `https://hockeytools.org${code === "en" ? "" : `/${code}`}/hockey-training-events/`]);
+    expectedAlternates.push(["x-default", "https://hockeytools.org/hockey-training-events/"]);
+    assert.deepEqual(alternates.sort(), expectedAlternates.sort(), `${language}: all hreflang URLs point to the corresponding calendar page`);
+    const dialog = page.locator("dialog.training-dialog");
+    assert.equal(await dialog.isVisible(), false, `${language}: dialog is initially hidden`);
+    assert.equal(await dialog.getAttribute("open"), null, `${language}: dialog has no open attribute by default`);
+    assert.equal(await dialog.getAttribute("aria-hidden"), "true", `${language}: closed dialog is hidden from assistive technology`);
+    assert.equal(await page.getByRole("dialog").count(), 0, `${language}: closed dialog is absent from the accessibility tree`);
+    const faq = page.locator(".training-faq");
+    const entries = faq.locator("details");
+    assert.equal(await faq.locator("h2").isVisible(), true, `${language}: FAQ heading is visible`);
+    assert.equal(await entries.count(), 5, `${language}: five FAQ entries`);
+    const normalizeText = (text) => text.replace(/\s+/g, " ").replace(/\s+([,.;!?])/g, "$1").trim();
+    const visibleFaq = await entries.evaluateAll((nodes) => nodes.map((node) => ({
+      question: node.querySelector("summary").textContent,
+      answer: node.querySelector("p").textContent
+    })));
+    assert.ok(visibleFaq[1].answer.includes(vatCopy[language][2]), `${language}: FAQ price estimates include VAT`);
+    const graph = JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent())["@graph"];
+    const sportEvents = graph.filter((item) => item["@type"] === "SportsEvent");
+    assert.equal(sportEvents.length, await page.locator("[data-training-event]").count(), `${language}: structured events match rendered cards`);
+    const sportEvent = sportEvents[0];
+    assert.equal(sportEvent.name, await event.locator(".training-event-name").innerText());
+    assert.equal(sportEvent.description, await event.locator(".training-card-description").innerText());
+    assert.equal(sportEvent.sport, "Ice Hockey");
+    assert.equal(sportEvent.startDate, sessions[0]);
+    assert.equal(sportEvent.endDate, sessions.at(-1));
+    assert.deepEqual(sportEvent.location, {
+      "@type": "Place", name: "Munkedal",
+      address: { "@type": "PostalAddress", addressLocality: "Munkedal", addressCountry: "SE" }
+    });
+    assert.equal(sportEvent.organizer.name, "SwedeHockey Elite");
+    assert.equal(sportEvent.eventStatus, "https://schema.org/EventScheduled");
+    assert.equal(sportEvent.eventAttendanceMode, "https://schema.org/OfflineEventAttendanceMode");
+    assert.equal(sportEvent.offers, undefined, `${language}: unconfirmed VAT-inclusive price is omitted`);
+    const faqSchema = graph.find((item) => item["@type"] === "FAQPage");
+    assert.ok(faqSchema, `${language}: FAQPage schema is present`);
+    assert.deepEqual(faqSchema.mainEntity.map((item) => ({
+      question: item.name, answer: item.acceptedAnswer.text
+    })), visibleFaq.map((item) => ({
+      question: normalizeText(item.question), answer: normalizeText(item.answer)
+    })), `${language}: schema matches all visible FAQ questions and answers`);
+    await entries.first().locator("summary").click();
+    assert.equal(await entries.first().evaluate((node) => node.open), true, `${language}: FAQ expands`);
+    assert.equal(await entries.first().locator("p").isVisible(), true, `${language}: expanded answer is visible`);
+    await entries.first().locator("summary").click();
+    assert.equal(await entries.first().evaluate((node) => node.open), false, `${language}: FAQ collapses`);
+    await entries.last().locator("summary").click();
+    assert.equal(await faq.locator("[data-faq-submit-link]").getAttribute("href"), "#open-submit-modal");
+    await faq.locator("[data-faq-submit-link]").click();
+    assert.equal(await dialog.evaluate((node) => node.open && node.matches(":modal")), true, `${language}: FAQ link opens submission dialog`);
+    assert.equal(await dialog.getAttribute("aria-hidden"), "false", `${language}: opened dialog is exposed to assistive technology`);
+    assert.equal(await page.getByRole("dialog").count(), 1, `${language}: opened dialog is in the accessibility tree`);
+    await page.locator("[data-close-submission]").click();
+    await page.waitForFunction(() => document.querySelector(".training-dialog").getAttribute("aria-hidden") === "true");
+    if (language === "sv") {
+      assert.equal(await faq.locator("h2").innerText(), "Vanliga frågor om hockeycamper och extra träning");
+      assert.match(visibleFaq[1].answer, /500–1 500 kr/);
+      assert.match(visibleFaq[1].answer, /3 000–6 500 kr/);
+    }
     if (language === "en" || language === "sv") {
-      const dialog = page.locator("dialog.training-dialog");
       await page.locator("#open-submit-modal").click();
-      assert.equal(await dialog.evaluate((node) => node.open), true, `${language}: primary CTA opens the dialog`);
+      assert.equal(await dialog.evaluate((node) => node.open && node.matches(":modal")), true, `${language}: primary CTA opens the dialog`);
+      assert.equal(await dialog.getAttribute("aria-hidden"), "false", `${language}: primary CTA exposes the dialog`);
       await dialog.locator("[data-close-submission]").click();
       assert.equal(await dialog.evaluate((node) => node.open), false, `${language}: dialog can be closed`);
+      await page.waitForFunction(() => document.querySelector(".training-dialog").getAttribute("aria-hidden") === "true");
     }
     for (const width of [320, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
@@ -151,6 +278,8 @@ test("localized training calendar renders and filters the announced sessions", {
     }
 
     await noJsPage.goto(`${origin}${route}`);
+    assert.equal(await noJsPage.locator("dialog.training-dialog").getAttribute("aria-hidden"), "true", `${language}: dialog remains hidden without JavaScript`);
+    assert.equal(await noJsPage.locator("dialog.training-dialog").isVisible(), false, `${language}: dialog is closed without JavaScript`);
     assert.equal(await noJsPage.locator("[data-training-event]").isVisible(), true, `${language}: no-JS event`);
     assert.equal(
       await event.locator(".training-card-description").innerText(),
@@ -165,6 +294,9 @@ test("localized training calendar renders and filters the announced sessions", {
     assert.equal(await noJsPage.locator("[data-training-filters]").isVisible(), false, `${language}: no-JS filters hidden`);
     assert.equal(await noJsPage.locator("#open-submit-modal").isVisible(), false, `${language}: no-JS submission button hidden`);
     assert.equal(await noJsPage.locator('.training-banner a[href="#training-advertise"]').isVisible(), true, `${language}: no-JS contact link`);
+    await noJsPage.locator(".training-faq details").last().locator("summary").click();
+    assert.equal(await noJsPage.locator(".training-faq [data-faq-submit-link]").getAttribute("href"), "#training-advertise", `${language}: FAQ retains a no-JS contact path`);
+    assert.equal(await noJsPage.locator(".training-faq details").last().locator("p").isVisible(), true, `${language}: FAQ works without JavaScript`);
     assert.equal(await noJsPage.locator("[data-training-advertise] [data-protected-email]").innerText(), "kontakt@hockeytools.org");
     assert.equal(await noJsPage.locator("[data-training-advertise] [data-protected-email]").getAttribute("href"), `${prefix}/advertising/`);
     await page.goto(`${origin}${prefix}/`);
@@ -178,7 +310,7 @@ test("localized training calendar renders and filters the announced sessions", {
   const status = page.locator("[data-training-status]");
   const filters = page.locator("[data-training-filters]");
   const eventText = await event.innerText();
-  for (const detail of ["Munkedal", "Sverige", "2017", "21 timmar på is", "3 800 kr + moms", "7 pass"]) {
+  for (const detail of ["Munkedal", "Sverige", "2017", "21 timmar på is", "Pris inklusive moms", "Fråga arrangören", "7 pass"]) {
     assert.ok(eventText.includes(detail), `event includes ${detail}`);
   }
   assert.deepEqual((await event.locator(".training-tags span").allTextContents()).slice(0, 2), ["Utespelare", "Målvakt"]);
@@ -272,6 +404,7 @@ test("localized training calendar renders and filters the announced sessions", {
   assert.equal(await dialog.locator("[data-copy-status]").innerText(), "Kopierat!");
   const copiedDetails = await page.evaluate(() => navigator.clipboard.readText());
   assert.match(copiedDetails, /Sommarträning/);
+  assert.match(copiedDetails, /Pris inklusive moms: 500 kr/);
   assert.match(copiedDetails, /https:\/\/example\.com\/anmalan/);
   const emailDraft = new URL(await draft.getAttribute("href"));
   assert.equal(emailDraft.pathname, "kontakt@hockeytools.org");
@@ -285,8 +418,11 @@ test("localized training calendar renders and filters the announced sessions", {
   assert.equal(await page.locator("#open-submit-modal").evaluate((node) => document.activeElement === node), true, "closing returns focus to the trigger");
   await page.locator("[data-training-advertise] [data-open-submission]").click();
   assert.equal(await dialog.isVisible(), true);
+  assert.equal(await dialog.getAttribute("aria-hidden"), "false");
   await page.keyboard.press("Escape");
   assert.equal(await dialog.isVisible(), false);
+  await page.waitForFunction(() => document.querySelector(".training-dialog").getAttribute("aria-hidden") === "true");
+  assert.equal(await page.getByRole("dialog").count(), 0, "Escape hides the dialog from the accessibility tree");
 
   await page.locator(".site-header [data-language]").selectOption("fi");
   await page.waitForURL(`${origin}/fi/hockey-training-events/`);

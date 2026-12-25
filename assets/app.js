@@ -202,7 +202,7 @@
       .forEach((meta) => {
         meta.content = formatHockeyMeasurementsAsText(meta.content, code, page);
       });
-    document.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+    document.querySelectorAll('script[type="application/ld+json"]:not([data-no-measurement-format])').forEach((script) => {
       if (!script.__htOriginalJsonLd) script.__htOriginalJsonLd = script.textContent;
       const localizeMeasurements = (value) => {
         if (typeof value === "string") return formatHockeyMeasurementsAsText(value, code, page);

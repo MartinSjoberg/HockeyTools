@@ -217,7 +217,7 @@ if (fs.existsSync(buildRoot)) {
       }
     }
 
-    const schemaScripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    const schemaScripts = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
     if (schemaScripts.length !== 1) {
       errors.push(`site-output/${page}: expected one JSON-LD script, found ${schemaScripts.length}`);
       return;
@@ -304,7 +304,7 @@ if (fs.existsSync(buildRoot)) {
       }[language];
       if (sharpeningCopy) {
         const faq = getFaqStructure(html).find((item) => decodeHtmlText(item.question) === sharpeningCopy.question);
-        const schema = JSON.parse(html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] || "{}");
+        const schema = JSON.parse(html.match(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i)?.[1] || "{}");
         const schemaFaq = schema["@graph"]?.find((item) => item["@type"] === "FAQPage")?.mainEntity
           ?.find((item) => item.name === sharpeningCopy.question);
         if (!html.includes(`<strong>${sharpeningCopy.label}</strong>`)
@@ -331,7 +331,7 @@ if (fs.existsSync(buildRoot)) {
       if (language === "fr") {
         const intro = html.match(/<p class="hero-copy">([\s\S]*?)<\/p>/i)?.[1] || "";
         const faq = getFaqStructure(html)[0];
-        const schema = JSON.parse(html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1] || "{}");
+        const schema = JSON.parse(html.match(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i)?.[1] || "{}");
         const schemaFaq = schema["@graph"]?.find((item) => item["@type"] === "FAQPage")?.mainEntity?.[0];
         if (!intro.includes("bâton") || !faq?.answer.includes("bâton") || !schemaFaq?.acceptedAnswer?.text.includes("bâton")) {
           errors.push("fr: homepage intro, first FAQ answer and FAQ schema must include bâton");
@@ -518,7 +518,7 @@ if (fs.existsSync(buildRoot)) {
           article.includes('class="retailer-placeholder"')) {
         errors.push(`${language}/${slug}: missing manufacturer guidance or obsolete estimates remain`);
       }
-      const script = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+      const script = html.match(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
       if (script) {
         try {
           const graph = JSON.parse(script[1])["@graph"];
