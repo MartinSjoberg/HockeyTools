@@ -1307,6 +1307,9 @@
   };
   const shortGuideTranslations = {
     "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": ["Spelare födda 2017 · Munkedal · våren 2027 · 21 timmar på is", "Spillere født i 2017 · Munkedal, Sverige · våren 2027 · 21 timer på is", "Spillere født i 2017 · Munkedal, Sverige · foråret 2027 · 21 timer på is", "Vuonna 2017 syntyneille pelaajille · Munkedal, Ruotsi · kevät 2027 · 21 tuntia jäällä", "Spieler Jahrgang 2017 · Munkedal, Schweden · Frühjahr 2027 · 21 Stunden auf dem Eis", "Joueurs nés en 2017 · Munkedal, Suède · printemps 2027 · 21 heures sur glace"],
+    "Our Advertisers": ["Våra Annonsörer", "Våre annonsører", "Vores annoncører", "Mainostajamme", "Unsere Werbepartner", "Nos annonceurs"],
+    "Players born 2013–2018 · Training, camps and tournaments": ["Spelare födda 2013–2018 · Träningar, camper och cuper", "Spillere født 2013–2018 · Treninger, camper og cuper", "Spillere født 2013–2018 · Træning, camps og turneringer", "Vuosina 2013–2018 syntyneet pelaajat · Harjoituksia, leirejä ja turnauksia", "Spieler der Jahrgänge 2013–2018 · Training, Camps und Turniere", "Joueurs nés de 2013 à 2018 · Entraînements, stages et tournois"],
+    "Visit": ["Besök", "Besøk", "Besøg", "Tutustu", "Besuchen", "Découvrir"],
     "Click here": ["Klicka här", "Klikk her", "Klik her", "Klikkaa tästä", "Hier klicken", "Cliquez ici"],
     "(opens in a new tab)": ["(öppnas i en ny flik)", "(åpnes i en ny fane)", "(åbner i en ny fane)", "(avautuu uuteen välilehteen)", "(öffnet sich in einem neuen Tab)", "(s’ouvre dans un nouvel onglet)"],
     "Height in centimetres": ["Längd i centimeter", "Høyde i centimeter", "Højde i centimeter", "Pituus senttimetreinä", "Körpergröße in Zentimetern", "Taille en centimètres"],
@@ -1614,6 +1617,9 @@
   };
   const czechGuideTranslations = {
     "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": "Hráči ročník 2017 · Munkedal, Švédsko · jaro 2027 · 21 hodin na ledě",
+    "Our Advertisers": "Naši inzerenti",
+    "Players born 2013–2018 · Training, camps and tournaments": "Hráči narození v letech 2013–2018 · Tréninky, kempy a turnaje",
+    "Visit": "Navštívit",
     "Click here": "Klikněte zde",
     "(opens in a new tab)": "(otevře se na nové kartě)",
     "Four-step process for stick flex, stick length, skate sharpening and skate profiling": "Čtyři kroky: flex a délka hokejky, broušení a profilování bruslí",

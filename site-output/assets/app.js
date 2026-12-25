@@ -91,7 +91,7 @@
     "gi"
   );
   const feet = new RegExp(
-    String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?\s*(?:(?:feet|foot|ft|stop(?:a|y)?)\b|[′’']))(?!\uE000)(?!\s*\d+\s*(?:"|″))${suffix}`,
+    String.raw`(?<imperial>(?<![\w\d])\d+(?:[.,]\d+)?\s*(?:(?:feet|foot|ft|stop(?:a|y)?)\b|[′’']))(?![A-Za-z])(?!\uE000)(?!\s*\d+\s*(?:"|″))${suffix}`,
     "gi"
   );
   const inchRange = new RegExp(
@@ -202,7 +202,7 @@
       .forEach((meta) => {
         meta.content = formatHockeyMeasurementsAsText(meta.content, code, page);
       });
-    document.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+    document.querySelectorAll('script[type="application/ld+json"]:not([data-no-measurement-format])').forEach((script) => {
       if (!script.__htOriginalJsonLd) script.__htOriginalJsonLd = script.textContent;
       const localizeMeasurements = (value) => {
         if (typeof value === "string") return formatHockeyMeasurementsAsText(value, code, page);
@@ -227,16 +227,16 @@
     fi: { language: "Kieli", flex: "Mailan flex", length: "Mailan pituus", skates: "Luistinten teroitus", profiling: "Luistimen profilointi", sticks: "Mailat", sticksSlug: "jaakiekkomailat", about: "Tietoa sivustosta", recommended: "Suosituksesi" }
   };
   const navigationLabels = {
-    cs: ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "O webu"],
-    en: ["Calculators", "Sticks", "Skates", "Equipment", "For whom?", "About the site"],
-    sv: ["Kalkylatorer", "Klubbor", "Skridskor", "Hockeyutrustning", "För vem?", "Om sajten"],
-    no: ["Kalkulatorer", "Køller", "Skøyter", "Hockeyutstyr", "For hvem?", "Om nettstedet"],
-    da: ["Beregnere", "Stave", "Skøjter", "Hockeyudstyr", "For hvem?", "Om siden"],
-    fi: ["Laskurit", "Mailat", "Luistimet", "Jääkiekkovarusteet", "Kenelle?", "Tietoa sivustosta"],
-    de: ["Rechner", "Schläger", "Schlittschuhe", "Hockeyausrüstung", "Für wen?", "Über die Website"],
-    fr: ["Calculateurs", "Crosses", "Patins", "Équipement de hockey", "Pour qui ?", "À propos du site"]
+    cs: ["Kalkulačky", "Hokejky", "Brusle", "Výstroj", "Pro koho?", "Tréninky a kempy", "O webu"],
+    en: ["Calculators", "Sticks", "Skates", "Equipment", "For whom?", "Training & camps", "About the site"],
+    sv: ["Kalkylatorer", "Klubbor", "Skridskor", "Hockeyutrustning", "För vem?", "Hockeyträning & läger", "Om sajten"],
+    no: ["Kalkulatorer", "Køller", "Skøyter", "Hockeyutstyr", "For hvem?", "Trening og leirer", "Om nettstedet"],
+    da: ["Beregnere", "Stave", "Skøjter", "Hockeyudstyr", "For hvem?", "Træning og lejre", "Om siden"],
+    fi: ["Laskurit", "Mailat", "Luistimet", "Jääkiekkovarusteet", "Kenelle?", "Harjoitukset ja leirit", "Tietoa sivustosta"],
+    de: ["Rechner", "Schläger", "Schlittschuhe", "Hockeyausrüstung", "Für wen?", "Training & Camps", "Über die Website"],
+    fr: ["Calculateurs", "Crosses", "Patins", "Équipement de hockey", "Pour qui ?", "Entraînements et stages", "À propos du site"]
   };
-  const primaryNavigationSlugs = ["calculators", "stick-guides", "skate-guides", "hockey-equipment", "for-players", "about-site"];
+  const primaryNavigationSlugs = ["calculators", "stick-guides", "skate-guides", "hockey-equipment", "for-players", "hockey-training-events", "about-site"];
   const primaryNavigationPath = (language, slug) => {
     const prefix = language === "en" ? "" : `/${language}`;
     return slug === "calculators" ? `${prefix}/#calculators` : `${prefix}/${slug}/`;
@@ -254,7 +254,7 @@
 
   const common = {
     sv: {
-      "Hockey Tools": "Hockeyverktyg", "Language": "Språk", "Main navigation": "Huvudnavigation",
+      "Hockey Tools": "Hockey Tools", "Language": "Språk", "Main navigation": "Huvudnavigation",
       "Stick Flex": "Klubbflex", "Stick Length": "Klubblängd", "Skate Sharpening": "Skridskoslipning", "Skate Profiling": "Skridskoprofilering",
       "English": "Engelska", "Svenska": "Svenska", "Français": "Franska", "Deutsch": "Tyska",
       "Independent educational tools for hockey players worldwide.": "Oberoende utbildningsverktyg för hockeyspelare över hela världen.",
@@ -273,7 +273,7 @@
       ,"Check flex for this length →": "Kontrollera flexen för den här längden →"
     },
     fr: {
-      "Hockey Tools": "Outils de hockey", "Language": "Langue", "Main navigation": "Navigation principale",
+      "Hockey Tools": "Hockey Tools", "Language": "Langue", "Main navigation": "Navigation principale",
       "Stick Flex": "Flex de crosse", "Stick Length": "Longueur de crosse", "Skate Sharpening": "Affûtage des patins", "Skate Profiling": "Profilage des patins",
       "English": "Anglais", "Svenska": "Suédois", "Français": "Français", "Deutsch": "Allemand",
       "Independent educational tools for hockey players worldwide.": "Des outils éducatifs indépendants pour les hockeyeurs du monde entier.",
@@ -292,7 +292,7 @@
       ,"Check flex for this length →": "Vérifier le flex pour cette longueur →"
     },
     de: {
-      "Hockey Tools": "Hockey-Werkzeuge", "Language": "Sprache", "Main navigation": "Hauptnavigation",
+      "Hockey Tools": "Hockey Tools", "Language": "Sprache", "Main navigation": "Hauptnavigation",
       "Stick Flex": "Schläger-Flex", "Stick Length": "Schlägerlänge", "Skate Sharpening": "Schlittschuhschliff", "Skate Profiling": "Schlittschuhprofilierung",
       "English": "Englisch", "Svenska": "Schwedisch", "Français": "Französisch", "Deutsch": "Deutsch",
       "Independent educational tools for hockey players worldwide.": "Unabhängige Ratgeber und Rechner für Hockeyspieler weltweit.",
@@ -311,7 +311,7 @@
       ,"Check flex for this length →": "Flex für diese Länge prüfen →"
     },
     no: {
-      "Hockey Tools": "Hockeyverktøy", "Language": "Språk", "Main navigation": "Hovednavigasjon",
+      "Hockey Tools": "Hockey Tools", "Language": "Språk", "Main navigation": "Hovednavigasjon",
       "Stick Flex": "Kølleflex", "Stick Length": "Køllelengde", "Skate Sharpening": "Skøytesliping", "Skate Profiling": "Skøyteprofilering",
       "English": "Engelsk", "Svenska": "Svensk", "Français": "Fransk", "Deutsch": "Tysk", "Norsk": "Norsk", "Dansk": "Dansk", "Suomi": "Finsk",
       "Independent educational tools for hockey players worldwide.": "Uavhengige læringsverktøy for hockeyspillere over hele verden.",
@@ -327,7 +327,7 @@
       "Skates on": "Med skøyter", "Shoes / skates off": "Uten sko eller skøyter", "kg": "kg", "lb": "lb", "cm": "cm"
     },
     da: {
-      "Hockey Tools": "Hockeyværktøjer", "Language": "Sprog", "Main navigation": "Hovednavigation",
+      "Hockey Tools": "Hockey Tools", "Language": "Sprog", "Main navigation": "Hovednavigation",
       "Stick Flex": "Stavflex", "Stick Length": "Stavlængde", "Skate Sharpening": "Skøjteslibning", "Skate Profiling": "Skøjteprofilering",
       "English": "Engelsk", "Svenska": "Svensk", "Français": "Fransk", "Deutsch": "Tysk", "Norsk": "Norsk", "Dansk": "Dansk", "Suomi": "Finsk",
       "Independent educational tools for hockey players worldwide.": "Uafhængige læringsværktøjer til hockeyspillere over hele verden.",
@@ -343,7 +343,7 @@
       "Skates on": "Med skøjter", "Shoes / skates off": "Uden sko eller skøjter", "kg": "kg", "lb": "lb", "cm": "cm"
     },
     fi: {
-      "Hockey Tools": "Jääkiekon työkalut", "Language": "Kieli", "Main navigation": "Päänavigointi",
+      "Hockey Tools": "Hockey Tools", "Language": "Kieli", "Main navigation": "Päänavigointi",
       "Stick Flex": "Mailan flex", "Stick Length": "Mailan pituus", "Skate Sharpening": "Luistinten teroitus", "Skate Profiling": "Luistimen profilointi",
       "English": "Englanti", "Svenska": "Ruotsi", "Français": "Ranska", "Deutsch": "Saksa", "Norsk": "Norja", "Dansk": "Tanska", "Suomi": "Suomi",
       "Independent educational tools for hockey players worldwide.": "Riippumattomia työkaluja jääkiekkoilijoille kaikkialla maailmassa.",
@@ -391,7 +391,7 @@
       ,"Reach, leverage and where the blade meets the ice in your skating stance.": ["Räckvidd, hävstång och var bladet möter isen i din skridskoställning.", "La portée, le levier et le point de contact de la palette avec la glace en posture de patinage.", "Reichweite, Hebelwirkung und wo das Schlägerblatt in deiner Laufhaltung das Eis berührt."]
       ,"There is no single correct height for every position or player; cutting the shaft also changes its feel.": ["Det finns ingen rätt höjd för alla spelare och positioner. Kapning påverkar också känslan.", "Il n’existe pas de hauteur idéale pour tous les joueurs et postes ; raccourcir le manche change aussi les sensations.", "Es gibt keine ideale Höhe für alle Positionen und Spieler. Das Kürzen des Schafts verändert außerdem das Gefühl."]
       ,"Length calculator": ["Längdkalkylator", "Calculateur de longueur", "Längenrechner"]
-      ,"Hollow / sharpening": ["Skålradie / slipning", "Creux / affûtage", "Hohlschliff / Schleifen"]
+      ,"Hollow / sharpening": ["Skålradie / skålslipning", "Creux / affûtage", "Hohlschliff / Schleifen"]
       ,"The groove across the blade that forms the two edges. A smaller hollow radius makes a deeper groove; ice, technique and load also affect grip.": ["Spåret tvärs över skenan som bildar två skär. En mindre skålradie ger ett djupare spår; is, teknik och belastning påverkar också greppet.", "La rainure transversale qui forme les deux carres. Un rayon de creux plus petit crée une rainure plus profonde ; la glace, la technique et la charge influencent aussi l’accroche.", "Die Querrille, die zwei Kanten bildet. Ein kleinerer Hohlschliff-Radius erzeugt eine tiefere Rille; Eis, Technik und Belastung beeinflussen den Grip ebenfalls."]
       ,"It does not change the blade’s lengthwise rocker or profile.": ["Den ändrar inte skenans längsgående rocker eller profil.", "Il ne modifie pas le rocker ni le profil longitudinal de la lame.", "Er verändert weder den längs verlaufenden Rocker noch das Profil der Kufe."]
       ,"A 2014 bench study found different bending and torsional responses in two sticks with similar published flex ratings; it did not test shooting performance.": ["En laboratoriestudie från 2014 fann skillnader i böj- och vridrespons mellan två klubbor med liknande angiven flex. Den mätte inte skottprestation.", "Une étude sur banc de 2014 a relevé des réponses différentes en flexion et en torsion entre deux crosses aux flex annoncés similaires ; elle n’a pas testé les performances de tir.", "Eine Prüfstandstudie von 2014 fand unterschiedliche Biege- und Torsionsreaktionen bei zwei Schlägern mit ähnlicher Flex-Angabe; die Schussleistung wurde nicht getestet."]
@@ -450,11 +450,11 @@
       ,"Calculate flex →": ["Beräkna flex →", "Calculer le flex →", "Flex berechnen →"]
       ,"Find stick length →": ["Hitta klubblängd →", "Trouver la longueur de crosse →", "Schlägerlänge finden →"]
       ,"Choose a hollow →": ["Välj skålradie →", "Choisir un rayon →", "Hohlschliff wählen →"]
-      ,"Hockey Tools": ["Hockeyverktyg", "Outils de hockey", "Hockey-Werkzeuge"]
+      ,"Hockey Tools": ["Hockey Tools", "Hockey Tools", "Hockey Tools"]
       ,"Simple tools for better hockey gear decisions": ["Enkla verktyg för bättre hockeyutrustning", "Des outils simples pour mieux choisir son équipement", "Einfache Werkzeuge für bessere Ausrüstungsentscheidungen"]
       ,"Practical hockey equipment guides": ["Praktiska guider om hockeyutrustning", "Guides pratiques sur l’équipement de hockey", "Praktische Ratgeber zur Hockeyausrüstung"]
-      ,"Make informed choices about hockey equipment.": ["Gör välgrundade val av hockeyutrustning.", "Faites des choix éclairés en matière d’équipement de hockey.", "Triff fundierte Entscheidungen zur Hockeyausrüstung."]
-      ,"Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": ["Gratis kalkylatorer och praktiska guider hjälper spelare, föräldrar och tränare att hitta en utgångspunkt för klubbflex, klubblängd, skridskoslipning och skridskoprofilering.", "Des calculateurs gratuits et des guides pratiques aident les joueurs, les parents et les entraîneurs à trouver un point de départ pour le flex, la longueur de crosse, l’affûtage et le profilage des patins.", "Kostenlose Rechner und praktische Ratgeber helfen Spielern, Eltern und Trainern, einen Ausgangspunkt für Schläger-Flex, Schlägerlänge, Schlittschuhschliff und Profilierung zu finden."]
+      ,"Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": ["Guider och kalkylatorer för hockeyutrustning – Flex, klubblängd & skridskoslipning", "Guides et calculateurs d'équipement de hockey – Flex, longueur de crosse et affûtage", "Eishockey-Ausrüstung Ratgeber & Rechner – Schläger-Flex, Länge & Schlittschuhschliff"]
+      ,"Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": ["Gratis kalkylatorer och praktiska guider hjälper spelare, föräldrar och tränare att hitta en utgångspunkt för klubbflex, klubblängd, skridskoslipning och skridskoprofilering.", "Des calculateurs gratuits et des guides pratiques aident les joueurs, les parents et les entraîneurs à choisir le flex et la longueur d’une crosse (ou bâton) de hockey, ainsi que l’affûtage et le profilage des patins.", "Kostenlose Rechner und praktische Ratgeber helfen Spielern, Eltern und Trainern, einen Ausgangspunkt für Schläger-Flex, Schlägerlänge, Schlittschuhschliff und Profilierung zu finden."]
       ,"Calculate stick flex": ["Beräkna klubbflex", "Calculer le flex", "Flex berechnen"]
       ,"Explore skate profiling": ["Utforska skridskoprofilering", "Découvrir le profilage des patins", "Schlittschuhprofilierung entdecken"]
       ,"Free hockey tools and guides": ["Kostnadsfria hockeyverktyg och guider", "Outils et guides de hockey gratuits", "Kostenlose Hockey-Tools und Ratgeber"]
@@ -473,7 +473,7 @@
       ,"Hockey stick flex by weight": ["Hockeyklubbans flex efter vikt", "Flex de crosse selon le poids", "Hockeyschläger-Flex nach Gewicht"]
       ,"Use broad weight ranges as a starting reference, not a fixed rule.": ["Använd viktintervall som en grov utgångspunkt, inte som en fast regel.", "Utilisez ces fourchettes de poids comme repère, et non comme règle absolue.", "Nutze die Gewichtsbereiche als grobe Orientierung, nicht als feste Regel."]
       ,"View the flex chart →": ["Se flexdiagrammet →", "Voir le tableau des flex →", "Flex-Tabelle ansehen →"]
-      ,"5/8 vs 1/2 skate sharpening": ["5/8 eller 1/2 vid skridskoslipning", "Affûtage 5/8 ou 1/2", "Schliff 5/8 oder 1/2"]
+      ,"5/8 vs 1/2 skate sharpening": ["5/8 (16 mm) eller 1/2 (13 mm) vid skridskoslipning", "Affûtage 5/8 (16 mm) ou 1/2 (13 mm)", "Schliff 5/8 (16 mm) oder 1/2 (13 mm)"]
       ,"Understand how hollow radius affects the balance between grip and glide.": ["Förstå hur skålradien påverkar balansen mellan grepp och glid.", "Comprenez comment le creux d’affûtage influe sur l’équilibre entre accroche et glisse.", "Verstehe, wie der Hohlschliff das Verhältnis von Grip und Gleiten beeinflusst."]
       ,"Compare hollow sizes →": ["Jämför skålradier →", "Comparer les creux →", "Hohlschliffe vergleichen →"]
       ,"Explore skate profiling →": ["Utforska skridskoprofilering →", "Découvrir le profilage des patins →", "Schlittschuhprofilierung entdecken →"]
@@ -481,13 +481,13 @@
       ,"or": ["eller", "ou", "oder"]
       ,"Hockey equipment FAQs": ["Vanliga frågor om hockeyutrustning", "Questions fréquentes sur l’équipement de hockey", "Häufige Fragen zur Hockeyausrüstung"]
       ,"How do I choose hockey stick flex?": ["Hur väljer jag flex på hockeyklubban?", "Comment choisir le flex d’une crosse de hockey ?", "Wie wähle ich den Flex meines Hockeyschlägers?"]
-      ,"Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible.": ["Vikt kan ge en första riktlinje, men ta även hänsyn till styrka, ålder, skottstil och klubbans slutliga längd. Testa om möjligt en närliggande mjukare eller styvare flex.", "Le poids est un premier repère parmi d’autres : tenez aussi compte de la force, de l’âge, du style de tir et de la longueur finale de la crosse. Si possible, essayez un flex légèrement plus souple ou plus rigide.", "Das Gewicht ist nur ein erster Anhaltspunkt. Berücksichtige auch Kraft, Alter, Schussstil und die endgültige Schlägerlänge. Teste nach Möglichkeit einen etwas weicheren oder steiferen Flex."]
+      ,"Use weight as one starting reference, then consider strength, age, shooting style and final stick length. Test a nearby softer or stiffer flex when possible.": ["Vikt kan ge en första riktlinje, men ta även hänsyn till styrka, ålder, skottstil och klubbans slutliga längd. Testa om möjligt en närliggande mjukare eller styvare flex.", "Pour choisir le flex d’une crosse (ou bâton) de hockey, utilisez le poids comme premier repère et tenez compte de la force, de l’âge, du style de tir et de la longueur finale. Si possible, essayez un flex légèrement plus souple ou plus rigide.", "Das Gewicht ist nur ein erster Anhaltspunkt. Berücksichtige auch Kraft, Alter, Schussstil und die endgültige Schlägerlänge. Teste nach Möglichkeit einen etwas weicheren oder steiferen Flex."]
       ,"Use the flex calculator.": ["Beräkna flex med kalkylatorn.", "Utiliser le calculateur de flex.", "Flex mit dem Rechner ermitteln."]
       ,"How long should a hockey stick be?": ["Hur lång ska en hockeyklubba vara?", "Quelle longueur doit avoir une crosse de hockey ?", "Wie lang sollte ein Hockeyschläger sein?"]
       ,"There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting.": ["Det finns ingen längd som passar alla. Kontrollera klubban i din vanliga skridskoställning och ta hänsyn till bladets kontakt med isen, position och komfort innan du kapar den.", "Il n’existe pas de longueur idéale pour tout le monde. Vérifiez la crosse dans votre posture de patinage et tenez compte du contact de la lame avec la glace, du poste et du confort avant de la couper.", "Es gibt keine Länge, die für alle passt. Prüfe den Schläger in deiner üblichen Laufhaltung und berücksichtige Blattkontakt, Position und Komfort, bevor du ihn kürzt."]
       ,"Estimate a starting length.": ["Beräkna en ungefärlig längd.", "Estimer une longueur de départ.", "Eine passende Ausgangslänge ermitteln."]
       ,"What is the difference between skate sharpening and profiling?": ["Vad är skillnaden mellan skridskoslipning och skridskoprofilering?", "Quelle est la différence entre l’affûtage et le profilage des patins ?", "Was ist der Unterschied zwischen Schlittschuhschliff und Profilierung?"]
-      ,"Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": ["Slipningen formar skålradien mellan skenans kanter. Profileringen formar skenans längsgående rocker och kontaktyta. De påverkar olika delar av skridskons känsla.", "L’affûtage crée le creux entre les carres ; le profilage façonne le rocker et la zone de contact sur la longueur de la lame. Ces opérations influencent différemment les sensations sur la glace.", "Beim Schleifen entsteht der Hohlschliff zwischen den Kufenkanten. Die Profilierung verändert den längs verlaufenden Rocker und die Kontaktfläche. Beides beeinflusst das Laufgefühl auf unterschiedliche Weise."]
+      ,"Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": ["Skålslipning skapar en skålad ränna tvärs över skenan och bildar dess två kanter. Skålradien anger rännans radie. Profilering formar skenans längsgående kurva och kontaktyta mot isen. De påverkar olika delar av skridskons känsla.", "L’affûtage crée le creux entre les carres ; le profilage façonne le rocker et la zone de contact sur la longueur de la lame. Ces opérations influencent différemment les sensations sur la glace.", "Beim Schleifen entsteht der Hohlschliff zwischen den Kufenkanten. Die Profilierung verändert den längs verlaufenden Rocker und die Kontaktfläche. Beides beeinflusst das Laufgefühl auf unterschiedliche Weise."]
       ,"Read the profiling guide": ["Läs guiden om skridskoprofilering", "Lire le guide du profilage", "Profilierungsratgeber lesen"]
       ,"the sharpening guide": ["guiden om skridskoslipning", "le guide de l’affûtage", "den Ratgeber zum Schlittschuhschliff"]
       ,"About Hockey Tools": ["Om Hockey Tools", "À propos de Hockey Tools", "Über Hockey Tools"]
@@ -784,7 +784,7 @@
         "Choose hockey gear with confidence.": "Velg hockeyutstyr med trygghet.",
         "Free, practical calculators and guides for players, parents and coaches. Get a useful starting point in under a minute.": "Gratis, praktiske kalkulatorer og guider for spillere, foreldre og trenere. Få et nyttig utgangspunkt på under ett minutt.",
         "Practical hockey equipment guides": "Praktiske guider om hockeyutstyr",
-        "Make informed choices about hockey equipment.": "Ta mer veloverveide valg av hockeyutstyr.",
+        "Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": "Guider og kalkulatorer for hockeyutstyr – Flex, køllelengde og skøytesliping",
         "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Gratis kalkulatorer og praktiske guider hjelper spillere, foreldre og trenere med å finne et utgangspunkt for køllens flex og lengde, skøytesliping og skøyteprofilering.",
         "Calculate stick flex": "Beregn flexen på køllen", "Explore skate profiling": "Utforsk skøyteprofilering",
         "Free hockey tools and guides": "Gratis hockeyverktøy og guider", "Choose a practical starting point": "Finn et godt utgangspunkt",
@@ -801,7 +801,7 @@
         "Hockey stick flex by weight": "Flex på hockeykøller etter vekt",
         "Use broad weight ranges as a starting reference, not a fixed rule.": "Bruk brede vektintervaller som utgangspunkt, ikke som en fast regel.",
         "View the flex chart →": "Se flexoversikten →",
-        "5/8 vs 1/2 skate sharpening": "5/8 eller 1/2 ved skøytesliping",
+        "5/8 vs 1/2 skate sharpening": "5/8 (16 mm) eller 1/2 (13 mm) ved skøytesliping",
         "Understand how hollow radius affects the balance between grip and glide.": "Forstå hvordan sliperadiusen påvirker balansen mellom grep og glid.",
         "Compare hollow sizes →": "Sammenlign sliperadier →", "Explore skate profiling →": "Utforsk skøyteprofilering →",
         "Common questions": "Vanlige spørsmål", "Hockey equipment FAQs": "Vanlige spørsmål om hockeyutstyr",
@@ -934,7 +934,7 @@
         "Choose hockey gear with confidence.": "Vælg hockeyudstyr på et oplyst grundlag.",
         "Free, practical calculators and guides for players, parents and coaches. Get a useful starting point in under a minute.": "Gratis beregnere og praktiske vejledninger hjælper spillere, forældre og trænere med at finde et godt udgangspunkt på under et minut.",
         "Practical hockey equipment guides": "Praktiske vejledninger om hockeyudstyr",
-        "Make informed choices about hockey equipment.": "Træf velovervejede valg af hockeyudstyr.",
+        "Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": "Guides og beregnere til hockeyudstyr – Flex, stavlængde og skøjteslibning",
         "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Gratis beregnere og praktiske vejledninger hjælper spillere, forældre og trænere med at finde et godt udgangspunkt for stavens flex og længde samt slibning og profilering af skøjter.",
         "Calculate stick flex": "Beregn stavflex", "Explore skate profiling": "Se guiden til skøjteprofilering",
         "Free hockey tools and guides": "Gratis hockeyværktøjer og vejledninger", "Choose a practical starting point": "Find et godt udgangspunkt",
@@ -954,7 +954,7 @@
         "Hockey stick flex by weight": "Hockeystavens flex efter vægt",
         "Use broad weight ranges as a starting reference, not a fixed rule.": "Brug brede vægtintervaller som udgangspunkt, ikke som en fast regel.",
         "View the flex chart →": "Se flexoversigten →",
-        "5/8 vs 1/2 skate sharpening": "5/8 eller 1/2 ved skøjteslibning",
+        "5/8 vs 1/2 skate sharpening": "5/8 (16 mm) eller 1/2 (13 mm) ved skøjteslibning",
         "Understand how hollow radius affects the balance between grip and glide.": "Forstå, hvordan sliberadius påvirker balancen mellem greb og glid.",
         "Compare hollow sizes →": "Sammenlign sliberadier →", "Explore skate profiling →": "Se guiden til skøjteprofilering →",
         "Common questions": "Ofte stillede spørgsmål", "Hockey equipment FAQs": "Ofte stillede spørgsmål om hockeyudstyr",
@@ -965,7 +965,7 @@
         "There is no single correct length for every player. Check the stick in your skating stance and consider blade contact, position and comfort before cutting.": "Der findes ikke én længde, der passer til alle. Kontrollér staven i din normale skøjtestilling, og tag højde for klingens kontakt med isen, position og komfort, før du afkorter den.",
         "Estimate a starting length.": "Beregn en vejledende stavlængde.",
         "What is the difference between skate sharpening and profiling?": "Hvad er forskellen på skøjteslibning og profilering?",
-        "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": "Slibning skaber den konkave rille mellem skøjtens to skær. Profilering former skøjtejernets kurve på langs og kontaktfladen mod isen. De to ændringer påvirker skøjten forskelligt.",
+        "Sharpening creates the hollow between the blade’s edges; profiling shapes the blade’s lengthwise rocker and contact area. They affect different parts of how a skate feels.": "Hulslibning skaber en konkav rille på tværs af skøjtejernet og danner de to skær. Sliberadius angiver rillens radius. Profilering former skøjtejernets kurve på langs og kontaktfladen mod isen. De to ændringer påvirker skøjten forskelligt.",
         "Read the profiling guide": "Læs guiden om skøjteprofilering", "the sharpening guide": "guiden om skøjteslibning",
         "About Hockey Tools": "Om Hockey Tools", "Practical information, sources and clear limitations": "Praktisk viden, kilder og tydelige begrænsninger",
         "Hockey Tools is an independent educational resource edited by Martin Sjöberg, with Gabriel’s perspective from learning and playing hockey. Learn how we assess sources, explain uncertainty and keep recommendations in context.": "Hockey Tools er en uafhængig vidensressource, som redigeres af Martin Sjöberg. Gabriel bidrager med perspektiver fra sin egen læring og erfaring med hockey. Læs, hvordan vi vurderer kilder, forklarer usikkerhed og sætter anbefalingerne i den rette sammenhæng.",
@@ -987,7 +987,7 @@
         "It does not guarantee shot speed. Stick length and construction matter too.": "Den garanterer ikke skudhastighed. Stavens længde og konstruktion spiller også ind.", "Flex calculator": "Flexberegner",
         "Stick length": "Stavlængde", "Reach, leverage and where the blade meets the ice in your skating stance.": "Rækkevidde, kraftoverførsel og hvor bladet møder isen i din skøjtestilling.",
         "There is no single correct height for every position or player; cutting the shaft also changes its feel.": "Der findes ikke én rigtig længde til alle positioner og spillere. Afkortning ændrer også følelsen.", "Length calculator": "Længdeberegner",
-        "Hollow / sharpening": "Sliberadius / slibning", "The groove across the blade that forms the two edges. A smaller hollow radius makes a deeper groove; ice, technique and load also affect grip.": "Rillen på tværs af klingen, som danner de to skær. En mindre radius giver en dybere rille; is, teknik og belastning påvirker også grebet.",
+        "Hollow / sharpening": "Sliberadius / hulslibning", "The groove across the blade that forms the two edges. A smaller hollow radius makes a deeper groove; ice, technique and load also affect grip.": "Rillen på tværs af klingen, som danner de to skær. En mindre radius giver en dybere rille; is, teknik og belastning påvirker også grebet.",
         "It does not change the blade’s lengthwise rocker or profile.": "Den ændrer ikke klingens rocker eller profil på langs.", "Sharpening guide": "Guide til skøjteslibning",
         "Profile / rocker": "Profil / rocker", "The blade’s lengthwise curve from toe to heel, which changes how its contact region moves as you skate.": "Klingens langsgående kurve fra tå til hæl, som påvirker, hvordan kontaktområdet flytter sig, når du skøjter.",
         "It does not sharpen the edges or specify the hollow. A profile name alone may not give its exact geometry.": "Den sliber ikke skærene og angiver ikke sliberadius. Profilnavnet alene fortæller ikke altid den præcise geometri.", "Profiling guide": "Guide til skøjteprofilering",
@@ -996,8 +996,8 @@
         "One documented example of equipment evolution: materials and construction changed what manufacturers could tune, while player technique and preference remained central.": "Et dokumenteret eksempel på udstyrets udvikling: Materialer og konstruktion gav producenterne nye muligheder, mens spillernes teknik og præferencer stadig var afgørende.",
         "Period": "Periode", "Documented development": "Dokumenteret udvikling", "Why it matters": "Hvorfor det er relevant",
         "Traditional era": "Træstavens tidsalder", "Wooden sticks, including laminated constructions, were the familiar baseline before newer shaft materials became prominent.": "Træstave, herunder laminerede modeller, var den velkendte standard, før nyere skaftmaterialer blev udbredt.",
-        "Players developed preferences around the weight, feel and durability of the equipment they knew.": "Spillere udviklede præferencer ud fra vægten, følelsen og holdbarheden af det udstyr, de kendte.", "Early 1980s": "Begyndelsen af 1980’erne",
-        "Easton introduced a two-piece design with a hollow aluminum shaft and replaceable wooden blade.": "Easton lancerede en todelt konstruktion med et hult aluminiumskaft og en udskiftelig træblad.",
+        "Players developed preferences around the weight, feel and durability of the equipment they knew.": "Spillere udviklede præferencer ud fra vægten, følelsen og holdbarheden af det udstyr, de kendte.", "Early 1980s": "Begyndelsen af 1980'erne",
+        "Easton introduced a two-piece design with a hollow aluminum shaft and replaceable wooden blade.": "Easton lancerede en todelt konstruktion med et hult aluminiumskaft og et udskifteligt træblad.",
         "A shaft and blade that could be replaced separately changed the construction and repair trade-offs.": "Et skaft og blad, der kunne udskiftes hver for sig, ændrede afvejningen mellem konstruktion og reparation.", "Around 2000": "Omkring år 2000",
         "Easton launched Synergy, its one-piece carbon/Kevlar composite model, with a different weight and flex design.": "Easton lancerede Synergy, sin étstyksmodel i kulfiber/Kevlar-komposit, med en ny vægt- og flexkonstruktion.",
         "Composite construction gave designers new ways to tune shaft response. A technology milestone does not mean every player benefits from the same flex or kick point.": "Kompositkonstruktionen gav designerne nye måder at tilpasse skaftets respons på. Et teknologisk fremskridt betyder ikke, at alle spillere har gavn af samme flex eller kickpoint.",
@@ -1066,7 +1066,7 @@
         "Simple tools for better hockey gear decisions": "Helppokäyttöiset työkalut parempiin kiekkovarustevalintoihin", "Choose hockey gear with confidence.": "Valitse kiekkovarusteet luottavaisin mielin.",
         "Free, practical calculators and guides for players, parents and coaches. Get a useful starting point in under a minute.": "Ilmaiset, käytännölliset laskurit ja oppaat pelaajille, vanhemmille ja valmentajille. Löydä hyvä lähtökohta alle minuutissa.",
         "Practical hockey equipment guides": "Käytännön oppaita jääkiekkovarusteista",
-        "Make informed choices about hockey equipment.": "Tee harkittuja valintoja jääkiekkovarusteista.",
+        "Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": "Jääkiekkovarusteiden oppaat ja laskurit – Mailan flex, pituus ja luistinten teroitus",
         "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Ilmaiset laskurit ja käytännönläheiset oppaat auttavat pelaajia, vanhempia ja valmentajia löytämään sopivan lähtökohdan mailan flexille ja pituudelle sekä luistinten teroitukselle ja profiloinnille.",
         "Calculate stick flex": "Laske mailan flex", "Explore skate profiling": "Tutustu luistinten profilointiin",
         "Free hockey tools and guides": "Ilmaiset jääkiekkotyökalut ja oppaat", "Choose a practical starting point": "Löydä käytännöllinen lähtökohta",
@@ -1086,7 +1086,7 @@
         "Hockey stick flex by weight": "Jääkiekkomailan flex painon mukaan",
         "Use broad weight ranges as a starting reference, not a fixed rule.": "Käytä painovälejä suuntaa-antavana lähtökohtana, älä ehdottomana sääntönä.",
         "View the flex chart →": "Katso flex-taulukko →",
-        "5/8 vs 1/2 skate sharpening": "Luistinten teroitus: 5/8 vai 1/2",
+        "5/8 vs 1/2 skate sharpening": "5/8 (16 mm) vs. 1/2 (13 mm) luistinten teroituksessa",
         "Understand how hollow radius affects the balance between grip and glide.": "Opi, miten teroitusuran säde vaikuttaa pidon ja luiston tasapainoon.",
         "Compare hollow sizes →": "Vertaa teroitusuria →", "Explore skate profiling →": "Tutustu luistinten profilointiin →",
         "Common questions": "Usein kysyttyä", "Hockey equipment FAQs": "Usein kysyttyä jääkiekkovarusteista",
@@ -1306,7 +1306,10 @@
     return result;
   };
   const shortGuideTranslations = {
-    "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": ["Spelare födda 2017 · Munkedal · våren 2027 · 21 timmar på is", "Spillere født i 2017 · Munkedal, Sverige · våren 2027 · 21 timer på is", "Spillere født i 2017 · Munkedal, Sverige · foråret 2027 · 21 timer på is", "Vuonna 2017 syntyneille pelaajille · Munkedal, Ruotsi · kevät 2027 · 21 tuntia jäällä", "Für Jahrgang 2017 · Munkedal, Schweden · Frühjahr 2027 · 21 Stunden auf dem Eis", "Joueurs nés en 2017 · Munkedal, Suède · printemps 2027 · 21 heures sur glace"],
+    "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": ["Spelare födda 2017 · Munkedal · våren 2027 · 21 timmar på is", "Spillere født i 2017 · Munkedal, Sverige · våren 2027 · 21 timer på is", "Spillere født i 2017 · Munkedal, Sverige · foråret 2027 · 21 timer på is", "Vuonna 2017 syntyneille pelaajille · Munkedal, Ruotsi · kevät 2027 · 21 tuntia jäällä", "Spieler Jahrgang 2017 · Munkedal, Schweden · Frühjahr 2027 · 21 Stunden auf dem Eis", "Joueurs nés en 2017 · Munkedal, Suède · printemps 2027 · 21 heures sur glace"],
+    "Our Advertisers": ["Våra Annonsörer", "Våre annonsører", "Vores annoncører", "Mainostajamme", "Unsere Werbepartner", "Nos annonceurs"],
+    "Players born 2013–2018 · Training, camps and tournaments": ["Spelare födda 2013–2018 · Träningar, camper och cuper", "Spillere født 2013–2018 · Treninger, camper og cuper", "Spillere født 2013–2018 · Træning, camps og turneringer", "Vuosina 2013–2018 syntyneet pelaajat · Harjoituksia, leirejä ja turnauksia", "Spieler der Jahrgänge 2013–2018 · Training, Camps und Turniere", "Joueurs nés de 2013 à 2018 · Entraînements, stages et tournois"],
+    "Visit": ["Besök", "Besøk", "Besøg", "Tutustu", "Besuchen", "Découvrir"],
     "Click here": ["Klicka här", "Klikk her", "Klik her", "Klikkaa tästä", "Hier klicken", "Cliquez ici"],
     "(opens in a new tab)": ["(öppnas i en ny flik)", "(åpnes i en ny fane)", "(åbner i en ny fane)", "(avautuu uuteen välilehteen)", "(öffnet sich in einem neuen Tab)", "(s’ouvre dans un nouvel onglet)"],
     "Height in centimetres": ["Längd i centimeter", "Høyde i centimeter", "Højde i centimeter", "Pituus senttimetreinä", "Körpergröße in Zentimetern", "Taille en centimètres"],
@@ -1613,7 +1616,10 @@
     "If you cannot load the stick for snapshots without excessive effort, try a softer flex. A well-loaded stick should bend easily under your hands.": ["Om du inte kan ladda klubban vid snabba skott utan stor ansträngning kan du prova en mjukare flex. Klubban ska gå att böja bekvämt under händerna.", "Hvis du ikke klarer å belaste køllen ved raske skudd uten stor anstrengelse, prøv en mykere flex. Køllen bør kunne bøyes komfortabelt under hendene.", "Hvis du ikke kan belaste staven ved hurtige skud uden stor anstrengelse, så prøv en blødere flex. Staven bør kunne bøjes behageligt under hænderne.", "Jos et saa mailaa taipumaan nopeissa laukauksissa ilman suurta ponnistelua, kokeile pehmeämpää flexiä. Mailan pitäisi taipua käsien alla mukavasti.", "Wenn du den Schläger bei schnellen Schüssen nur mit großer Anstrengung laden kannst, probiere einen weicheren Flex. Der Schaft sollte sich unter deinen Händen angenehm biegen lassen.", "Si vous ne pouvez pas charger la crosse pour un tir rapide sans effort excessif, essayez un flex plus souple. Le manche doit pouvoir se courber confortablement sous vos mains."]
   };
   const czechGuideTranslations = {
-    "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": "Pro hráče narozené v roce 2017 · Munkedal, Švédsko · jaro 2027 · 21 hodin na ledě",
+    "Players born in 2017 · Munkedal, Sweden · spring 2027 · 21 hours on ice": "Hráči ročník 2017 · Munkedal, Švédsko · jaro 2027 · 21 hodin na ledě",
+    "Our Advertisers": "Naši inzerenti",
+    "Players born 2013–2018 · Training, camps and tournaments": "Hráči narození v letech 2013–2018 · Tréninky, kempy a turnaje",
+    "Visit": "Navštívit",
     "Click here": "Klikněte zde",
     "(opens in a new tab)": "(otevře se na nové kartě)",
     "Four-step process for stick flex, stick length, skate sharpening and skate profiling": "Čtyři kroky: flex a délka hokejky, broušení a profilování bruslí",
@@ -2048,7 +2054,7 @@
     "Copy and paste this code into your website:": "Zkopírujte a vložte tento kód na svůj web:",
     "Copy embed code": "Zkopírovat kód pro vložení",
     "Practical hockey equipment guides": "Praktičtí průvodci hokejovou výstrojí",
-    "Make informed choices about hockey equipment.": "Vybírejte hokejovou výstroj s přehledem.",
+    "Hockey Equipment Guides & Calculators – Stick Flex, Length & Skate Sharpening": "Průvodci a kalkulačky pro hokejovou výstroj – Flex, délka hokejky a broušení bruslí",
     "Free calculators and practical guides help players, parents and coaches find a starting point for stick flex, stick length, skate sharpening and skate profiling.": "Bezplatné kalkulačky a praktičtí průvodci pomáhají hráčům, rodičům a trenérům najít výchozí nastavení flexu a délky hokejky, broušení a profilování bruslí.",
     "Calculate stick flex": "Vypočítat flex hokejky",
     "Explore skate profiling": "Poznejte profilaci bruslí",
@@ -2118,7 +2124,7 @@
     "Hockey stick flex by weight": "Flex hokejky podle hmotnosti",
     "Use broad weight ranges as a starting reference, not a fixed rule.": "Široká hmotnostní rozmezí používejte jako výchozí orientaci, nikoli jako pevné pravidlo.",
     "View the flex chart →": "Prohlédněte si tabulku flexu →",
-    "5/8 vs 1/2 skate sharpening": "Broušení bruslí 5/8 vs. 1/2",
+    "5/8 vs 1/2 skate sharpening": "Broušení bruslí 5/8 (16 mm) vs. 1/2 (13 mm)",
     "Understand how hollow radius affects the balance between grip and glide.": "Zjistěte, jak poloměr žlábku ovlivňuje rovnováhu mezi záběrem a skluzem.",
     "Compare hollow sizes →": "Porovnat poloměry žlábku →",
     "A short equipment history": "Stručná historie výstroje",
@@ -4238,14 +4244,14 @@
     document.querySelectorAll("[data-language]").forEach((select) => { select.value = code; });
     const pageTitles = {
       home: {
-        cs: "Průvodci a nástroje pro hokejovou výstroj | Hokejky a brusle",
-        en: "Hockey Equipment Guides & Tools | Stick & Skate Setup",
-        sv: "Hockeyguider och verktyg | Klubba och skridskor",
-        fr: "Guides et outils de hockey | Crosse et patins",
-        de: "Hockey-Ratgeber & Tools | Schläger und Schlittschuhe",
-        no: "Hockeyguider og verktøy | Kølle og skøyter",
-        da: "Hockeyguides og værktøjer | Stav og skøjter",
-        fi: "Jääkiekon varusteoppaat ja työkalut | Maila ja luistimet"
+        cs: "Hokejová výstroj | Flex hokejky, délka a broušení bruslí",
+        en: "Hockey Equipment Guides | Stick Flex, Length & Skate Sharpening",
+        sv: "Hockeyguider | Klubbflex, klubblängd och skridskoslipning",
+        fr: "Guides de hockey | Flex, longueur de crosse et affûtage",
+        de: "Eishockey-Ratgeber | Schläger-Flex, Länge & Schlittschuhschliff",
+        no: "Hockeyguider | Kølleflex, køllelengde og skøytesliping",
+        da: "Hockeyguides | Stavflex, stavlængde og skøjteslibning",
+        fi: "Jääkiekko-oppaat | Mailan flex, pituus ja luistinten teroitus"
       },
       flex: {
         cs: "Kalkulačka flexu hokejky | Jaký flex zvolit?",

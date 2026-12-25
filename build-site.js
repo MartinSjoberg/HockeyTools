@@ -67,6 +67,7 @@ const assets = [
   "assets/hockey-jersey-teal-white.png",
   "assets/stenungsund-team-2015.svg",
   "assets/swedehockey-elite-2027.png",
+  "assets/gothenburg-eagles-logo.png",
   socialImage,
   "assets/hockey-stick-flex-load-and-cutting.svg",
   "assets/hockey-stick-flex-load-and-cutting-sv.svg",
@@ -1190,7 +1191,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=46", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=47", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
     "assets/app.js?v=59", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);

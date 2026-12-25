@@ -318,8 +318,34 @@ if (fs.existsSync(buildRoot)) {
         errors.push(`${language}: unexpected training banner visibility`);
       }
       const banner = html.match(/<section class="home-training-banner">([\s\S]*?)<\/section>/i)?.[1] || "";
-      if (!/<a class="club-banner training-banner" href="\/assets\/swedehockey-elite-2027\.png" target="_blank" rel="noopener noreferrer">/i.test(banner)) {
-        errors.push(`${language}: training banner link differs from the shared component`);
+      const calculatorsStart = html.indexOf('id="calculators"');
+      const calculatorsEnd = html.indexOf("</section>", calculatorsStart);
+      const sponsorStart = html.indexOf('<section class="home-training-banner">');
+      if (calculatorsStart < 0 || calculatorsEnd < 0 || sponsorStart < calculatorsEnd) {
+        errors.push(`${language}: advertiser panel must follow the calculators`);
+      }
+      if (!/<a class="club-banner training-banner sponsor-ad swedehockey-banner" href="\/assets\/swedehockey-elite-2027\.png" target="_blank" rel="noopener noreferrer">/i.test(banner)) {
+        errors.push(`${language}: SwedeHockey banner link differs from the shared component`);
+      }
+      if (banner.indexOf("eagles-banner") < 0 || banner.indexOf("swedehockey-banner") < banner.indexOf("eagles-banner")) {
+        errors.push(`${language}: Gothenburg Eagles must appear before SwedeHockey`);
+      }
+      if (!/<a class="club-banner training-banner sponsor-ad eagles-banner" href="https:\/\/www\.gbgeagles\.com\/" target="_blank" rel="noopener noreferrer">/i.test(banner)
+        || !/<img class="club-banner-mark eagles-banner-mark" src="\/assets\/gothenburg-eagles-logo\.png" alt="">/i.test(banner)) {
+        errors.push(`${language}: Gothenburg Eagles banner or supplied logo is missing`);
+      }
+      const sponsorLabels = {
+        en: ["Our Advertisers", "Players born 2013–2018 · Training, camps and tournaments", "Visit"],
+        sv: ["Våra Annonsörer", "Spelare födda 2013–2018 · Träningar, camper och cuper", "Besök"],
+        no: ["Våre annonsører", "Spillere født 2013–2018 · Treninger, camper og cuper", "Besøk"],
+        da: ["Vores annoncører", "Spillere født 2013–2018 · Træning, camps og turneringer", "Besøg"],
+        fi: ["Mainostajamme", "Vuosina 2013–2018 syntyneet pelaajat · Harjoituksia, leirejä ja turnauksia", "Tutustu"],
+        de: ["Unsere Werbepartner", "Spieler der Jahrgänge 2013–2018 · Training, Camps und Turniere", "Besuchen"],
+        fr: ["Nos annonceurs", "Joueurs nés de 2013 à 2018 · Entraînements, stages et tournois", "Découvrir"],
+        cs: ["Naši inzerenti", "Hráči narození v letech 2013–2018 · Tréninky, kempy a turnaje", "Navštívit"]
+      }[language];
+      if (sponsorLabels.some((label) => !decodeHtmlText(banner).includes(label))) {
+        errors.push(`${language}: advertiser panel or Gothenburg Eagles banner is not localized`);
       }
       const expectedBannerCopy = {
         de: ["Spieler Jahrgang 2017 · Munkedal, Schweden · Frühjahr 2027 · 21 Stunden auf dem Eis", "Hier klicken", "(öffnet sich in einem neuen Tab)"],
