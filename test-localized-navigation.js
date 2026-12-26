@@ -652,6 +652,25 @@ async function assertFooterLayout(footer, label) {
           `${language}: compact heading spacing`);
         for (const width of [320, 390, 1280]) {
           await testPage.setViewportSize({ width, height: 900 });
+          if (width <= 600) {
+            const mobileHeader = await testPage.locator(".site-header").evaluate((header) => {
+              const brand = header.querySelector(".brand").getBoundingClientRect();
+              const language = header.querySelector(".language-picker").getBoundingClientRect();
+              const navigation = header.querySelector("nav").getBoundingClientRect();
+              return {
+                display: getComputedStyle(header).display,
+                brandLanguageTopDifference: Math.abs(brand.top - language.top),
+                navigationBelowBrand: navigation.top >= brand.bottom
+              };
+            });
+            assert.equal(mobileHeader.display, "grid", `${language} ${width}px: compact mobile header`);
+            assert.ok(mobileHeader.brandLanguageTopDifference <= 1,
+              `${language} ${width}px: brand and language picker share a row`);
+            assert.ok(mobileHeader.navigationBelowBrand,
+              `${language} ${width}px: navigation follows the brand row`);
+            assert.ok(Number.parseFloat(await testPage.locator(".hero-home h1").evaluate((node) =>
+              getComputedStyle(node).fontSize)) <= 40, `${language} ${width}px: hero title scales for mobile`);
+          }
           const sectionPadding = await testPage.locator('body[data-page="home"] main > section:not(.hero-home)')
             .evaluateAll((nodes) => nodes.map((node) => {
               const style = getComputedStyle(node);
@@ -670,7 +689,20 @@ async function assertFooterLayout(footer, label) {
           const swedeBox = await banner.boundingBox();
           const eaglesBox = await eaglesBanner.boundingBox();
           assert.ok(Math.abs(swedeBox.width - eaglesBox.width) < 1, `${language} ${width}px: advertiser banners have equal width`);
-          assert.ok(Math.abs(swedeBox.height - eaglesBox.height) < 1, `${language} ${width}px: advertiser banners have equal height`);
+          if (width > 600) {
+            assert.ok(Math.abs(swedeBox.height - eaglesBox.height) < 1, `${language} ${width}px: desktop advertiser banners have equal height`);
+          } else {
+            for (const [label, ad] of [["SwedeHockey", banner], ["Gothenburg Eagles", eaglesBanner]]) {
+              assert.equal(await ad.evaluate((node) => getComputedStyle(node).overflow), "visible",
+                `${language} ${width}px: ${label} mobile content is not clipped`);
+              assert.ok(await ad.evaluate((node) => node.scrollHeight <= node.clientHeight),
+                `${language} ${width}px: ${label} mobile card expands to its content`);
+              const ctaBox = await ad.locator(".training-banner-cta").boundingBox();
+              const adBox = await ad.boundingBox();
+              assert.ok(ctaBox.y >= adBox.y && ctaBox.y + ctaBox.height <= adBox.y + adBox.height,
+                `${language} ${width}px: ${label} mobile CTA is visible`);
+            }
+          }
           for (const [label, ad, box] of [["SwedeHockey", banner, swedeBox], ["Gothenburg Eagles", eaglesBanner, eaglesBox]]) {
             assert.ok(box.x >= 0 && box.x + box.width <= width, `${language} ${width}px: ${label} banner fits viewport`);
             assert.ok(await ad.evaluate((node) => node.scrollWidth <= node.clientWidth), `${language} ${width}px: ${label} banner content fits`);

@@ -1191,7 +1191,7 @@ function buildLocalizedPage(page, language, origin, seo) {
     }, `weight diagram in ${page.key}`);
   }
   html = replaceRequired(html, /assets\/styles\.css(?:\?v=\d+)?/i,
-    "assets/styles.css?v=49", `stylesheet in ${page.key}`);
+    "assets/styles.css?v=50", `stylesheet in ${page.key}`);
   html = replaceRequired(html, /assets\/app\.js(?:\?v=\d+)?/i,
     "assets/app.js?v=59", `script in ${page.key}`);
   html = setLocalizedOptions(html, language);

@@ -311,3 +311,26 @@ body[data-page="home"] main>section:not(.hero-home){padding-block:28px}
 body[data-page="home"] main>.equipment-flow-section{margin-top:20px}
 body[data-page="home"] main>.home-training-banner{margin:0 auto;padding:24px}
 @media(max-width:720px){body[data-page="home"] main>section:not(.hero-home){padding-block:24px}body[data-page="home"] main>.equipment-flow-section{margin-top:16px}body[data-page="home"] main>.home-training-banner{padding:20px 18px}}
+@media(max-width:720px){
+  body[data-page="home"] .hero-home{padding:40px 22px 42px}
+  body[data-page="home"] .hero-home h1{font-size:clamp(2rem,7vw,2.5rem);line-height:1.04;max-width:100%;text-wrap:balance}
+  body[data-page="home"] .hero-home .button{display:block;margin-top:14px;max-width:100%;width:fit-content}
+}
+@media(max-width:600px){
+  body[data-page="home"] .site-header{align-items:center;display:grid;gap:12px 16px;grid-template-columns:minmax(0,1fr) auto}
+  body[data-page="home"] .site-header .brand{grid-column:1;grid-row:1}
+  body[data-page="home"] .site-header .language-picker{grid-column:2;grid-row:1}
+  body[data-page="home"] .site-header nav{grid-column:1/-1;grid-row:2;gap:8px 14px}
+  body[data-page="home"] .site-header nav a{font-size:.82rem}
+  body[data-page="home"] .sponsor-ad{align-items:center;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;min-height:0;overflow:visible;gap:8px 10px;padding:12px}
+  body[data-page="home"] .sponsor-ad .club-banner-copy{grid-column:1/-1;grid-row:1;flex:none}
+  body[data-page="home"] .sponsor-ad .club-banner-copy strong{font-size:.95rem;line-height:1.2;overflow:visible;text-overflow:clip;white-space:normal}
+  body[data-page="home"] .sponsor-ad .club-banner-copy>span{display:block;font-size:.78rem;line-height:1.3;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+  body[data-page="home"] .sponsor-ad .training-banner-cta{align-items:center;display:inline-flex;gap:6px;grid-column:1/-1;grid-row:2;justify-self:end;margin-left:0;min-height:40px}
+  body[data-page="home"] .eagles-banner{grid-template-columns:44px minmax(0,1fr)}
+  body[data-page="home"] .eagles-banner .club-banner-mark{align-self:start;flex:0 0 44px;grid-column:1;grid-row:1;height:44px;width:44px}
+  body[data-page="home"] .eagles-banner .club-banner-copy{align-self:center;grid-column:2;grid-row:1}
+  body[data-page="home"] .eagles-banner .training-banner-cta{grid-column:2;justify-self:start}
+  body[data-page="home"] .training-banner{background:linear-gradient(120deg,#081b33,#0c2948 78%);min-height:0}
+  body[data-page="home"] .training-banner:hover{background:linear-gradient(120deg,#102c4b,#12395f 78%)}
+}
